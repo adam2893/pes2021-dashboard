@@ -11731,7 +11731,7 @@
       "status": "reimplemented",
       "fidelity": "behavioural",
       "implementation": "src/game/competition/match_sim.cpp extra_time",
-      "evidence": "read only; leg-1 special case not ported",
+      "evidence": "read; leg-1 extra-time away goals (0x144ADC450) ported 2026-11-29, function oracle-exact (spec_et_away_goals.py); no logged leg-1 extra time",
       "source": "db/seeds/ports/competition.tsv"
     },
     {
