@@ -7235,6 +7235,30 @@
       "source": "db/seeds/s1b1.tsv"
     },
     {
+      "address": "0x14152f430",
+      "name": "Lineup_LinkValue_Computed",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "F for a player tied to the user club (Lineup_LinkValue's other path): (a + b) * c, times Finance_PayoutRankStep with the flag; kind 9 then FUN_14152E430(value, context); clamped 1..99 (low byte); read 2026-11-29 (s1b/ms/dec); value 1 on 5 of 5 tied players of probe 40 dump 4 (emulated)",
+      "source": "db/seeds/s1b1.tsv"
+    },
+    {
+      "address": "0x14152e430",
+      "name": "Lineup_LinkValue_ContextAdjust",
+      "confidence": "guess",
+      "reviewed": "no",
+      "evidence": "(value, lineup context) kind-9 step of Lineup_LinkValue_Computed: with context word 1, a sum over the context's float list and the +0x20 word against FUN_14153B000(8/9); otherwise the value unchanged; read 2026-11-29, not ported",
+      "source": "db/seeds/s1b1.tsv"
+    },
+    {
+      "address": "0x1414c21b0",
+      "name": "PresentationBlock_PlayerCopy",
+      "confidence": "guess",
+      "reviewed": "no",
+      "evidence": "(owner+0x50 +0x35960, ref) a player record copy from the match presentation block; Lineup_CopyRoster uses it instead of EditData while owner+0x58 (the live match object) is set; read 2026-11-29 from the caller",
+      "source": "db/seeds/s1b1.tsv"
+    },
+    {
       "address": "0x140a6a000",
       "name": "Object_GetU32At10",
       "confidence": "probable",
@@ -13786,6 +13810,11 @@
       "date": "2026-11-29",
       "title": "S1b D2a, the phase and bucket update after a daily development step (Track C, static read plus oracle)",
       "body": "- **Rule (read, disassembly 0x14132899B-0x141328A40 of `ML_PlayerDevelopment_DailySample` 0x141328230):**\n  - On a step the game stores the new pairs and progress + 3. It then calls `PlayerDev_NextPhase(record, 0, 0)` (0x141539380, EDX = R8D = 0). The call makes no draws.\n  - A result in 1..0x16 becomes the phase, with bucket `FUN_141537D80`.\n  - Otherwise, a current phase in 1..0x16 whose bucket flag (`PlayerDev_PhaseBucketFlag` 0x14153CC90, row +0x27) is set takes `FUN_141537D80` when it differs.\n- **Gates (read, `PlayerDev_SpecialPhaseGate` 0x14153D290):** with team flag 0 the special phases 1, 2, 13-17, 20 and 21 fail. Phases 0x12 and 0x13 are category 7, whose check needs progress 0xFF. A step needs progress < 0xFC and adds 3, so it cannot reach 0xFF. So NextPhase(p, 0, 0) on a stepped record equals `ml::next_phase` (its third-argument-1 port).\n- **Port:** `ml::phase_after_step` (dev_pass), called by `run_day`'s Block::DevSample on each step. The port previously wrote only the pairs and progress.\n- **Evidence:**\n  - Oracle (`spec_dev_step.py`, NextPhase and FUN_141537D80 emulated, the branch applied as disassembled): 17,289 of 17,289 probe 64 records (progress capped at 0xFE) and 3,000 of 3,000 random records equal `oracle_prod devstep`. 450 of the random records change phase. **confirmed** (function level).\n  - Chain (`ml_day_replay`): records whose phase or bucket moves over a span, compared with dump n+1. Probe 38: 19 of 19. Probe 40: 105 of 105 CPU records. Without the port: 0 of 19 and 0 of 106. **confirmed** (two probes).\n  - The one user-club record that moves (probe 40 span 1, bucket 2 to 3) is the user team's pass `FUN_141328ED0` (D2b, not ported), so it is not compared.\n- **Draw chain:** chained-day totals are unchanged (probe 38: 2 of 3; probe 40: 15 of 19), because each span starts from its own dump. Over several days the new phases change the sample's Below(4)/Below(3) draws, which the gates measure.\n\n- **Status (2026-11-29): pending approval.** Branch `s1b-pending-d2a` (36b5ce0), stacked on `s1b-pending-d13`. The gates move from S2020.end on: draw share 0.234 -> 0.230; at the 2021 switch, renewals 3497 -> 3515 and regens 485 -> 495 (private-reference/s1b/d2a/gate_diff.md). Not merged."
+    },
+    {
+      "date": "2026-11-29",
+      "title": "S1b match sim: a user player on call-up gets a low link value in his national team's lineup (Track C, oracle plus static read)",
+      "body": "- **Earliest divergence (probe 40 span 4, CPU match record 6375):** the first differing draw is the scorer pick at 0x141333545 (bound logged 70, model 76). The cause is the away side's lineup, not the scorer rule:\n  - MatchSim_BuildSquads (0x141332010) emulated on dump 4 from the logged generator state gives a squad whose top five scorer keys (82, 81, 75, 74, 68) make the logged 70;\n  - Team_AutoSelectLineup gives [0,4,1,3,15,17,5,7,6,9,10]; the model gave [0,2,1,3,4,5,6,7,8,9,10]. The result does not depend on r9 (match id or 0xFFFF), the context byte +8 or the starting slot map (all tried).\n- **Rule (read, Lineup_LinkValue 0x14152EFE0, kind 9 with owner+0x48 set and owner+0x30 == 4):**\n  - F is 99 unless the player is tied to the user club. A tied player is held in the user club's squad (UserClub_SquadHoldsPlayer 0x14151EDD0, side 0, no loans) and his team slot 0 (Player_GetTeamSlot 0x1414C0430) is the user club (EditData_FindTeamByKind 0x1414BB650, index 0).\n  - A tied player's F comes from Lineup_LinkValue_Computed (0x14152F430), clamped to 1..99.\n  - The second-user-team branch (FindTeamByKind index 1) does not apply to a one-user career.\n  - Teams 0x2824F and 0xB4278 are national teams (kind 3). The tied players are user-club players on call-up (in the user club's roster, slot 0 the user club, slot 1 the national team). The emulated F is 1 for all five (36288, 44840, 114105; 63474, 105029).\n  - **confirmed** for the condition (read, and emulated per player); **probable** for the value 1 in general (five players).\n- **Port:** SimPlayer::user_tied, set in ml::sim_team; Lineup_BuildVariant's F adds 1 for a tied player, 99 otherwise.\n  - Shortcut (in code): the computed value is taken as its clamp minimum 1. Port Lineup_LinkValue_Computed and FUN_14152E430 (Lineup_LinkValue_ContextAdjust) when a capture shows a larger value.\n- **Evidence:**\n  - Game AutoSelect (emulated) and the model are equal on every CPU team of probe 40 dumps 4 and 16: 657 of 657 and 658 of 658 (2 of 657 differed before).\n  - ml_day_replay: CPU matches 420 of 420 (419 before); chained days 16 of 19 (15 before); the span-4 break is gone.\n  - Unit case: squad_test case 10.\n  - Tools: `oracle_prod autolineup` (model XI per CPU team of a dump); scratch specs in private-reference/s1b/ms/ (spec_match_squads.py, spec_as_all.py, spec_link.py).\n- **Still open (blocked on a capture):** probe 40 spans 1 and 16 (user-club matches 6949 and 10239) break at the same draw on the CPU opponent's side.\n  - The plain BuildSquads oracle on the dumps reproduces the model's bound (70), not the logged 55.\n  - During a user match the live match object (owner+0x58) is set, so Lineup_CopyRoster (0x141503DE0) copies the players from the presentation block (owner+0x50 +0x35960, PresentationBlock_PlayerCopy 0x1414C21B0) instead of EditData. ML_UserMatch_Prepare also runs Team_AutoSelectLineup for the CPU side (mode 3, context +8 = FUN_1414C9800, the six tactic bytes +0x248 cleared). No dump holds the presentation block.\n  - Probe 67 is staged (private-reference/probe67/): BuildSquads entry with owner+0x58 set, dumps of the owner, system data, live object and EditData, the draws, two user matches."
     }
   ]
 }
