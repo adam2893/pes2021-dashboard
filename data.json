@@ -7275,6 +7275,70 @@
       "source": "db/seeds/s1b1.tsv"
     },
     {
+      "address": "0x141577530",
+      "name": "Calendar_IsWindowMonthTurn",
+      "confidence": "guess",
+      "reviewed": "no",
+      "evidence": "(&date) Calendar_TransferWindowStatus of the date; when 1..2 walks day by day (Feb 28, mask 0xA50) up to 365 days to the first day whose status is not 1..2 and returns whether its month differs from the date's month; gate A of the user-team development pass FUN_141328ED0",
+      "source": "db/seeds/s1b1.tsv"
+    },
+    {
+      "address": "0x141534290",
+      "name": "PlayerDev_TrainingAmount",
+      "confidence": "guess",
+      "reviewed": "no",
+      "evidence": "(&ref, &ability, &out_flag, kind, flag) training amount of one ability for a user-table player (EditData +0x1676324 entry +0xF8 training kind, +0xFC 7 bytes); decompile incomplete (return value lost), needs disassembly",
+      "source": "db/seeds/s1b1.tsv"
+    },
+    {
+      "address": "0x141537040",
+      "name": "PlayerDev_AddProgress",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "(rec, delta) progress +0x155 += delta, clamped at 0; at the 0xFF edge for a user-club player: 0xFF - 1 or - 2 by the user-table entry +0x10C against the squad maximum",
+      "source": "db/seeds/s1b1.tsv"
+    },
+    {
+      "address": "0x14153f950",
+      "name": "PlayerDev_TrainingCapPairs",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "(rec) for the 4 categories of the table 0x1429859D0 row keyed by FUN_1414C0300 (Player field 0x3B through 0x142979080): pair score = min(category score, previous + 8)",
+      "source": "db/seeds/s1b1.tsv"
+    },
+    {
+      "address": "0x14153fa50",
+      "name": "PlayerDev_TrainingApply",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "(rec) user-table players only: for the 29 ability entries, PlayerDev_TrainingAmount (kind 0x1E) times table weights 0x1429852A8 / factors 0x1429855D4 and DAT_142598578, rounded half away from zero, added to 4 categories via FUN_141537290",
+      "source": "db/seeds/s1b1.tsv"
+    },
+    {
+      "address": "0x140b388c0",
+      "name": "UserPlayerTable_Contains",
+      "confidence": "guess",
+      "reviewed": "no",
+      "evidence": "(table, ref) whether the user player table (EditData +0x1676324) holds the player ref",
+      "source": "db/seeds/s1b1.tsv"
+    },
+    {
+      "address": "0x140ac6840",
+      "name": "UserPlayerTable_Find",
+      "confidence": "guess",
+      "reviewed": "no",
+      "evidence": "(table, ref) the user player table entry of a player ref (fields +0xF8, +0xFC, +0x10C, +0x110 used by development)",
+      "source": "db/seeds/s1b1.tsv"
+    },
+    {
+      "address": "0x141537290",
+      "name": "PlayerDev_AddCategoryScore",
+      "confidence": "guess",
+      "reviewed": "no",
+      "evidence": "(rec, category, amount) adds a training amount to a development category score (read only by name of caller)",
+      "source": "db/seeds/s1b1.tsv"
+    },
+    {
       "address": "0x140a6a000",
       "name": "Object_GetU32At10",
       "confidence": "probable",
@@ -13841,6 +13905,11 @@
       "date": "2026-11-29",
       "title": "S1b C25, 0x144AF18E0 is the Club World Cup entrant append, not next year's regs 8, 9 and 15 (Track C, static read)",
       "body": "- **Rule (read, relocated ordinary body 0x144AF18E0, argument = the ProgressionSwitch case):** the function does nothing unless reg 1 exists in the table. Then:\n  - Argument 4: if reg 7's list count (+0x308 bits 16-22) is not 0, reg 7's first club is appended to reg 1. This is the existing creation port in `season_creation.cpp`.\n  - Arguments 10, 0x10 and 0x4E: `Competition_Regulation_GetLeaderOrWinnerTeam` of that regulation is appended to reg 1, if it is a valid team.\n  The function returns 1 when it appends. So the Libertadores (10, or 0x4E) and AFC (0x10) winners join reg 1 in the order their finals complete.\n- **Correction:** the 2026-11-08 note (\"ProgressionSwitch cases 10 and 0x10 jump into protected relocated code ... next year's regs 8, 9 and 15\") was a guess. Cases 10 and 0x10 only append to the Club World Cup.\n- **Port status: not changed.** `day_competitions.cpp` builds reg 1 on 28 November as {CL winner (the stored head), AFC winner, Libertadores winner, key 75's club}. That equals the game on probe 45 (one season), where the AFC final completes first. The exact rule is \"append at each final, in completion order\", which differs only when the Libertadores final completes before the AFC final. No capture shows that order. **probable**.\n- **Observation:** the body also writes to 0x15B043C13, outside the image's data (`DAT_15b043c13 += -0x44` on the no-append path); the shuffle body 0x14475D910 does the same at 0x15B8C6059. These look like protector-inserted stores. The code being run never reads them back, and pesemu ran the shuffle without stopping. Not interpreted."
+    },
+    {
+      "date": "2026-11-29",
+      "title": "S1b C26 resolved earlier; D2b (user-team development pass) read, port blocked on World state (Track C, static read)",
+      "body": "- **C26 (leap-year 31 December build): already resolved on 2026-11-17.** The inventory row came from the 2026-11-16 audit report. The ML calendar has 365 day indexes every year (`Date_MonthTable` 0x142979940; February = 28 in every inline date add). The engine uses 365-day years, and the `ml_calendar` test passes (rerun 2026-11-29). The routine that advances the day word is still not found in plain code, so the calendar rule stays **probable**.\n- **D2b, `FUN_141328ED0`, read exactly** (decompile `private-reference/s1b/dev/dec/0x141328ed0.c`). It runs daily before DailySample, on the user club (kind 3) only, with no generator calls.\n  1. Gate A, two conditions:\n     - `Calendar_IsWindowMonthTurn` (0x141577530) is true on today;\n     - EditData +0x16ECBCC holds the invalid squad ref.\n  2. With gate A, the squad is listed twice: by fame (+0x13C >> 6 & 0xFFF) and by the condition-2 rating (code 0xD), each sorted descending (`FUN_1413279C0`). The top 3 of either list, and the captain (tactic +0x251), get `PlayerDev_AddProgress(rec, 1)` (0x141537040).\n  3. For every squad player:\n     - with gate A, `PlayerDev_TrainingCapPairs` (0x14153F950) and `PlayerDev_TrainingApply` (0x14153FA50) run first;\n     - then `n = PlayerDev_NextPhase(rec, 1, 0)`, so the team-flag gates are evaluated.\n  4. Unless the player is locked, a valid n (1..0x16) sets the phase and the bucket = flag(n) (0 or 1). Locked means a phase other than 0, the player in the user player table, and its entry +0x110 <= 14. The pass also stamps today into the 40-entry table at +0x181C1B0 and posts a notification (`FUN_141328AA0`).\n  5. Otherwise, when the old phase is in 1..0x16, the bucket is raised to `PlayerDev_Bucket` if that is higher.\n  **confirmed** structure; helper meanings **guess** as seeded.\n- **Port blocked (scope, not a capture):**\n  - The World does not hold the user player table (EditData +0x1676324: entries with +0xF8 training kind, +0xFC seven bytes, +0x10C, +0x110). The constructor does not build it either.\n  - `PlayerDev_TrainingAmount` (0x141534290) decompiles without its return value, so it needs a disassembly read.\n  - `PlayerDev_NextPhase`'s team-flag gates (FUN_14153D290 and the phase 1/2/13-17/20/21 team conditions) are not ported.\n  The pass affects only the user club's players and makes no draws, so CPU state and the draw chain do not depend on it. Next steps:\n  1. Read the user player table's layout and writer.\n  2. Add it to the World and the constructor.\n  3. Port the pass with the team-flag NextPhase, checked against probe 40/44 user-club records."
     }
   ]
 }
