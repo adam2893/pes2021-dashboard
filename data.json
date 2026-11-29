@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "description": "Community research metadata, not game source or assets. Confidence labels are provisional.",
   "functions": [
     {
@@ -7371,6 +7371,30 @@
       "source": "db/seeds/s1b1.tsv"
     },
     {
+      "address": "0x141582350",
+      "name": "Competition_Calendar_DatesReg41",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "date case 16 (id 0x29 and its group children): regulation +0x308 >> 29 & 7 == 2 -> the 6 rows at 0x14298E330; == 1 -> the 3 rows at 0x14298E378 (via FUN_141586640); else none; read 2026-11-29 (disassembly); equal to probe 38's 36 Euro group records",
+      "source": "db/seeds/s1b1.tsv"
+    },
+    {
+      "address": "0x141583c50",
+      "name": "Competition_Calendar_DatesReg34",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "date case 10 (ids 0x22, 0x2C, 0x68 and their group children): +0x308 >> 29 & 7 == 2 -> the 6 rows at 0x14298E240; == 1 -> the 3 rows at 0x14298E288; else none; read 2026-11-29 (disassembly)",
+      "source": "db/seeds/s1b1.tsv"
+    },
+    {
+      "address": "0x141586640",
+      "name": "Competition_Calendar_PushRoundDate",
+      "confidence": "guess",
+      "reviewed": "no",
+      "evidence": "(list, row) appends one 12-byte {day, round, flags} row; used by the single-round branches of the date cases (read from callers only)",
+      "source": "db/seeds/s1b1.tsv"
+    },
+    {
       "address": "0x140a6a000",
       "name": "Object_GetU32At10",
       "confidence": "probable",
@@ -11093,6 +11117,30 @@
       "source": "db/seeds/data/s1b1.tsv"
     },
     {
+      "address": "0x14298e240",
+      "field1": "table",
+      "field2": "Calendar_Reg34Family_HomeAwayRounds",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/s1b1.tsv"
+    },
+    {
+      "address": "0x14298e330",
+      "field1": "table",
+      "field2": "Calendar_Reg41_HomeAwayRounds",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/s1b1.tsv"
+    },
+    {
+      "address": "0x14298e378",
+      "field1": "table",
+      "field2": "Calendar_Reg41_SingleRounds",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/s1b1.tsv"
+    },
+    {
       "address": "0x1427fa4b8",
       "field1": "table",
       "field2": "PlayerSearch_LayerRows",
@@ -13999,6 +14047,11 @@
       "date": "2026-11-29",
       "title": "S1b U3/U11/U16/U12, the daily stamina pass read in full; port pending approval (Track C, static read plus dumps)",
       "body": "- **Correction:** EditData +0x1789474 is not the previous stop's date (FINDINGS 2026-11-28, scout step). It holds the date of the last stop whose status was 2. On probe 40 it stays 2021-05-30 from day 151 to day 163. **confirmed** (24 dumps).\n- **Writer chain (read):**\n  - In game kind 9, FUN_1412F42D0 sets +0x178950D when FUN_14150D990 returns 2.\n  - FUN_1412F8E60 then stores today's date into +0x1789474. This happens after MatchSim_RunDay and before the daily update.\n  - ML_DayDriver clears the flag at 0x14130688C.\n- **FUN_14150D990 returns 2** in either of two cases:\n  - the user club has a match dated today with both sides valid (FUN_14151CC70);\n  - one of today's events has a type in a set: 1, 0x20, 3, 5, 6, 8, 0x12, 0xD, 0x1A, 0x17 and 0x1C to 0x1E, plus conditional cases for 0x16, 0xC, 0x19, 0x1B and 0x31.\n  - The rule predicts the flag on 24 of 24 dumps and +0x1789474 on 22 of 22 replayed steps. **confirmed** on the captures; **probable** for event types they never exercise.\n- **ML_UserClub_DailyUpdate (0x141330140), in order:**\n  1. The fatigue roll (Player_InjuryCountdown), gated by +0x1787A4D and today != +0x178946C.\n  2. Then, gated by +0x1787A4E, NationalTeam_DutyStamina (0x14132E7D0) in kind 9. It uses 0x141512D70, which takes the latest international-calendar day in [+0x1789474, today). National players, except the squads of that day's match (FUN_14151E980), get min(100, 60 + (max(f27, 60) / 15 + 1) × days). The players set are collected in a list.\n  3. Then FUN_14132F690 runs Player_RecoverStamina (0x14132F7D0) by +0x1789508 days on every player record below 100 that is not in the list. That covers every record, not only the user club.\n  - **probable** (read); consistent with every probe 38/40 dump.\n- **Port:** branch `s1b-pending-u3` (2cb2c09).\n  - It uses the game's order and window, and recovers every player.\n  - It replaces the \"below 100\" and window shortcuts.\n  - Kept shortcuts: FUN_1414C0430's per-player test is not read, and the user is assumed to hold no national-team job (true in every dump).\n- **Replay:**\n  - Unchanged: condition passes 3/3 and 14/14 (20,329 levels), injury rolls 3/3 and 11/11, chained days 2/3 and 16/19.\n  - New per-step stamina check: national 51,558/51,612, CPU clubs 353,026/353,034, user club 808/858.\n  - The misses are user-club players on user-match spans, where the check does not simulate the user match, and the existing opponent rule on edit38_3.\n- **Gates:** ctest 100/100. C3 moves from S2020.end. Draw share rises to 0.235..0.244 (C3: 0.231..0.239) and goals per match to 2.38..2.42. Squads under 18 stay 0, and no new issue kind appears. Diff: `private-reference/s1b/u3/gate_diff.md`. **Pending approval.**"
+    },
+    {
+      "date": "2026-11-29",
+      "title": "S1b C21, include keys 12 and 13 (the other national tournaments) built like the World Cup qualifiers (Track C, read plus capture)",
+      "body": "- **Rule (read):** Competition_Season_YearTurnStepC (0x141366070) runs FUN_14135E760 on reg 0x29 for key 13, and on regs 0x2C, 0x2E and 0x68 for key 12.\n  - Entry keys come from FUN_14150C930: 0x29 takes key 0, 0x2C key 4, 0x2E key 1, and 0x68 key 2 then key 3 (it falls through into 0x26's case).\n  - DrawByRegulation (0x14155A600) sends 0x29, 0x2C and 0x68 to the pot draw FUN_1415299B0, like 0x24..0x28. 0x2E goes to Competition_Season_DrawPots.\n  - Both keys fire on day 216 (5 August) of event year 2019. The game compares the low 2 bits. Key 13 gets the loader's +1 bump, so key 13 fires in 2020, 2024 ... and key 12 in 2023, 2027 ...\n  - **probable** (read).\n- **Dates (read):** the date-case bytes (0x1415802E8) give reg 41 case 16 and regs 34, 44 and 104 case 10. Both use the leg mode (+0x308 >> 29 & 7):\n  - case 16, FUN_141582350: mode 2 gives the 6 rows at 0x14298E330, mode 1 the 3 rows at 0x14298E378;\n  - case 10, FUN_141583C50: mode 2 gives the 6 rows at 0x14298E240, mode 1 the 3 rows at 0x14298E288 (the World Cup group rows);\n  - any other mode gives none.\n  - **probable** (disassembly).\n- **Capture (probe 38, edit38_1, the 2020 key-13 result):**\n  - From the world alone, reg 41's 24 entrants equal the game's set, and 4 of 4 pots are equal.\n  - Given the game's list, its 6 group children equal the game's lists, and their 36 of 36 records match in slot, round, date and sides.\n  - **confirmed** for key 13. Key 12 is in no capture: **probable**.\n- **Port:**\n  - `build_include_key` generalises build_wc_qualifiers, which keeps its interface.\n  - `include_key_event_year` gives each key's event year; date cases 10 and 16 go into fixture_dates (`DateRegulation::legs`).\n  - day_world_cup files keys 12 and 13 on 5 August after key 11.\n  - Test: ml_wc_qual cases D and E.\n- **Not ported:** reg 0x2E gets no list, because the inputs of its DrawPots path are not read. The tournaments' knockout regs (42, 43, 45) are freed by the step but not filled afterwards; that is not checked here. The key-13 bump assumes the table was loaded in 2020 or 2021.\n- **Gates:** ctest 100/100. C3 moves from S2023.oct, the first key-12 build. Draw share stays within C3's spread, no family failures occur, and the issue kinds are unchanged. Diff: `private-reference/s1b/c21/gate_diff.md`. **Pending approval:** branch `s1b-pending-c21` (82e6900)."
     }
   ]
 }
