@@ -7395,6 +7395,22 @@
       "source": "db/seeds/s1b1.tsv"
     },
     {
+      "address": "0x1413624c0",
+      "name": "Competition_Season_FillShortList",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "(ctx, &list, n, mode) appends to a short entrant list the teams of the league-type regulations (LeagueRegulationList, table order) passing mode 1 FUN_141577380 / mode 0 0x144B20F40, deduplicated, sorted by Competition_Season_SortRelatedByValue, taken from the back when not listed, until n; returns list size == n; equal to the emulated function on probe 40 (4 of 4 cases), read 2026-11-29",
+      "source": "db/seeds/s1b1.tsv"
+    },
+    {
+      "address": "0x141577380",
+      "name": "Competition_Regulation_IccZone",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "(reg) true when EditData +0x1787B58 == 0x56; else country index (0x1415415F0) not 0 or 0x1D and zone (0x141576140; reg 0x63 counts as 0) 0 or 3; read 2026-11-29 (disassembly)",
+      "source": "db/seeds/s1b1.tsv"
+    },
+    {
       "address": "0x140a6a000",
       "name": "Object_GetU32At10",
       "confidence": "probable",
@@ -11141,6 +11157,14 @@
       "source": "db/seeds/data/s1b1.tsv"
     },
     {
+      "address": "0x144adf8fb",
+      "field1": "site",
+      "field2": "SortRelatedByValue_JunkLoad",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/s1b1.tsv"
+    },
+    {
       "address": "0x1427fa4b8",
       "field1": "table",
       "field2": "PlayerSearch_LayerRows",
@@ -11723,7 +11747,7 @@
       "status": "in host",
       "fidelity": "behavioural",
       "implementation": "src/game/competition/league_order.cpp draw_reg69_pool",
-      "evidence": "read 2026-11-06; probe 29 state replay (10 + 8 draws, user club in pool) and the season_host chain (16 of 16, pool of 11); record walk and the short-pool filler 0x1413624C0 not ported, output lists not captured",
+      "evidence": "record walk ported (draw_reg69_pool records: first record of the id passing 0x1415773E0 not yet listed), the short-pool filler is fill_short_list (0x1413624C0, oracle-exact); read 2026-11-06; probe 29 state replay (10 + 8 draws, user club in pool) and the season_host chain (16 of 16, pool of 11); record walk and the short-pool filler 0x1413624C0 not ported, output lists not captured",
       "source": "db/seeds/ports/competition.tsv"
     },
     {
@@ -12660,6 +12684,14 @@
       "fidelity": "behavioural",
       "implementation": "src/game/ml/career_growth.cpp creation_growth, creation_training_draws",
       "evidence": "the draws exact (generator equal to probes 65 and 65b at the step's return); the training table's values are not kept and its eviction is not ported (2026-11-26)",
+      "source": "db/seeds/ports/competition.tsv"
+    },
+    {
+      "address": "0x1413624c0",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/competition/league_order.cpp fill_short_list; src/game/ml/creation_entrants.cpp fill_short_list",
+      "evidence": "equal to the emulated function on probe 40 in both modes (4 of 4 cases, spec_short_list_fill.py); no capture reaches it",
       "source": "db/seeds/ports/competition.tsv"
     },
     {
@@ -14052,6 +14084,11 @@
       "date": "2026-11-29",
       "title": "S1b C21, include keys 12 and 13 (the other national tournaments) built like the World Cup qualifiers (Track C, read plus capture)",
       "body": "- **Rule (read):** Competition_Season_YearTurnStepC (0x141366070) runs FUN_14135E760 on reg 0x29 for key 13, and on regs 0x2C, 0x2E and 0x68 for key 12.\n  - Entry keys come from FUN_14150C930: 0x29 takes key 0, 0x2C key 4, 0x2E key 1, and 0x68 key 2 then key 3 (it falls through into 0x26's case).\n  - DrawByRegulation (0x14155A600) sends 0x29, 0x2C and 0x68 to the pot draw FUN_1415299B0, like 0x24..0x28. 0x2E goes to Competition_Season_DrawPots.\n  - Both keys fire on day 216 (5 August) of event year 2019. The game compares the low 2 bits. Key 13 gets the loader's +1 bump, so key 13 fires in 2020, 2024 ... and key 12 in 2023, 2027 ...\n  - **probable** (read).\n- **Dates (read):** the date-case bytes (0x1415802E8) give reg 41 case 16 and regs 34, 44 and 104 case 10. Both use the leg mode (+0x308 >> 29 & 7):\n  - case 16, FUN_141582350: mode 2 gives the 6 rows at 0x14298E330, mode 1 the 3 rows at 0x14298E378;\n  - case 10, FUN_141583C50: mode 2 gives the 6 rows at 0x14298E240, mode 1 the 3 rows at 0x14298E288 (the World Cup group rows);\n  - any other mode gives none.\n  - **probable** (disassembly).\n- **Capture (probe 38, edit38_1, the 2020 key-13 result):**\n  - From the world alone, reg 41's 24 entrants equal the game's set, and 4 of 4 pots are equal.\n  - Given the game's list, its 6 group children equal the game's lists, and their 36 of 36 records match in slot, round, date and sides.\n  - **confirmed** for key 13. Key 12 is in no capture: **probable**.\n- **Port:**\n  - `build_include_key` generalises build_wc_qualifiers, which keeps its interface.\n  - `include_key_event_year` gives each key's event year; date cases 10 and 16 go into fixture_dates (`DateRegulation::legs`).\n  - day_world_cup files keys 12 and 13 on 5 August after key 11.\n  - Test: ml_wc_qual cases D and E.\n- **Not ported:** reg 0x2E gets no list, because the inputs of its DrawPots path are not read. The tournaments' knockout regs (42, 43, 45) are freed by the step but not filled afterwards; that is not checked here. The key-13 bump assumes the table was loaded in 2020 or 2021.\n- **Gates:** ctest 100/100. C3 moves from S2023.oct, the first key-12 build. Draw share stays within C3's spread, no family failures occur, and the issue kinds are unchanged. Diff: `private-reference/s1b/c21/gate_diff.md`. **Pending approval:** branch `s1b-pending-c21` (82e6900)."
+    },
+    {
+      "date": "2026-11-29",
+      "title": "S1b C16, the reg 69 pool's record walk and the short-list filler FUN_1413624C0 (Track C, read plus oracle)",
+      "body": "- **Record walk (Competition_Season_DrawRegulation69Pool 0x141359570, read in full):**\n  - The user club leads only when it passes FUN_1415773E0 (Competition_Team_IccEligible).\n  - For each shuffled pool club, the team records (0 .. +0xD0BCEC) are walked in order. The first record with the club's team id that passes FUN_1415773E0 and is not listed yet is appended. A record already listed does not stop the walk.\n  - The fill stops when the output holds n or the pool runs out, and the output is then shuffled.\n  - Port: `draw_reg69_pool(..., records)`. This is the same as appending the pool handle whenever each id has one record, which holds on every capture. **probable** (read); no capture has a duplicate id.\n- **Short-list filler FUN_1413624C0 (read in full):**\n  - YearRoutine (0x141358230) calls it with mode 1 when the pool output is short; FUN_1413598C0 calls it with mode 0 for reg 106.\n  - The candidates are the live team lists of Competition_LeagueRegulationList, in table order, restricted to regulations that pass the mode's predicate. Duplicates are dropped.\n  - Mode 1 uses FUN_141577380: true under EditData +0x1787B58 == 0x56; otherwise country index not 0 or 0x1D and zone (Competition_Country_Zone, reg 0x63 counts as zone 0) 0 or 3.\n  - Mode 0 uses the relocated ordinary body 0x144B20F40 (stub 0x141577450): false under 0x56; otherwise zone 1 or 2.\n  - The candidates are sorted by Competition_Season_SortRelatedByValue, then taken from the back and appended when not listed, until the list holds n or the candidates run out.\n  - If the list is still short, both routines return without storing; YearRoutine skips the deal. **probable** (read).\n- **SortRelatedByValue (the relocated ordinary body 0x144ADF700, disassembly):**\n  - It is an exchange sort that swaps when value(l[i]) < value(l[j]), with l[i] reloaded on every inner step, so it is a full sort.\n  - The value is the club-ranking entry's +4 word (EditData +0x16705A8, 16-byte entries, count at +0x1673488), matched on the full handle; 0xFFFFFFFF without an entry.\n  - Entry +4 equals position i + 1 on all 555 entries of probes 38, 40 and 62. So the earlier \"value taken as the club rank\" shortcut in creation_continental is exact. **confirmed** (read plus dumps).\n  - One instruction, `sub dl, [rip + ...]` at 0x144ADF8FB, is a dead fixed-address junk load, of the same kind as the 2026-11-29 .impdata store review.\n- **Oracle (`src/tools/oracle/spec_short_list_fill.py`):** FUN_1413624C0 was run under pesemu on probe 40 `edit40_1`, in both modes, with n = 12 and an empty list, and n = 40 with 3 ranked clubs prefilled. `ml::fill_short_list` on the World loaded from the same dump gives the same lists in 4 of 4 cases (creation_entrants_test). **confirmed** (function level).\n- **Not reached by any capture:** every captured pool was long enough. On vanilla data the port therefore changes no captured career.\n- **Kept shortcut:** EditData +0x1787B58 == 0x56 has no World field (0xFFFFFFFF in probes 58-60)."
     }
   ]
 }
