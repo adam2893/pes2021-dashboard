@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29 12:04 UTC",
+  "updated": "2026-11-29 12:08 UTC",
   "headline": {
     "sim_percent": [
       80,
@@ -298,5 +298,5 @@
       "as_of": "2026-11-02"
     }
   },
-  "source_commit": "e8a8e04"
+  "source_commit": "53c4f76"
 }
