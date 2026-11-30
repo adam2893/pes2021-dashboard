@@ -3533,9 +3533,9 @@
     {
       "address": "0x140f28240",
       "name": "ComAgent_SearchPassLayers",
-      "confidence": "guess",
+      "confidence": "probable",
       "reviewed": "no",
-      "evidence": "second pass over 4 layers of PlayerSearch processes (probe 48, 2026-11-13)",
+      "evidence": "Index_RefreshIfDue, agent +0xAE8 = 0, then 4 layers (agent +0x230 + 0x30k): Layer_NextClubBatch, per club ClubPlan_RebuildOnChange, Layer_Select, ComAgent_PlanTransfer(result, Layer_PlanKind) (decompile 2026-11-30; probe 48 day 180 draws 3486..148662)",
       "source": "db/seeds/competition1.tsv"
     },
     {
@@ -3653,9 +3653,9 @@
     {
       "address": "0x140f5da70",
       "name": "ComAgent_ClubPlan_Invalidate",
-      "confidence": "guess",
+      "confidence": "probable",
       "reviewed": "no",
-      "evidence": "marks a club plan stale (2026-11-14)",
+      "evidence": "true (rebuild) when the plan team is valid and the record squad count (+0x426 & 0x7F) differs from the plan's entries or the sum of the squad refs' ids (+0x14C high dwords) differs from the entries' (decompile 2026-11-30)",
       "source": "db/seeds/competition1.tsv"
     },
     {
@@ -8243,6 +8243,38 @@
       "source": "db/seeds/squad1.tsv"
     },
     {
+      "address": "0x141571900",
+      "name": "ComAgent_DailyWorkGate",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "(date, check_window): 0 unless EditData +0x178947C; unless +0x1789488, 0 when date is not after Calendar_NextContractWindowEnd(+0x178946C); with check_window, FUN_14151E340(date) (decompile)",
+      "source": "db/seeds/t7a.tsv"
+    },
+    {
+      "address": "0x140f32960",
+      "name": "ComAgent_MarkResaleOnWindowOpen",
+      "confidence": "guess",
+      "reviewed": "no",
+      "evidence": "window-open day: over a runtime list of type-5 objects, a player whose seller is not the kind-3 team and whose move date (+0x168) comes round to today through two Calendar_NextWindowStart: Below(100) < 30 sets +0x148 bit 17 (decompile; list FUN_140C78C90 unread; no draws on probe 48 day 180)",
+      "source": "db/seeds/t7a.tsv"
+    },
+    {
+      "address": "0x140edf970",
+      "name": "ComAgentComponent_BroadcastSlot8",
+      "confidence": "guess",
+      "reviewed": "no",
+      "evidence": "calls vtable +8 of every object in agent +0x80..+0x88 (decompile; ComAgent_DailyWork, before the layer passes)",
+      "source": "db/seeds/t7a.tsv"
+    },
+    {
+      "address": "0x140edf760",
+      "name": "ComAgentComponent_BroadcastSlot18",
+      "confidence": "guess",
+      "reviewed": "no",
+      "evidence": "calls vtable +0x18 of every object in agent +0x80..+0x88 when agent+0x78's object has +0x10 == 0 and +8 != 0 (decompile; after the layer passes)",
+      "source": "db/seeds/t7a.tsv"
+    },
+    {
       "address": "0x1403fb240",
       "name": "Memory_Alloc",
       "confidence": "probable",
@@ -11309,6 +11341,14 @@
       "source": "db/seeds/data/scout1.tsv"
     },
     {
+      "address": "0x1412f4413",
+      "field1": "site",
+      "field2": "MLScene_ProceedStatus@SetAgentsActive",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/t7a1.tsv"
+    },
+    {
       "address": "0x1427fd430",
       "field1": "table",
       "field2": "PlayerSearch_Tries_L1",
@@ -13287,6 +13327,14 @@
       "source": "db/seeds/ports/squad1.tsv"
     },
     {
+      "address": "0x140f153b0",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/player_moves.cpp player_leaves",
+      "evidence": "read 2026-11-30 (decompile); daily_club_pass_test: the freed records give the logged pools of tries 4 and 2 (105, 419); not yet on the switch path (season_switch.cpp shortcut); the manager's-club and state-3 branches report an issue",
+      "source": "db/seeds/ports/t7a.tsv"
+    },
+    {
       "address": "0x140fb2870",
       "status": "reimplemented",
       "fidelity": "behavioural",
@@ -14236,6 +14284,11 @@
       "date": "2026-11-30",
       "title": "S1b D6, the switch regens' contract end is ComAgent_ContractLength (Track B and C)",
       "body": "- **Read (decompile, probable):** `Retirement_YouthPath` 0x140FD1A30 keeps each retiree with a club on Below(10) < 8, in a map. It then calls `Retirement_SignKeptRegens` 0x140F302D0. For each kept regen whose team is valid and is not the kind-3 manager team, that function builds an offer with `ComAgent_BuildContractOffer` 0x140F2A020 (agent, ref, team, Date_Invalid, wage 0) and checks it (`ComAgent_Offer_Check` 0x140F2C750). It then queues and executes the accepted offers.\n  - With Date_Invalid, the offer's end is `ComAgent_ContractLength` 0x140F2BB30, the same function as K9's club pass. With wage 0, the wage is MLSetup_PlayerWage.\n  - So the regens' contract month is not a club property. Event 5 (the summer window's end) applies when Competition_Team_IccEligible gives the buyer the same answer as the manager's club (EditData_FindTeamByKind kind 3), else event 8. The date is moved a year on when it is before today, and the years are min + Below(max - min + 1) by age class.\n- **Port:** `ml::contract_offer_end` (`src/game/ml/contract_offer.cpp`) is now the one implementation. The K9 club pass calls it (`Pass::contract_length`), and so does the summer switch for the kept regens (`season_switch.cpp`). It replaces the proxy \"majority of the club's other contracts end in month 1\".\n  - `World::season_month` (EditData +0x1789470) is new. The dump loader reads it, and the creation calendar sets it to the creation date's month. `ClubPassInput::season_month` is removed (one source). It is not in the state snapshot (a setup constant, like manager_club).\n  - The function reads `Player::age`. `dev.f[0x2D]` mirrors the same record field at creation, but the switch reset sets only `Player::age = 16`. Open: the stale `f[0x2D]` after a regen reset, which dev_sample and the search also read (S2 state-duplication item).\n- **Verification:**\n  - `regen` test (probe 48, dump 5 to 6, logged Below(3)): contract ends 515 of 515 equal in year, month and day through `contract_offer_end`, with 19 month-1 contracts.\n  - K9 and creation tests (20) pass unchanged.\n  - Gates (tag d6): metrics, log and steps equal to C6. Every state component is equal to C6; the only difference was the snapshot row since removed. So on the five-season audit the game's rule gives the same contracts as the proxy did, and C6 does not move.\n- **Not covered (T7):** the winter regens (`winter_switch.cpp`, a three-random-clubs model with `club_contract_month`) and the summer regens freed and then signed elsewhere (`season_switch.cpp`, the Below(467) year model). Their signing path is the CPU agents', not read. The offer check and the regen wage (MLSetup_PlayerWage) are not applied to the kept regens (port row behavioural)."
+    },
+    {
+      "date": "2026-11-30",
+      "title": "S1b T7a, the CPU agents' in-season club pass against probe 48's 1 July draw log (Track B and C)",
+      "body": "- **Daily gate (confirmed, read and dumps):** `ComAgent_DailyWork` 0x140F2E190 runs when FUN_141571900(today, 1) holds: EditData +0x178947C set, and either +0x1789488 set or today after `Calendar_NextContractWindowEnd`(+0x178946C), and FUN_14151E340(today) (1 to 31 January, 1 July to 31 August). +0x178947C and +0x1789488 are 1 in every season dump (probes 42, 45, 48, 49). +0x178947C is 0 on the creation day (probe 52: 0 at the day dump, 1 at the menu). Its only writer is `MLScene_ProceedStatus` (0x1412F4413). On a day with event 6 or 3 it runs `ComAgent_RenewContracts`, FUN_140F32960, `PlayerSearch_Index_RebuildStep` (a jump to `PlayerSearch_Index_Rebuild` at agent +0x268 + 0x198) and `ComAgent_SearchPassClubs`. Every gated day it runs FUN_140EDF970, `ComAgent_SearchPassLayers` 0x140F28240 (four layers, `PlayerSearch_Layer_NextClubBatch`, per club plan `Layer_Select` and `ComAgent_PlanTransfer` with `Layer_PlanKind`) and FUN_140EDF760.\n- **The 1 July 2022 step's agent draws (confirmed, run48.log, day 180):** the renewals are draws 636 to 2,247. The club pass (`ComAgent_SearchPassClubs`) is draws 2,248 to 3,485: 12 clubs, 12 `PlanTransfer`, 12 samples of 100. The layer passes are 3,486 to 148,662: 139,686 `PlayerSearch_CoinFlipFilter` draws, 6,600 sample draws and 44 `PlanTransfer`. FUN_140F32960 (window-open day: Below(100) < 30 sets +0x148 bit 17 on players whose move date comes back round to today) draws nothing on this step.\n- **In-season day table (probable, dumps):** every row holds its slots for two seasons (probes 42, 45, 48: the event 3, 5, 6, 8, 24 and 25 slots at the same rows). `scout::run_daily_club_pass` builds the slots of today's season from the World's calendar for the calendar queries.\n- **Two state rules of the step, read from the exe:**\n  - `MLDay_Players_ClearStatusBits45` clears +0x13C bits 4 and 5 on an event 3 or 6 day, before the components. The search's index refresh drops every entry with those bits. The port clears them later, in the summer development after the build.\n  - `TransferManager_OnPlayerLeaves` 0x140F153B0 (message 0x10C0010) does more than remove the player. After `MLTransfer_Player_RemoveFromTeam` it frees the record: state 4, +0x13C bits 0, 1, 3, 25 and 26 cleared, bits 29/30 by `Player_GetField` 0x30 and +0x160, bytes +0x148/+0x149 0, the loan bit cleared, and +0x138 (contract end) and +0x16C set to Date_Invalid (0x1437F47F8). This is ported as `ml::player_leaves`. The switch's departure step still only removes, because the retirement decision after the build reads bit 26 (shortcut noted; it moves with T7d).\n- `ComAgent_ClubPlan_Invalidate` 0x140F5DA70: a cached club plan is rebuilt when the squad count or the sum of the squad refs' ids changes. Plans are agent runtime state, not EditData, which is also why the renewal test fits the renewals' tiers.\n- **Replay (`daily_club_pass` ctest, interim):**\n  - Setup: dump 5 dated 1 July, bits 4-5 cleared, loans returned, renewal contracts from dump 6, the ICC clubs' flagged players freed by `player_leaves`, generator at the logged draw 2,248.\n  - The club order and every club's TopUp draws match the log's shape.\n  - The first club is draw-exact (draws 2,248 to 2,352: TopUp Below(3), 100 picks from a pool of 105, `PlanTransfer`, `ContractLength`).\n  - Without the departures only 1 club searches. Without the freed record the tries 4 and 2 pools are 57 and 0, against the logged 105 and 419.\n  - Open: from the second club the pools differ by 1 to 19 entries (220/221, 851/854, 5,700/5,701, 108/111, 94/113).\n  - Ruled out: returnees' slot 0 (405 of 406 hold the owner, as ours do), renewal contract flags, and the flagged records at no club.\n- Port rows: `0x140f153b0` TransferManager_OnPlayerLeaves reimplemented (exact by reading; not yet on the switch path). `run_daily_club_pass` reuses the K9 pass (exact rules; in-season replay partial)."
     }
   ]
 }
