@@ -8745,6 +8745,230 @@
       "reviewed": "no",
       "evidence": "maps the club's kind byte (+0x41C & 0x7F; a type 0x16 club is replaced by the first team of the user's regulation) to a class 1..7 (2026-11-15)",
       "source": "db/seeds/transfer_search1.tsv"
+    },
+    {
+      "address": "0x140fb2dc0",
+      "name": "PlayerSearch_Quota_SaleSurplusPerPosition",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "vtable slot 3 of process 7 (0x1427FABC0): per position 0..12, list FUN_140F5D4F0(plan,pos) minus the starters there over 3 -> sale entries from the back of the list until the surplus minus 3 is listed (2026-11-30)",
+      "source": "db/seeds/transfer_search2.tsv"
+    },
+    {
+      "address": "0x140fb3650",
+      "name": "PlayerSearch_Quota_AgeingStarterNoCover",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "vtable slot 3 of process 8 (0x1427FAC00): between calendar events 3 (started) and 5 (not passed); positions 1..12 with a starter aged 33+ and no cover (flag 8) under 33 -> quota +1 (2026-11-30)",
+      "source": "db/seeds/transfer_search2.tsv"
+    },
+    {
+      "address": "0x140fb3740",
+      "name": "PlayerSearch_Quota_PositionWithoutCover",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "vtable slot 3 of process 9 (0x1427FAC40): same calendar gate; positions whose FUN_140F5D4F0 list is non-empty and has no entry with flags 0x18 -> quota +1 (2026-11-30)",
+      "source": "db/seeds/transfer_search2.tsv"
+    },
+    {
+      "address": "0x140fb2f60",
+      "name": "PlayerSearch_Quota_StarterBelowAverage",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "vtable slot 3 of process 10 (0x1427FAC80): each starter-list entry rated at most plan average - 6 -> quota +1 at its formation position (2026-11-30)",
+      "source": "db/seeds/transfer_search2.tsv"
+    },
+    {
+      "address": "0x140fb2fb0",
+      "name": "PlayerSearch_Quota_ReplaceOldestStarter",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "vtable slot 3 of process 11 (0x1427FACC0): starters' average age (FUN_140FB4C70) over 29 -> quota 1 at the formation position of the first oldest outfield starter (2026-11-30)",
+      "source": "db/seeds/transfer_search2.tsv"
+    },
+    {
+      "address": "0x140fb3030",
+      "name": "PlayerSearch_Quota_NoYoungTalent",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "vtable slot 3 of process 12 (0x1427FAD00): no squad entry with flag 0x20 -> total quota 1 (2026-11-30)",
+      "source": "db/seeds/transfer_search2.tsv"
+    },
+    {
+      "address": "0x140fb3060",
+      "name": "PlayerSearch_Quota_SaleExcessCover",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "vtable slot 3 of process 13 (0x1427FAD40): per position, covers (flag 8) minus starters (flag 4) over 1 -> sale entries from the back (2026-11-30)",
+      "source": "db/seeds/transfer_search2.tsv"
+    },
+    {
+      "address": "0x140fb3220",
+      "name": "PlayerSearch_Quota_SaleExcessBelowCover",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "vtable slot 3 of process 14 (0x1427FAD80): per position, entries with flag 0x10 over 1 -> sale entries from the back (2026-11-30)",
+      "source": "db/seeds/transfer_search2.tsv"
+    },
+    {
+      "address": "0x140fb33f0",
+      "name": "PlayerSearch_Quota_LoanYoungSurplus",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "vtable slot 3 of process 15 (0x1427FADC0): squad entries with flag 0x20 and flags & 0x90 -> loan-listing entries (2026-11-30)",
+      "source": "db/seeds/transfer_search2.tsv"
+    },
+    {
+      "address": "0x140fb34c0",
+      "name": "PlayerSearch_Quota_SaleOldSquad",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "vtable slot 3 of process 16 (0x1427FAE00): starters' average age over 29 -> up to 3 entries aged 30+ without flag 2, from the back of the rating list FUN_140F5D7F0 (2026-11-30)",
+      "source": "db/seeds/transfer_search2.tsv"
+    },
+    {
+      "address": "0x140fb37f0",
+      "name": "PlayerSearch_Quota_WeakerThanLeague",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "vtable slot 3 of process 17 (0x1427FAE40): event 3 passed and 5 not; club +0x63C bits 27-28 clear, squad under 36: a team of its league regulation with a higher Team_GetRatingValue type 6 -> total quota 1 (2026-11-30)",
+      "source": "db/seeds/transfer_search2.tsv"
+    },
+    {
+      "address": "0x140fb3a80",
+      "name": "PlayerSearch_Quota_RegionShortfall",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "vtable slot 3 of process 18 (0x1427FAE80): squad under 36: count by player +0x149; first of the club's 3 mix regions (+0x64C) whose share is under +0x652 -> total quota 1, context nationality (+0x6CA) = that region (2026-11-30)",
+      "source": "db/seeds/transfer_search2.tsv"
+    },
+    {
+      "address": "0x140fb3d40",
+      "name": "PlayerSearch_Quota_AgeBandShortfall",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "vtable slot 3 of process 19 (0x1427FAEC0): squad under 36: first age band (FUN_141512F70) whose share is under the club's +0x655..+0x657 -> total quota 1 and the context age range 15-23, 24-29 or 30-63 (2026-11-30)",
+      "source": "db/seeds/transfer_search2.tsv"
+    },
+    {
+      "address": "0x140fb3e80",
+      "name": "PlayerSearch_Quota_NoYoungStar",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "vtable slot 3 of process 20 (0x1427FAF00): club +0x63C bits 29-30 clear, squad under 36: the last highest-class entry (FUN_141517C30) aged 23 or more -> nothing, else total quota 1 (2026-11-30)",
+      "source": "db/seeds/transfer_search2.tsv"
+    },
+    {
+      "address": "0x140fb3f40",
+      "name": "PlayerSearch_Quota_SaleRegionExcess",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "vtable slot 3 of process 21 (0x1427FAF40): event 3 passed and 5 not; per mix region over its +0x652 share, the excess (count - int(squad*share/100.0f)) players of that region from the back of FUN_140F5D7F0 (2026-11-30)",
+      "source": "db/seeds/transfer_search2.tsv"
+    },
+    {
+      "address": "0x140fb4440",
+      "name": "PlayerSearch_Quota_SaleAgeBandExcess",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "vtable slot 3 of process 22 (0x1427FAF80): same gate; per age band over its +0x655 share, the excess players in the band's age range (table 0x1427FD688) from the back of FUN_140F5D7F0 (2026-11-30)",
+      "source": "db/seeds/transfer_search2.tsv"
+    },
+    {
+      "address": "0x140fb4790",
+      "name": "PlayerSearch_Quota_SaleOneForObject",
+      "confidence": "guess",
+      "reviewed": "no",
+      "evidence": "vtable slot 3 of process 23 (0x1427FAFC0): same gate; club +0x63C bits 25-26 = 1 and an object from list FUN_140C78C90: the under-28 entry with the highest FUN_140F56320 value is listed (helpers unread) (2026-11-30)",
+      "source": "db/seeds/transfer_search2.tsv"
+    },
+    {
+      "address": "0x140fb4950",
+      "name": "PlayerSearch_Quota_LoanYouth",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "vtable slot 3 of process 24 (0x1427FB000): club +0x63C bits 25-26 = 2: entries with flag 0x20, or under 23 with flags & 0x90 -> loan-listing entries (2026-11-30)",
+      "source": "db/seeds/transfer_search2.tsv"
+    },
+    {
+      "address": "0x140f5d4f0",
+      "name": "ComAgent_ClubPlan_ListAtPosition",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "lazily builds the 13 lists at plan+0x50 (0x18 each) from the rating order FUN_140F5D7F0: an entry whose +0x14 is 13 goes to its registered position's list, others to +0x14's; returns list pos (2026-11-30)",
+      "source": "db/seeds/transfer_search2.tsv"
+    },
+    {
+      "address": "0x140f5d7f0",
+      "name": "ComAgent_ClubPlan_ByRating",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "lazily builds plan+0x38: pointers to every squad entry, sorted by rating (+0xC) descending with the MSVC introsort FUN_140F5CB30 (2026-11-30)",
+      "source": "db/seeds/transfer_search2.tsv"
+    },
+    {
+      "address": "0x140f5cb30",
+      "name": "ComAgent_ClubPlan_SortByRating",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "MSVC std::sort introsort (threshold 32, insertion sort FUN_140F5B820) of plan-entry pointers; comparator a.rating > b.rating (disassembly 0x140F5B87E) (2026-11-30)",
+      "source": "db/seeds/transfer_search2.tsv"
+    },
+    {
+      "address": "0x140fb4c70",
+      "name": "PlayerSearch_AverageAge",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "integer average of the ages (+0x18) of a list of plan-entry pointers; 0 when empty (2026-11-30)",
+      "source": "db/seeds/transfer_search2.tsv"
+    },
+    {
+      "address": "0x141512f70",
+      "name": "Player_AgeBand3",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "age < 24 -> 0, < 29 -> 1, else 2 (2026-11-30)",
+      "source": "db/seeds/transfer_search2.tsv"
+    },
+    {
+      "address": "0x140fb4d20",
+      "name": "PlayerSearch_Score_Closeness",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "score chain level 1 (set 1): each list entry +3 - |rating - plan average| when within 3, then FUN_140FB4DF0 (2026-11-30)",
+      "source": "db/seeds/transfer_search2.tsv"
+    },
+    {
+      "address": "0x140fb4df0",
+      "name": "PlayerSearch_Score_TierBand",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "score chain level 2 (entry of set 2): +1 inside the tier's rating band, then FUN_140FB4EB0 (2026-11-30)",
+      "source": "db/seeds/transfer_search2.tsv"
+    },
+    {
+      "address": "0x140fb4eb0",
+      "name": "PlayerSearch_Score_SquadFit",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "score chain level 3 (entry of set 3): low/average/age/class terms, then FUN_140FB50B0 (2026-11-30)",
+      "source": "db/seeds/transfer_search2.tsv"
+    },
+    {
+      "address": "0x140fb50b0",
+      "name": "PlayerSearch_Score_RegionsAndLinks",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "score chain level 4 (entry of set 4): club regions, leagues and links, age band and class cap terms (2026-11-30)",
+      "source": "db/seeds/transfer_search2.tsv"
+    },
+    {
+      "address": "0x140fc7ed0",
+      "name": "ComAgent_ClubPlan_TeamHandle",
+      "confidence": "guess",
+      "reviewed": "no",
+      "evidence": "returns the plan's club handle (plan +0); not read, inferred from its callers using the result as a team key (2026-11-30)",
+      "source": "db/seeds/transfer_search2.tsv"
     }
   ],
   "data_seeds": [
@@ -11461,6 +11685,22 @@
       "source": "db/seeds/data/transfer_search1.tsv"
     },
     {
+      "address": "0x1427fd688",
+      "field1": "table",
+      "field2": "PlayerSearch_AgeBandRanges",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/transfer_search2.tsv"
+    },
+    {
+      "address": "0x1427fb000",
+      "field1": "table",
+      "field2": "PlayerSearch_Layer4Process8_Vtable",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/transfer_search2.tsv"
+    },
+    {
       "address": "0x14298fe40",
       "field1": "table",
       "field2": "Competition_Calendar_DatesCase7",
@@ -13343,6 +13583,30 @@
       "source": "db/seeds/ports/t7a.tsv"
     },
     {
+      "address": "0x140f9add0",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/scout/search_layers.cpp next_club_batch",
+      "evidence": "probe 69 layer_pass check 1: 30 of 30 clubs and sets from the logged layer objects (no list wrap on that day: the shuffle branch is read, not replayed) (2026-11-30)",
+      "source": "db/seeds/ports/t7b.tsv"
+    },
+    {
+      "address": "0x140f5d7f0",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/scout/club_plan.cpp ClubPlan::by_rating",
+      "evidence": "decompile and the comparator in 0x140F5B820; the inputs (ratings) match the game plan on 30 of 30 clubs (probe 69); the list itself is not logged (2026-11-30)",
+      "source": "db/seeds/ports/t7b.tsv"
+    },
+    {
+      "address": "0x140f5d4f0",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/scout/club_plan.cpp ClubPlan::by_pos",
+      "evidence": "decompile; the inputs (+0x10, +0x14) match the game plan on 30 of 30 clubs (probe 69); the lists themselves are not logged (2026-11-30)",
+      "source": "db/seeds/ports/t7b.tsv"
+    },
+    {
       "address": "0x140fb2870",
       "status": "reimplemented",
       "fidelity": "behavioural",
@@ -14297,6 +14561,11 @@
       "date": "2026-11-30",
       "title": "S1b T7a, the CPU agents' in-season club pass against probe 48's 1 July draw log (Track B and C)",
       "body": "- **Daily gate (confirmed, read and dumps):** `ComAgent_DailyWork` 0x140F2E190 runs when FUN_141571900(today, 1) holds: EditData +0x178947C set, and either +0x1789488 set or today after `Calendar_NextContractWindowEnd`(+0x178946C), and FUN_14151E340(today) (1 to 31 January, 1 July to 31 August). +0x178947C and +0x1789488 are 1 in every season dump (probes 42, 45, 48, 49). +0x178947C is 0 on the creation day (probe 52: 0 at the day dump, 1 at the menu). Its only writer is `MLScene_ProceedStatus` (0x1412F4413). On a day with event 6 or 3 it runs `ComAgent_RenewContracts`, FUN_140F32960, `PlayerSearch_Index_RebuildStep` (a jump to `PlayerSearch_Index_Rebuild` at agent +0x268 + 0x198) and `ComAgent_SearchPassClubs`. Every gated day it runs FUN_140EDF970, `ComAgent_SearchPassLayers` 0x140F28240 (four layers, `PlayerSearch_Layer_NextClubBatch`, per club plan `Layer_Select` and `ComAgent_PlanTransfer` with `Layer_PlanKind`) and FUN_140EDF760.\n- **The 1 July 2022 step's agent draws (confirmed, run48.log, day 180):** the renewals are draws 636 to 2,247. The club pass (`ComAgent_SearchPassClubs`) is draws 2,248 to 3,485: 12 clubs, 12 `PlanTransfer`, 12 samples of 100. The layer passes are 3,486 to 148,662: 139,686 `PlayerSearch_CoinFlipFilter` draws, 6,600 sample draws and 44 `PlanTransfer`. FUN_140F32960 (window-open day: Below(100) < 30 sets +0x148 bit 17 on players whose move date comes back round to today) draws nothing on this step.\n- **In-season day table (probable, dumps):** every row holds its slots for two seasons (probes 42, 45, 48: the event 3, 5, 6, 8, 24 and 25 slots at the same rows). `scout::run_daily_club_pass` builds the slots of today's season from the World's calendar for the calendar queries.\n- **Two state rules of the step, read from the exe:**\n  - `MLDay_Players_ClearStatusBits45` clears +0x13C bits 4 and 5 on an event 3 or 6 day, before the components. The search's index refresh drops every entry with those bits. The port clears them later, in the summer development after the build.\n  - `TransferManager_OnPlayerLeaves` 0x140F153B0 (message 0x10C0010) does more than remove the player. After `MLTransfer_Player_RemoveFromTeam` it frees the record: state 4, +0x13C bits 0, 1, 3, 25 and 26 cleared, bits 29/30 by `Player_GetField` 0x30 and +0x160, bytes +0x148/+0x149 0, the loan bit cleared, and +0x138 (contract end) and +0x16C set to Date_Invalid (0x1437F47F8). This is ported as `ml::player_leaves`. The switch's departure step still only removes, because the retirement decision after the build reads bit 26 (shortcut noted; it moves with T7d).\n- `ComAgent_ClubPlan_Invalidate` 0x140F5DA70: a cached club plan is rebuilt when the squad count or the sum of the squad refs' ids changes. Plans are agent runtime state, not EditData, which is also why the renewal test fits the renewals' tiers.\n- **Replay (`daily_club_pass` ctest, interim):**\n  - Setup: dump 5 dated 1 July, bits 4-5 cleared, loans returned, renewal contracts from dump 6, the ICC clubs' flagged players freed by `player_leaves`, generator at the logged draw 2,248.\n  - The club order and every club's TopUp draws match the log's shape.\n  - The first club is draw-exact (draws 2,248 to 2,352: TopUp Below(3), 100 picks from a pool of 105, `PlanTransfer`, `ContractLength`).\n  - Without the departures only 1 club searches. Without the freed record the tries 4 and 2 pools are 57 and 0, against the logged 105 and 419.\n  - Open: from the second club the pools differ by 1 to 19 entries (220/221, 851/854, 5,700/5,701, 108/111, 94/113).\n  - Ruled out: returnees' slot 0 (405 of 406 hold the owner, as ours do), renewal contract flags, and the flagged records at no club.\n- Port rows: `0x140f153b0` TransferManager_OnPlayerLeaves reimplemented (exact by reading; not yet on the switch path). `run_daily_club_pass` reuses the K9 pass (exact rules).\n- **Resolved later the same day, with probe 68 (VM):**\n  - Run: the 26 June 2022 save (backup `save-backup-pre-probe48`, slot `ML00000001`) played to 3 July. Scripts: `tests/behaviour/cdb/mlswap/*68.txt`, output in `private-reference/probe68/`.\n  - Captured: every `PlayerSearch_BuildPool` result inside `PlayerSearch_SampleCandidates` (site 0x140F9866F, rbp = the search context) on the 1 July step, with its club, kind and ranges, and the entries of the first 120 pools (98 pools, 14 in the club pass). Also the EditData at the day-180 entry.\n  - The generator differs from probe 48's run, so its draws are its own. The pools are compared on the logged contexts through `scout::search_pool`: every pool keeps the game's order, and every difference has one of four causes.\n  - Cause 1, confirmed (pools): the flagged (+0x13C bit 26) records at **no club** leave too, under the user club's gate (`Retirement_PostPlayerLeaves`, slot 0 invalid). Without this the try-2 pool lacks 62 of the game's 419 entries (state 1/2 free agents with bit 26).\n  - Cause 2, probable (pools; code not read): the **youth-list records** (state 3, +0x148 bit 19, no club +0x164) **of age 20 are freed** before the pass. The four state-3 records in the game's pools are all such.\n  - Cause 3: the renewals' club-plan tiers (known, renewal.h).\n  - Cause 4: players marked by an earlier club's results (the same few recur in later pools).\n  - With causes 1 and 2 applied, the probe 48 replay reproduces the **whole club pass, 1,238 of 1,238 draws** (`daily_club_pass`, asserted). T7a is closed for the 1 July club pass. Open: the code of cause 2, and the 1 January pass (no draw log)."
+    },
+    {
+      "date": "2026-11-30",
+      "title": "T7b, the layer passes (ComAgent_SearchPassLayers 0x140F28240), read and probe 69 (track C, B4)",
+      "body": "- **Read (probable, decompiles and disassembly; rules in `private-reference/t7/notes_t7b.md`):**\n  - `PlayerSearch_CreateLayerProcesses` 0x140F9B000 builds 4 process sets: set 1 has 2 processes (ids 1-2), set 2 has 5 (3-7), set 3 has 9 (8-16), set 4 has 8 (17-24). That is 12 buying and 12 sale-listing processes. Vtables run 0x1427FAA40 to 0x1427FB000 (`private-reference/t7/vtables.txt`).\n  - The sale processes' slot 4 is `PlayerSearch_Process_MarkSaleListed`: Player +0x148 bit 17, or bit 18 for a loan entry, unless the player is a club icon. No draws.\n  - The score chain is `PlayerSearch_Score_Closeness` 0x140FB4D20, then `_TierBand` 0x140FB4DF0, `_SquadFit` 0x140FB4EB0 and `_RegionsAndLinks` 0x140FB50B0. Set 1 enters at the first level, set 2 at the second, set 3 at the third, set 4 at the fourth.\n  - The quota functions of sets 2-4 are seeded in `db/seeds/transfer_search2.tsv`: 0x140FB2DC0, 0x140FB3650, 0x140FB3740, 0x140FB2F60, 0x140FB2FB0, 0x140FB3030, 0x140FB3060, 0x140FB3220, 0x140FB33F0, 0x140FB34C0, 0x140FB37F0, 0x140FB3A80, 0x140FB3D40, 0x140FB3E80, 0x140FB3F40, 0x140FB4440, 0x140FB4790, 0x140FB4950.\n  - Process 23 (0x140FB4790) needs FUN_140C78C90's object list and FUN_140F56320, both unread. It must fail closed.\n  - Plan lists:\n    - `ComAgent_ClubPlan_ByRating` 0x140F5D7F0 sorts the squad by rating, descending, with the MSVC sort `ComAgent_ClubPlan_SortByRating` 0x140F5CB30.\n    - `ComAgent_ClubPlan_ListAtPosition` 0x140F5D4F0 groups that order by plan entry +0x14, or by registered position when +0x14 is 13.\n  - Helpers: `PlayerSearch_AverageAge` 0x140FB4C70 and `Player_AgeBand3` 0x141512F70. Try tables: L2 {1,4,6}, L3 {1,3,6}, L3Young {1,4,6}, Coin {8..13}. Age ranges: `PlayerSearch_AgeBandRanges` 0x1427FD688.\n  - Context +0x6C4 (written by QuotaWeakestBand) and +0x6C8 (club +0x63C bits 21-24) have no reader anywhere in `.trace`. Displacement scans, `private-reference/t7/scan_6c*.txt`: dead stores, probable. Every other context field is read only by `PlayerSearch_MatchCriteria`.\n- **Probe 69 (VM, the 1 July 2022 step from the 26 June 2022 save; `private-reference/probe69/gen69.py`, output in `probe69/out/`):**\n  - Captured at `SearchPassLayers` entry: the 4 layer objects (cursor, set, club list), the plan kind of each set, the agent and the search state (0x1000 bytes each), and EditData. EditData was also dumped after the layers and at the day 180 and 181 entries.\n  - Per club: the generator at `Layer_Select` and the plan (header plus squad). Also every `PlanTransfer` entry with its generator, and the pools.\n  - Layer state: cursors 27, 6, 153, 228; sets 4, 3, 3, 2; lists of 33, 70, 180 and 271 clubs. The plan kinds by set are 2, 1, 0, 0 (sets 1 to 4).\n  - Confirmed (probe 69, `layer_pass` ctest): `PlayerSearch_Layer_NextClubBatch` hands out `list[cursor..]` in batches of `rows[layer][2 + difficulty]`, where the difficulty is EditData +0x1789485 = 2. The batches are 3, 6, 9 and 12, 30 clubs of 30, with club and set equal.\n  - Confirmed (probe 69): `build_club_plan` equals the game's cached plan for all 30 clubs: tier, average, starters, lowest ratings and every squad entry. So the plans used that day were fresh.\n  - Fix found by this check: plan entry +0x14 holds the position a non-starter covers, set by `ComAgent_ClubPlan_PlaceEntry` 0x140F5D030. The port had left it 13.\n- Open (T7b continues): processes of sets 2-4, try kinds 11-13 (the index's league-value flags 0x3800 and their SetKind), and `PlanTransfer` plan kinds 0 and 1. Their checks are per-club draws against the logged generator, the whole pass, and the listing bits against `edit69_layend.bin`."
     }
   ]
 }
