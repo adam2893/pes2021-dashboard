@@ -3,6 +3,22 @@
   "description": "Community research metadata, not game source or assets. Confidence labels are provisional.",
   "functions": [
     {
+      "address": "0x140f302d0",
+      "name": "Retirement_SignKeptRegens",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "(agent, kept map): per kept retiree (team not invalid, not the kind-3 manager team) builds an offer FUN_140F2A020(agent, ref, team, Date_Invalid, 0), ComAgent_Offer_Check, queues accepted ones and executes them (FUN_140F94260); called from Retirement_YouthPath (decompile)",
+      "source": "db/seeds/b4d6.tsv"
+    },
+    {
+      "address": "0x140f2a020",
+      "name": "ComAgent_BuildContractOffer",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "(agent, ref, buyer, end, wage): offer object (0xF8, FUN_140F77E10); end = ComAgent_ContractLength when end is Date_Invalid, wage = MLSetup_PlayerWage when 0, value Finance_Player_OfferValue (decompile)",
+      "source": "db/seeds/b4d6.tsv"
+    },
+    {
       "address": "0x1414c90f0",
       "name": "Date_ToDayIndex",
       "confidence": "probable",
@@ -2085,9 +2101,9 @@
     {
       "address": "0x140fd1a30",
       "name": "Retirement_YouthPath",
-      "confidence": "guess",
+      "confidence": "probable",
       "reviewed": "no",
-      "evidence": "between MLEvent_Dispatch and YouthManager_PostPlayerLeaves in 10 probe 42 stacks; not read (2026-11-07)",
+      "evidence": "between MLEvent_Dispatch and YouthManager_PostPlayerLeaves in 10 probe 42 stacks (2026-11-07); decompile 2026-11-30: per retiree with a club Below(10) (site 0x140FD1DD6), below 8 kept in a map (FUN_140FD1730), then FUN_140F302D0 signs the kept, Below(2) per freed (FUN_140FD18E0 / FUN_140FD1940)",
       "source": "db/seeds/competition1.tsv"
     },
     {
@@ -12986,8 +13002,8 @@
       "address": "0x140f2bb30",
       "status": "reimplemented",
       "fidelity": "exact",
-      "implementation": "src/game/scout/club_pass.cpp",
-      "evidence": "ComAgent_ContractLength: Pass::contract_length (CPU buyers)",
+      "implementation": "src/game/ml/contract_offer.cpp",
+      "evidence": "ComAgent_ContractLength: ml::contract_offer_end, shared by the club pass (Pass::contract_length) and the switch regens (2026-11-30); regen test 515 of 515 ends on probe 48",
       "source": "db/seeds/ports/k9.tsv"
     },
     {
@@ -13028,6 +13044,14 @@
       "fidelity": "exact",
       "implementation": "src/game/ml/start_type.cpp cap_state3_players",
       "evidence": "equal to the emulated function (spec_cap_state3.py) on probe 40 records edited to 41, 60, 120 and 200 state-3 records: moved set and +0x13C value exact; no capture reaches the cap (at most 32 on vanilla data)",
+      "source": "db/seeds/ports/k9.tsv"
+    },
+    {
+      "address": "0x140f302d0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/season_switch.cpp",
+      "evidence": "Retirement_SignKeptRegens: the contract end of each kept regen (ml::contract_offer_end, exact on probe 48); the offer check, wage (MLSetup_PlayerWage) and deal execution are not ported (2026-11-30)",
       "source": "db/seeds/ports/k9.tsv"
     },
     {
@@ -14207,6 +14231,11 @@
       "date": "2026-11-30",
       "title": "S1b T9 (in-season loan returns verified) and T12 (the loan loader, closed) (Track C)",
       "body": "- **T9, loan returns (`ml::return_due_loans`; the game's path: ContractExpiry_HandleEvent 0x140FCF830, message 0x10C000D, MLTransfer_Player_Move 0x140F14420). Confirmed on four captured switch steps** (`loan_return_test`, new): probe 42 edit42_7 -> 8 (1 July 2021), probe 47 edit47_11 -> 12 and probe 48 edit48_5 -> 6 (1 July 2022), probe 45 edit45_20 -> edit45_se8 (1 January 2022).\n  - Returns 402, 406, 406, 478. No loan the game returned was missed, and none we returned was kept by the game except one (below). 6, 2, 1 and 0 returnees were moved on by another deal the same day.\n  - Every returnee at his owner has the game's loan owner (+0x160 = the loan club), loan end (cleared) and flag bit 0: 396 of 396, 404 of 404, 405 of 405, 477 of 477. The listing bits 1/2 are excluded: 3, 13, 9 and 3 returnees were listed again by their owner on the same day (a CPU listing decision, T7).\n  - The returnees' order in each owner's roster equals the game's at 244, 244, 244 and 277 of 277 owners. Where the rest of the owner's roster is unchanged (88, 88, 94 and 186 owners), the whole roster order is the game's: the return goes through the T10 `add_and_rebuild` placement.\n  - The other summer owners (49, 32 and 37) have their other players reordered by another step of the switch day, not by the returns. That step is not identified here.\n  - Residual: probe 45 player 7602 (id 134476). The game extended his loan from 2021-12-31 to 2022-12-31 with the same owner on the day, before the return check. A loan extension is a CPU transfer decision (T7), not modelled.\n  - The return rule's comment (`player_moves.cpp`, \"read from the dumps, not from code\") stands. The order is now verified, but the event source's visiting order is not read; record order reproduces it on all four steps.\n- **T12, the loan loader: closed.** The career path (`ml::build_creation_squads`) already runs MLSetup_LoadLoans 0x14126A8F0 in the creation record order with the user-club option (drop_owner, K8), then the returns on the normalised ends (K7). `career_squads_test` on probe 52: 1,021 loans held, 876 returned, and every loan field equal for 17,289 of 17,289 players. The inventory row (\"loader fn unread\", 1,010 of 1,021) predated K3/K7/K8.\n  - Residual: `team::build_ml_squads` (Player.bin order, file loan ends) behind the legacy `platform::compute_team_keys` (season_cli, match_sim_test). It is not the career path. Retire it or switch it to the constructed World in S2.\n- No production behaviour changed (a test and comments only), so C6 does not move."
+    },
+    {
+      "date": "2026-11-30",
+      "title": "S1b D6, the switch regens' contract end is ComAgent_ContractLength (Track B and C)",
+      "body": "- **Read (decompile, probable):** `Retirement_YouthPath` 0x140FD1A30 keeps each retiree with a club on Below(10) < 8, in a map. It then calls `Retirement_SignKeptRegens` 0x140F302D0. For each kept regen whose team is valid and is not the kind-3 manager team, that function builds an offer with `ComAgent_BuildContractOffer` 0x140F2A020 (agent, ref, team, Date_Invalid, wage 0) and checks it (`ComAgent_Offer_Check` 0x140F2C750). It then queues and executes the accepted offers.\n  - With Date_Invalid, the offer's end is `ComAgent_ContractLength` 0x140F2BB30, the same function as K9's club pass. With wage 0, the wage is MLSetup_PlayerWage.\n  - So the regens' contract month is not a club property. Event 5 (the summer window's end) applies when Competition_Team_IccEligible gives the buyer the same answer as the manager's club (EditData_FindTeamByKind kind 3), else event 8. The date is moved a year on when it is before today, and the years are min + Below(max - min + 1) by age class.\n- **Port:** `ml::contract_offer_end` (`src/game/ml/contract_offer.cpp`) is now the one implementation. The K9 club pass calls it (`Pass::contract_length`), and so does the summer switch for the kept regens (`season_switch.cpp`). It replaces the proxy \"majority of the club's other contracts end in month 1\".\n  - `World::season_month` (EditData +0x1789470) is new. The dump loader reads it, and the creation calendar sets it to the creation date's month. `ClubPassInput::season_month` is removed (one source). It is not in the state snapshot (a setup constant, like manager_club).\n  - The function reads `Player::age`. `dev.f[0x2D]` mirrors the same record field at creation, but the switch reset sets only `Player::age = 16`. Open: the stale `f[0x2D]` after a regen reset, which dev_sample and the search also read (S2 state-duplication item).\n- **Verification:**\n  - `regen` test (probe 48, dump 5 to 6, logged Below(3)): contract ends 515 of 515 equal in year, month and day through `contract_offer_end`, with 19 month-1 contracts.\n  - K9 and creation tests (20) pass unchanged.\n  - Gates (tag d6): metrics, log and steps equal to C6. Every state component is equal to C6; the only difference was the snapshot row since removed. So on the five-season audit the game's rule gives the same contracts as the proxy did, and C6 does not move.\n- **Not covered (T7):** the winter regens (`winter_switch.cpp`, a three-random-clubs model with `club_contract_month`) and the summer regens freed and then signed elsewhere (`season_switch.cpp`, the Below(467) year model). Their signing path is the CPU agents', not read. The offer check and the regen wage (MLSetup_PlayerWage) are not applied to the kept regens (port row behavioural)."
     }
   ]
 }
