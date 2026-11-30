@@ -8323,6 +8323,46 @@
       "source": "db/seeds/t7d.tsv"
     },
     {
+      "address": "0x140fd18e0",
+      "name": "Retirement_FreeRegen_State2",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "FUN_140EEA9C0(rec, Team_InvalidHandle), +0x13C = (& 0xFEA3FFF2) | 0xA00002 (state 2), +0x15C, +0x138 = last bump date; the Below(2) == 0 branch of Retirement_YouthPath",
+      "source": "db/seeds/t7d4.tsv"
+    },
+    {
+      "address": "0x140fd1940",
+      "name": "Retirement_FreeRegen_State1",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "as 0x140FD18E0 with | 0xA00001 (state 1); the Below(2) != 0 branch of Retirement_YouthPath",
+      "source": "db/seeds/t7d4.tsv"
+    },
+    {
+      "address": "0x140eeaad0",
+      "name": "Player_ResetToYouthState",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "calls Player_ResetToYouth 0x141534CC0, then +0x13C state = 2 (& 0xFFFFFFF2 | 2), +0x138 = last bump date, +0x174 = 0; called per record by Retirement_YouthPath",
+      "source": "db/seeds/t7d4.tsv"
+    },
+    {
+      "address": "0x140eea9c0",
+      "name": "Player_SetSigningF13cAndTeam",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "+0x13C bits 6-17 = FUN_141514C40(ref) capped at 0xBB8, bits 4-5 and 29-30 cleared, +0x15C = FUN_1415683B0(ref, team), then bumps a counter in 80 table entries matching the ref (FUN_1414BC960); called with the keeping team or Team_InvalidHandle",
+      "source": "db/seeds/t7d4.tsv"
+    },
+    {
+      "address": "0x140fd1730",
+      "name": "Retirement_KeptMap_Insert",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "std::map insert keyed by (u16 ref, u32) for Retirement_YouthPath kept records (FUN_140FD1260 / FUN_140FD12B0 node insert)",
+      "source": "db/seeds/t7d4.tsv"
+    },
+    {
       "address": "0x1403fb240",
       "name": "Memory_Alloc",
       "confidence": "probable",
@@ -14645,6 +14685,11 @@
       "date": "2026-11-30",
       "title": "T7d-2c, when the game builds the CPU agents' search layers, and why our first summer differs (Track B, read; no code change)",
       "body": "- **Builders (confirmed by xrefs).** `PlayerSearch_Layer_BuildClubList` 0x140F9AB20 builds and shuffles a layer's club list. It sets the cursor (+0x20) to 0 and does not write the set (+0x24). Its only caller is `PlayerSearch_Layer_Init` 0x140F9C0A0, which writes the index and the batch byte and clears the list. That one is called only by:\n  - `MLSetup_Scouting_BuildSearch` 0x140F31E80, at setup (`scout_test` exact on probe 65b);\n  - `ComAgentComponent_RebuildPlayerSearch` 0x140F281C0 (vtable slot 17).\n- **Who reaches slot 17 (probable, read).** `ComAgentComponentBase_HandleMessage` 0x140F930C0 calls slot 17 on message 0x10C0018, through its jump table over 0x10C0005..0x10C001A; it has no other `[reg+0x88]` call site.\n  - The only senders of 0x10C0018 are `EventContractListener_ManagerJoins` 0x140FB9470 and `EventContractListener_ManagerMoves` 0x140FB9A60, called from `EventContractListener_HandleMessage` 0x140FB9EE0. Both move the user flag +0x41D between clubs: they are the manager's job change.\n  - `ScoutComponent_HandleMessage` 0x140F1C4A0 only receives 0x10C0018.\n  - `PlayerSearch_Layer_NextClubBatch` 0x140F9ADD0 only shuffles at the wrap.\n  - So no read path rebuilds the lists during play without a job change.\n- **But the lists follow the ranks** (`private-reference/t7/scripts/laymember.py`, probe 69 lineage, user club index 10 in every dump, so no job change):\n  - Probe 69's captured lists at 1 July 2022 match the ranking bytes of every dump from 26 June 2022 on (0 out of band; one in-band club unlisted, the user's).\n  - They do not match the ranks of 20 June 2022 (29 out of band), February 2022 (29) or 2021 (46).\n  - The ranks changed between 20 and 26 June 2022, the save probe 69 loaded. Yet the layers' cursors were mid-list (27/6/153/228) and their sets mixed (4/3/3/2) at the first pass.\n  - Leading hypothesis (guess): loading a save rebuilds the lists from the current ranks and restores cursor and set from the save. The load path is not read; probe 70 is queued for it (`docs/vm-capture-queue.md`, row 12).\n- **For the experimental run:** building the lists at first use from the current ranks, as `run_agents_day` does, matches what probe 69 saw after a load. The first summer's cursor 0 and set 2 on every layer stay a shortcut: set 2 is a guess (the constructor does not write it), and the game's restored values are not in EditData.\n- **Plans of 37-40-player squads are unverified.** Probe 69's plans cover squads of 20-37. In ours, set-3 processes give results for 38-40-player clubs: process 9 (0x140FB3740) is active when a position has no plan entry with flags & 0x18. Probe 70 (b) logs these plans, the active processes, the offer-check results and any `Team_Squad_AddPlayer` call at 40.\n- Not changed: no fitted cap or rejection rule was added. The 25 cap-skipped adds stay an open issue of the experimental path."
+    },
+    {
+      "date": "2026-11-30",
+      "title": "T7d-4, Retirement_YouthPath in the 1 January step (Track B read, Track C port under the agents option)",
+      "body": "What changed: the summer switch's exact regen block (youth intake, reset, keep or free draws, contracts, free states, wages) is now one shared function, `detail::youth_path`. The summer calls it with no change in behaviour. Under `MlOptions::agent_transfers`, `winter_youth_path` runs it in the 1 January step after the agents' pass, and the 2 January `winter_retirements` model now runs only with the option off. Gates t7d4a (option off): 107/107, with metrics, log, state and steps equal to C6.\n\n- **Retirement_YouthPath 0x140FD1A30 (probable, decompile read).**\n  - It is gated by ComAgent_DailyWork's flag (EditData +0x178947C).\n  - Loop 1 lowers a non-zero count in +0x13C bits 29-30 on every state-4 record.\n  - Loop 2 takes every state-4 record with count 0. Each one is freed without a draw if its +0x164 is invalid or is the manager's club (`EditData_FindTeamByKind(3)`). Otherwise it draws Below(10) and is freed on 8 or 9; any other draw keeps it in a map keyed to +0x164 (`Retirement_KeptMap_Insert` 0x140FD1730).\n  - Each record is then reset by `Player_ResetToYouthState` 0x140EEAAD0, which calls `Player_ResetToYouth` and sets state 2 and +0x174 = 0.\n  - The kept records are signed by `Retirement_SignKeptRegens`. A kept record that is not at its team afterwards (offer refused) is appended to the free list.\n  - The free list draws Below(2): 0 gives state 2 (`Retirement_FreeRegen_State2` 0x140FD18E0), otherwise state 1 (0x140FD1940).\n  - In ML mode (kind 9), `YouthManager_PostPlayerLeaves` runs first.\n- **The keeping club is +0x164, not the club left (probable, dumps).** Probe 51, 19 December 2022 to 1 January 2023 (`t7/scripts/winter164.py`): every one of the 418 placed winter leavers went to its +0x164 club. For 34 of them that was not the club they left, which is the \"7% to another club\" of the 2026-11-17 entry. 105 stayed free and 4 went to the youth list. The kept share is 418/523 = 80%, as Below(10) < 8 predicts.\n- **Order in the 1 January step (observed, run51.log ADD records).** `t7/scripts/jan1order.py`: the step's 462 deals are 27 agent deals first (14 permanent moves, 5 loans, the rest free signings), then 435 placements in record order. The placements are the 418 leavers and 17 state-4 records whose count was 1 on 19 December. 8 leavers with count 1 stay in state 4.\n- **Option on, five seasons** (`t7/audit5_t7d4a.tsv`; exit 4, the known T7d-2c cap issue):\n  - Winter resets: 607/549/565/507 (game 546 in 2022-23), close to t7d3's.\n  - Winter free signings: 25/33/13/9, still far below the game's ~87.\n  - Winter permanent moves: 202/243/178/204 (game ~258).\n  - The winter under-signing is therefore not caused by the reset day. Not attributed.\n- Not modelled: the writer of the count (Retirement_PostPlayerLeaves suspected, not read), so our leavers all have count 0. The refused-offer path is also not modelled, as in the summer. A +0x164 that is valid but not a club's handle frees the record without a draw in ours. The summer still uses the club left, not +0x164 (regen_test exact on probe 48)."
     }
   ]
 }
