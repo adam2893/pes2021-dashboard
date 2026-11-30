@@ -19,6 +19,102 @@
       "source": "db/seeds/b4d6.tsv"
     },
     {
+      "address": "0x140fb6c60",
+      "name": "OwnerObjective_AssignSeason",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "(list, key, param): resets active flag-0 objective records, then activates id1/id2 of every row of the table 0x1427FD7C0 (OwnerReward_TableA) with that key whose ids are in the tier list (state 1, today, +0x0C by Competition_Team_IsInCategory 2/3/5/8 for keys 1 and 3); dumps: 55 and 87 activate together on 1 July",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140fb5b10",
+      "name": "OwnerObjective_TierList_Build",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "constructs a std::set (FUN_140FB7000) and fills it with OwnerObjective_TierList_Fill; used by the scenario PostProcess handlers before OwnerObjective_AssignSeason",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140ec2f00",
+      "name": "OwnerObjective_TierList_Fill",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "tier (FUN_140EC2530) 1: ids 55..64 (56..59 only outside regulation 0x1E), 2: 65..72, 3: 73..81, 4: 82..85, always 86, 87, 88; nothing when FUN_140ED6540 +1 is set",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140ec2530",
+      "name": "OwnerObjective_UserTier",
+      "confidence": "guess",
+      "reviewed": "no",
+      "evidence": "returns the tier 1..4 the tier list switches on; body not read",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x14132dae0",
+      "name": "OwnerObjective_TierList_AnyActive",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "true when any id of the set is a flag-0 record whose state is not 0; DayStep skips flag-0 activation then",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x141576950",
+      "name": "Calendar_DayHasEvent",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "(kind ptr, date): true when today's calendar row (EditData +0x16038A8 + day x 0x2C4) has an event of that kind among its 18 u64 slots at +0x234 (kind low 16 bits, date high 32)",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140ec27a0",
+      "name": "OwnerObjective_JudgeCheck",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "CanActivate's body: Judge object slot 3, then (block +0x30 == 0) OwnerObjective_Cond_AlwaysTrueScan and a one-shot latch at +0x34 in league regulation 0x1E, then Judge slot 2",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140ec26c0",
+      "name": "OwnerObjective_CounterGate",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "(this, id): ids 41/42/43/45 compare record +0x28 bits 2..9 with 3/2/1/5; every other id true",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140ec2880",
+      "name": "OwnerObjective_CounterRewrite",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "(this, id, out): ids 41/42/43/45 build a step table (FUN_140EC02A0) and look up the record's +0x28 counter for the +0x20 / +0x1C bit fields written after a failure",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x14132d800",
+      "name": "MLObjectives_EvaluateMatchTasks",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "evaluates the active records of ids 2, 6, 15..34 (mask 0x7FFFF8044) when the presentation block owner+0x50 +0x35960 holds a match; same result handling as EvaluateActive",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140faa040",
+      "name": "ScenarioSeasonObjective1Ptn9_PostProcess",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "vtable 0x1427F2B60 slot 2 (RTTI SCENARIO_EVENT_SEASON_OBJECTIVE_1_PTN_9_PostProcess): event +0x14 choice 0/1 -> key 5 (param +0x3A/+0x3B), 2 -> key 2",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140fa9bc0",
+      "name": "ScenarioSeasonObjective1Ptn1_PostProcess",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "vtable 0x1427F2A60 slot 2 (RTTI SCENARIO_EVENT_SEASON_OBJECTIVE_1_PTN_1_PostProcess): choice 0 -> key 3, 1 -> key 1, 2 -> key 2",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
       "address": "0x1414c90f0",
       "name": "Date_ToDayIndex",
       "confidence": "probable",
@@ -9149,6 +9245,30 @@
   ],
   "data_seeds": [
     {
+      "address": "0x1427f2a60",
+      "field1": "table",
+      "field2": "ScenarioSeasonObjective_Vtables",
+      "field3": "confirmed",
+      "evidence": "no",
+      "source": "db/seeds/data/b7a.tsv"
+    },
+    {
+      "address": "0x14132ddbb",
+      "field1": "site",
+      "field2": "MLObjectives_DayStep@CanActivateReturn",
+      "field3": "confirmed",
+      "evidence": "no",
+      "source": "db/seeds/data/b7a.tsv"
+    },
+    {
+      "address": "0x140ec3580",
+      "field1": "site",
+      "field2": "OwnerObjective_Evaluate@Epilogue",
+      "field3": "confirmed",
+      "evidence": "no",
+      "source": "db/seeds/data/b7a.tsv"
+    },
+    {
       "address": "0x142979940",
       "field1": "table",
       "field2": "Date_MonthTable",
@@ -14867,6 +14987,11 @@
       "date": "2026-12-01",
       "title": "B3, ScoutComponent_Step ported to the host, exact on probe 66f (Track C; not wired into the daily step)",
       "body": "What changed: `scout::scout_step` (src/game/scout/scout_step.{h,cpp}) reimplements `ScoutComponent_Step` (0x140F1E410), and `scout::tier_of` / `plan_flags_of` (club_plan) reimplement `ComAgent_ClubPlan_TierOf` (0x140EE1C40). `shuffle_msvc` became a template shared by the 4-byte and 8-byte MSVC shuffles. The platform layer loads and stores the scout records as bytes and reads the filter-row table from the exe. The `run_day` draw is unchanged (one Below(1000)); wiring the step in moves C7 and needs approval.\n\n- **`scout_step_test` (probe 66f, steps 1-3):** the generator words at return are equal; Next counts are 13/4/12 plus one Below(2) each; the three records at return are byte-equal (0 of 1,452 bytes differ). TierOf equals the logged value for every player asked: 14,581, 14,581 and 14,583 lines. **confirmed** on these paths (capture).\n- **Stated substitutions:** the tracked table is rebuilt from the log's IsTracked lines (membership only), and the test loads the captured Agent plan. `build_club_plan` equals that plan on steps 1 and 2; on step 3 it differs on 2 entries' flags, because the game's cached plan is stale (the cache is not modelled).\n- **Read corrections:** `ScoutComponent_SinceTeamDate` (0x140F1C4F0) never returns 0 (years since the date, or 1), so its \"+0x160 is the user club\" test always passes. Finance_Player_Value needs the stored age and rating bytes (+0x178 / +0x179), not the current ones.\n- **Fail-closed (issue strings):**\n  - the mode-byte != 0 branch (grading, the result shuffle, the single-result write);\n  - record mode 1 (component +0xE8 rating table, not in any dump);\n  - the no-result branch's news post and the EditData +0x1674D94 date write;\n  - the reserve-link branch of Player_BelongsToUserClub;\n  - an unknown filter row.\n- **Unverified (not exercised by 66f):**\n  - k was 1 in every step, so the code-list shuffle never drew;\n  - kinds 1 and 3-5 and result modes 1-3;\n  - the free-agent filter branch;\n  - the tracked-table append (read, not compared).\n- **Open for integration:** the scout block and the user club's Agent plan are not in EditData. The audit start needs them captured (VM queue row 13), and new careers need ScoutComponent_InitBlock."
+    },
+    {
+      "date": "2026-12-01",
+      "title": "B7 owner objectives: the day cycle, the season assigner and where the conditions read (Track C, static read plus every existing dump; not ported)",
+      "body": "Notes: `private-reference/b7/notes.md`; decompiles `b7/*.c`, `b7/decomp/`; the record timeline of all 423 EditData dumps `b7/objscan.tsv` (`b7/objscan.py`).\n- **Correction** to the 2026-11-27 entry: `MLObjectives_DayStep` (0x14132DC10) does not activate only flag-0 records. A state-0 record with flag 1 or 2 (ids 1..54, the event-list and middle tasks) goes straight to `OwnerObjective_CanActivate`, with no calendar gate and no tier list. Only flag-0 records (55..88) need a calendar event of kind 1 today (`Calendar_DayHasEvent` 0x141576950) or EditData +0x178947C clear, membership of the tier list (`OwnerObjective_TierList_Fill` 0x140EC2F00), and no listed flag-0 record already started (`OwnerObjective_TierList_AnyActive` 0x14132DAE0). The 30-day reset of finished records runs only on a day with an activation. **confirmed** (decompile checked against the DayStep disassembly up to the CanActivate call; dumps: probe 43 clears ids 5 and 14 on 15 September 2021 with id 41's activation and ids 4 and 6 on 26 September with id 26's, 34-35 days after their results).\n- **EvaluateActive** (0x14132D180) evaluates flag-0 records in the list and, of the flagged ones, only ids 1, 35, 36, 37, 46, 47, 50, 51; ids 2, 6 and 15..34 are evaluated by `MLObjectives_EvaluateMatchTasks` (0x14132D800) and the rest by `MLObjectives_EvaluateFlagged` (0x14132D4F0, after `MLObjectives_Event19`). After a failure, ids 41/42/43/45 pass through `OwnerObjective_CounterGate` (0x140EC26C0) and `OwnerObjective_CounterRewrite` (0x140EC2880). **probable** (read).\n- **Season objectives are not started by the day step.** `OwnerObjective_AssignSeason` (0x140FB6C60) resets the active flag-0 records, then starts id1 and id2 of each row of `OwnerReward_TableA` (0x1427FD7C0, 17 rows of key, id1, id2; the owner reward reads the same table) with the given key whose ids are in the tier list. Key 1 is (55, 87) / (65, 87) / (73, 87) by tier, which is why the dumps show 55 and 87 starting together on 1 July 2021 and 2022. Its callers are the `PostProcess` handlers of the scenario events `SCENARIO_EVENT_SEASON_OBJECTIVE_1_PTN_1..9` and `_2_PTN_2..12` (vtables from 0x1427F2A60, RTTI), each switching on the event's +0x14, the choice the user makes in the owner's dialogue (e.g. `ScenarioSeasonObjective1Ptn1_PostProcess` 0x140FA9BC0: 0 -> key 3, 1 -> key 1, 2 -> key 2). The scenario system has 205 event classes (locker room, derby, late league, ...). **confirmed** (table bytes, RTTI, decompiles); which event and pattern fire is not read.\n- **The conditions read the user's next match.** Nearly every Judge (activation) class of records 1..54 reads the presentation block (owner+0x50 +0x35960: the user match setup; its regulation, round code, teams and derby relation), e.g. `ScUefa` activates when that match's regulation kind is 7, `LgCpFinal` when its round code is 0x35. No dump holds that block. **probable** (read of 20 of 75 classes).\n- **Ground truth already captured**: active ids across all dumps are 4, 5, 6, 13, 14, 16, 17, 26-30, 39, 41, 45, 55, 86, 87; probe 43 holds near-daily activations and results through August-September 2021.\n- **Scope split** (stage-scope-control): B7a (S1b) ports the day cycle, the Judge/Request classes of ids 1..54 and `OwnerObjective_AssignSeason` as an API taking the key; acceptance is probe 74 (staged: every DayStep's presentation block and record states, every CanActivate and Evaluate result, the assigner's key and caller, 26 June to 1 September 2022). B7b (S1d) is the scenario trigger, the pattern and the user's choice; until then the host keeps season tasks unassigned and reports that as unsupported. The current `season_switch` clear of every objective state stands in for Event19 plus the assignment and stays until B7a is ported (changing it moves C7)."
     }
   ]
 }
