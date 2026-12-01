@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01 06:27 UTC",
+  "updated": "2026-12-01 06:41 UTC",
   "headline": {
     "sim_percent": [
       80,
@@ -259,20 +259,20 @@
     }
   ],
   "counts": {
-    "named_addresses": 1540,
+    "named_addresses": 1542,
     "tests": 112,
-    "port_rows_total": 247,
+    "port_rows_total": 249,
     "port_rows_by_status": {
-      "reimplemented": 236,
+      "reimplemented": 238,
       "in host": 11,
       "verified": 0,
       "named": 0
     },
     "port_rows_by_fidelity": {
-      "exact": 196,
+      "exact": 198,
       "behavioural": 51
     },
-    "findings_entries": 300
+    "findings_entries": 301
   },
   "match_metrics": {
     "unique_signatures": {
@@ -297,5 +297,5 @@
       "as_of": "2026-11-02"
     }
   },
-  "source_commit": "9c3bef5"
+  "source_commit": "06d0e29"
 }
