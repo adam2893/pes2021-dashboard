@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "description": "Community research metadata, not game source or assets. Confidence labels are provisional.",
   "functions": [
     {
@@ -45,9 +45,9 @@
     {
       "address": "0x140ec2530",
       "name": "OwnerObjective_UserTier",
-      "confidence": "guess",
+      "confidence": "probable",
       "reviewed": "no",
-      "evidence": "returns the tier 1..4 the tier list switches on; body not read",
+      "evidence": "user league regulation (GetMatchContext team, GetLeagueRegulation mode 0) +0x304 & 0xC0000000: 0x40000000 -> 3 if IsPeriod11 and Country_HasPeriod23Regulation, else 1 if FUN_140ED7B70 > 15 else 2; 0x80000000 -> 4; else 0 (read 2026-12-01, B7a step 2)",
       "source": "db/seeds/b7a.tsv"
     },
     {
@@ -112,6 +112,38 @@
       "confidence": "probable",
       "reviewed": "no",
       "evidence": "vtable 0x1427F2A60 slot 2 (RTTI SCENARIO_EVENT_SEASON_OBJECTIVE_1_PTN_1_PostProcess): choice 0 -> key 3, 1 -> key 1, 2 -> key 2",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140ed7b70",
+      "name": "Competition_Regulation_TeamCount",
+      "confidence": "guess",
+      "reviewed": "no",
+      "evidence": "regulation (GetOrBlank) +0x30C & 0x7F; the tier rule compares it with 15 (read 2026-12-01; meaning guessed)",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x1414ce270",
+      "name": "Competition_RegulationTable_ListByCountry",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "(country, vector<u16>&): appends the id of every regulation (count +0xD0BCF4, rows 0x314 at +0xC12E9C) whose +0x30C >> 7 & 0x3F equals the country (disassembly read 2026-12-01)",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140ebfbe0",
+      "name": "OwnerTaskJudge_Prep",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "Judge family slot 3: object +8 team invalid, +0xC squad ref invalid, +0x14 0xFFFF, +0x16 0, +0x18 0, +0x1C 0, +0x20 0 (disassembly read 2026-12-01)",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140ebf490",
+      "name": "OwnerTaskRequest_Prep",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "Request family slot 3: object +8 = 0xFFFF0000 (achieved 0, failed 0, regulation 0xFFFF), +0xC 0, +0x10 0 (disassembly read 2026-12-01)",
       "source": "db/seeds/b7a.tsv"
     },
     {
@@ -7605,9 +7637,9 @@
     {
       "address": "0x140ed6540",
       "name": "OwnerObjective_Cond_AlwaysTrueScan",
-      "confidence": "guess",
+      "confidence": "confirmed",
       "reviewed": "yes",
-      "evidence": "word zeroed, then 1 on both paths of a 200 x 0x38 scan at edit+0x1819548 for dword 0x2d (pes-skeptic: always 1)",
+      "evidence": "disassembly 2026-12-01: word zeroed, then byte 0 = 1 on both paths (word 1 when found, byte 1 otherwise), so always {1, 0}; word zeroed, then 1 on both paths of a 200 x 0x38 scan at edit+0x1819548 for dword 0x2d (pes-skeptic: always 1)",
       "source": "db/seeds/s1b2.tsv"
     },
     {
@@ -9265,6 +9297,22 @@
       "field1": "site",
       "field2": "OwnerObjective_Evaluate@Epilogue",
       "field3": "confirmed",
+      "evidence": "no",
+      "source": "db/seeds/data/b7a.tsv"
+    },
+    {
+      "address": "0x141300f5f",
+      "field1": "site",
+      "field2": "ML_DayStep_Outer@ObjectivesTierSet_New",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/b7a.tsv"
+    },
+    {
+      "address": "0x141305448",
+      "field1": "site",
+      "field2": "ML_DayDriver@MLObjectives_Event19",
+      "field3": "probable",
       "evidence": "no",
       "source": "db/seeds/data/b7a.tsv"
     },
@@ -12247,6 +12295,86 @@
   ],
   "ports": [
     {
+      "address": "0x14132dc10",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/objectives_cycle.cpp objectives_day_step",
+      "evidence": "read 2026-12-01 (decompile checked against disassembly); synthetic unit test objectives_cycle_unit; classes other than DummyJudge report unsupported; not wired into run_day",
+      "source": "db/seeds/ports/b7a.tsv"
+    },
+    {
+      "address": "0x14132d180",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/objectives_cycle.cpp objectives_day_step",
+      "evidence": "read 2026-12-01; unit test; news posts not modelled",
+      "source": "db/seeds/ports/b7a.tsv"
+    },
+    {
+      "address": "0x14132dfb0",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/objectives_cycle.cpp objectives_event19",
+      "evidence": "read 2026-12-01; unit test",
+      "source": "db/seeds/ports/b7a.tsv"
+    },
+    {
+      "address": "0x14132d4f0",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/objectives_cycle.cpp objectives_event19",
+      "evidence": "read 2026-12-01; unit test; the block's match test is ObjectiveMatch::present",
+      "source": "db/seeds/ports/b7a.tsv"
+    },
+    {
+      "address": "0x140fb5c80",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/objectives_cycle.cpp reset_objective",
+      "evidence": "disassembly 2026-12-01; unit test",
+      "source": "db/seeds/ports/b7a.tsv"
+    },
+    {
+      "address": "0x140ec2530",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/objectives_cycle.cpp objective_tier",
+      "evidence": "read 2026-12-01; unit test; the user club is manager_team",
+      "source": "db/seeds/ports/b7a.tsv"
+    },
+    {
+      "address": "0x140ec2f00",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/objectives_cycle.cpp objective_tier_list",
+      "evidence": "read 2026-12-01; unit test",
+      "source": "db/seeds/ports/b7a.tsv"
+    },
+    {
+      "address": "0x140ec27a0",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/objectives_cycle.cpp can_activate",
+      "evidence": "read 2026-12-01; unit test (latch)",
+      "source": "db/seeds/ports/b7a.tsv"
+    },
+    {
+      "address": "0x140ec26c0",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/objectives_cycle.cpp counter_settled",
+      "evidence": "read 2026-12-01",
+      "source": "db/seeds/ports/b7a.tsv"
+    },
+    {
+      "address": "0x141863350",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/objectives_cycle.cpp judge_dummy",
+      "evidence": "disassembly: xor al, al; ret",
+      "source": "db/seeds/ports/b7a.tsv"
+    },
+    {
       "address": "0x141314fc0",
       "status": "reimplemented",
       "fidelity": "behavioural",
@@ -14992,6 +15120,11 @@
       "date": "2026-12-01",
       "title": "B7 owner objectives: the day cycle, the season assigner and where the conditions read (Track C, static read plus every existing dump; not ported)",
       "body": "Notes: `private-reference/b7/notes.md`; decompiles `b7/*.c`, `b7/decomp/`; the record timeline of all 423 EditData dumps `b7/objscan.tsv` (`b7/objscan.py`).\n- **Correction** to the 2026-11-27 entry: `MLObjectives_DayStep` (0x14132DC10) does not activate only flag-0 records. A state-0 record with flag 1 or 2 (ids 1..54, the event-list and middle tasks) goes straight to `OwnerObjective_CanActivate`, with no calendar gate and no tier list. Only flag-0 records (55..88) need a calendar event of kind 1 today (`Calendar_DayHasEvent` 0x141576950) or EditData +0x178947C clear, membership of the tier list (`OwnerObjective_TierList_Fill` 0x140EC2F00), and no listed flag-0 record already started (`OwnerObjective_TierList_AnyActive` 0x14132DAE0). The 30-day reset of finished records runs only on a day with an activation. **confirmed** (decompile checked against the DayStep disassembly up to the CanActivate call; dumps: probe 43 clears ids 5 and 14 on 15 September 2021 with id 41's activation and ids 4 and 6 on 26 September with id 26's, 34-35 days after their results).\n- **EvaluateActive** (0x14132D180) evaluates flag-0 records in the list and, of the flagged ones, only ids 1, 35, 36, 37, 46, 47, 50, 51; ids 2, 6 and 15..34 are evaluated by `MLObjectives_EvaluateMatchTasks` (0x14132D800) and the rest by `MLObjectives_EvaluateFlagged` (0x14132D4F0, after `MLObjectives_Event19`). After a failure, ids 41/42/43/45 pass through `OwnerObjective_CounterGate` (0x140EC26C0) and `OwnerObjective_CounterRewrite` (0x140EC2880). **probable** (read).\n- **Season objectives are not started by the day step.** `OwnerObjective_AssignSeason` (0x140FB6C60) resets the active flag-0 records, then starts id1 and id2 of each row of `OwnerReward_TableA` (0x1427FD7C0, 17 rows of key, id1, id2; the owner reward reads the same table) with the given key whose ids are in the tier list. Key 1 is (55, 87) / (65, 87) / (73, 87) by tier, which is why the dumps show 55 and 87 starting together on 1 July 2021 and 2022. Its callers are the `PostProcess` handlers of the scenario events `SCENARIO_EVENT_SEASON_OBJECTIVE_1_PTN_1..9` and `_2_PTN_2..12` (vtables from 0x1427F2A60, RTTI), each switching on the event's +0x14, the choice the user makes in the owner's dialogue (e.g. `ScenarioSeasonObjective1Ptn1_PostProcess` 0x140FA9BC0: 0 -> key 3, 1 -> key 1, 2 -> key 2). The scenario system has 205 event classes (locker room, derby, late league, ...). **confirmed** (table bytes, RTTI, decompiles); which event and pattern fire is not read.\n- **The conditions read the user's next match.** Nearly every Judge (activation) class of records 1..54 reads the presentation block (owner+0x50 +0x35960: the user match setup; its regulation, round code, teams and derby relation), e.g. `ScUefa` activates when that match's regulation kind is 7, `LgCpFinal` when its round code is 0x35. No dump holds that block. **probable** (read of 20 of 75 classes).\n- **Ground truth already captured**: active ids across all dumps are 4, 5, 6, 13, 14, 16, 17, 26-30, 39, 41, 45, 55, 86, 87; probe 43 holds near-daily activations and results through August-September 2021.\n- **Scope split** (stage-scope-control): B7a (S1b) ports the day cycle, the Judge/Request classes of ids 1..54 and `OwnerObjective_AssignSeason` as an API taking the key; acceptance is probe 74 (staged: every DayStep's presentation block and record states, every CanActivate and Evaluate result, the assigner's key and caller, 26 June to 1 September 2022). B7b (S1d) is the scenario trigger, the pattern and the user's choice; until then the host keeps season tasks unassigned and reports that as unsupported. The current `season_switch` clear of every objective state stands in for Event19 plus the assignment and stays until B7a is ported (changing it moves C7).\n- **Probe 74** (2026-12-01, `private-reference/probe74/`, user-run from the 26 June 2022 save to 1 September 2022; saves restored): on 1 July, Event19 cleared the finished records, the day step started 55 through its Judge, and the owner meeting then called `OwnerObjective_AssignSeason` with key 3 (the user answered \"I agree\" to winning the European club championship), which reset 55 and started 87 alone. Every later start and result fell on a user match day, decided in the same step: 14 (ICC) started 2 August and was achieved 8 August, 5 (UEFA super cup) 11 August, 4 (domestic super cup) 16 August, 6 (first league fixture) 22 August, each started and achieved that day. The presentation block at the day step held that day's match (regulations 0x66, 4, 0x49, 9) and was empty on days without a user match. So the conditions judge the match just played. **confirmed** (capture: one career, ten match days; the model for every class is **probable**). Nine EditData dumps at the starts and results."
+    },
+    {
+      "date": "2026-12-01",
+      "title": "B7a step 2, the owner-objective cycle in the host (Track C; not wired into the daily step)",
+      "body": "`src/game/ml/objectives_cycle.{h,cpp}`: `objectives_day_step` (MLObjectives_DayStep 0x14132DC10 with EvaluateActive 0x14132D180), `objectives_event19` (MLObjectives_Event19 0x14132DFB0 with EvaluateFlagged 0x14132D4F0), `reset_objective` (OwnerObjective_ResetRecord 0x140FB5C80), `objective_tier` / `objective_tier_list` (OwnerObjective_UserTier 0x140EC2530, OwnerObjective_TierList_Fill 0x140EC2F00). The Judge and Request classes sit behind one table per id (`objective_classes`, the probe 62b objects by RTTI name); a class without a port reports `unsupported` and the record stays as it was. Only `DummyJudge` (82, 86, 87, 88; slot 2 0x141863350 returns false) is ported so far. Unit test `objectives_cycle_unit` (stub classes): pass. Gates b7a2 below.\n- **Read this step** (disassembly or decompile checked against it):\n  - `OwnerObjective_Cond_AlwaysTrueScan` (0x140ED6540) always gives the bytes {1, 0}: the word is zeroed, then a found entry writes word 1 and a miss writes byte 0 = 1. So the tier list is never emptied by it, `OwnerObjective_JudgeCheck` (0x140EC27A0) never refuses on its byte 0, and its byte 1 never clears the latch. **confirmed** (disassembly).\n  - `OwnerObjective_JudgeCheck`: the Judge's prep (slot 3, `OwnerTaskJudge_Prep` 0x140EBFBE0: team and squad ref invalid, regulation 0xFFFF, news parameter, \"reset 36\" byte and counter 0), then, for a season task (definition flag 0 at record +0x30) whose user league regulation is 0x1E, a one-shot latch at definition +0x34: the first call sets it and runs the condition, every later call returns false. The latch lives in the static object table, so it lasts for the process and is not saved (`World::objective_latch`). **confirmed** (read).\n  - `OwnerTaskRequest_Prep` (0x140EBF490) sets the result bytes to 0xFFFF0000. `OwnerObjective_Evaluate` runs the Request only when both objects exist; otherwise the counter it hands back is 0. Slot 1 of every class returns its name (no side effect). **confirmed** (disassembly).\n  - The day step writes each state-0 record's +0x28 counter from the Judge's output, also when CanActivate did not run (0 then). `OwnerObjective_TierList_AnyActive` (0x14132DAE0) is true when any listed flag-0 record is not in state 0, so a finished season task blocks the others until it is reset. **confirmed** (read).\n  - The tier set is allocated per call (0x14132DBB0 at 0x141300F5F, freed after), so the list follows the user league each day. Event19 runs on every ML_DayDriver pass in game kind 9 (0x141305448); only its reset needs calendar event 0x19, and EvaluateFlagged runs every day the presentation block holds a match. **confirmed** (read).\n  - Tier rule (`OwnerObjective_UserTier`): the user league's +0x304 top bits 0x40000000 give 3 when the league is period 11 and its country has a period-23 regulation (`Competition_Country_HasPeriod23Regulation` 0x140ED6DD0 over `Competition_RegulationTable_ListByCountry` 0x1414CE270), else 1 when +0x30C & 0x7F (0x140ED7B70) is above 15, else 2; top bits 0x80000000 give 4; anything else 0. **probable** (read; the team-count meaning of +0x30C & 0x7F is a guess).\n- **Shortcuts**: the user club is `manager_team` (the game asks `EditData_FindTeamByKind` kind 0, index 0; the same club in a one-user career); a Request called without a counter gets 0 where the game's object keeps the +0x14 of its last call (no ported class reads it); the failed ids 41/42/43/45 whose counter is not settled report \"rederive\" (`OwnerObjective_CounterRewrite` 0x140EC2880 not ported). EditData +0x178947C is now loaded (`World::scene_active`).\n- **Not modelled**: the news posts, `MLObjectives_EvaluateMatchTasks` (0x14132D800, ids 2, 6, 15..34; caller not found), the presentation block's contents (step 3)."
     }
   ]
 }
