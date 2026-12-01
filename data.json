@@ -475,6 +475,22 @@
       "source": "db/seeds/b7a.tsv"
     },
     {
+      "address": "0x140e83ec0",
+      "name": "Random_XorshiftAlt_Below",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "(state*, n): t = x ^ x << 11; shifts the state; w' = (((w >> 11) ^ t) >> 8) ^ w ^ t; returns w' % n; 0 for n == 0 (disassembly 2026-12-01); reached via 0x140EA19F0 with the object at *0x1436F9CB0",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140ea19f0",
+      "name": "Random_GlobalAlt_Below",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "(n): 0 when *0x1436F9CB0 is null, else tail-jumps Random_XorshiftAlt_Below(*0x1436F9CB0, n); OwnerWatchCpFinal (id 39) calls it with 2",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
       "address": "0x1414c90f0",
       "name": "Date_ToDayIndex",
       "confidence": "probable",
@@ -9685,6 +9701,14 @@
       "source": "db/seeds/data/b7a.tsv"
     },
     {
+      "address": "0x1436f9cb0",
+      "field1": "global",
+      "field2": "Random_GlobalAlt_State",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/b7a.tsv"
+    },
+    {
       "address": "0x142979940",
       "field1": "table",
       "field2": "Date_MonthTable",
@@ -15705,6 +15729,11 @@
       "date": "2026-12-01",
       "title": "Baseline C10 (user approval 2026-12-01): derby and rival objectives",
       "body": "- Merged `b7a-derby` (511ba56). Gates b7d against C9: build 0, ctest 111/111, metrics, log and step trace equal; state differs only in `objectives` from S2021.oct (id 17 DerbyLower activated 26 Sep 2021, failed 29 Sep; ids 16/17 fire 7 times in five seasons). Gate diff `private-reference/b7/b7d_gate_diff.md`. `gates.sh` defaults to baseline c10 (files `*_c10.*` = the b7d run). Ids 15..20 remain **static read** (verification table above)."
+    },
+    {
+      "date": "2026-12-01",
+      "title": "Baseline C11 (user approval 2026-12-01): Cwc / CwcWin (id 13)",
+      "body": "- Merged `b7a-cwc` (5976276). Gates b7c against C10: metrics, log and step trace equal; state differs only in `objectives` at S2024.feb (id 13 activated 12 Dec 2024, achieved by 23 Dec). ctest 110/111 in the run (names_cover_findings: seeds added after its names step), 1/1 after `rebuild_names.sh`. Gate diff `private-reference/b7/b7c_gate_diff.md`; `gates.sh` defaults to c11.\n- Id 39 (OwnerWatchCpFinal) stays unsupported: its Judge draws Below(2) from a second generator (object *0x1436F9CB0, step 0x140E83EC0, shifts 11 / 11 / 8), not the main xorshift; its seeding and persistence are unread."
     }
   ]
 }
