@@ -191,7 +191,23 @@
       "name": "OwnerTaskRequest_ICCWin_Cond",
       "confidence": "probable",
       "reviewed": "no",
-      "evidence": "ICCWin slot 2: IsType32(block +0xA) and Regulation_IsCompleteChecked: GetLeaderOrWinnerTeam == managed club -> achieved, else failed (disassembly 2026-12-01; not ported: IsComplete)",
+      "evidence": "ICCWin slot 2: IsType32(block +0xA) and Regulation_IsCompleteChecked: GetLeaderOrWinnerTeam == managed club -> achieved, else failed (disassembly 2026-12-01; ported, objectives_probe74 EV 14 dump 3)",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140ed8730",
+      "name": "OwnerTaskJudge_Lg1stFixture_Cond",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "Lg1stFixture slot 2: block kind league type, block +0x10 == 0; league period 11 -> kind period 12, else not IsHalfSeasonRound; object +0x14 = league, +0x16 = 1 (disassembly 2026-12-01; objectives_probe74 CA 6 dump 8)",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140ed8820",
+      "name": "OwnerTaskRequest_Lg1stFixtureWin_Cond",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "Lg1stFixtureWin slot 2: same league-type and first-match tests; TeamWonMatch -> achieved (word 1), else failed (0x100) (disassembly 2026-12-01; objectives_probe74 EV 6 dump 9)",
       "source": "db/seeds/b7a.tsv"
     },
     {
@@ -493,9 +509,9 @@
     {
       "address": "0x141514cd0",
       "name": "Competition_Match_TieOutcome",
-      "confidence": "guess",
+      "confidence": "probable",
       "reviewed": "no",
-      "evidence": "takes a match record and a team handle; checks both legs (or the single leg via IsSingleLegRound) and the aggregate; returns 0..3; recursive",
+      "evidence": "(day slot, team, flag): bye when slot ids 0 and 2 are empty; flag and regulation 0x41/0x54/0x55: separate path; single-leg round (IsSingleLegRound): Competition_MatchRecord_TeamOutcome of slot id 2; else two-leg aggregate with away-goal and penalty branches (single-leg path read 2026-12-01)",
       "source": "db/seeds/competition1.tsv"
     },
     {
@@ -3164,10 +3180,10 @@
     },
     {
       "address": "0x141510f00",
-      "name": "Finance_BonusExclusionD",
-      "confidence": "guess",
+      "name": "Competition_Match_TeamOutcome",
+      "confidence": "probable",
       "reviewed": "no",
-      "evidence": "match-bonus exclusion test; not ported (pes-porter 2026-11-08)",
+      "evidence": "(match id, team): 4 when the record's regulation (+4) is not in the table, 3 when no round slot holds the id, else Competition_Match_TieOutcome(slot, team, 1); 0 won, 1 lost, 2 drawn, 3 not played (read 2026-12-01, B7a id 6; formerly guessed Finance_BonusExclusionD)",
       "source": "db/seeds/competition1.tsv"
     },
     {
@@ -4328,6 +4344,22 @@
       "confidence": "probable",
       "reviewed": "no",
       "evidence": "for the four lists of 0x1428BFB20 (ML_NEWFACE kinds) appends each listed player found in EditData to the setup vector with no team, state 3 for the list matching the user region (0x141511070 of EditData +0x1789400) and 2 otherwise; skipped in setup mode 10 (decompile read 2026-11-21; 96 of 96 in order, probe 53)",
+      "source": "db/seeds/competition1.tsv"
+    },
+    {
+      "address": "0x1414e19b0",
+      "name": "Competition_MatchRecord_TeamOutcome",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "(record, &side): not recorded (+4 bit 30) -> 3; penalties (+0x1E/+0x21) decide when either is set, else +0x1C+0x1D+0x1E vs +0x1F+0x20+0x21; home win: side != 0, away win: side != 1 (0 won, 1 lost), draw 2 (read 2026-12-01)",
+      "source": "db/seeds/competition1.tsv"
+    },
+    {
+      "address": "0x140fc12a0",
+      "name": "Competition_MatchRecord_TeamSide",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "(record, &team): 0 home, 1 away, 2 neither (read 2026-12-01)",
       "source": "db/seeds/competition1.tsv"
     },
     {
@@ -7916,10 +7948,10 @@
     },
     {
       "address": "0x140ed75a0",
-      "name": "OwnerObjective_Cond_NextMatchNotBonusExcluded",
-      "confidence": "guess",
+      "name": "OwnerObjective_Cond_TeamWonMatch",
+      "confidence": "probable",
       "reviewed": "no",
-      "evidence": "Finance_BonusExclusionD(u16@8, *team) == 0",
+      "evidence": "Competition_Match_TeamOutcome(block u16 +8, *team) == 0 (read 2026-12-01; formerly guessed NextMatchNotBonusExcluded)",
       "source": "db/seeds/s1b2.tsv"
     },
     {
@@ -8085,9 +8117,9 @@
     {
       "address": "0x14151cab0",
       "name": "OwnerObjective_NextMatch_IsHalfSeasonRound",
-      "confidence": "guess",
+      "confidence": "probable",
       "reviewed": "no",
-      "evidence": "league kind, half of round count == next-match round",
+      "evidence": "block +8, +0xA set; type 1 without parent or under type 5; not IsLinkTypeA; (rounds+1)/2 (0 for IsLinkTypeB) == block +0x10 (read 2026-12-01)",
       "source": "db/seeds/s1b2.tsv"
     },
     {
@@ -12495,6 +12527,62 @@
       "source": "db/seeds/ports/b7a.tsv"
     },
     {
+      "address": "0x140ed8520",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/objectives_cycle.cpp request_icc_win",
+      "evidence": "disassembly 2026-12-01; objectives_probe74 (EV 14, dumps 2, 3)",
+      "source": "db/seeds/ports/b7a.tsv"
+    },
+    {
+      "address": "0x14151b3e0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/competition_rules.cpp leader_or_winner",
+      "evidence": "read 2026-12-01; the computed table head stands in for the first position-1 standings entry",
+      "source": "db/seeds/ports/b7a.tsv"
+    },
+    {
+      "address": "0x141546c70",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/competition_rules.cpp regulation_complete",
+      "evidence": "read 2026-12-01; World matches stand in for round record ids; type 6 unknown (0x1414CDA80 unread)",
+      "source": "db/seeds/ports/b7a.tsv"
+    },
+    {
+      "address": "0x140ed8730",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/objectives_cycle.cpp judge_lg_1st_fixture",
+      "evidence": "disassembly 2026-12-01; objectives_probe74 (CA 6, dump 8)",
+      "source": "db/seeds/ports/b7a.tsv"
+    },
+    {
+      "address": "0x140ed8820",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/objectives_cycle.cpp request_lg_1st_fixture_win",
+      "evidence": "disassembly 2026-12-01; objectives_probe74 (EV 6, dump 9)",
+      "source": "db/seeds/ports/b7a.tsv"
+    },
+    {
+      "address": "0x14151cab0",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/objectives_cycle.cpp half_season_round",
+      "evidence": "read 2026-12-01",
+      "source": "db/seeds/ports/b7a.tsv"
+    },
+    {
+      "address": "0x141510f00",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/competition_rules.cpp team_match_outcome",
+      "evidence": "read 2026-12-01; single-leg path only (types 1, 4), others unknown; World match list for the round-slot search",
+      "source": "db/seeds/ports/b7a.tsv"
+    },
+    {
       "address": "0x141314fc0",
       "status": "reimplemented",
       "fidelity": "behavioural",
@@ -15250,6 +15338,16 @@
       "date": "2026-12-01",
       "title": "B7a steps 3-4 (part), the daily order, the management context and the first condition classes (Track C; not wired)",
       "body": "- **Daily order** (probe 74): Evaluate's \"today\" equals the day step's date in all four EV dumps, and the EV lines of ids 14, 5, 4 and 6 follow the same day's CanActivate (`b7/order74.txt`). Calendar event 0x19 lies on 30 June (day row 180) and every record was already idle at the 1 July day step. So each date runs `MLObjectives_DayStep` (ML_DayStep_Outer) first, then `MLObjectives_Event19` with `MLObjectives_EvaluateFlagged` (ML_DayDriver), both on that date and with the day's played match in the block. The step 6 wiring follows this order. **confirmed** (capture; the loop that orders the two drivers is not read).\n- **Management context**: `EditData_FindTeamByKind` (0x1414BB650, read) takes the manager's club job at EditData +0x1798AB0 for kind 0 and the national-team job at +0x1798AB4 for kind 1; with an invalid job, or for kind 3, it scans for the team whose +0x41D is the manager byte and whose class (+0x420 >> 26 & 7) is the kind (kind 3 as 0). The objective conditions and `OwnerObjective_Cond_GetMatchContext` ask kind 0 of manager 0, so the club job decides, never the national job; a club change takes effect through it. Dumps: in season the job is the user club (probe 74: 0x0019C00A), during the setup it is invalid (probe 62). Ported as `World::club_job` (loaded) and `detail::club_job_team`; `ObjectiveContext::club` carries it to the classes, which no longer look the club up. **confirmed** (read, dumps).\n- **Classes ported** (disassembly read; each checked on probe 74 by ctest `objectives_probe74`, 10 cases, all equal to the CA / EV log):\n  - `ScDomestic` (id 4, 0x140EDA920): the block's kind (`Competition_Regulation_KindOf` 0x141512D00: the parent at +0x76, else the id) is a super cup (period 3, `Competition_Regulation_IsSuperCup`) and block +0xC != 1; the record takes the block's regulation. Fires on 16 August (reg 0x56), not on the UEFA super cup, the ICC or a league match.\n  - `ScUefa` (id 5, 0x140EDA990): kind 7, block +0xC != 1. Fires on 11 August (reg 7) only.\n  - `LgScWin` / `UefaScWin` (0x140ED9940, 0x140EDBF50): with block +0xC != 0, achieved when `Competition_Regulation_GetKnockoutWinnerTeam` (0x14151B2E0) of the block's regulation (of 7) is the managed club, else failed. Ported winner: `knockout_winner` (type 3, the round-0x35 record, the final's winner rule shared with `cup_winner`). Both achieved as in the game.\n  - `ICCStart` (id 14, 0x140ED8490): the block's regulation is period 32 and block +0x10 (the match's index in its competition: 0, 1, 2 over the ICC's three matches) is 0; the record takes the managed club and the regulation (dump 3: team 0x0019C00A, reg 0x6B). The super-cup records keep the team invalid.\n  - **probable** for each class beyond the probe 74 cases (one career).\n- **Block** (`ObjectiveMatch`): u16 +0xA the regulation (the record's +0x0C takes it: 5 -> 7, 4 -> 0x56), u32 +0xC 2 on the match days and 3 when empty, u32 +0x10 the match index. +0 (4, 0x49, 0x66, 9) is not read by these classes.\n- **Not ported yet**: `ICCWin` (needs `Competition_Regulation_IsComplete` 0x141546C70, a multi-type function), `Lg1stFixture` / `Lg1stFixtureWin` (id 6), every other class (report unsupported). The block's builder from the World's fixtures (step 3) waits for the classes that read more than these fields.\n- **Shortcut**: `knockout_winner` takes a played or loaded result for the game's test of the final's +0x204 top bits == 0x35 (not read)."
+    },
+    {
+      "date": "2026-12-01",
+      "title": "B7a step 4, ICCWin (id 14 Request) (Track C; not wired)",
+      "body": "- **ICCWin** (`OwnerEventListTaskRequest::ICCWin`, slot 2 0x140ED8520, disassembly read): block +0xA (`Object_GetU16At10` 0x1414C0B40 of owner +0x50 +0x35960; no +8 or +0xC test) must be period 32 (`Competition_Regulation_IsPeriod32` 0x140ED7060) and complete (`Competition_Regulation_IsCompleteChecked` 0x140ED6EC0); then `OwnerObjective_Cond_IsTeamCompetitionLeader` (0x140ED7690: false for the invalid team handle, else `Competition_Regulation_GetLeaderOrWinnerTeam` == the managed club) gives achieved (result word 0x0001), else failed (0x0100). Not complete: nothing (0x0000).\n- **GetLeaderOrWinnerTeam** (0x14151B3E0): regulation not in the table -> invalid; type 3 -> the knockout winner (same +0x204 == 0x35 test as 0x14151B2E0); else the first entry of the standings (0x141579B90, count +0x3C0, stride 0x14) whose position (+4) is 1. Host `leader_or_winner` (behavioural: the computed table's head stands in).\n- **IsComplete** (0x141546C70, `b7/iscomplete.asm`): host `regulation_complete` (behavioural: the regulation's World matches stand in for its round records' match ids; type 6 returns unknown, reported as `request input ICCWin id 14` and nothing decided, until 0x1414CDA80 is read).\n- **Check** (ctest `objectives_probe74`, now 13 cases): dump 2 (2 Aug, before the ICC's first match) not complete, nothing (the game's EV that day after the match: ffff0000); dump 3 (8 Aug, block reg 0x6B, +0x10 2) achieved, as EV 14 1 ffff0001; on dump 3 another club and the invalid handle are failed; `leader_or_winner(0x6B)` is the managed club 0x0019C00A. **probable** beyond these cases (one career; days 213 and 216's EV after a match not dumped).\n- Not done in B7a: id 6 pair, the block builder, step 5 (probe 43), step 6 wiring (moves C7)."
+    },
+    {
+      "date": "2026-12-01",
+      "title": "B7a step 4, id 6 (Lg1stFixture / Lg1stFixtureWin) (Track C; not wired)",
+      "body": "- **Lg1stFixture** (Judge, 0x140ED8730, disassembly read): the block's kind (`OwnerObjective_NextMatch_GetRegulationKind`) is a league type (`Competition_Regulation_IsLeagueTypeAt` 0x140ED70C0: in the table and period in mask 0xF9C2) and block +0x10 == 0 (`Object_GetU32At10`); then, when the managed club's league (`Competition_Team_GetLeagueRegulation` mode 0) is period 11 (`IsPeriod11` 0x140ED73F0), the kind must be period 12 (`IsPeriod12` 0x140ED7440), else the match must not be the half-season round (`OwnerObjective_NextMatch_IsHalfSeasonRound` 0x14151CAB0: block +8 and +0xA set, type 1 without a parent or under a type-5 one, not `IsLinkTypeA`, and (rounds + 1) / 2, 0 for `IsLinkTypeB`, == block +0x10). Fires with the league as the record's regulation; object +0x16 = 1 is copied to the out block's +0xE, which `MLObjectives_DayStep` does not read.\n- **Lg1stFixtureWin** (Request, 0x140ED8820): the same two tests; then `OwnerObjective_Cond_TeamWonMatch` (0x140ED75A0, formerly guessed NextMatchNotBonusExcluded): `Competition_Match_TeamOutcome` (0x141510F00, formerly guessed Finance_BonusExclusionD) of block u16 +8 for the managed club == 0 -> achieved, else failed.\n- **Match outcome chain** (read): 0x141510F00 finds the round slot holding the match id (4: regulation not in the table, 3: no slot) and calls `Competition_Match_TieOutcome` (0x141514CD0) with its flag set; for a single-leg round (`IsSingleLegRound`; not regulations 0x41, 0x54, 0x55) that is `Competition_MatchRecord_TeamOutcome` (0x1414E19B0) of the slot's third id with `Competition_MatchRecord_TeamSide` (0x140FC12A0: 0 home, 1 away, 2 neither): not recorded 3; penalties decide when either side has one, else goals with extra time; 0 won, 1 lost, 2 drawn. Host `team_match_outcome` (behavioural): types 1 and 4 only, unknown otherwise (the Request then reports `request input Lg1stFixtureWin id 6`, nothing decided); the two-leg aggregate path is unread.\n- **Check** (ctest `objectives_probe74`, 16 cases): 22 Aug (day 233, block match 0, regulation 0x11, +0x10 0): CA 6 1 with the record's regulation 0x11 (run74.log `O 6 2 0011`), EV 6 1 ffff0001; on dump 9 the opponent's outcome is lost and the Request failed; at block +0x10 1 the Judge does not fire. `objectives_cycle_unit` now uses id 7 (LgPo1stFixture, unported) as its unported-class example, since id 6 is ported. **probable** beyond these cases; the period-11 branch and the half-season round are not exercised by a capture."
     }
   ]
 }
