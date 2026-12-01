@@ -491,6 +491,190 @@
       "source": "db/seeds/b7a.tsv"
     },
     {
+      "address": "0x140ec02a0",
+      "name": "OwnerObjective_RewriteMap_Insert",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "std::map<u32, 5 x u32> unique insert (key = first of 6 words, value = the other 5; node key +0x1C, value +0x20); returns (iterator, inserted) (decompile 2026-12-01)",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140ec33f0",
+      "name": "OwnerObjective_RewriteMap_Apply",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "(out, record*, id, map*): find the record's stage (+0x28 bits 2..9) in the map and copy the 20-byte value to out; out untouched when absent (decompile 2026-12-01)",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140a6ea40",
+      "name": "Struct20_Zero",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "zeroes 20 bytes (two u64 and a u32) and returns the pointer (decompile 2026-12-01)",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140ec3650",
+      "name": "OwnerObjective_RewriteMap_New",
+      "confidence": "guess",
+      "reviewed": "no",
+      "evidence": "allocates the rewrite map's head node (called first in each OwnerObjective_CounterRewrite branch; not read)",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140ec3820",
+      "name": "OwnerObjective_RewriteMap_Free",
+      "confidence": "guess",
+      "reviewed": "no",
+      "evidence": "frees the rewrite map's nodes before Memory_FreeTo of the head (not read)",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140ec3790",
+      "name": "OwnerObjective_RewriteMap_Clear",
+      "confidence": "guess",
+      "reviewed": "no",
+      "evidence": "map teardown in the inlined branches of OwnerObjective_CounterRewrite (ids 41, 42; not read)",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140edb270",
+      "name": "OwnerObjective_Judge_SsFinal",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "id 41: owner rating rank in the league == 1, block kind continental (IsKindInSet), block +0x10 == 0 -> fires, takes block +0xA (decompile 2026-12-01)",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140edbbb0",
+      "name": "OwnerObjective_Judge_SsSemiFinal",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "id 42: as SsFinal with rank == 2 (decompile 2026-12-01)",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140edb870",
+      "name": "OwnerObjective_Judge_SsQFinal",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "id 43: as SsFinal with rank 3..4 (decompile 2026-12-01)",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140edb5c0",
+      "name": "OwnerObjective_Judge_SsGl1StFixture",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "id 44: as SsFinal with rank > 4 unsigned (decompile 2026-12-01)",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140ed92d0",
+      "name": "OwnerObjective_Judge_LgCpFinal",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "id 45: rank 1..3, block kind IsCup, block +0x10 in {0x2E, 0x2F, 0x33} ((x - 0x2E) & ~5 == 0, x != 0x32) -> fires, block +0xA, object +0x20 stage 1 for 0x2F, 3 for 0x33, else 0 (decompile 2026-12-01)",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140edb3b0",
+      "name": "OwnerObjective_Request_SsFinalWinMiddle",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "id 41: staged on object +0x14: 0 SsGl1stFixtureNextStage, 1 SsQFinalToSemiFinal (+ defeat in rounds 0x2E..0x32 with +0xC != 0 fails), 2 SsSemiFinalToFinal, 3 SsFinalWin (event-list slot 2 on fresh objects); pass -> +1 (0 past 99), last -> achieved (decompile 2026-12-01)",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140edbd00",
+      "name": "OwnerObjective_Request_SsSemiFinalToFinalMiddle",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "id 42: stages 0..2 of SsFinalWinMiddle, stage 2 passed -> achieved (decompile 2026-12-01)",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140edb9d0",
+      "name": "OwnerObjective_Request_SsQFinalToSemiFinalMiddle",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "id 43: stages 0..1 of SsFinalWinMiddle, stage 1 passed -> achieved (decompile 2026-12-01)",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140ed95e0",
+      "name": "OwnerObjective_Request_LgCpWin",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "id 45: block kind IsCup, result reg = block +0xA, +0xC != 0; stages 0..3 won rounds 0x2E/0x2F/0x30/0x33 (lost: failed; 0x2E with cup team count < 17 or 0x2F with < 32 -> stage 3), 4 LgCpSemiFinalToFinal, 5 LgCpFinalWin -> achieved (decompile 2026-12-01)",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140ed9540",
+      "name": "OwnerObjective_Request_LgCpSemiFinalToFinal",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "id 11 class: block kind IsCup, block +0x10 == 0x34, +0xC != 0; won -> achieved and true, else failed (disassembly 2026-12-01)",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140ed93e0",
+      "name": "OwnerObjective_Request_LgCpFinalWin",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "ids 12, 39 class: block kind IsCup and complete; knockout winner == managed club -> achieved and true, else failed (decompile 2026-12-01)",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140ed6f00",
+      "name": "OwnerObjective_Cond_CupTeamCount",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "(&reg): 0 for 0xFFFF or not IsCup or no table row; else row +0x30A & 0x7F (decompile 2026-12-01)",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140edb670",
+      "name": "OwnerObjective_Judge_SsGl1stFixture",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "id 8 (event list): record 44 (EditData +0x1818B94) state 2 -> fires with its regulation (+0x1818BA0); no block test (decompile 2026-12-01)",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140edbb20",
+      "name": "OwnerObjective_Judge_SsSemiFinal",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "id 9: record 8 or record 43 state 2 -> fires with that record's regulation (8 first) (decompile 2026-12-01)",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140edb1e0",
+      "name": "OwnerObjective_Judge_SsFinal",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "id 10: record 9 or record 42 state 2 -> fires with that record's regulation (9 first) (decompile 2026-12-01)",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140ed9470",
+      "name": "OwnerObjective_Judge_LgCpSemiFinal",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "id 11: block kind IsCup, block +0x10 == 0x34, +0xC != 1, record 45 state 0 -> fires with block +0xA (decompile 2026-12-01)",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140ed9200",
+      "name": "OwnerObjective_Judge_LgCpFinal",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "id 12: as LgCpSemiFinal with block +0x10 == 0x35 (decompile 2026-12-01)",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
       "address": "0x1414c90f0",
       "name": "Date_ToDayIndex",
       "confidence": "probable",
@@ -791,7 +975,7 @@
       "name": "Competition_Match_TieOutcome",
       "confidence": "probable",
       "reviewed": "no",
-      "evidence": "(day slot, team, flag): bye when slot ids 0 and 2 are empty; flag and regulation 0x41/0x54/0x55: separate path; single-leg round (IsSingleLegRound): Competition_MatchRecord_TeamOutcome of slot id 2; else two-leg aggregate with away-goal and penalty branches (single-leg path read 2026-12-01)",
+      "evidence": "(day slot, team, flag): bye when slot ids 0 and 2 are empty; flag and regulation 0x41/0x54/0x55: separate path; single-leg round (IsSingleLegRound): Competition_MatchRecord_TeamOutcome of slot id 2; else two-leg aggregate with away-goal and penalty branches (single-leg path read 2026-12-01); two-leg path read 2026-12-01 (B7a): legs = slot ids 0/1, 3 unless both recorded; normal-time aggregate (+4 bit 31 of leg 2: leg 1 not added), away goals (Competition_Tie_AwayGoals), leg-2 ET goals, ET away goals (MatchTie_ExtraTimeAwayGoals, nonzero level ET -> leg-1 home side), leg-2 penalties (level -> leg-1 home side, except regs 0x41/0x54/0x55 without the flag: 2)",
       "source": "db/seeds/competition1.tsv"
     },
     {
@@ -1645,9 +1829,9 @@
     {
       "address": "0x1415412e0",
       "name": "Competition_FindGroupRegulationOfTeam",
-      "confidence": "guess",
+      "confidence": "probable",
       "reviewed": "no",
-      "evidence": "(reg id, handle) -> id of the group regulation of that stage holding the team, 0xFFFF when none; KnockoutDraw_Setup calls it with 3 (reg 4) or 5 (reg 6); not read",
+      "evidence": "(reg id, handle) -> the first child (Competition_Regulation_GetChildIds) with a table row whose team list (+0x30A & 0x7F entries, Competition_Regulation_GetTeamAt) holds the team; 0xFFFF when none (decompile 2026-12-01, B7a SsGl1stFixtureNextStage); KnockoutDraw_Setup calls it with 3 (reg 4) or 5 (reg 6)",
       "source": "db/seeds/competition1.tsv"
     },
     {
@@ -1789,9 +1973,9 @@
     {
       "address": "0x14151bf40",
       "name": "Competition_Tie_AwayGoals",
-      "confidence": "guess",
+      "confidence": "probable",
       "reviewed": "no",
-      "evidence": "used by MatchSim_ResultAllowed as the away-goals tie-break; not read",
+      "evidence": "(match id) the record's regulation in the table, +4 bit 28 set, not regs 10 / 0x4E in round 0x35 -> regulation +0x304 bit 5, else false (decompile 2026-12-01); the away-goals tie-break of MatchSim_ResultAllowed and Competition_Match_TieOutcome",
       "source": "db/seeds/competition1.tsv"
     },
     {
@@ -12919,6 +13103,214 @@
       "source": "db/seeds/ports/b7a.tsv"
     },
     {
+      "address": "0x140ec2880",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/objectives_cycle.cpp counter_rewrite",
+      "evidence": "read 2026-12-01; static, unit test objectives_cycle_unit (rows extracted by private-reference/b7/rewrite_tables.py)",
+      "source": "db/seeds/ports/b7a.tsv"
+    },
+    {
+      "address": "0x140edb270",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/objectives_cycle.cpp judge_ss",
+      "evidence": "read 2026-12-01; diag_middle 166 dump pairs (probes 38-51), 0 mismatches (activation probe 43, 15 Sep 2021)",
+      "source": "db/seeds/ports/b7a.tsv"
+    },
+    {
+      "address": "0x140edbbb0",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/objectives_cycle.cpp judge_ss",
+      "evidence": "read 2026-12-01; static (same template as SsFinal)",
+      "source": "db/seeds/ports/b7a.tsv"
+    },
+    {
+      "address": "0x140edb870",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/objectives_cycle.cpp judge_ss",
+      "evidence": "read 2026-12-01; static (same template as SsFinal)",
+      "source": "db/seeds/ports/b7a.tsv"
+    },
+    {
+      "address": "0x140edb5c0",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/objectives_cycle.cpp judge_ss",
+      "evidence": "read 2026-12-01; static (same template as SsFinal)",
+      "source": "db/seeds/ports/b7a.tsv"
+    },
+    {
+      "address": "0x140ed92d0",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/objectives_cycle.cpp judge_lg_cp_final",
+      "evidence": "read 2026-12-01; diag_middle 166 dump pairs (probes 38-51), 0 mismatches",
+      "source": "db/seeds/ports/b7a.tsv"
+    },
+    {
+      "address": "0x140edb3b0",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/objectives_cycle.cpp request_ss",
+      "evidence": "read 2026-12-01; diag_middle 166 dump pairs (probes 38-51), 0 mismatches",
+      "source": "db/seeds/ports/b7a.tsv"
+    },
+    {
+      "address": "0x140edbd00",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/objectives_cycle.cpp request_ss",
+      "evidence": "read 2026-12-01; static (stages shared with SsFinalWinMiddle)",
+      "source": "db/seeds/ports/b7a.tsv"
+    },
+    {
+      "address": "0x140edb9d0",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/objectives_cycle.cpp request_ss",
+      "evidence": "read 2026-12-01; static (stages shared with SsFinalWinMiddle)",
+      "source": "db/seeds/ports/b7a.tsv"
+    },
+    {
+      "address": "0x140edb6c0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/objectives_cycle.cpp inner_group_next_stage",
+      "evidence": "read 2026-12-01; diag_middle 166 dump pairs (probes 38-51), 0 mismatches; group children by id order and the computed table's order stand in for GetChildIds and the stored positions",
+      "source": "db/seeds/ports/b7a.tsv"
+    },
+    {
+      "address": "0x140ed95e0",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/objectives_cycle.cpp request_lg_cp_win",
+      "evidence": "read 2026-12-01; diag_middle 166 dump pairs (probes 38-51), 0 mismatches; unit test objectives_cycle_unit",
+      "source": "db/seeds/ports/b7a.tsv"
+    },
+    {
+      "address": "0x140edb930",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/objectives_cycle.cpp inner_round_won",
+      "evidence": "read 2026-12-01; diag_middle 166 dump pairs (probes 38-51), 0 mismatches",
+      "source": "db/seeds/ports/b7a.tsv"
+    },
+    {
+      "address": "0x140edbc60",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/objectives_cycle.cpp inner_round_won",
+      "evidence": "read 2026-12-01; diag_middle 166 dump pairs (probes 38-51), 0 mismatches",
+      "source": "db/seeds/ports/b7a.tsv"
+    },
+    {
+      "address": "0x140ed9540",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/objectives_cycle.cpp inner_round_won",
+      "evidence": "read 2026-12-01; diag_middle 166 dump pairs (probes 38-51), 0 mismatches",
+      "source": "db/seeds/ports/b7a.tsv"
+    },
+    {
+      "address": "0x140edb320",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/objectives_cycle.cpp inner_knockout_winner",
+      "evidence": "read 2026-12-01; diag_middle 166 dump pairs (probes 38-51), 0 mismatches",
+      "source": "db/seeds/ports/b7a.tsv"
+    },
+    {
+      "address": "0x140ed93e0",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/objectives_cycle.cpp inner_knockout_winner",
+      "evidence": "read 2026-12-01; diag_middle 166 dump pairs (probes 38-51), 0 mismatches",
+      "source": "db/seeds/ports/b7a.tsv"
+    },
+    {
+      "address": "0x140ed6f00",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/objectives_cycle.cpp cup_team_count",
+      "evidence": "read 2026-12-01; static, unit test objectives_cycle_unit",
+      "source": "db/seeds/ports/b7a.tsv"
+    },
+    {
+      "address": "0x140ed77c0",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/objectives_cycle.cpp kind_in_set",
+      "evidence": "read 2026-12-01; diag_middle 166 dump pairs (probes 38-51), 0 mismatches",
+      "source": "db/seeds/ports/b7a.tsv"
+    },
+    {
+      "address": "0x1415470f0",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/regulation_queries.cpp is_cup",
+      "evidence": "read 2026-12-01 (disassembly of it and 0x1414CCC00)",
+      "source": "db/seeds/ports/b7a.tsv"
+    },
+    {
+      "address": "0x1415412e0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/objectives_cycle.cpp group_of_team",
+      "evidence": "read 2026-12-01; child order by id (one group per team)",
+      "source": "db/seeds/ports/b7a.tsv"
+    },
+    {
+      "address": "0x141514cd0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/competition_rules.cpp two_leg_outcome",
+      "evidence": "read 2026-12-01; unit test objectives_cycle_unit (6 tie-breaks); legs paired by record id and leg bits; +4 bit 31 not loaded",
+      "source": "db/seeds/ports/b7a.tsv"
+    },
+    {
+      "address": "0x140edb670",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/objectives_cycle.cpp judge_after",
+      "evidence": "read 2026-12-01; static (no capture activates ids 8..10)",
+      "source": "db/seeds/ports/b7a.tsv"
+    },
+    {
+      "address": "0x140edbb20",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/objectives_cycle.cpp judge_after",
+      "evidence": "read 2026-12-01; static (no capture activates ids 8..10)",
+      "source": "db/seeds/ports/b7a.tsv"
+    },
+    {
+      "address": "0x140edb1e0",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/objectives_cycle.cpp judge_after",
+      "evidence": "read 2026-12-01; static (no capture activates ids 8..10)",
+      "source": "db/seeds/ports/b7a.tsv"
+    },
+    {
+      "address": "0x140ed9470",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/objectives_cycle.cpp judge_lg_cp_round",
+      "evidence": "read 2026-12-01; static (no capture activates ids 11, 12)",
+      "source": "db/seeds/ports/b7a.tsv"
+    },
+    {
+      "address": "0x140ed9200",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/objectives_cycle.cpp judge_lg_cp_round",
+      "evidence": "read 2026-12-01; static (no capture activates ids 11, 12)",
+      "source": "db/seeds/ports/b7a.tsv"
+    },
+    {
       "address": "0x141314fc0",
       "status": "reimplemented",
       "fidelity": "behavioural",
@@ -15723,7 +16115,7 @@
     {
       "date": "2026-12-01",
       "title": "B7a derby and rival objectives (ids 15..20), shared helpers (Track C)",
-      "body": "- **Judges** DerbyUpper / Mid / Lower (0x140ED8210 / 0x140ED8080 / 0x140ED7EF0) and RivalUpper / Mid / Lower (0x140EDA130 / 0x140ED9FA0 / 0x140ED9E10): the block's regulation itself (+0xA, not its kind) is a league type, `Competition_Match_VenueNeeded` is false, the managed club is the block's slot 0 (home), derby relation 0 (`OwnerObjective_NextMatch_GetDerbyRelation`: Team_FindDerby kind of the two sides, 4 when none) or `OwnerObjective_Cond_IsDerbyOrRival` (relation 1 or `Team_IsRival`: either id among the other's three handles at team record +0x630), block +0xC != 0, and a rating band on `OwnerObjective_Cond_GetMatchContext`'s Team_GetRatingValue(6) of club and opponent, compared unsigned (upper: club + 5 <= opponent; mid: opponent < club + 5 and club - 5 < opponent; lower: opponent < club - 5). Takes the opponent and the league.\n- **Requests** DerbyDraw (0x140ED7E00), DerbyWin (0x140ED83B0), RivalDraw (0x140ED9D20), OwnWin (0x140ED9AA0): the same venue / home / relation tests, a played match (`OwnerObjective_Cond_NextMatchOutcome` 0x140ED7BB0 = Competition_Match_TeamOutcome, renamed from NextMatchBonusExclusion); DerbyDraw also needs the upper band (else nothing decided); draw classes achieve unless lost, win classes when won.\n- **Shared code:** `get_relation` (derby.h) now keeps the last matching record as Team_FindDerby (0x1414BB110) does (was the first); `team_rating_value` (one team, factored out of `season_team_keys`); `venue_reg_of` / `match_venue_needed` (one VenueReg builder). The host (`ml_cli.cpp`) now loads Derby.bin into MlTables (it ran without derbies before: league order, gate receipts and these classes read them).\n- **Evidence:** static read only for the decisions: no capture activates or decides ids 15..20 (16 and 17 appear only finished, then reset). Negative evidence: `diag_streaks` (now with the exe tables and Derby.bin) over probes 36-51: 155 dump pairs, 0 record mismatches for ids 15..34, so none of the new Judges fired where the game's did not.\n\n### Objective classes: verification status (2026-12-01)\n\n| Ids | Classes | Status |\n|---|---|---|\n| 4, 5, 6, 14, 55, 87 | ScDomestic/LgScWin, ScUefa/UefaScWin, Lg1stFixture(Win), ICCStart/ICCWin, LeagueWin, SSCompeChamp | empirical (probes 43, 74, 40; 284-dump scan) |\n| 13 | Cwc / CwcWin (block kind 1; reg 1 complete and its knockout winner) | empirical (probes 45, 51: activation 16 Dec, achieved 19 Dec; added on branch b7a-cwc) |\n| 26..30 | Lg4..Lg24Wins + NextLgWin | empirical (activations and results in probes 38, 39, 42, 43, 45, 46, 51) |\n| 31..34 | Lg29..Lg44Wins | static read (same template as 26..30) |\n| 21..25 | Lg3Lose*, Lg6Lose* + NextLgWin | static read (rank bands checked on dump 40 against an independent rank) |\n| 15..20 | Derby*, Rival*, DerbyDraw/Win, RivalDraw, OwnWin | static read; negative evidence only |\n| streaks | manager record +0x2B0/+0x2B4 | empirical (155 dump pairs, 0 mismatches); reset rule static |"
+      "body": "- **Judges** DerbyUpper / Mid / Lower (0x140ED8210 / 0x140ED8080 / 0x140ED7EF0) and RivalUpper / Mid / Lower (0x140EDA130 / 0x140ED9FA0 / 0x140ED9E10): the block's regulation itself (+0xA, not its kind) is a league type, `Competition_Match_VenueNeeded` is false, the managed club is the block's slot 0 (home), derby relation 0 (`OwnerObjective_NextMatch_GetDerbyRelation`: Team_FindDerby kind of the two sides, 4 when none) or `OwnerObjective_Cond_IsDerbyOrRival` (relation 1 or `Team_IsRival`: either id among the other's three handles at team record +0x630), block +0xC != 0, and a rating band on `OwnerObjective_Cond_GetMatchContext`'s Team_GetRatingValue(6) of club and opponent, compared unsigned (upper: club + 5 <= opponent; mid: opponent < club + 5 and club - 5 < opponent; lower: opponent < club - 5). Takes the opponent and the league.\n- **Requests** DerbyDraw (0x140ED7E00), DerbyWin (0x140ED83B0), RivalDraw (0x140ED9D20), OwnWin (0x140ED9AA0): the same venue / home / relation tests, a played match (`OwnerObjective_Cond_NextMatchOutcome` 0x140ED7BB0 = Competition_Match_TeamOutcome, renamed from NextMatchBonusExclusion); DerbyDraw also needs the upper band (else nothing decided); draw classes achieve unless lost, win classes when won.\n- **Shared code:** `get_relation` (derby.h) now keeps the last matching record as Team_FindDerby (0x1414BB110) does (was the first); `team_rating_value` (one team, factored out of `season_team_keys`); `venue_reg_of` / `match_venue_needed` (one VenueReg builder). The host (`ml_cli.cpp`) now loads Derby.bin into MlTables (it ran without derbies before: league order, gate receipts and these classes read them).\n- **Evidence:** static read only for the decisions: no capture activates or decides ids 15..20 (16 and 17 appear only finished, then reset). Negative evidence: `diag_streaks` (now with the exe tables and Derby.bin) over probes 36-51: 155 dump pairs, 0 record mismatches for ids 15..34, so none of the new Judges fired where the game's did not.\n\n### Objective classes: verification status (2026-12-01)\n\n| Ids | Classes | Status |\n|---|---|---|\n| 4, 5, 6, 14, 55, 87 | ScDomestic/LgScWin, ScUefa/UefaScWin, Lg1stFixture(Win), ICCStart/ICCWin, LeagueWin, SSCompeChamp | empirical (probes 43, 74, 40; 284-dump scan) |\n| 13 | Cwc / CwcWin (block kind 1; reg 1 complete and its knockout winner) | empirical (probes 45, 51: activation 16 Dec, achieved 19 Dec; added on branch b7a-cwc) |\n| 26..30 | Lg4..Lg24Wins + NextLgWin | empirical (activations and results in probes 38, 39, 42, 43, 45, 46, 51) |\n| 31..34 | Lg29..Lg44Wins | static read (same template as 26..30) |\n| 21..25 | Lg3Lose*, Lg6Lose* + NextLgWin | static read (rank bands checked on dump 40 against an independent rank) |\n| 15..20 | Derby*, Rival*, DerbyDraw/Win, RivalDraw, OwnWin | static read; negative evidence only |\n| streaks | manager record +0x2B0/+0x2B4 | empirical (155 dump pairs, 0 mismatches); reset rule static |\n| 8..12 | SsGl1stFixture / SsSemiFinal / SsFinal / LgCpSemiFinal / LgCpFinal (event list) + inner Requests | static read; negative evidence (0 mismatches over 166 pairs); 39's Request empirical (probe 39) |\n| 41..45 | SsFinal / SsSemiFinal / SsQFinal / SsGl1StFixture / LgCpFinal + their staged Requests | empirical for 41 and 45 (probes 39, 40, 42, 43, 47, 48, 51: activation, stages, achieved, resets; 166 dump pairs, 0 mismatches); 42..44 static read (same code paths); CounterRewrite static (no failure captured) |"
     },
     {
       "date": "2026-12-01",
@@ -15734,6 +16126,16 @@
       "date": "2026-12-01",
       "title": "Baseline C11 (user approval 2026-12-01): Cwc / CwcWin (id 13)",
       "body": "- Merged `b7a-cwc` (5976276). Gates b7c against C10: metrics, log and step trace equal; state differs only in `objectives` at S2024.feb (id 13 activated 12 Dec 2024, achieved by 23 Dec). ctest 110/111 in the run (names_cover_findings: seeds added after its names step), 1/1 after `rebuild_names.sh`. Gate diff `private-reference/b7/b7c_gate_diff.md`; `gates.sh` defaults to c11.\n- Id 39 (OwnerWatchCpFinal) stays unsupported: its Judge draws Below(2) from a second generator (object *0x1436F9CB0, step 0x140E83EC0, shifts 11 / 11 / 8), not the main xorshift; its seeding and persistence are unread."
+    },
+    {
+      "date": "2026-12-01",
+      "title": "B7a middle tasks 41..45, the counter rewrite, the two-leg tie outcome and the block's leg word (Track C; branch b7a-middle, moves C11)",
+      "body": "- **Judges** (`OwnerMiddleTaskJudge`, decompiles 2026-12-01): SsFinal / SsSemiFinal / SsQFinal / SsGl1StFixture (`OwnerObjective_Judge_*` 0x140EDB270 / 0x140EDBBB0 / 0x140EDB870 / 0x140EDB5C0, ids 41..44): owner rating rank of the league 1 / 2 / 3-4 / above 4, block kind continental (`OwnerObjective_NextMatch_IsKindInSet` 0x140ED77C0: kinds 3, 4, 5, 6, 9, 10, 15, 16), block +0x10 == 0 -> fires with the block's regulation. LgCpFinal (0x140ED92D0, id 45): rank 1..3, block kind a cup (`Competition_Regulation_IsCup` 0x1415470F0 = a table row of period 2, 16 or 17, the filter of `Competition_CupRegulationList` 0x1414CCC00), round 0x2E, 0x2F or 0x33 (`(x - 0x2E) & ~5 == 0`, not 0x32; the notes' {0x2E, 0x2F, 0x33, 0x34} was wrong) -> fires with stage 1 for 0x2F, 3 for 0x33, else 0. **probable.**\n- **Requests** (`OwnerMiddleTaskRequest`): 41..43 are staged on object +0x14 and call event-list classes' slot 2 on fresh objects: stage 0 `SsGl1stFixtureNextStage` (0x140EDB6C0, also id 44's Request: kind continental and complete, the club's group (`Competition_FindGroupRegulationOfTeam` 0x1415412E0, read) standings position below 3 -> achieved, else failed), stage 1 `SsQFinalToSemiFinal` (0x140EDB930: round 0x33 won; when it does not pass, a defeat in rounds 0x2E..0x32 with +0xC != 0 fails), stage 2 `SsSemiFinalToFinal` (0x140EDBC60, round 0x34 won), stage 3 `SsFinalWin` (0x140EDB320, the kind's knockout winner). A passed stage adds one (0 past 99); the last stage passed achieves (41: stage 3, 42: 2, 43: 1). LgCpWin (0x140ED95E0, id 45): stages 0..3 won rounds 0x2E / 0x2F / 0x30 / 0x33 (a won 0x2E in a cup of fewer than 17 teams, or 0x2F of fewer than 32, `OwnerObjective_Cond_CupTeamCount` 0x140ED6F00 = row +0x30A & 0x7F, jumps to stage 3), 4 `LgCpSemiFinalToFinal` (0x140ED9540), 5 `LgCpFinalWin` (0x140ED93E0). **probable.**\n- **`OwnerObjective_CounterRewrite` (0x140EC2880):** for a failed 41/42/43/45 whose stage is not the last (`OwnerObjective_CounterGate` 0x140EC26C0), a code-built std::map (`OwnerObjective_RewriteMap_Insert` 0x140EC02A0, unique keys; `_Apply` 0x140EC33F0) from the stage to three 6-bit fields written to +0x1C bits 10..27 and one to +0x20 bits 0..5; no row -> zeros (`Struct20_Zero` 0x140A6EA40). Tables in `private-reference/b7/rewrite_tables.txt` (extracted by script from the decompile). Replaces the \"rederive id N\" unsupported report. **probable** (static; no capture has a failed 41..45).\n- **Two-leg `Competition_Match_TieOutcome` (0x141514CD0):** both legs recorded or 3; normal-time aggregate; away goals when `Competition_Tie_AwayGoals` (0x14151BF40, read: +4 bit 28, regulation +0x304 bit 5, not regs 10 / 0x4E in round 0x35); the second leg's extra-time goals; level non-zero extra-time goals with `MatchTie_ExtraTimeAwayGoals` give the tie to the first leg's home side; then the second leg's penalties, level ones to that side too. `team_match_outcome` now answers type-3 regulations (legs = records i / i + 1 by leg bits; a pair that does not check out stays undecided). Shortcut: record +4 bit 31 (first leg not added) is not loaded; no knockout record of probes 42 and 51 has it (`private-reference/b7/leg_bits.py`). **probable.**\n- **The block's +0xC is the match record's leg** (+4 bits 28-29: 2 single, 0 first, 1 second; 3 empty): all 9 logged blocks of probe 74 (8 single matches and the empty block, whose +0x10 0x37 is also the empty record's round). First and second legs were not logged; on a first leg, ids 41 and 45 would fail if +0xC were non-zero (TieOutcome 3), and probe 42 shows both advancing through two-leg ties. `objective_match_today` now takes the record's leg (was always 2). **probable.**\n- **Evidence:** `private-reference/b7/diag_middle.cpp` (dump-pair replay, compares state, dates, regulation, stage, +0x1C bits 10..27 and +0x20 bits 0..5) over probes 38, 39, 40, 42, 43, 45, 46, 47, 48, 51: 166 pairs, 11 record changes of 41..45 (41: activation 15 Sep 2021 regulation 0x0C03, stages, achieved 30 May 2021; 45: achieved 2 cases, stage steps in probe 51), 0 mismatches, 0 unsupported. Before the two-leg path and the leg word: 4 unsupported (two-leg ties), then 1 date mismatch (41 achieved on a semi-final first leg). `diag_streaks` (ids 13..34) unchanged at 0 mismatches; probe 43's id 14 30-day reset (driven by 41's activation) now reproduced with the real Judge (ctest `objectives_probe43`). Unit cases: the rewrite rows, LgCpWin's jumps and first-leg skip, six two-leg tie-breaks.\n- **Event-list ids 8..12 (same branch):** Judges SsGl1stFixture / SsSemiFinal / SsFinal (`OwnerObjective_Judge_*` 0x140EDB670 / 0x140EDBB20 / 0x140EDB1E0) fire when record 44 / 8 or 43 / 9 or 42 is achieved, taking that record's regulation; LgCpSemiFinal / LgCpFinal (0x140ED9470 / 0x140ED9200) on a cup round 0x34 / 0x35 with block +0xC != 1 while record 45 is idle. Their Requests are the inner functions above, registered by id (also for 38 and 39, whose Judges stay unported). **probable**, static: no capture activates 8..12; the diag over the same 166 pairs shows 0 mismatches for 8..12 and 39's achievement on probe 39 (LgCpFinalWin) reproduced; 39's activation is not (its Judge needs the second generator).\n- **Gate diff** (`private-reference/b7/b7m_gate_diff.md`): metrics, log and step trace equal C11; state differs only in `objectives` from S2020.end.\n- **Not done:** ids 39 (Judge), 46..54; `Competition_Standings_Get` of 0xFFFF (reported unsupported); type-2/5 `IsSingleLegRound` recursion."
+    },
+    {
+      "date": "2026-12-01",
+      "title": "Baseline C12 (user approval 2026-12-01): owner objectives 41..45 and 8..12, two-leg tie outcome, block leg word",
+      "body": "- Merged `b7a-middle` (5449a01, fast-forward). Gates b7m2 against C11: build 0, ctest 111/111, audit 0; metrics, log and step trace equal; state differs only in `objectives` from S2020.end (ids 41 and 45 each season). Gate diff `private-reference/b7/b7m_gate_diff.md`; `gates.sh` defaults to c12 (files `*_c12.*` = the b7m2 run)."
     }
   ]
 }
