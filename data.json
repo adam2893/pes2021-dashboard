@@ -213,9 +213,9 @@
     {
       "address": "0x14132e2a0",
       "name": "MLObjectives_UserMatchPost",
-      "confidence": "guess",
+      "confidence": "probable",
       "reviewed": "no",
-      "evidence": "called from ML_UserMatch_PostFlow (0x1412FDD59): block u16 +8 match record (exits on 0xFFFF or record regulation 0xFFFF), then MLObjectives_EvaluateMatchTasks, then per-side team work (+0x17B54D4, team +0x41D/+0x420; unread) (read 2026-12-01)",
+      "evidence": "called from ML_UserMatch_PostFlow (0x1412FDD59): block u16 +8 match record (exits on 0xFFFF or record regulation 0xFFFF), then MLObjectives_EvaluateMatchTasks; the user-controlled side (+0x41D == 0) club (+0x420 bits 26-28 clear) updates manager record (EditData +0x17B54D4) +0x2B0 win streaks and +0x2B4 defeat streaks (league-type matches in the low fields), plus per-club history entries at +0x2B8 and counters at +0x1824474 (not ported); disassembly read 2026-12-01 (private-reference/b7/f2e2a0.asm); EditData +0x17B5784 low 12 bits / bits 12-23 equal the game on 120 dump pairs of 8 probes (b7/diag_streaks_*.txt)",
       "source": "db/seeds/b7a.tsv"
     },
     {
@@ -232,6 +232,150 @@
       "confidence": "probable",
       "reviewed": "no",
       "evidence": "SSCompeChamp slot 2: record 87's +0xC (EditData +0x18192F8 +0xC) != 0xFFFF and IsComplete -> GetKnockoutWinnerTeam == club achieved, else failed (disassembly 2026-12-01; probe 40 dumps 1-2)",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x1414e1950",
+      "name": "Competition_MatchRecord_Result",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "0 when +4 bit 30 clear, 1 home won, 2 away won, 3 drawn; penalties (+0x1E/+0x21) decide when either is set, else goals + extra time (+0x1C+0x1D vs +0x1F+0x20); disassembly 2026-12-01",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x1414e1a70",
+      "name": "Competition_MatchRecord_GetWinnerTeam",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "(record, out): Team_InvalidHandle unless +4 bit 30; Competition_MatchRecord_Result 1 -> Match_GetTeamBySide side 0, 2 -> side 1, else invalid; disassembly 2026-12-01",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140ed99f0",
+      "name": "OwnerObjective_Request_NextLgWin",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "OwnerEventListTaskRequest::NextLgWin slot 2 (RTTI vtable 0x1427DBED8, ids 21..34): Competition_Regulation_IsLeagueTypeAt of the block's kind, then OwnerObjective_Cond_TeamWonMatch -> result bytes 1 (achieved) or 0x100 (failed); ghidra 2026-12-01; probe dumps 0 mismatches (b7/diag_streaks_*.txt)",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140ed8f00",
+      "name": "OwnerObjective_Judge_Lg4Wins",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "OwnerEventListTaskJudge::Lg4Wins slot 2 (b7/cond_compact.txt): block kind league type, EditData +0x17B5784 & 0xFFF == 4, OwnerObjective_Cond_GetRoundsRemaining(kind) > 1 -> fires, +0x18 = 5, +0x14 = the managed club's league; probe 43 26 Sep activation of id 26 reproduced",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140ed9140",
+      "name": "OwnerObjective_Judge_Lg9Wins",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "OwnerEventListTaskJudge::Lg9Wins slot 2 (b7/cond_compact.txt): block kind league type, EditData +0x17B5784 & 0xFFF == 9, OwnerObjective_Cond_GetRoundsRemaining(kind) > 1 -> fires, +0x18 = 10, +0x14 = the managed club's league; probe 43 26 Sep activation of id 26 reproduced",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140ed85b0",
+      "name": "OwnerObjective_Judge_Lg14Wins",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "OwnerEventListTaskJudge::Lg14Wins slot 2 (b7/cond_compact.txt): block kind league type, EditData +0x17B5784 & 0xFFF == 14, OwnerObjective_Cond_GetRoundsRemaining(kind) > 1 -> fires, +0x18 = 15, +0x14 = the managed club's league; probe 43 26 Sep activation of id 26 reproduced",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140ed8670",
+      "name": "OwnerObjective_Judge_Lg19Wins",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "OwnerEventListTaskJudge::Lg19Wins slot 2 (b7/cond_compact.txt): block kind league type, EditData +0x17B5784 & 0xFFF == 19, OwnerObjective_Cond_GetRoundsRemaining(kind) > 1 -> fires, +0x18 = 20, +0x14 = the managed club's league; probe 43 26 Sep activation of id 26 reproduced",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140ed88e0",
+      "name": "OwnerObjective_Judge_Lg24Wins",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "OwnerEventListTaskJudge::Lg24Wins slot 2 (b7/cond_compact.txt): block kind league type, EditData +0x17B5784 & 0xFFF == 24, OwnerObjective_Cond_GetRoundsRemaining(kind) > 1 -> fires, +0x18 = 25, +0x14 = the managed club's league; probe 43 26 Sep activation of id 26 reproduced",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140ed89a0",
+      "name": "OwnerObjective_Judge_Lg29Wins",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "OwnerEventListTaskJudge::Lg29Wins slot 2 (b7/cond_compact.txt): block kind league type, EditData +0x17B5784 & 0xFFF == 29, OwnerObjective_Cond_GetRoundsRemaining(kind) > 1 -> fires, +0x18 = 30, +0x14 = the managed club's league; probe 43 26 Sep activation of id 26 reproduced",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140ed8a60",
+      "name": "OwnerObjective_Judge_Lg34Wins",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "OwnerEventListTaskJudge::Lg34Wins slot 2 (b7/cond_compact.txt): block kind league type, EditData +0x17B5784 & 0xFFF == 34, OwnerObjective_Cond_GetRoundsRemaining(kind) > 1 -> fires, +0x18 = 35, +0x14 = the managed club's league; probe 43 26 Sep activation of id 26 reproduced",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140ed8b20",
+      "name": "OwnerObjective_Judge_Lg39Wins",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "OwnerEventListTaskJudge::Lg39Wins slot 2 (b7/cond_compact.txt): block kind league type, EditData +0x17B5784 & 0xFFF == 39, OwnerObjective_Cond_GetRoundsRemaining(kind) > 1 -> fires, +0x18 = 40, +0x14 = the managed club's league; probe 43 26 Sep activation of id 26 reproduced",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140ed8e40",
+      "name": "OwnerObjective_Judge_Lg44Wins",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "OwnerEventListTaskJudge::Lg44Wins slot 2 (b7/cond_compact.txt): block kind league type, EditData +0x17B5784 & 0xFFF == 44, OwnerObjective_Cond_GetRoundsRemaining(kind) > 1 -> fires, +0x18 = 45, +0x14 = the managed club's league; probe 43 26 Sep activation of id 26 reproduced",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140ed8cb0",
+      "name": "OwnerObjective_Judge_Lg3LoseTop",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "OwnerEventListTaskJudge slot 2 (b7/cond_compact.txt, read 2026-12-01): block kind league type, league defeat streak (+0x17B5788 u16) == 3, rounds left > 1, OwnerObjective_Cond_GetOwnerRatingRank(league) in 1..2 -> fires, +0x18 = the streak, +0x14 = the managed club's league; no capture has ids 21..25 active",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140ed8d70",
+      "name": "OwnerObjective_Judge_Lg3LoseUpper",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "OwnerEventListTaskJudge slot 2 (b7/cond_compact.txt, read 2026-12-01): block kind league type, streak == 3, rank in 3..5 -> fires, +0x18 = the streak, +0x14 = the managed club's league; no capture has ids 21..25 active",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140ed8be0",
+      "name": "OwnerObjective_Judge_Lg3LoseMid",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "OwnerEventListTaskJudge slot 2 (b7/cond_compact.txt, read 2026-12-01): block kind league type, streak == 3, rank in 6..9 -> fires, +0x18 = the streak, +0x14 = the managed club's league; no capture has ids 21..25 active",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140ed9080",
+      "name": "OwnerObjective_Judge_Lg6LoseUpper",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "OwnerEventListTaskJudge slot 2 (b7/cond_compact.txt, read 2026-12-01): block kind league type, streak == 6, rank in 1..5 -> fires, +0x18 = the streak, +0x14 = the managed club's league; no capture has ids 21..25 active",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140ed8fc0",
+      "name": "OwnerObjective_Judge_Lg6LoseLower",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "OwnerEventListTaskJudge slot 2 (b7/cond_compact.txt, read 2026-12-01): block kind league type, streak == 6, rank > 5 -> fires, +0x18 = the streak, +0x14 = the managed club's league; no capture has ids 21..25 active",
+      "source": "db/seeds/b7a.tsv"
+    },
+    {
+      "address": "0x140ed63d0",
+      "name": "OwnerObjective_RatingPairs_Sort",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "std::sort of (team, rating) 8-byte pairs by rating descending: insertion step 0x140F25650 moves an element to the front when its rating (+4, unsigned) is above the first's; disassembly 2026-12-01",
       "source": "db/seeds/b7a.tsv"
     },
     {
@@ -9437,6 +9581,14 @@
       "source": "db/seeds/data/b7a.tsv"
     },
     {
+      "address": "0x1413061af",
+      "field1": "site",
+      "field2": "ML_DayDriver@ManagerStreaksReset",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/b7a.tsv"
+    },
+    {
       "address": "0x142979940",
       "field1": "table",
       "field2": "Date_MonthTable",
@@ -15437,6 +15589,16 @@
       "date": "2026-12-01",
       "title": "Baseline C8 (user approval 2026-12-01): the owner-objective cycle on by default, objectives in the state hash",
       "body": "- `MlOptions::objective_cycle` defaults to true (audit: `PES_AUDIT_NO_OBJECTIVES=1` runs the C7 behaviour). The state hash gains the component `objectives` (the 100 full records, then `objective_latch`) and `management` (`club_job`, `scene_active`); the objective state and flag leave `finance`.\n- Gates c8 against C7: build 0, ctest 111/111, metrics equal, log equal, step trace equal; state: `finance` and `all` differ at all 20 checkpoints (the objective fields left the component), `objectives` and `management` are new. The behaviour change itself is the one attributed in `private-reference/b7/b7a_gate_diff.md` (objective records only). C8 files: `private-reference/remediation/*_c8.*`; `gates.sh` default baseline is now c8.\n- Integrated is not full coverage: about 110 condition classes report unsupported each step and leave their records unchanged; season tasks are not reassigned after season 1 (AssignSeason, S1d)."
+    },
+    {
+      "date": "2026-12-01",
+      "title": "B7a streaks: the manager's win and defeat streaks, Lg<N>Wins Judges and NextLgWin (Track C; branch b7a-streaks, moves C8)",
+      "body": "- **`MLObjectives_UserMatchPost` (0x14132E2A0) after EvaluateMatchTasks (read, disassembly `private-reference/b7/f2e2a0.asm`):** the first match side whose team is valid and user-controlled (+0x41D == 0) is the user's club; nothing happens when there is none or the block has no match. For a club (team +0x420 bits 26-28 clear) it updates the manager record at EditData +0x17B54D4: +0x2B0 (+0x17B5784) bits 12-23 count consecutive wins (`Competition_MatchRecord_GetWinnerTeam` 0x1414E1A70 names the club), bits 0-11 consecutive wins in league-type matches (`Competition_Regulation_IsLeagueType` of the record's regulation; other matches neither add nor break it); +0x2B4 (+0x17B5788) bits 16-27 and 0-15 the same for defeats (`Competition_MatchRecord_TeamOutcome` == 1). **probable.**\n- **Reset:** `ML_DayDriver` (site 0x1413061AF) clears both on a day with calendar event 0x19 when EditData +0x1795D25 is 0 (game kind 9). **probable** (decompile; no capture spans the reset).\n- **`Competition_MatchRecord_Result` (0x1414E1950):** 0 not played, 1 home won, 2 away won, 3 drawn, penalties first; the shared helpers `match_record_result / _outcome / _winner` replace the inline copy in `team_match_outcome`.\n- **Judges Lg4Wins..Lg44Wins (ids 26..34, `OwnerObjective_Judge_Lg<N>Wins`):** block kind league type, league win streak exactly N, more than one round left (`OwnerObjective_Cond_GetRoundsRemaining` 0x140ED7700) -> fires with news parameter N + 1 and the managed club's league. **Request NextLgWin** (`OwnerObjective_Request_NextLgWin` 0x140ED99F0, ids 21..34): block kind league type, then won (achieved) or not (failed).\n- **Evidence:** ctest `objectives_probe43` (13 cases): 39 dump pairs, 10 user matches, the streak words equal at every dump; id 26's activation on 26 Sep 2021 (regulation 0x11) reproduced. Local scan `private-reference/b7/diag_streaks.cpp` over probes 38, 39, 43, 45, 46, 47, 48, 51: 120 dump pairs, 49 user matches, 14 record changes of ids 21..34, 0 streak and 0 record mismatches.\n- **Judges Lg3LoseTop / Upper / Mid, Lg6LoseUpper / Lower (ids 21..25):** league defeat streak exactly 3 (or 6), more than one round left, and `OwnerObjective_Cond_GetOwnerRatingRank` (0x140ED6960) of the managed club's league in 1-2 / 3-5 / 6-9 (or 1-5 / above 5) -> fires with news parameter the streak. The rank: the league's live teams with `Team_GetRatingValue` type 6, sorted descending (`OwnerObjective_RatingPairs_Sort` 0x140ED63D0, read from its insertion step), competition ranking of the managed club, 0 when absent. **probable** (static read; no capture has ids 21..25 active; the ctest checks the bands on dump 40 against an independent rank).\n- **Not modelled (explicit):** the per-club history entries 0x14132E2A0 also writes (manager record +0x2B8, 3 x 10 entries of 0x14: matches, wins, defeats) and the 5-bit counters at EditData +0x1824474. Struct seeds `db/seeds/structs/b7a.tsv`."
+    },
+    {
+      "date": "2026-12-01",
+      "title": "Baseline C9 (user approval 2026-12-01): manager streaks in the state hash",
+      "body": "- Merged `b7a-streaks` (4a3466b) into master. The state component `management` gains `World::streaks` (manager record +0x2B0/+0x2B4). Gates b7s2 against C8: build 0, ctest 111/111, metrics, log and step trace equal; state differs only in `management` / `all` (new fields). Gate diff `private-reference/b7/b7s_gate_diff.md`. `gates.sh` defaults to baseline c9 (files `*_c9.*` = the b7s2 run).\n- Coverage note: the default CPU audit clears `Team::user`, so the streaks and the Lg<N>Wins / Lg3/6Lose Judges never run in it; the idle-user audit exercises them (id 26 twice in five seasons). The idle-user audit exits 4 on C8 and C9 alike (user club roster below 11/18 and owner-field invariants; pre-existing, unrelated)."
     }
   ]
 }
