@@ -3,6 +3,22 @@
   "description": "Community research metadata, not game source or assets. Confidence labels are provisional.",
   "functions": [
     {
+      "address": "0x14150f7d0",
+      "name": "Injury_PickType",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "(days, flag, kind): < 7 days -> 0; general mode list by days band {2,4} / {2,4,6,5} / {6,5,7} / {6,7} / {6,8} / {6,9}, Below(size) when size >= 2 (call 0x14150FCA9); kind 3 flag 0 -> 4 or 5 (read 2026-12-02, disassembly)",
+      "source": "db/seeds/b1.tsv"
+    },
+    {
+      "address": "0x1414dc4e0",
+      "name": "Manager_Messages_Post",
+      "confidence": "guess",
+      "reviewed": "no",
+      "evidence": "(EditData +0x1798AB0, ...): scans 200 x 0x38 records at +0x80A98 (kind 0xFF free, kinds 0x36/0x37 capped 16/10); called with the injury type and code 4 or 8 (read in part 2026-12-02)",
+      "source": "db/seeds/b1.tsv"
+    },
+    {
       "address": "0x140f302d0",
       "name": "Retirement_SignKeptRegens",
       "confidence": "probable",
@@ -9917,6 +9933,14 @@
       "source": "db/seeds/data/b1.tsv"
     },
     {
+      "address": "0x14150fca9",
+      "field1": "site",
+      "field2": "Injury_PickType@TypeDraw",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/b1.tsv"
+    },
+    {
       "address": "0x1427f2a60",
       "field1": "table",
       "field2": "ScenarioSeasonObjective_Vtables",
@@ -14655,6 +14679,14 @@
       "source": "db/seeds/ports/competition.tsv"
     },
     {
+      "address": "0x14150f7d0",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/team/injury.h injury_type",
+      "evidence": "general-mode bands and draw read from the disassembly; unit test of every band; kind-3 mode not ported (no caller in the model); type unused until news (S1d)",
+      "source": "db/seeds/ports/competition.tsv"
+    },
+    {
       "address": "0x141268ee0",
       "status": "reimplemented",
       "fidelity": "exact",
@@ -16316,6 +16348,16 @@
       "date": "2026-12-02",
       "title": "probe 75, the fatigue-injury roll with three forced hits (B1 U21; user decision 2026-12-02: controlled probe instead of waiting for natural injuries)",
       "body": "- **Static first (CPU path):** `MatchSim_PostMatch` (0x1413340E0) and the user quick-sim path (0x141331D60 and its callees 0x141331970, 0x141331640), `FUN_1415287A0` and `FUN_14159F3E0` hold no `Random_Xorshift128_Below` call and no +0x148 write (direct bodies, `private-reference/b1/dis/`); the only post-match draw is `MatchSim_PostMatchDraw`'s. So a simulated career has one injury source, the daily fatigue roll. **probable.**\n- **Probe 75** (26 June 2022 save, days 177-182; `private-reference/probe75/`, log `run75.log`, `analyze75.py`). Sites: Below(100) return 0x14132FEC7 (threshold `edi`), Below(13) return 0x14132FEEF, store 0x14132FEF2.\n  - Natural (read-only): 42 roll calls; the port's float32 threshold equals `edi` on 42 of 42. Every threshold was 0 (one-day steps, stamina 58..80), so this checks the truncation region only, not a positive threshold. No natural hit.\n  - **Manipulated** (the draw replaced by -1, which Below cannot return; labelled FORCE / DURSET in the log): three hits on days 178, 179 and 180 (records 294, 295, 296). Stored days = duration draw + 7 in all three: natural draw 4 -> 11, forced 0 -> 7, forced 12 -> 19 (dumps 2-4). The countdown then gives 11 -> 10 -> 9 and 7 -> 6. The injured count (`r12d`) rises by one for the later rolls of the hit's pass and carries the earlier injured players into the next days' passes (0, 1, 2 before the three forced rolls); injured players are not rolled. All as ported (`ml_day.cpp` fatigue roll). **confirmed** for the hit path's duration, store and count update on these three hits; the threshold formula stays **probable** above 0.\n  - The dumps were taken at `Player_InjuryCountdown` entry, inside the day update after the day's matches, so they are not stop states: a model replay from them is not meaningful (stamina differs by the match day). Not used for stamina.\n- Unread: `FUN_14150F7D0` (days, 1, 4), called after the store (probably the injury news or event)."
+    },
+    {
+      "date": "2026-12-02",
+      "title": "FUN_14150F7D0, the injury type draw after a fatigue hit (Track C; bounded static read)",
+      "body": "- **Read (disassembly `private-reference/b1/dis/14150f7d0.asm`), probable:** `FUN_14150F7D0(days, flag, kind)` returns an injury type. Days < 7 give 0 with no draw. In the general mode (the fatigue roll passes flag 1, kind 4) it builds a list by band and, when the list holds two or more, picks with `Random_Xorshift128_Below(size)` (call 0x14150FCA9): 7..13 {2, 4}; 14..20 {2, 4, 6, 5}; 21..60 {6, 5, 7}; 61..149 {6, 7}; 150..200 {6, 8}; >= 201 {6, 9}. Kind 3 with flag 0 gives 4 below 14 days, else 5, without a draw (no caller in the day model).\n- **Effects:** the player record keeps only the days (+0x148). `Player_InjuryCountdown` passes the type to 0x1414DC4E0 with EditData +0x1798AB0 (the manager's club job), which scans a 200-entry table of 0x38-byte records at +0x1819548 (kind 0xFF free; kinds 0x36 and 0x37 capped at 16 and 10): a message post, code 4, and a second post with code 8 when the player's slot-1 team equals a stored team (national link, not read further). Persistent news state, deferred to S1d.\n- **Port:** `pes::team::injury_type` (`src/game/team/injury.h`), called after every fatigue hit, so the stream advances by the game's extra draw; the type itself is discarded until the news post is modelled. Unit test of every band in `injury_countdown`. Gates b1t equal C12 on every gate (the five-season audit has no fatigue hit).\n- **Remaining limits:** no natural positive threshold or natural hit observed (probe 76 below); the type draw is static-only; the post at +0x1819548 not modelled; match-engine injuries (MatchSim_UserMatchPost flags) deferred to ME. Vanilla frequency is kept as is (no compensation for the rarity)."
+    },
+    {
+      "date": "2026-12-02",
+      "title": "probe 76, positive fatigue thresholds (B1 U21; controlled input)",
+      "body": "- 26 June to 19 September 2022 (`private-reference/probe76/run76.log`; first start lost to a cdb `GetContextState failed` at load, kept as `run76_fail1.log`). 2,862 natural roll calls, steps of 1 day (433), 3 days (2,416+) and 8 days (10+): the port's float32 threshold equals `edi` on every call, and no natural call had a threshold above 0 (stamina after matches stays too high), so no natural hit and no type draw.\n- **Manipulated** (labelled FORCEST: the stamina bits set to 0 before the threshold reads them, on the first eligible player of three multi-day steps): thresholds 5 (res 0, 8 days), 1 and 1 (res 2, 3 days; 63.7 x 0.03 = 1.011 in float32), all equal to the port. Draws 99, 32, 99: no hit. The positive-threshold formula is **confirmed** on these three inputs.\n- Limits: natural injury frequency in simulated careers is below one per season on these captures; the port reproduces that and does not compensate. The type draw (`Injury_PickType`) has no capture; the message post is S1d; match-engine injuries are ME."
     }
   ]
 }
