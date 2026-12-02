@@ -139,6 +139,102 @@
       "source": "db/seeds/b5.tsv"
     },
     {
+      "address": "0x140fcb660",
+      "name": "Competition_Standings_Update",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "(work table, reg): copies the runtime rows into a work table, collects the regulation's match slots (h2h store), fills the per-club stats from the team records' competition slots (0x140FC9210), sorts the whole table (0x140FCAFA0 level 0, position 1) and copies the rows back (read 2026-12-02; probe 77: 594 of 594 sorted tables reproduced)",
+      "source": "db/seeds/b5.tsv"
+    },
+    {
+      "address": "0x140fcafa0",
+      "name": "Competition_Standings_SortRun",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "(work table, reg, first, last, level, position, depth): key values of criterion list[level] (runtime table +0x790, count +0x7B8) via 0x140FC93E0, selection sort descending with swap, equal values share the position, recursion on tied runs with level + 1; criterion 13 / end: team +0x41D (0xFF last) then team id ascending (read 2026-12-02, probe 77 exact)",
+      "source": "db/seeds/b5.tsv"
+    },
+    {
+      "address": "0x140fc93e0",
+      "name": "Competition_Standings_CriterionValues",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "(work table, out pairs, reg, first, last, criterion): per club of the run: 1..7 stats fields (0x140FC8940), 8..11 head-to-head sums among the run (0x140FC8AA0), 12 a date/regulation rule (not read); gate flags +0x4DAC/+0x4DAD/+0x4DAE (read 2026-12-02)",
+      "source": "db/seeds/b5.tsv"
+    },
+    {
+      "address": "0x140fc8940",
+      "name": "Competition_Standings_StatValue",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "(work table, criterion, reg, handle): the club's stats entry (+0x3C4, 0x2C each): 1 points, 2 goal difference, 3 goals for, 4 entry +0x28 (team slot +0x10), 5 wins, 6 entry +0x18 (team slot +7), 7 draws (read 2026-12-02)",
+      "source": "db/seeds/b5.tsv"
+    },
+    {
+      "address": "0x140fc8aa0",
+      "name": "Competition_Standings_HeadToHead",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "(work table, criterion 8..11, reg, team, opponent): sums over the work table's match store (entries of 0x1C at +0x6E*0x1C, count +0x4DA8) of the regulation and its children: 8 points, 9 goal difference, 10 away goals, 11 goals (goals + extra time) (read 2026-12-02)",
+      "source": "db/seeds/b5.tsv"
+    },
+    {
+      "address": "0x140fc9eb0",
+      "name": "Competition_Standings_H2hPoints",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "criterion 8 helper: 3 for a win, 1 for a draw of the team in one stored match against the opponent (read 2026-12-02)",
+      "source": "db/seeds/b5.tsv"
+    },
+    {
+      "address": "0x140fc87b0",
+      "name": "Competition_Standings_H2hGoalDiff",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "criterion 9 helper: (goals + extra-time goals) for minus against in one stored match (read 2026-12-02)",
+      "source": "db/seeds/b5.tsv"
+    },
+    {
+      "address": "0x140fc8340",
+      "name": "Competition_Standings_H2hAwayGoals",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "criterion 10 helper: the team's goals + extra-time goals in a stored match where it is the away side (read 2026-12-02)",
+      "source": "db/seeds/b5.tsv"
+    },
+    {
+      "address": "0x140fca470",
+      "name": "Competition_Standings_H2hGoals",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "criterion 11 helper: the team's goals + extra-time goals in one stored match (read 2026-12-02)",
+      "source": "db/seeds/b5.tsv"
+    },
+    {
+      "address": "0x140fc9210",
+      "name": "Competition_Standings_FillStats",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "(work table, reg): per row, the team record's competition slot (+0x2EC, 15 x 0x14: u16 reg, bytes points, played, wins, draws, losses, +7, i32 GF, GA, +0x10) into a 0x2C stats entry (read 2026-12-02; slots equal the runtime rows on every ordinary league of probe 77)",
+      "source": "db/seeds/b5.tsv"
+    },
+    {
+      "address": "0x140fca510",
+      "name": "Competition_Standings_SetCriteria",
+      "confidence": "guess",
+      "reviewed": "no",
+      "evidence": "(reg, mode): writes the runtime table's criteria list (+0x790, count +0x7B8) by mode; mapping not read (2026-12-02)",
+      "source": "db/seeds/b5.tsv"
+    },
+    {
+      "address": "0x140fcb890",
+      "name": "Competition_Standings_UpdateAggregate",
+      "confidence": "guess",
+      "reviewed": "no",
+      "evidence": "(work table, reg): builds an aggregate regulation's table from its country's league tables (type 6, regs 115/133/141), then sorts; not read in full (2026-12-02)",
+      "source": "db/seeds/b5.tsv"
+    },
+    {
       "address": "0x140fb6c60",
       "name": "OwnerObjective_AssignSeason",
       "confidence": "probable",
@@ -16622,6 +16718,11 @@
       "date": "2026-12-02",
       "title": "B5 C28 offline part, the in-season next-list branch read; the fitted \"half played\" rule removed (Track C; static read plus probe 45)",
       "body": "- **Rule (read 2026-12-02, `private-reference/b5/c28_slotpicks.txt`, `c28_tiered.txt`, `c28_finaltable.txt`):**\n  - `Competition_NextList_SlotPicks` (0x1413561F0) walks the league regulations (`Competition_LeagueRegulationList`) of the group's confederation (+0x304 top bits 01; +0x300 bits 25-28 = 1, 5 or 2 for groups 0, 1, 2), periods 1, 6 and 11.\n  - Per league: when `Competition_Regulation_IsComplete` (0x141546C70) and `Competition_Regulation_Flag90750` (0x141590750: the regulation has a runtime result record) are both false, `Competition_NextList_Helper57470` (0x141357470); otherwise `Competition_NextList_FinalTablePicks` (0x141356BA0).\n  - `Competition_NextList_TieredByRank` (0x141352830) always sorts its candidates by club rank (tiered when its tier flag is set), so Helper57470 never keeps the entrant list's stored order.\n- **Evidence (probe 45, `private-reference/b5/c28/diag.cpp`, `m30.cpp`):**\n  - Argentina's reg 30 on 12 December 2021 is running (60 of 276 played; season August 2021 to May 2022). The game gives reg 9 the clubs 138, 1239, 139, 5046, 1241 and reg 8 the club 1929: the first six of reg 30's live list.\n  - Neither its current table (1924, 138, 1240, 1237, ...) nor Helper57470's tiered rank order (138, 139, 1237, 2722, 2719, ...) gives them.\n  - So the running league takes FinalTablePicks (Flag90750 set, **probable**), and its order is the live list's stored order.\n  - The three AFC source leagues (regs 52, 120, 162) play their last round on 5 December, the day of event 0x3A. The game's reg 15 list equals the model's picks from their final tables on the dump after the step (32 of 32 in order). On the dump before the step, 25 of 32. So the game builds after that day's matches (**probable**); `day_next_continental` already runs after the day's matches.\n- **Port:** `league_order` (continental_next.cpp) gives the final table when `regulation_complete` is true and the live list otherwise. The fitted \"fewer than half played\" rule is removed.\n  - shortcut: every in-season league is taken to hold a runtime record, so the Helper57470 branch is not modelled in season. Upgrade when a capture shows an unfinished league without one.\n  - Still a guess: the unfinished cup's row (Copa Argentina) is served by the league's next free place. How the row object 0x1413B7B50 treats a cup without a winner is not read.\n- **Test:** `ml_continental_next` takes the AFC input from the dump after the step (edit45_10), like the Libertadores block (expectations unchanged). AFC 32/32, reg 8 8/8, reg 9 28/28.\n- **Earlier attempt explained:** the 2026-11 attempt to replace the half rule broke the AFC list because the test's AFC input was the pre-match dump, and broke reg 9 because Helper57470 does not apply to a running league.\n- **Follow-up the same day (user request: the AFC input timing and the Copa Argentina row):**\n  - **AFC build order (probable, capture plus read):** probe 45's dump 9 is written at `MatchSim_RunDay` (0x141333AD0) entry on 5 December (DAY line, n = 8). The later `DrawByRegulation(15)` stack is `ML_DayDriver` (0x141304810, return 0x1413056A5) -> `ML_DailyCompetitionStep` (0x141367010) -> ... -> 0x141363280. RunDay is not on it, and RunDay's only caller (0x1412F8E60) runs before ML_DayDriver's daily update (entry above, \"stores today ... after MatchSim_RunDay and before the daily update\"). So the build follows the day's matches. The test's AFC input (dump 10) is chosen on that basis, not on the result.\n  - **Copa Argentina row and running-league places (read; values not captured):** `Competition_SlotPick_PickRows` (0x1413B7B50) takes each row's club from `Competition_Team_AtPosition` (0x1415799E0). For a regulation that is not complete (`Competition_Regulation_IsComplete` false), AtPosition returns `FUN_1415905F0`'s club, before any cup or league branch. That club is the runtime result record's row (object +4, 16-byte rows {handle, 0xFFFFFFFF, 0, position} at +0x10) whose position equals the row's position. Complete cups use `Competition_Regulation_GetKnockoutWinnerTeam` (0x14151B2E0 -> 0x14151B230, TieOutcome of the round-0x35 record); complete leagues read the standings table (object +0x318, row p - 13).\n  - PickRows adds nothing for an invalid club and adds one to the country count for a taken one. `Competition_NextList_LibertadoresHolder` (0x14135DC40) only pushes the holder's association into a list FinalTablePicks does not count.\n  - So Argentina's places 13..17 and Copa Argentina's position 0 on 12 December come from positions assigned at run time. Probe 45 fits the live list order for the places (6 of 6). Copa Argentina's unplayed final is 138 v 139 (record 6343, 3 January 2022): a position-0 club that is a taken finalist, or any club giving the country one more place, reproduces the capture, as does the model's deferred row. **guess** stays for the cup row; the \"live list order\" for running leagues is **probable** (one capture).\n  - Positions in probe 59's runtime block at BuildSeason return: 0x2B (unset) for every club of every regulation (`private-reference/probe77/decode_rt.py`).\n  - Earlier text of this entry (an unplayed final's TieOutcome) is superseded: AtPosition never reaches the knockout winner for an incomplete cup.\n- **Gates c28a** (the `league_order` change, before the comment-only follow-up): build 0, ctest 113/113 + the tracked known failure, audit exit 0; metrics, log, state and steps equal C15. Baseline unchanged (`private-reference/b5/gates_c28a.txt`)."
+    },
+    {
+      "date": "2026-12-02",
+      "title": "B5 standings comparator read and reproduced exactly on probe 77 (Track C; static read plus capture)",
+      "body": "- **Capture:** probe 77 (21 February to 3 July 2022, probe 38-49 career), 8 EditData + runtime-block dump pairs (`private-reference/probe77/`, notes there).\n- **Runtime row (0x14, table = runtime object +0x318; confirmed on the capture):** +0 handle; +4 position (tied clubs share it; -1 before the first sort); +8 bits 0-7 points (carried points included), 8-13 wins, 14-19 losses, 20-25 draws; +0xC bits 0-11 goals for, 12-23 goals against, 24-31 played; +0x10 the team slot's +0x10 value.\n- **Team competition slots (confirmed):** each team record holds 15 slots of 0x14 bytes at +0x2EC: u16 regulation, bytes points, played, wins, draws, losses, one unnamed byte (+7), i32 goals for, goals against, one unnamed value (+0x10). They equal the runtime rows on every ordinary league of the capture (968 rows of dump 5). The aggregates 115, 133 and 141 differ (built from their country's tables, `Competition_Standings_UpdateAggregate` 0x140FCB890, not read in full). The slots are in EditData, so they are saved with the career and are not freed on 1 January.\n- **Sorter (read):** `Competition_Standings_Update` (0x140FCB660) copies the rows into a work table, fills per-club stats from the slots (`Competition_Standings_FillStats` 0x140FC9210) and the regulation's match slots (`Competition_Fixture_CollectMatchSlots` 0x140FC8E20), then `Competition_Standings_SortRun` (0x140FCAFA0) sorts the whole table.\n  - Each runtime table has its own criteria list (+0x790, count +0x7B8; set by `Competition_Standings_SetCriteria` 0x140FCA510 by mode, mapping not read).\n  - Per level: key values (`Competition_Standings_CriterionValues` 0x140FC93E0), selection sort descending, equal values share the position, recursion on each tied run with the next criterion.\n  - Codes: 1 points, 2 goal difference, 3 goals for, 4 slot +0x10, 5 wins, 6 slot byte +7, 7 draws (`Competition_Standings_StatValue` 0x140FC8940); 8 to 11 head-to-head among the clubs of the run: points, goal difference, away goals, goals, with extra-time goals added (`Competition_Standings_HeadToHead` 0x140FC8AA0 and helpers 0x140FC9EB0, 0x140FC87B0, 0x140FC8340, 0x140FCA470); 12 a date/regulation rule (not read, never met); 13 or the end of the list: team +0x41D (0xFF last), then team id ascending.\n  - Lists in the capture: [1,2,3] (45 tables), [1,8,9,11,2,3] (40), [1,9,10,2,3] (40), [1,2,3,4] (30), [1,2,3,8] (18), [1,5,2,3,4,6] (8: regs 115, 155, 156, 172), [1,8] (4: regs 18, 82), [1,2,5,3,8] (reg 22).\n- **Verification:** `private-reference/probe77/sort77.cpp` reimplements the sorter (stats from the slots, head-to-head from the World's played records of the regulation and its children) and reorders every sorted ordinary league table of the 8 dumps: **594 of 594 table instances equal in order and positions.** Assumption stated in the tool: the gate flags (+0x4DAC/+0x4DAD) are clear; criterion 12 never occurs. Not covered: the aggregates (type 6) and never-sorted tables (positions -1).\n- **Consequences:**\n  - Reg 155 uses wins before goal difference (criterion 5): this explains the 2022 exception (0x2B8144 over 0x12B0149) and the \"wins fit, then fail elsewhere\" pattern (other leagues have other lists).\n  - **Split carry (confirmed, day 69):** each group club starts with ceil(first-phase points / 2) in its slot (65 -> 33, 61 -> 31, 49 -> 25, 47 -> 24, 46 -> 23, 41 -> 21); group 156 takes places 1-4, 172 places 5-8. Full ties (1196 and 2010 at 23) share the position and fall to team id.\n  - C28's split-group order and `split_stage_e2e` (reg 155 tie) can now be ported from data the World can load (the slots) instead of runtime memory.\n- **Fidelity:** the comparator is **probable** (read plus 594/594 on one capture); criteria 4 and 6 are unnamed fields; the criteria-list source (mode -> list) is not read, so a port takes the lists from the regulation by a rule still to be read (0x140FCA510)."
     }
   ]
 }
