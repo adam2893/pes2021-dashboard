@@ -99,6 +99,38 @@
       "source": "db/seeds/b5.tsv"
     },
     {
+      "address": "0x1413f3c30",
+      "name": "Competition_FixtureBuilder_GroupTableUefa",
+      "confidence": "confirmed",
+      "reviewed": "no",
+      "evidence": "fills the round table from 12 fixed {round, row(home), col(away)} triples, leg = round / 3, kept while round < legs * 3; BuildLeague uses it for CL/EL group children and World Cup children with legs 2 (decompile + disassembly 2026-12-02; equals probe 43 dump 26 records)",
+      "source": "db/seeds/b5.tsv"
+    },
+    {
+      "address": "0x1413f40f0",
+      "name": "Competition_FixtureBuilder_GroupTableLibertadores",
+      "confidence": "confirmed",
+      "reviewed": "no",
+      "evidence": "as 0x1413F3C30 with the Libertadores triples (children of regs 9 and 0x4D); equals probe 38 dump 1 records (decompile 2026-12-02)",
+      "source": "db/seeds/b5.tsv"
+    },
+    {
+      "address": "0x1413f3a60",
+      "name": "Competition_FixtureBuilder_GroupTableAfc",
+      "confidence": "confirmed",
+      "reviewed": "no",
+      "evidence": "as 0x1413F3C30 with the AFC triples (children of reg 0xF); equals probe 38 dump 1 and probes 62e-62l records (decompile 2026-12-02)",
+      "source": "db/seeds/b5.tsv"
+    },
+    {
+      "address": "0x1413f42c0",
+      "name": "Competition_FixtureBuilder_GroupTableWorldCup",
+      "confidence": "confirmed",
+      "reviewed": "no",
+      "evidence": "six triples, single round robin, World Cup children (0x22) with +0x308 >> 29 == 1; equals probe 43 dump 4 records (decompile 2026-12-02)",
+      "source": "db/seeds/b5.tsv"
+    },
+    {
       "address": "0x140fb6c60",
       "name": "OwnerObjective_AssignSeason",
       "confidence": "probable",
@@ -13103,6 +13135,38 @@
   ],
   "ports": [
     {
+      "address": "0x1413f3c30",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/competition/fixtures.cpp group_builder_matches",
+      "evidence": "table ported literally; fixtures_test group_builder_unit equals the measured record orders",
+      "source": "db/seeds/ports/b5.tsv"
+    },
+    {
+      "address": "0x1413f40f0",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/competition/fixtures.cpp group_builder_matches",
+      "evidence": "table ported literally",
+      "source": "db/seeds/ports/b5.tsv"
+    },
+    {
+      "address": "0x1413f3a60",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/competition/fixtures.cpp group_builder_matches",
+      "evidence": "table ported literally",
+      "source": "db/seeds/ports/b5.tsv"
+    },
+    {
+      "address": "0x1413f42c0",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/competition/fixtures.cpp group_builder_matches",
+      "evidence": "table ported literally",
+      "source": "db/seeds/ports/b5.tsv"
+    },
+    {
       "address": "0x14132dc10",
       "status": "reimplemented",
       "fidelity": "exact",
@@ -16474,6 +16538,11 @@
       "date": "2026-12-02",
       "title": "B5 C8, next season's European lists stored on the reg 83 final day and redrawn at the switch (Track C; static + dumps)",
       "body": "- **What changed:** the day step's draws-only placeholder for the 16-club shuffle on day 174 is replaced by the real list. On the day of reg 83's last round, once reg 83 has a leader or winner, the model derives regs 3, 2 and 5 by the switch's slot rules, shuffles reg 2 and stores the three in `World::next_entrants` (`european_next_lists`, `day_season_end_draw`). The July build takes the stored regs 7, 3, 2 and 5 as its input, draws reg 2 again and clears every stored list (`run_season_build`). The loader reads the stored lists from the regulation rows (`load_ml_world`). `lists_for` is now `derive_lists` plus the draws (no behaviour change).\n- **Static (probable):** `Competition_Season_EventDispatcher` (0x14135EE70) compares the last date of `Competition_Calendar_GetRoundDates(0x53)` with the day word (+0x1642A1C) and needs `Competition_Regulation_GetLeaderOrWinnerTeam(0x53)` valid. Then `Competition_Season_PrepareForEvent` (0x14135E8F0) runs `Competition_Season_BuildEuropeanNext` (0x141364240), or `..FromResults` (0x141364110) when `UseResultsFor(4)` holds: reg 7 holders, then `Competition_NextList_BuildByKind` types 0, 1, 2 (regs 3, 2, 5). Regs 0xA1 and 0x78 trigger the Libertadores and AFC builds the same way (the model keeps events 0x39 / 0x3A for those).\n- **Static (confirmed):** `Competition_NextList_Redraw` (0x1413564C0, argument 0) walks qual types 8, 0, 1, 2. It reads each stored list through `Competition_Regulation_GetStoredEntrant` (0x141353C90: row +0x234 + 4i while i < +0x30C bits 22..28) and draws types 1, 4, 7 again (DrawByRegulation), then StoreEntrants.\n- **Dumps (confirmed):** the stored list sits in the regulation row at +0x234. Probe 40 dump 13 (day 174) holds only reg 7:2; dump 14 (day 175) holds 2:16, 3:24, 5:40 and 7:2, kept until the switch. Probe 48 dump 5 holds the same four; dump 6 (1 July) none. Probe 45 holds 15:32, then 8:8, 9:28 and 15:32 (the December lists). Reg 83's final (round 53) is dated 24 June 2021 = probe 40 day 174.\n- **Correction of the 2026-11-29 C3 note:** the day-174 shuffle does leave an EditData trace. That note compared the live list (+0x170), not the stored one (+0x234).\n- **Probe 48 (confirmed):** inverting the build's reg 2 shuffle from the logged state gives exactly dump 5's stored reg 2 list (`private-reference/b5/reg2_order`). This resolves the 2026-11-15 open point \"reg 2's order before the shuffle\".\n- **Tests:** in `ml_consistency` probe 48, without given lists regs 3, 2 and 5 are now the game's in order. `build_sides_wrong` drops from 17 to 1 (reg 91), and `build_lists_inexact` from 10 to 9 (reg 91 and the 8 tie children whose lists the model does not keep). Floors tightened. `ml_day_replay` probe 40 span 13: reg 3 is 24 of 24 in order, reg 2 15 of 16 places, reg 5 38 of 40. The misses are the known slot misses (5191 / 1195 between regs 2 and 5, reg 115's tie order; 2067 for 1208). They are floors, not fits.\n- **Consumers of the stored-list count (+0x30C bits 22..28), scan 2026-12-02** (`private-reference/b5/scan_30c_count.py`, every .trace site that pairs +0x30C with shr 0x16 or the 0x1FC00000 mask, plus the getter's callers): writers `Competition_Regulation_AppendNextList` (0x1414C9AA0, at most 48) and `Competition_Regulation_ClearNextList` (0x1414C97A0); the copies `Competition_Regulation_CopyRecord` (0x141261CA0) and 0x1414EEFC0; readers `Competition_NextList_Redraw`, `Competition_Reg106_StoreList` (through 0x141353C90) and `Competition_Regulation_StoredListHasTeam` (0x141547550). The last is called by ML_DayDriver on event 0x34 / 0x32 days (is the user's club in one of three regulations' stored lists, then `Manager_Messages_Post` 0x5C: a message, S1d) and by 0x1413B09F0 (an MLCoach component schedule, guess). **probable**: every consumer reads list membership, which `next_entrants` holds; the raw bits carry nothing else. Priority: low (S1d messages); the save format already keeps `next_entrants`.\n- **Not done:** +0x30C bits 22..28 in `RegWords::w30c` are not kept in step with `next_entrants` (representation only, see above); Redraw's qual type 8; the reg 7 rule of `..FromResults`; a season where reg 83 has no winner: **unverified** (not read, no capture); the model then derives the lists at the switch as before."
+    },
+    {
+      "date": "2026-12-02",
+      "title": "B5 C13, BuildLeague's fixed group tables read and ported (Track C; static)",
+      "body": "- **Read (confirmed, decompile and disassembly):** `Competition_FixtureBuilder_BuildLeague` (0x1413F36C0) sends group children to four builders that each fill the round table from a fixed list of {round, home index, away index} triples. The leg is round / 3, and a triple is kept while round < legs × 3 (setup +0x3C = +0x308 >> 29).\n  - CL and EL children (bases 3, 5; k 1..8, EL 1..12): `GroupTableUefa` 0x1413F3C30.\n  - Libertadores (9, 0x4D): `GroupTableLibertadores` 0x1413F40F0.\n  - AFC (0xF): `GroupTableAfc` 0x1413F3A60.\n  - World Cup (0x22): legs 1 `GroupTableWorldCup` 0x1413F42C0 (6 triples), legs 2 the UEFA table, else the ordinary round table.\n- `Competition_FixtureBuilder_SpecialGroupStepB` (0x1413F3010) only checks that the table's dimensions equal the team count; on a mismatch BuildLeague falls back to `Competition_FixtureBuilder_RoundTable`. **probable** (the builders return void; the flag test is read from the decompile).\n- **All four tables equal the patterns measured earlier** (CL/EL probe 43 dump 26, Libertadores and AFC probe 38 dump 1, World Cup probe 43 dump 4) in round, sides and record order through `league_matches`. The three hard-coded copies (`group_stage_matches` kinds 0/1/2, the World Cup pattern in `day_world_cup`) are replaced by one `competition::group_builder_matches` (fixtures.h) and `ml::group_matches`. `refile_regulation` now uses the tables for every listed child, not only the AFC. Children rows of the alldump: legs 2 for bases 3, 5, 9, 15, legs 1 for 0x22.\n- **Test:** `fixtures_test` `group_builder_unit` checks each table against the measured orders. Focused ctest 16/16."
     }
   ]
 }
