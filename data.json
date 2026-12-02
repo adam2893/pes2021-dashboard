@@ -235,6 +235,38 @@
       "source": "db/seeds/b5.tsv"
     },
     {
+      "address": "0x140fc8640",
+      "name": "Competition_Standings_SetMode",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "(work table, reg): standings mode = regulation row +0x2F8 when FUN_140AF9A50 holds; regs 9, 0x4D, 0x29, 0x68 forced to mode 1; a missing regulation mode 9; then Competition_Standings_SetCriteria (read 2026-12-02; probe 77: every current table's list equals its mode's)",
+      "source": "db/seeds/b5.tsv"
+    },
+    {
+      "address": "0x141333e10",
+      "name": "Competition_TeamSlot_UpdateFromRecord",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "(?, match record): per side, the team's +0x2EC slot of the record's regulation: played +1; win: wins +1, points +3, away side with venue: away wins (+7) +1; loss: losses +1; draw: draws +1, points +1; GF/GA += goals + extra time; away side with venue: away goals (+0x10) += goals; then the same for the record's kind regulation when it differs and lists team competitions (aggregate path, odd field arithmetic, not ported) (read 2026-12-02)",
+      "source": "db/seeds/b5.tsv"
+    },
+    {
+      "address": "0x14134a200",
+      "name": "Competition_TeamSlot_UpdateFromLiveMatch",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the user-match counterpart of 0x141333E10: same slot fields from the live match object (read 2026-12-02)",
+      "source": "db/seeds/b5.tsv"
+    },
+    {
+      "address": "0x141314350",
+      "name": "Competition_TeamSlot_ClearForRegulations",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "(?, regulation list): for every team, the +0x2EC slot of each listed regulation is cleared (id 0xFFFF, values 0), and a per-regulation word at team +0xF0 zeroed; called by Competition_Season_EventDriver before BuildSeason (read 2026-12-02)",
+      "source": "db/seeds/b5.tsv"
+    },
+    {
       "address": "0x140fb6c60",
       "name": "OwnerObjective_AssignSeason",
       "confidence": "probable",
@@ -6349,9 +6381,9 @@
     {
       "address": "0x14134a540",
       "name": "Competition_Team_CopySplitStageByte",
-      "confidence": "guess",
+      "confidence": "probable",
       "reviewed": "no",
-      "evidence": "(step, regulation) for split-league stages of countries 8, 11, 12, 15: copies or halves the +0x2EE byte between the stages' entries in each team's +0x2EC list (read in part 2026-11-22, K6e)",
+      "evidence": "(step, regulation) for a split stage (period-12 phase of the same country): each team of the live list gets the phase slot points byte (+0x2EE) in the new stage slot: countries 8 and 11 halved rounding up ((p >> 1) + (p & 1), 0x14134A890), countries 12 and 15 copied (0x14134A777); other fields untouched (read 2026-11-22 K6e, completed 2026-12-02; probe 77 day 69: halving 8 of 8)",
       "source": "db/seeds/k6e1.tsv"
     },
     {
@@ -16723,6 +16755,11 @@
       "date": "2026-12-02",
       "title": "B5 standings comparator read and reproduced exactly on probe 77 (Track C; static read plus capture)",
       "body": "- **Capture:** probe 77 (21 February to 3 July 2022, probe 38-49 career), 8 EditData + runtime-block dump pairs (`private-reference/probe77/`, notes there).\n- **Runtime row (0x14, table = runtime object +0x318; confirmed on the capture):** +0 handle; +4 position (tied clubs share it; -1 before the first sort); +8 bits 0-7 points (carried points included), 8-13 wins, 14-19 losses, 20-25 draws; +0xC bits 0-11 goals for, 12-23 goals against, 24-31 played; +0x10 the team slot's +0x10 value.\n- **Team competition slots (confirmed):** each team record holds 15 slots of 0x14 bytes at +0x2EC: u16 regulation, bytes points, played, wins, draws, losses, one unnamed byte (+7), i32 goals for, goals against, one unnamed value (+0x10). They equal the runtime rows on every ordinary league of the capture (968 rows of dump 5). The aggregates 115, 133 and 141 differ (built from their country's tables, `Competition_Standings_UpdateAggregate` 0x140FCB890, not read in full). The slots are in EditData, so they are saved with the career and are not freed on 1 January.\n- **Sorter (read):** `Competition_Standings_Update` (0x140FCB660) copies the rows into a work table, fills per-club stats from the slots (`Competition_Standings_FillStats` 0x140FC9210) and the regulation's match slots (`Competition_Fixture_CollectMatchSlots` 0x140FC8E20), then `Competition_Standings_SortRun` (0x140FCAFA0) sorts the whole table.\n  - Each runtime table has its own criteria list (+0x790, count +0x7B8; set by `Competition_Standings_SetCriteria` 0x140FCA510 by mode, mapping not read).\n  - Per level: key values (`Competition_Standings_CriterionValues` 0x140FC93E0), selection sort descending, equal values share the position, recursion on each tied run with the next criterion.\n  - Codes: 1 points, 2 goal difference, 3 goals for, 4 slot +0x10, 5 wins, 6 slot byte +7, 7 draws (`Competition_Standings_StatValue` 0x140FC8940); 8 to 11 head-to-head among the clubs of the run: points, goal difference, away goals, goals, with extra-time goals added (`Competition_Standings_HeadToHead` 0x140FC8AA0 and helpers 0x140FC9EB0, 0x140FC87B0, 0x140FC8340, 0x140FCA470); 12 a date/regulation rule (not read, never met); 13 or the end of the list: team +0x41D (0xFF last), then team id ascending.\n  - Lists in the capture: [1,2,3] (45 tables), [1,8,9,11,2,3] (40), [1,9,10,2,3] (40), [1,2,3,4] (30), [1,2,3,8] (18), [1,5,2,3,4,6] (8: regs 115, 155, 156, 172), [1,8] (4: regs 18, 82), [1,2,5,3,8] (reg 22).\n- **Verification:** `private-reference/probe77/sort77.cpp` reimplements the sorter (stats from the slots, head-to-head from the World's played records of the regulation and its children) and reorders every sorted ordinary league table of the 8 dumps: **594 of 594 table instances equal in order and positions.** Assumption stated in the tool: the gate flags (+0x4DAC/+0x4DAD) are clear; criterion 12 never occurs. Not covered: the aggregates (type 6) and never-sorted tables (positions -1).\n- **Consequences:**\n  - Reg 155 uses wins before goal difference (criterion 5): this explains the 2022 exception (0x2B8144 over 0x12B0149) and the \"wins fit, then fail elsewhere\" pattern (other leagues have other lists).\n  - **Split carry (confirmed, day 69):** each group club starts with ceil(first-phase points / 2) in its slot (65 -> 33, 61 -> 31, 49 -> 25, 47 -> 24, 46 -> 23, 41 -> 21); group 156 takes places 1-4, 172 places 5-8. Full ties (1196 and 2010 at 23) share the position and fall to team id.\n  - C28's split-group order and `split_stage_e2e` (reg 155 tie) can now be ported from data the World can load (the slots) instead of runtime memory.\n- **Fidelity:** the comparator is **probable** (read plus 594/594 on one capture); criteria 4 and 6 are unnamed fields; the criteria-list source (mode -> list) is not read, so a port takes the lists from the regulation by a rule still to be read (0x140FCA510)."
+    },
+    {
+      "date": "2026-12-02",
+      "title": "B5 standings lifecycle read (criteria source, team competition slots) (Track C; static read plus probe 77)",
+      "body": "- **Criteria list source (read, exact on the capture):** `Competition_Standings_SetMode` (0x140FC8640) takes the mode from the regulation row's u32 at +0x2F8 (regs 9, 0x4D, 0x29, 0x68 forced to mode 1; a missing regulation mode 9; gated by FUN_140AF9A50, taken as true in Master League). `Competition_Standings_SetCriteria` (0x140FCA510): mode 0 [1,9,10,2,3], 1 [1,2,3], 2 [1,8,9,11,2,3], 3 [1,8], 4 [1,2,3,8], 5 [1,2,5,3,8], 6 [1,2,3,12], 7 [1,2,3,4], 8 [1,5,2,3,4,6], each followed by 13. `private-reference/probe77/mode_check.py`: every current table of dumps 1, 5 and 8 (518 instances) has its mode's list. Modes in the regulation table: 0 (63), 1 (69), 2 (25), 3 (2), 4 (19), 5 (1), 7 (16), 8 (4); mode 6 (criterion 12) is unused in vanilla data.\n- **Criteria 4 and 6 named (read):** the slot's +0x10 is away goals and byte +7 away wins, both counted only when the club is the away side and the match needs a venue (`Competition_Match_VenueNeeded`).\n- **Slot lifecycle (read):**\n  - Allocation: `Competition_Team_AddEnteredCompetition` (0x14134A920, K6e) gives each valid team of a regulation's live list a slot (15 per team, skipped when present or full).\n  - Split carry: `Competition_Team_CopySplitStageByte` (0x14134A540): the new stage slot's points byte = the period-12 phase slot's points, halved rounding up for countries 8 and 11, copied for countries 12 and 15; other fields stay 0.\n  - Match update: `Competition_TeamSlot_UpdateFromRecord` (0x141333E10, simulated matches) and `Competition_TeamSlot_UpdateFromLiveMatch` (0x14134A200, the user's played match): played, result counters, points 3/1/0, goals with extra time, away goals and away wins. A second update goes to the record's kind regulation when it differs (aggregate path; its decompiled arithmetic is odd: not ported, aggregates stay a limitation).\n  - Reset: `Competition_TeamSlot_ClearForRegulations` (0x141314350), called by `Competition_Season_EventDriver` for the regulations whose season event fires, before BuildSeason.\n  - The 1 January record purge does not touch the slots; head-to-head criteria read the fixture records (`Competition_Fixture_CollectMatchSlots`), so purged matches drop out of head-to-head in the game too.\n- **Port plan:** `private-reference/b5/plan_standings.md`."
     }
   ]
 }
