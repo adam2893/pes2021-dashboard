@@ -131,6 +131,14 @@
       "source": "db/seeds/b5.tsv"
     },
     {
+      "address": "0x1413598c0",
+      "name": "Competition_Reg106_BuildNextList",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "(step, store mode): reg 0x6A count = +0x30C & 0x7F; BuildCreationList without a runtime object, else Competition_Reg106_PickRanked; FillShortList mode 0 when short; still short: returns 0 without storing; else ClearNextList + AppendNextList (mode 0) or StoreEntrants (decompile 2026-12-02, B5 C15)",
+      "source": "db/seeds/b5.tsv"
+    },
+    {
       "address": "0x140fb6c60",
       "name": "OwnerObjective_AssignSeason",
       "confidence": "probable",
@@ -13167,6 +13175,14 @@
       "source": "db/seeds/ports/b5.tsv"
     },
     {
+      "address": "0x140ee8380",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/squad.h squad_change_allowed",
+      "evidence": "CPU club rule (user negotiation lists not counted); shared by the K9 club pass and the summer switch kept-regen signing (B5 C15 follow-up 2026-12-02)",
+      "source": "db/seeds/ports/b5.tsv"
+    },
+    {
       "address": "0x14132dc10",
       "status": "reimplemented",
       "fidelity": "exact",
@@ -16543,6 +16559,11 @@
       "date": "2026-12-02",
       "title": "B5 C13, BuildLeague's fixed group tables read and ported (Track C; static)",
       "body": "- **Read (confirmed, decompile and disassembly):** `Competition_FixtureBuilder_BuildLeague` (0x1413F36C0) sends group children to four builders that each fill the round table from a fixed list of {round, home index, away index} triples. The leg is round / 3, and a triple is kept while round < legs × 3 (setup +0x3C = +0x308 >> 29).\n  - CL and EL children (bases 3, 5; k 1..8, EL 1..12): `GroupTableUefa` 0x1413F3C30.\n  - Libertadores (9, 0x4D): `GroupTableLibertadores` 0x1413F40F0.\n  - AFC (0xF): `GroupTableAfc` 0x1413F3A60.\n  - World Cup (0x22): legs 1 `GroupTableWorldCup` 0x1413F42C0 (6 triples), legs 2 the UEFA table, else the ordinary round table.\n- `Competition_FixtureBuilder_SpecialGroupStepB` (0x1413F3010) only checks that the table's dimensions equal the team count; on a mismatch BuildLeague falls back to `Competition_FixtureBuilder_RoundTable`. **probable** (the builders return void; the flag test is read from the decompile).\n- **All four tables equal the patterns measured earlier** (CL/EL probe 43 dump 26, Libertadores and AFC probe 38 dump 1, World Cup probe 43 dump 4) in round, sides and record order through `league_matches`. The three hard-coded copies (`group_stage_matches` kinds 0/1/2, the World Cup pattern in `day_world_cup`) are replaced by one `competition::group_builder_matches` (fixtures.h) and `ml::group_matches`. `refile_regulation` now uses the tables for every listed child, not only the AFC. Children rows of the alldump: legs 2 for bases 3, 5, 9, 15, legs 1 for 0x22.\n- **Test:** `fixtures_test` `group_builder_unit` checks each table against the measured orders. Focused ctest 16/16."
+    },
+    {
+      "date": "2026-12-02",
+      "title": "B5 C15, reg 106's pick: eligibility, the user club's champion test and the short-list fill (Track C; static; pending approval)",
+      "body": "- **Read (probable):** `Competition_Reg106_BuildNextList` (0x1413598C0) takes the count from reg 106's +0x30C & 0x7F. It calls `Competition_Reg106_PickRanked` (0x141359A60), then `Competition_Season_FillShortList` mode 0 when the list is short. If it is still short it stores nothing.\n- `PickRanked` lists the user club when it passes `Competition_Team_Reg106Eligible` (0x1415774C0) and either won reg 10 or is a champion. Then it lists reg 10's winner when that club passes the same test.\n- The champion test:\n  - User league of type 5: the leaders of the country's period-9/10 regulations, or of its period-7/8 ones when there is no period-9/10 one.\n  - Any other type: the league's own leader, when its row's +0x304 bits 30-31 are 01.\n- The league champions (29, 67, 161, 120, 162, 167, 52; position 0xD, else 0) are not tested for eligibility.\n- **Port:** `Reg106Input::eligible` (`creation_detail::reg106_eligible`, the same zone rule whose mode-0 short-list predicate the oracle confirmed), the champion test in `day_competitions`, `fill_short_list` mode 0 and the count from the row. Probe 45 is unchanged (`ml_consistency`).\n- **Gate b5c15 against C14:** the first divergence is the 26 December 2022 pick. Reg 10's free-run winner in 2022 to 2024 (clubs 138, 1240, 139, league 30, area 17) fails the zone test, so it is no longer listed. Before, eligibility was taken as always true.\n- **Audit exit 4** on the changed path: `dup_player_12c_set_without_club` 1 at 2025-07-01. Diagnostic `PES_AUDIT_DUP12C=1` shows idx 3306, age 16, slot 0 = club 193, whose squad holds 40.\n  - Team_Squad_AddPlayer refuses a 41st player. `MLTransfer_Player_AddToTeam` (0x140F13E90, read 2026-11-18) still writes slot 0, and `roster_add` does the same.\n  - So the state follows from a 40-man squad. The squad size comes from the behavioural transfer and squad model; this pick does not cause it.\n  - The same invariant class appears in the idle-user audit on C8 and C9 (handoff 3a). **probable** attribution; not reproduced on C14 itself, whose random path does not fill club 193 to 40.\n- **Fix at the source (same day, user decision: fix the 40-squad path first):** the summer switch's kept regens (`Retirement_YouthPath` -> `Retirement_SignKeptRegens` 0x140F302D0) are signed through an offer that `ComAgent_Offer_Check` refuses when the club cannot take one more (`ComAgent_Offer_SquadBlocked` -> `Team_SquadChangeAllowed` 0x140EE8380 +1: squad, and squad plus loaned-out players, at most 40). The model added every kept regen with `roster_add`. Now a refused regen stays without a club and takes no contract. Its ContractLength draw is still made, because the offer is built before the check.\n  - `ml::squad_change_allowed` (squad.h) is the one implementation; the K9 club pass's `squad_ok` now calls it.\n  - shortcut: the game checks every offer before it executes any; the model checks each against the squad as the earlier adds left it.\n  - **probable** (read); no capture has a full club at the switch.\n- **Gates b5c15b (C15 plus the fix) against C14:** build 0; ctest 113/113 after the names rebuild (+ the tracked known failure); **audit exit 0** (no dup_12c, and the earlier `club_roster_below_18` at 2025-07-01 is gone too). The first divergence is still STEP 359 2023-01-02 (the reg 106 pick). The fix changes nothing on C14's path before that."
     }
   ]
 }
