@@ -13183,6 +13183,14 @@
       "source": "db/seeds/ports/b5.tsv"
     },
     {
+      "address": "0x140f302d0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/squad.h sign_kept_regen; src/game/ml/season_switch.cpp youth_path",
+      "evidence": "squad-limit refusal per kept regen; checks each offer after the earlier signings (the game checks all before executing): behavioural, user decision 2026-12-02 (no capture for this edge case)",
+      "source": "db/seeds/ports/b5.tsv"
+    },
+    {
       "address": "0x14132dc10",
       "status": "reimplemented",
       "fidelity": "exact",
