@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02 01:23 UTC",
+  "updated": "2026-12-02 01:26 UTC",
   "headline": {
     "sim_percent": [
       80,
@@ -272,7 +272,7 @@
       "exact": 227,
       "behavioural": 55
     },
-    "findings_entries": 317
+    "findings_entries": 318
   },
   "match_metrics": {
     "unique_signatures": {
@@ -297,5 +297,5 @@
       "as_of": "2026-11-02"
     }
   },
-  "source_commit": "d14ed2c"
+  "source_commit": "2e7b498"
 }
