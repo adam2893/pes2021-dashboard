@@ -171,6 +171,46 @@
       "source": "db/seeds/b10.tsv"
     },
     {
+      "address": "0x141535ae0",
+      "name": "MLUser_Training_WeeklyGrowth",
+      "confidence": "guess",
+      "reviewed": "no",
+      "evidence": "(rec, &x, 0, 0) the user training growth per player, called by ML_UserClub_WeeklyStep; reads lineup participation, regulations, PlayerDev_TrainingAmount; not read in full (B10b)",
+      "source": "db/seeds/b10.tsv"
+    },
+    {
+      "address": "0x1412e0540",
+      "name": "MLUser_WeeklyStep_LoanedPlayer",
+      "confidence": "guess",
+      "reviewed": "no",
+      "evidence": "called by ML_UserClub_WeeklyStep for a player on loan (+0x14A bit 0) whose +0x160 is the manager's club; not read (B10b)",
+      "source": "db/seeds/b10.tsv"
+    },
+    {
+      "address": "0x1412e1590",
+      "name": "MLUser_WeeklyStep_Kind2",
+      "confidence": "guess",
+      "reviewed": "no",
+      "evidence": "called by ML_UserClub_WeeklyStep when FUN_1412DC400 is true and the step flag is set; not read (B10b)",
+      "source": "db/seeds/b10.tsv"
+    },
+    {
+      "address": "0x1412dc210",
+      "name": "MLUser_WeeklyStep_Kind3",
+      "confidence": "guess",
+      "reviewed": "no",
+      "evidence": "called by ML_UserClub_WeeklyStep when FUN_1412DC400 is true; not read (B10b)",
+      "source": "db/seeds/b10.tsv"
+    },
+    {
+      "address": "0x1412dc400",
+      "name": "MLUser_WeeklyStep_PlayerTest",
+      "confidence": "guess",
+      "reviewed": "no",
+      "evidence": "(step, record) a per-player test of ML_UserClub_WeeklyStep; not read (B10b)",
+      "source": "db/seeds/b10.tsv"
+    },
+    {
       "address": "0x140f302d0",
       "name": "Retirement_SignKeptRegens",
       "confidence": "probable",
@@ -10549,6 +10589,14 @@
       "source": "db/seeds/data/b10.tsv"
     },
     {
+      "address": "0x1412e3a02",
+      "field1": "site",
+      "field2": "ML_UserClub_WeeklyStep@RatingRiseProgress",
+      "field3": "confirmed",
+      "evidence": "no",
+      "source": "db/seeds/data/b10.tsv"
+    },
+    {
       "address": "0x14158b70a",
       "field1": "site",
       "field2": "Competition_Standings_Get@JmpStandingsRows",
@@ -17420,7 +17468,7 @@
     {
       "date": "2026-12-03",
       "title": "B10 steps 4-5, the user-team development pass (D2b) ported and wired (static read plus dumps; Track C)",
-      "body": "- **Gate A, `Calendar_IsWindowMonthTurn` 0x141577530 (disassembly):** FUN_14150D990(today, flag 1, 0) in 1..2; then from tomorrow, up to 365 days, the first day whose FUN_14150D990(day, 0, 0) is in 1..2; true when that day's month differs from today's. The flag goes by pointer to FUN_14151CC70 (the user-match part): flag 0 requires the match record's +4 bit 30 clear and its date equal to the day; flag 1 skips both tests. **probable** (FUN_14151CC70's side and national checks are not read; ours: a user-club match dated the day, played or not with flag 1).\n- **`PlayerDev_AddProgress` 0x141537040 (decompile):** see the seed. **`FUN_1413279C0`** is MSVC std::sort with predicate a.value > b.value (unsigned); the pass checks the first **four** entries of each list (loop bound `cmp edx, 3; jae` at 0x1413293DB / 0x14132942B), not three as written on 2026-11-29.\n- **The pass's day:** it runs on the day being finished (the dump k date for the pair k -> k+1): with today = dump k+1's date, every gate-A award lands one pair early (probe 42 days 180/211). In the model it runs in `run_day` before `w.date` advances, after the weekly young roll and before DailySample (`ml_day.cpp` step 3b).\n- **Port:** `src/game/ml/user_dev_pass.{h,cpp}` (`window_month_turn`, `add_progress`, `user_dev_pass`), `next_phase` with a gate (dev_phase), `World::training_hold_key` (EditData +0x16ECBCC; save v6), state component `training` (the table and the key). Test `user_dev_pass`.\n- **Capture check** (`private-reference/b10/tools/diag_d2b.cpp`, `PASS_DAY_K=1`; ctest `user_dev_pass`): 3,728 one-day user-club player-days of probes 38, 40, 42, 43, 44, 45: pairs, phase and bucket **exact** (including the 3 captured bucket raises, all on match days); progress exact except 6 known player-days: (a) probe 42 day 180, p302 not awarded by us: three players share rating 89 at places 3-5 and our MSVC sort order puts p302 fifth (open: the game's tie order or its rating for p302); (b) five +2 progress jumps on non-match days (phase 1 players, and p294 in phase 12): another writer, not the pass (open). Gate A fired on 4 days in the captures. **confirmed** for pairs/phase/bucket on the captures; **probable** beyond.\n- **Unsupported, tracked (user decision 2026-12-03: provisional):** `PlayerDev_SpecialPhaseGate` for phases 1, 2, 18, 19, 20, 21 is taken as false and reported. Gates 1 and 2 are reached in the captures (185 times) and the game kept phase 0 each time, which agrees with false in that state but does not show the gates are irrelevant. Missing inputs: phase 1 entry +0x13C (the state written at fill time, 0xB; transitions unread); phase 2 entry +0x138 (top match ratings, from the match engine); phase 18 the 40-entry stamp table +0x181C1B0 and record +0x168; phase 19 a calendar scan (FUN_141516930) and the table +0x1824478; phase 20 the rating rank (its decompile passes the age where the position code goes: read by disassembly); phase 21 entry +0x16C (writer unknown). Long-term effect: phases 1/2 are category-1 youth phases and 18-21 category 7/2 special phases; without them a user-club player can never enter those phases through D2b, so his development (progress marks, bucket, the phase-specific growth) can drift from the game over seasons. Also not modelled: the stamp table write, the Notify history list +0x16C6CF0 and its messages, `MLUser_DevPass_PhaseNotice` 0x141794410 (S1d)."
+      "body": "- **Gate A, `Calendar_IsWindowMonthTurn` 0x141577530 (disassembly):** FUN_14150D990(today, flag 1, 0) in 1..2; then from tomorrow, up to 365 days, the first day whose FUN_14150D990(day, 0, 0) is in 1..2; true when that day's month differs from today's. The flag goes by pointer to FUN_14151CC70 (the user-match part): flag 0 requires the match record's +4 bit 30 clear and its date equal to the day; flag 1 skips both tests. **probable** (FUN_14151CC70's side and national checks are not read; ours: a user-club match dated the day, played or not with flag 1).\n- **`PlayerDev_AddProgress` 0x141537040 (decompile):** see the seed. **`FUN_1413279C0`** is MSVC std::sort with predicate a.value > b.value (unsigned); the pass checks the first **four** entries of each list (loop bound `cmp edx, 3; jae` at 0x1413293DB / 0x14132942B), not three as written on 2026-11-29.\n- **The pass's day:** it runs on the day being finished (the dump k date for the pair k -> k+1): with today = dump k+1's date, every gate-A award lands one pair early (probe 42 days 180/211). In the model it runs in `run_day` before `w.date` advances, after the weekly young roll and before DailySample (`ml_day.cpp` step 3b).\n- **Port:** `src/game/ml/user_dev_pass.{h,cpp}` (`window_month_turn`, `add_progress`, `user_dev_pass`), `next_phase` with a gate (dev_phase), `World::training_hold_key` (EditData +0x16ECBCC; save v6), state component `training` (the table and the key). Test `user_dev_pass`.\n- **Capture check** (`private-reference/b10/tools/diag_d2b.cpp`, `PASS_DAY_K=1`; ctest `user_dev_pass`): 3,728 one-day user-club player-days of probes 38, 40, 42, 43, 44, 45: pairs, phase and bucket **exact** (including the 3 captured bucket raises, all on match days); progress exact except 6 known player-days: (a) probe 42 day 180, p302 not awarded by us: three players share rating 89 at places 3-5 and our MSVC sort order puts p302 fifth (open: the game's tie order or its rating for p302); (b) five +2 progress jumps on non-match days (phase 1 players, and p294 in phase 12): another writer, not the pass (open). Gate A fired on 4 days in the captures. **confirmed** for pairs/phase/bucket on the captures; **probable** beyond.\n- **Unsupported, tracked (user decision 2026-12-03: provisional):** `PlayerDev_SpecialPhaseGate` for phases 1, 2, 18, 19, 20, 21 is taken as false and reported. Gates 1 and 2 are reached in the captures (185 times) and the game kept phase 0 each time, which agrees with false in that state but does not show the gates are irrelevant. Missing inputs: phase 1 entry +0x13C (the state written at fill time, 0xB; transitions unread); phase 2 entry +0x138 (top match ratings, from the match engine); phase 18 the 40-entry stamp table +0x181C1B0 and record +0x168; phase 19 a calendar scan (FUN_141516930) and the table +0x1824478; phase 20 the rating rank (its decompile passes the age where the position code goes: read by disassembly); phase 21 entry +0x16C (writer unknown). Long-term effect: phases 1/2 are category-1 youth phases and 18-21 category 7/2 special phases; without them a user-club player can never enter those phases through D2b, so his development (progress marks, bucket, the phase-specific growth) can drift from the game over seasons. Also not modelled: the stamp table write, the Notify history list +0x16C6CF0 and its messages, `MLUser_DevPass_PhaseNotice` 0x141794410 (S1d).\n- **2026-12-03 bounded follow-up of the six progress differences:**\n  - **The +2 writer is `ML_UserClub_WeeklyStep` 0x1412E3500** (decompile `private-reference/b10/dec/0x1412e3500.c` lines 180-249): for every player record in the user club (`Player_IsInUserClub`) it takes the condition-2 registered-position rating, runs the user training growth `FUN_141535AE0` (and, by player kind, FUN_1412E0540 / FUN_1412E1590 / FUN_1412DC210), and when the rating rose calls `PlayerDev_AddProgress(record, 2)` (call 0x1412E3A02). All five +2 cases are players whose rating rose by one on that step (66->67, 74->75, 63->64, 90->91, 66->67). It is also the same-day ability writer the D2b pass follows (step 3). **confirmed** (decompile + dumps). This is a missing shared mechanic: the user club's weekly training growth is not modelled at all (only the step's one Below(100) draw is, FINDINGS 1575). `FUN_141535AE0` (651 decompiled lines, `private-reference/b10/dec4/`) reads match lineup participation (`Match_FindLineupEntry`), regulations, `PlayerDev_TrainingAmount` and `MLUser_TrainingAbilityList`; no generator call seen. Registered as **B10b** (S1b triage), not ported tonight.\n  - **The tie order (probe 42 day 180, p302): deferred.** `Player_GetPositionRatingByRef` 0x141513110 is `Player_GetPositionRating` 0x1414E2120 at 0xD, condition 2, which `team::position_rating` ports: p302's rating is 89 on both dumps. The partition (0x141327660) matches `competition::msvc_sort` step by step, and the list order is the roster order on either dump. One sample; no cheap next step. Deferred under the fidelity policy (behavioural; a gate-A award at a tie on place 4/5); re-test on the next capture with a tie."
     }
   ]
 }
