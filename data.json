@@ -8549,9 +8549,9 @@
     {
       "address": "0x141577530",
       "name": "Calendar_IsWindowMonthTurn",
-      "confidence": "guess",
+      "confidence": "probable",
       "reviewed": "no",
-      "evidence": "(&date) Calendar_TransferWindowStatus of the date; when 1..2 walks day by day (Feb 28, mask 0xA50) up to 365 days to the first day whose status is not 1..2 and returns whether its month differs from the date's month; gate A of the user-team development pass FUN_141328ED0",
+      "evidence": "(&date) FUN_14150D990(date, 1, 0) in 1..2, else false; from date+1, up to 365 days, the first day whose FUN_14150D990(d, 0, 0) is in 1..2; returns its month != date's month (disassembly read 2026-12-03; earlier text inverted); gate A of the user-team development pass FUN_141328ED0",
       "source": "db/seeds/s1b1.tsv"
     },
     {
