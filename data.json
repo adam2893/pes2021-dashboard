@@ -99,6 +99,46 @@
       "source": "db/seeds/b10.tsv"
     },
     {
+      "address": "0x1414db870",
+      "name": "PlayerDev_CategoryPartner",
+      "confidence": "confirmed",
+      "reviewed": "no",
+      "evidence": "(category) the first pair of 0x14297B0C0 holding the category as a u64 {first, second}; {8, 8} when none (disassembly read 2026-12-03)",
+      "source": "db/seeds/b10.tsv"
+    },
+    {
+      "address": "0x1414db900",
+      "name": "PlayerDev_SetCategoryScore",
+      "confidence": "confirmed",
+      "reviewed": "no",
+      "evidence": "(rec+0x150, category, s8 v) pair byte +0x151+k = -v (first) or v (second), clamped -100..100; nothing for a category in no pair (disassembly read 2026-12-03)",
+      "source": "db/seeds/b10.tsv"
+    },
+    {
+      "address": "0x1414db8c0",
+      "name": "PlayerDev_CategoryScore",
+      "confidence": "confirmed",
+      "reviewed": "no",
+      "evidence": "(rec+0x150, category) minus the pair byte for the pair's first category, the byte for the second, 0 otherwise (disassembly; ml/dev_phase category_score)",
+      "source": "db/seeds/b10.tsv"
+    },
+    {
+      "address": "0x1414c0180",
+      "name": "PlayerDev_AbilityIdBySlot",
+      "confidence": "confirmed",
+      "reviewed": "no",
+      "evidence": "(slot) 0x142978FD0[slot < 0x1D ? slot : 0x1A] (decompile read 2026-12-03)",
+      "source": "db/seeds/b10.tsv"
+    },
+    {
+      "address": "0x1414c0300",
+      "name": "PlayerDev_StyleKey",
+      "confidence": "confirmed",
+      "reviewed": "no",
+      "evidence": "(rec) Player_GetField 0x3B (playing style); > 0x15 -> 0, else 0x142979080[style] (decompile read 2026-12-03)",
+      "source": "db/seeds/b10.tsv"
+    },
+    {
       "address": "0x140f302d0",
       "name": "Retirement_SignKeptRegens",
       "confidence": "probable",
@@ -8517,9 +8557,9 @@
     {
       "address": "0x141534290",
       "name": "PlayerDev_TrainingAmount",
-      "confidence": "probable",
+      "confidence": "confirmed",
       "reviewed": "no",
-      "evidence": "(&key, &ability, &flag_out, kind, raw) int sum: kind 0x1E (raw 0) takes the user-table entry +0xF8; 0x16 = 7 custom weights +0xFC; 0x17..0x1D = multiplier +0xFC[kind-0x17]; sums 364 rows of 0x142982B50 {ability, kind, amount} (disassembly read 2026-12-03, b10/notes.md)",
+      "evidence": "(&key, &ability, &flag_out, kind, raw) int sum: kind 0x1E (raw 0) takes the user-table entry +0xF8; 0x16 = 7 custom weights +0xFC over rows of kinds 0x17..0x1D; 0x17..0x1D = multiplier +0xFC[kind-0x17]; sums 364 rows of 0x142982B50 {ability, kind, amount} (disassembly read; B10 diag_pairs: 3,728 one-day user-club player-days over probes 38/40/42/43/44/45, 70 moves, 0 mismatches with the day's fields (2026-12-03))",
       "source": "db/seeds/s1b1.tsv"
     },
     {
@@ -8533,17 +8573,17 @@
     {
       "address": "0x14153f950",
       "name": "PlayerDev_TrainingCapPairs",
-      "confidence": "probable",
+      "confidence": "confirmed",
       "reviewed": "no",
-      "evidence": "(rec) for the 4 categories of the table 0x1429859D0 row keyed by FUN_1414C0300 (Player field 0x3B through 0x142979080): pair score = min(category score, previous + 8)",
+      "evidence": "(rec) first row of 0x1429859D0 keyed by PlayerDev_StyleKey (field 0x3B through 0x142979080); its 4 categories < 8 each PlayerDev_RaiseCategoryCapped(+8) (disassembly read; B10 diag_pairs: 3,728 one-day user-club player-days over probes 38/40/42/43/44/45, 70 moves, 0 mismatches with the day's fields (2026-12-03))",
       "source": "db/seeds/s1b1.tsv"
     },
     {
       "address": "0x14153fa50",
       "name": "PlayerDev_TrainingApply",
-      "confidence": "probable",
+      "confidence": "confirmed",
       "reviewed": "no",
-      "evidence": "(rec) user-table players only: for the 29 ability entries, PlayerDev_TrainingAmount (kind 0x1E) times table weights 0x1429852A8 / factors 0x1429855D4 and DAT_142598578, rounded half away from zero, added to 4 categories via FUN_141537290",
+      "evidence": "(rec) user-table players only: 29 ability entries, a = PlayerDev_TrainingAmount(kind 0x1E); a != 0: 4 categories < 8 raised by trunc(round(w(8,7,6,5) * (a/100) * factor col 0 (0x1429855D4) * 0.2 (0x142598578))) low byte via PlayerDev_RaiseCategoryCapped (disassembly read; B10 diag_pairs: 3,728 one-day user-club player-days over probes 38/40/42/43/44/45, 70 moves, 0 mismatches with the day's fields (2026-12-03))",
       "source": "db/seeds/s1b1.tsv"
     },
     {
@@ -8564,10 +8604,10 @@
     },
     {
       "address": "0x141537290",
-      "name": "PlayerDev_AddCategoryScore",
-      "confidence": "guess",
+      "name": "PlayerDev_RaiseCategoryCapped",
+      "confidence": "confirmed",
       "reviewed": "no",
-      "evidence": "(rec, category, amount) adds a training amount to a development category score (read only by name of caller)",
+      "evidence": "(rec, category, s8 v) category < 8: v < 0 moves to the pair partner (FUN_1414DB870) with -v; score = min(score + v, PlayerDev_CategoryScores[cat]) via PlayerDev_SetCategoryScore (disassembly read; B10 diag_pairs: 3,728 one-day user-club player-days over probes 38/40/42/43/44/45, 70 moves, 0 mismatches with the day's fields (2026-12-03))",
       "source": "db/seeds/s1b1.tsv"
     },
     {
@@ -10409,6 +10449,54 @@
       "field1": "global",
       "field2": "ImportSlot_memset",
       "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/b10.tsv"
+    },
+    {
+      "address": "0x1429859d0",
+      "field1": "table",
+      "field2": "PlayerDev_TrainingCapRows",
+      "field3": "confirmed",
+      "evidence": "no",
+      "source": "db/seeds/data/b10.tsv"
+    },
+    {
+      "address": "0x142979080",
+      "field1": "table",
+      "field2": "PlayerDev_StyleKeys",
+      "field3": "confirmed",
+      "evidence": "no",
+      "source": "db/seeds/data/b10.tsv"
+    },
+    {
+      "address": "0x142598578",
+      "field1": "const",
+      "field2": "PlayerDev_TrainingApplyScale",
+      "field3": "confirmed",
+      "evidence": "no",
+      "source": "db/seeds/data/b10.tsv"
+    },
+    {
+      "address": "0x141328f7d",
+      "field1": "site",
+      "field2": "MLUser_DevPass@StoreKeyInvalidFlag",
+      "field3": "confirmed",
+      "evidence": "no",
+      "source": "db/seeds/data/b10.tsv"
+    },
+    {
+      "address": "0x141329548",
+      "field1": "site",
+      "field2": "MLUser_DevPass@TrainingGate",
+      "field3": "confirmed",
+      "evidence": "no",
+      "source": "db/seeds/data/b10.tsv"
+    },
+    {
+      "address": "0x14297b0c0",
+      "field1": "table",
+      "field2": "PlayerDev_CategoryPairs",
+      "field3": "confirmed",
       "evidence": "no",
       "source": "db/seeds/data/b10.tsv"
     },
@@ -13558,6 +13646,70 @@
     }
   ],
   "ports": [
+    {
+      "address": "0x141534290",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/user_training.cpp training_amount",
+      "evidence": "disassembly read; unit test user_training_rules 3; capture use via TrainingApply (kinds 0x16/0x17..0x1D unexercised: all captured weights 0)",
+      "source": "db/seeds/ports/b10.tsv"
+    },
+    {
+      "address": "0x14153fa50",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/user_training.cpp training_apply",
+      "evidence": "disassembly read; diag_pairs 3,728 one-day user-club player-days (probes 38/40/42/43/44/45), 0 mismatches with the day's abilities; not yet wired into the day loop (B10 step 5)",
+      "source": "db/seeds/ports/b10.tsv"
+    },
+    {
+      "address": "0x14153f950",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/user_training.cpp training_cap_pairs",
+      "evidence": "as TrainingApply (same check); not yet wired",
+      "source": "db/seeds/ports/b10.tsv"
+    },
+    {
+      "address": "0x141537290",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/dev_phase.cpp raise_category_capped",
+      "evidence": "disassembly read; user_training_rules 2; diag_pairs",
+      "source": "db/seeds/ports/b10.tsv"
+    },
+    {
+      "address": "0x1414db900",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/dev_phase.cpp set_category_score",
+      "evidence": "disassembly read; user_training_rules 1",
+      "source": "db/seeds/ports/b10.tsv"
+    },
+    {
+      "address": "0x1414db870",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/dev_phase.cpp raise_category_capped (partner lookup)",
+      "evidence": "disassembly read; user_training_rules 2",
+      "source": "db/seeds/ports/b10.tsv"
+    },
+    {
+      "address": "0x1414c0300",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/user_training.cpp training_cap_pairs (style key)",
+      "evidence": "decompile read; user_training_rules 5",
+      "source": "db/seeds/ports/b10.tsv"
+    },
+    {
+      "address": "0x1414c0180",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/user_training.cpp training_apply (slot clamp)",
+      "evidence": "decompile read",
+      "source": "db/seeds/ports/b10.tsv"
+    },
     {
       "address": "0x1413f3c30",
       "status": "reimplemented",
@@ -17179,6 +17331,11 @@
       "date": "2026-12-03",
       "title": "B10 steps 1-2, the training table's writers (static read; Track C)",
       "body": "- **Kind assignment is not readable.** `MLUser_Training_SetKindWeights` 0x141534978 (caller `MLUser_Player_InitTraining` 0x1415305F0, gate `MLUser_Training_KindGate` 0x1415346D0) stores the kind from `MLUser_Training_DefaultKind` (stub 0x141531250, relocated body 0x144AE14D0), which calls `MLUser_Training_DefaultKindHelper` (stub 0x141534470, body 0x144AE1BB0). The classifier rejects that body (`mut:write_rsp0`), so the kind rule stays unread (fail closed). The same function clears +0xFC..+0x102, sets bytes +0x103 and +0x104 to 5, +0x158 = FUN_1414C0300() and +0x15C = 0x28 when +0x158 is non-zero. **probable** (decompile). Consequence: a loaded World keeps the captured kinds; a player who enters the table later gets no kind from us, and that case is reported as unsupported, not invented.\n- **`MLUser_Training_LockReset` 0x141328120** (caller `Competition_MLSetup_BuildRankings`): every user-squad player in the table gets +0x110 = 15 at the setup. `MLUser_DevPass_Notify` 0x141328AA0 sets +0x110 = 0 when the D2b pass changes a player's phase. **probable** (decompile).\n- **`MLUser_MatchPost_TrainingCounters` 0x14132ADD0** (caller `ML_UserMatch_PostFlow` 0x1412FD680): for each user-squad player found in the match lineup, +0x10C and +0x110 grow by the lineup entry's played bit (+0xC bit 22). So +0x10C counts appearances and +0x110 appearances since the last phase change. Winners who played get `PlayerDev_AddProgress`; on a win with EditData +0x17893FC set, the top-rated players (+0xC bits 7..13) are shuffled (`Std_ShuffleU64`) and the first gets one progress; +0x138 counts top ratings for players with phase 0; +0x168 = 0. **probable** (decompile); probe 40 agrees: the counters move only on the two user-match day steps, about 16 players each (`private-reference/b10/counter_traj_p40.txt`). The played bit for substitutes and the match ratings come from the match engine (B1 U4/U7, deferred to ME).\n- **World:** `World::training` (82 slots: key, kind, weights, +0x103/+0x104, +0x10C, +0x110) is loaded from EditData, saved (save v5) and checked by `user_training` (probe 40: 78 occupied, 43 kinds, keys resolve, counters monotonic). Not in the state hash until D2b is wired."
+    },
+    {
+      "date": "2026-12-03",
+      "title": "B10 step 3, the user training rules ported and checked against six probes (static read plus dumps; Track C)",
+      "body": "- **Correction to \"D2b ... read exactly\" (2026-11-29), step 3:** `PlayerDev_TrainingCapPairs` and `PlayerDev_TrainingApply` are not gated by gate A. The flag tested before the calls (0x141329548, `[rbp+0x77]`) is set at 0x141328F7D from the second condition alone: the player key at EditData +0x16ECBCC is the invalid ref. Gate A (`Calendar_IsWindowMonthTurn` and that condition) gates only the top-3 fame / rating and captain progress. In every probe dump checked (38, 40, 42, 43, 44, 45) the key is 0x000000000000FFFF (invalid), so both rules run every day for every user-squad player. **confirmed** (disassembly; dumps).\n- **Helpers read from the disassembly, exact:**\n  - `PlayerDev_RaiseCategoryCapped` 0x141537290 (was `PlayerDev_AddCategoryScore`, guess): for a category below 8, a negative amount moves to the pair partner (`PlayerDev_CategoryPartner` 0x1414DB870, the first pair of 0x14297B0C0 holding it) with the amount negated; the new score is min(score + amount, `PlayerDev_CategoryScores`[category]) (16-bit sum, low byte), written with `PlayerDev_SetCategoryScore` 0x1414DB900 (pair byte = -v for the pair's first category, v for the second, clamped to -100..100).\n  - `PlayerDev_TrainingCapPairs`: the first of 21 rows at 0x1429859D0 whose key is `PlayerDev_StyleKey` (0x1414C0300: field 0x3B, the playing style, through the 22-entry 0x142979080; 0 above 0x15); its four categories each rise by 8 up to their cap.\n  - `PlayerDev_TrainingApply`: per ability entry, a = TrainingAmount (ability id `PlayerDev_AbilityIdBySlot` 0x1414C0180); when a != 0 each category below 8 rises by trunc(round-half-away(w x (a / 100, integer) x factor column 0 of the category's row x 0.2)) (w = 8, 7, 6, 5; 0.2 = 0x142598578; left-to-right single precision; low byte).\n- **Port:** `src/game/ml/user_training.{h,cpp}` (`TrainingTables`, `find_training_entry`, `training_amount`, `training_apply`, `training_cap_pairs`), `set_category_score` / `raise_category_capped` in `ml/dev_phase`, `pes::team::category_scores` exposed. Player field 0x3B is now loaded (EditData dword 7 bits 11..15; creation from Player.bin `playing_style`, matched at 1.000 on 2026-11-07). Test `user_training_rules` (criteria 1-6, synthetic plus the exe tables).\n- **Capture check** (`private-reference/b10/tools/diag_pairs.cpp`, results `private-reference/b10/diag_pairs_p*.txt`): for every one-day dump pair, CapPairs then Apply on day k's user-club records, compared with day k+1's pair bytes. With the abilities of day k+1 (`NEXT_FIELDS=1`): 3,728 player-days, 70 moves, **0 mismatches** (probes 38, 40, 42, 43, 44, 45). With day k's abilities: 9 mismatches, each a player whose abilities changed the same day, so the pass reads that day's abilities: it runs after the day's ability writer. The pair bytes of the user club otherwise stay at the fixed point (3,658 unchanged). **confirmed** for the two rules as wired by D2b; TrainingAmount's kind 0x16 and 0x17..0x1D branches are not exercised (all captured weights are 0).\n- **Next (step 4) is larger than planned.** `PlayerDev_SpecialPhaseGate` 0x14153D290 reads entry fields the World does not hold (+0x13C state for phase 1, +0x138 top-rating count for phase 2, +0x16C for phase 21), the 40-entry stamp table +0x181C1B0 and record +0x168 (phase 18), and for phase 19 a calendar event scan plus the table at +0x1824478. Phases 13..17 need only the squad (no other squad player in the phase). Scope to be settled before porting (notes `private-reference/b10/notes.md`)."
     }
   ]
 }
