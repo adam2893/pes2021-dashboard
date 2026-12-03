@@ -67,6 +67,38 @@
       "source": "db/seeds/b10.tsv"
     },
     {
+      "address": "0x1415346d0",
+      "name": "MLUser_Training_KindGate",
+      "confidence": "guess",
+      "reviewed": "no",
+      "evidence": "(edit, key) gate of MLUser_Training_SetKindWeights before the kind is set (not read)",
+      "source": "db/seeds/b10.tsv"
+    },
+    {
+      "address": "0x141531250",
+      "name": "MLUser_Training_DefaultKind",
+      "confidence": "guess",
+      "reviewed": "no",
+      "evidence": "stub of relocated body 0x144AE14D0 (not eligible: calls stub 0x141534470); returns the kind SetKindWeights stores at +0xF8",
+      "source": "db/seeds/b10.tsv"
+    },
+    {
+      "address": "0x141534470",
+      "name": "MLUser_Training_DefaultKindHelper",
+      "confidence": "guess",
+      "reviewed": "no",
+      "evidence": "stub of relocated body 0x144AE1BB0, classifier reason mut:write_rsp0: not read (fail closed)",
+      "source": "db/seeds/b10.tsv"
+    },
+    {
+      "address": "0x14132add0",
+      "name": "MLUser_MatchPost_TrainingCounters",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "(caller ML_UserMatch_PostFlow) per user-squad player in the match lineup: entry +0x10C and +0x110 += played bit (lineup +0xC bit 22); AddProgress for winners who played; top-rating shuffle + AddProgress(1) on a win with +0x17893FC; +0x138 += 1; +0x168 = 0 (decompile private-reference/b10/dec3)",
+      "source": "db/seeds/b10.tsv"
+    },
+    {
       "address": "0x140f302d0",
       "name": "Retirement_SignKeptRegens",
       "confidence": "probable",
@@ -17142,6 +17174,11 @@
       "date": "2026-12-03",
       "title": "B10 start, the user training table (static read, probe 40 dumps; Track C)",
       "body": "- **Classifier extension (user decision 2026-12-03):** `classify_relocated.py` accepts a call to a `.trace` import thunk (exactly `jmp qword ptr [rip + disp32]`) whose slot's hint/name entry in the file names a pure C runtime routine (`memset`, `memcpy`, `memmove`, `memcmp`, `strlen`, `wcslen`, `strcmp`, `strncmp`). Allowlist 1,545 to 1,584 bodies (39 added, 0 removed, every previous row byte-equal). `pe_dis.py` now reads an allowlisted body only, by the recorded instruction starts, after checking its hash; anything else in `.impdata` stays refused. the memset import thunk 0x1415A1720 (slot 0x14252FD98): **probable** (hint/name).\n- **`PlayerDev_TrainingAmount` 0x141534290, read from the disassembly** (the decompile drops the return value): with kind 0x1E and the raw flag 0, the kind is the player's user-table entry +0xF8. Custom kind 0x16 takes the entry's seven signed bytes +0xFC as weights; kinds 0x17..0x1D take +0xFC[kind - 0x17] as a multiplier (1 otherwise). The sum runs over 364 rows of 12 bytes at 0x142982B50 {ability, kind, amount}: a row of the ability sets the flag; the same kind adds amount x multiplier; under kind 0x16 a row of kind 0x17..0x1D adds weight[row kind - 0x17] x amount. **probable** (exact static read, no capture yet).\n- **`MLUser_TrainingTable_FillEntry` (stub 0x141530E90, body 0x144AE00F0):** the first free entry of the 82 (key id 0) is cleared (memset 0x170), +0x13C = 0xB, +0x154 = 0x6C (qword), key at +0. It draws nothing; the 1,553 creation draws are the caller's. **probable**.\n- **The table is live daily state** (probe 40, 19 daily dumps, `private-reference/b10/table_fields_p40.txt`): 78 of 82 entries used; kind +0xF8 non-zero on 43 entries (1..21) with no user training input, so the game assigns kinds; +0xFC weights all 0; +0x10C and +0x110 count up by one per day; +0x110 = 15 on 23-24 entries (D2b's lock reads +0x110 <= 14). **confirmed** (dumps).\n- **Writers, from a linear scan of the 76 `UserPlayerTable_Find` call sites** (candidates, not read): kind at `UserPlayerTable_SetCustomKind` 0x140B38A60 (0x16) and `UserPlayerTable_SetKind` 0x140B390F0; +0xFC / +0x100 / +0xF8 at `MLUser_Training_SetKindWeights` 0x141534978; +0x110 = 0xF at `MLUser_Training_LockReset` 0x141328120 and a store in `MLUser_DevPass_Notify` 0x141328AA0. The daily +0x10C / +0x110 increments are not found yet (no table-relative displacement; no store after a Find call). **guess**.\n- **Scope (user decision 2026-12-03, continue B10):** an exact D2b port needs the table's kind assignment, the daily counters and the lock reset first; the D2b pass, NextPhase's team gates and save v5 follow."
+    },
+    {
+      "date": "2026-12-03",
+      "title": "B10 steps 1-2, the training table's writers (static read; Track C)",
+      "body": "- **Kind assignment is not readable.** `MLUser_Training_SetKindWeights` 0x141534978 (caller `MLUser_Player_InitTraining` 0x1415305F0, gate `MLUser_Training_KindGate` 0x1415346D0) stores the kind from `MLUser_Training_DefaultKind` (stub 0x141531250, relocated body 0x144AE14D0), which calls `MLUser_Training_DefaultKindHelper` (stub 0x141534470, body 0x144AE1BB0). The classifier rejects that body (`mut:write_rsp0`), so the kind rule stays unread (fail closed). The same function clears +0xFC..+0x102, sets bytes +0x103 and +0x104 to 5, +0x158 = FUN_1414C0300() and +0x15C = 0x28 when +0x158 is non-zero. **probable** (decompile). Consequence: a loaded World keeps the captured kinds; a player who enters the table later gets no kind from us, and that case is reported as unsupported, not invented.\n- **`MLUser_Training_LockReset` 0x141328120** (caller `Competition_MLSetup_BuildRankings`): every user-squad player in the table gets +0x110 = 15 at the setup. `MLUser_DevPass_Notify` 0x141328AA0 sets +0x110 = 0 when the D2b pass changes a player's phase. **probable** (decompile).\n- **`MLUser_MatchPost_TrainingCounters` 0x14132ADD0** (caller `ML_UserMatch_PostFlow` 0x1412FD680): for each user-squad player found in the match lineup, +0x10C and +0x110 grow by the lineup entry's played bit (+0xC bit 22). So +0x10C counts appearances and +0x110 appearances since the last phase change. Winners who played get `PlayerDev_AddProgress`; on a win with EditData +0x17893FC set, the top-rated players (+0xC bits 7..13) are shuffled (`Std_ShuffleU64`) and the first gets one progress; +0x138 counts top ratings for players with phase 0; +0x168 = 0. **probable** (decompile); probe 40 agrees: the counters move only on the two user-match day steps, about 16 players each (`private-reference/b10/counter_traj_p40.txt`). The played bit for substitutes and the match ratings come from the match engine (B1 U4/U7, deferred to ME).\n- **World:** `World::training` (82 slots: key, kind, weights, +0x103/+0x104, +0x10C, +0x110) is loaded from EditData, saved (save v5) and checked by `user_training` (probe 40: 78 occupied, 43 kinds, keys resolve, counters monotonic). Not in the state hash until D2b is wired."
     }
   ]
 }
