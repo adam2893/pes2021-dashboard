@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03 13:23 UTC",
+  "updated": "2026-12-03 13:40 UTC",
   "headline": {
     "sim_percent": [
       80,
@@ -260,7 +260,7 @@
   ],
   "counts": {
     "named_addresses": 1711,
-    "tests": 121,
+    "tests": 122,
     "port_rows_total": 312,
     "port_rows_by_status": {
       "reimplemented": 301,
@@ -272,7 +272,7 @@
       "exact": 250,
       "behavioural": 62
     },
-    "findings_entries": 345
+    "findings_entries": 346
   },
   "match_metrics": {
     "unique_signatures": {
@@ -297,5 +297,5 @@
       "as_of": "2026-11-02"
     }
   },
-  "source_commit": "19ffc47"
+  "source_commit": "d8bbdff"
 }
