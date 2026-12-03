@@ -13349,6 +13349,38 @@
       "source": "db/seeds/data/s1b1.tsv"
     },
     {
+      "address": "0x140f1dca1",
+      "field1": "site",
+      "field2": "ScoutComponent_CallerB@GateArg2Zero",
+      "field3": "confirmed",
+      "evidence": "no",
+      "source": "db/seeds/data/s81.tsv"
+    },
+    {
+      "address": "0x140f1dd4c",
+      "field1": "site",
+      "field2": "ScoutComponent_CallerB@D080ThisArg",
+      "field3": "confirmed",
+      "evidence": "no",
+      "source": "db/seeds/data/s81.tsv"
+    },
+    {
+      "address": "0x1412fe479",
+      "field1": "site",
+      "field2": "ML_UserMatch_PostFlow@WeeklyStepGate",
+      "field3": "confirmed",
+      "evidence": "no",
+      "source": "db/seeds/data/s81.tsv"
+    },
+    {
+      "address": "0x1412fe49a",
+      "field1": "site",
+      "field2": "ML_UserMatch_PostFlow@CallWeeklyStep",
+      "field3": "confirmed",
+      "evidence": "no",
+      "source": "db/seeds/data/s81.tsv"
+    },
+    {
       "address": "0x1427fa4b8",
       "field1": "table",
       "field2": "PlayerSearch_LayerRows",
@@ -17521,6 +17553,11 @@
       "date": "2026-12-04",
       "title": "review follow-ups: state refreshes verified, B10b input, B3 helpers, T7 January localised (Track B research, Track C tooling)",
       "body": "What changed: `pes_host --ml-days` gains the research switch `PES_ML_DIFF=<EditData dump>` (prints listing supply, squad room, the\nclub-less pool by age and `compare_worlds` after the step that reaches the dump's date; unset = unchanged output). The VM queue gains\nrow 19 (B10b) and a consolidated session 81 (three legs). No game logic changed; gates not affected (pes_host is not in the audit).\n\n- **C18 state refreshes, independent check.** With the newly hashed fields masked (dev `f[0x3B]`, `finance.pending`) and the new\n  components `training` and `messages` left out, the five-season audit on master f43edf7 gives a state file byte-identical to the\n  pre-refresh C18 file (440 rows including `all`), with metrics, log and steps SAME. So the three refreshes only added coverage.\n  **confirmed** (cmp; `private-reference/remediation/c18_state_refresh_2026-12-03.md`).\n- **B10b's last-match input.** `FUN_141535AE0` reads the u16 at owner+0x50 +0x35968 (`Object_GetU16At8(+0x35960)`), then that match\n  record's lineup flags (+0xC: minutes & 0x7F, played bit 22, rating bits 7..13 / 10). Probe 74's per-day log of that block shows\n  the id is the user club's match of the current match day: it is set before the record is recorded (dump pairs on days 213, 222,\n  227 and 233). It is not \"the latest recorded user match\": it holds 0xFFFF on days 178 and 181. **confirmed** (probe 74, 9 dumps);\n  the writer is not read. The rating, minutes and played words already live in the EditData match record, so B10b can read a\n  shared per-match result record (34 entries {ref, minutes, played, rating}) written by whatever plays the match, without the\n  match engine itself. **probable** (design, from the read).\n- **B3 scout caller helpers read** (`private-reference/b3/helpers_read_2026-12-04.md`, decompile read by a Sonnet reader):\n  - `FUN_140F1BA30` clears stale target slots of the 3 scout records (sorting and clearing 3 when 8 or more of 16 are filled). **probable**.\n  - `FUN_140F1D080` raises a 15-int per-position best-rating array at component +0xE8 from the auto-selected XI and the club's offers. **guess**.\n  - `FUN_140F1B8A0` sets EditData +0x1674D94 to tomorrow when the +0xA68 list is non-empty. **probable**.\n  - None of the three draws. The only draw in the daily scout path is CallerB's Below(1000) per active record.\n  - Inputs outside EditData: the +0xE8 array, the offers container and Team_AutoSelectLineup's output. Session 81 leg A captures them.\n- **T7 January, localised.** Seeded from the game's 1 January 2023 world (probe 51) with probe 70's layers, over 2-31 January:\n  - Listing supply and squad room equal the game's within about 1% on the 2, 8, 15, 22 and 29 January dumps.\n  - Loans and permanent deals are within 5% (208/205 and 233/244).\n  - Free signings are 36 against 72. The gap is club-less youths after 15 January: ours sign 3, the game 42, while ours still has 217 available.\n  - **confirmed** (dumps and run; `private-reference/t7/plan_t7d.md`, `t7/jan51_diff_*.txt`).\n  - Not yet attributed: which youth-signing process gate stops (QuotaYoungTierBand 0x140FB1D20, FormationYoungHigh 0x140FB1E10, NoYoungStar 0x140FB3E80, LoanYouth 0x140FB4950).\n  - T7 stays not promoted.\n- **Rating tie order (OPEN-1, probe 42 day 180):** deferred; user accepted 2026-12-04."
+    },
+    {
+      "date": "2026-12-04",
+      "title": "session 81 staged (legs A and B), leg C dropped (Track B)",
+      "body": "What changed: probe 81's two legs are written and staged on the VM (`private-reference/probe81/`, README81.md holds the one-sitting\ninstruction sheet). No game logic changed; no gates affected. Nothing here moves the host closer to running by itself; it unblocks\nB3's audit start and B10b.\n\n- **Scout caller, disassembly.** `ScoutComponent_CallerB` calls its gate `0x141571900` with edx = 0 (0x140F1DCA1), so the gate's\n  `FUN_14151E340` branch is never taken from CallerB. `FUN_140F1D080` receives the component in rcx (0x140F1DD4C). **confirmed**\n  (disassembly). The date test compares today with EditData +0x178946C, the season start, so D080 and the Below(1000) draws run on\n  every gated day except the season start day. **probable**.\n- **B10b, ML_UserClub_WeeklyStep's gate.** Its only call site, in `ML_UserMatch_PostFlow`, runs it only when EditData +0x1795D25\n  (the August-start flag) is 0 and the game kind is 9 or 10 (0x1412FE479-0x1412FE49A). **confirmed** (disassembly). The flag is 0\n  in both probe save lineages (edit72_1, edit74_1, edit74_9). Because the caller runs after the user's match, the step probably runs\n  once per user match, with days = `FUN_1415120D0`'s span, not on a weekly timer. **guess**; leg B's WS_IN lines settle it.\n  - In kind 9 the step calls `FUN_141535AE0` once for each user-club player. It adds `PlayerDev_AddProgress(rec, 2)` when the\n    player's position rating 0xD rose during the step. **probable** (full decompile read; helpers unread).\n  - The growth formula after the last-match block is read in structure. It uses age, training and match terms from four constant\n    table triples. The match term scales with the club's league round count. **probable** structure, **guess** term names.\n    Details: `private-reference/b10/notes.md` \"leg B prep\".\n- **Leg C dropped.** No late-December 2022 save of the probe 51 lineage exists on the VM. All 12 distinct ML saves were\n  decrypted; that lineage exists only at 29/8/2022 and 7/3/2023. The T7 January question goes on offline only. **confirmed**\n  (MD5 plus decrypted description.bin)."
     }
   ]
 }
