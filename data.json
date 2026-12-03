@@ -19,6 +19,54 @@
       "source": "db/seeds/b1.tsv"
     },
     {
+      "address": "0x141530e90",
+      "name": "MLUser_TrainingTable_FillEntry",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "stub of relocated body 0x144AE00F0 (allowlisted 2026-12-03): (table, key) first free entry of the 82: memset 0x170, +0x13C = 0xB, +0x154 = 0x6C (qword), key at +0; no draws (pe_dis read)",
+      "source": "db/seeds/b10.tsv"
+    },
+    {
+      "address": "0x141534978",
+      "name": "MLUser_Training_SetKindWeights",
+      "confidence": "guess",
+      "reviewed": "no",
+      "evidence": "stores +0xFC (dword), +0x100 (word) and +0xF8 kind after UserPlayerTable_Find (linear scan of Find sites, not read)",
+      "source": "db/seeds/b10.tsv"
+    },
+    {
+      "address": "0x140b38a60",
+      "name": "UserPlayerTable_SetCustomKind",
+      "confidence": "guess",
+      "reviewed": "no",
+      "evidence": "stores kind 0x16 at entry +0xF8 after UserPlayerTable_Find (scan, not read)",
+      "source": "db/seeds/b10.tsv"
+    },
+    {
+      "address": "0x140b390f0",
+      "name": "UserPlayerTable_SetKind",
+      "confidence": "guess",
+      "reviewed": "no",
+      "evidence": "stores kind = argument at entry +0xF8 after UserPlayerTable_Find (scan, not read)",
+      "source": "db/seeds/b10.tsv"
+    },
+    {
+      "address": "0x141328120",
+      "name": "MLUser_Training_LockReset",
+      "confidence": "guess",
+      "reviewed": "no",
+      "evidence": "stores 0xF at entry +0x110 after UserPlayerTable_Find (scan, not read)",
+      "source": "db/seeds/b10.tsv"
+    },
+    {
+      "address": "0x141328aa0",
+      "name": "MLUser_DevPass_Notify",
+      "confidence": "guess",
+      "reviewed": "no",
+      "evidence": "called by the D2b pass FUN_141328ED0; stamps the 40-entry table +0x181C1B0, posts a notification, stores entry +0x110 (scan)",
+      "source": "db/seeds/b10.tsv"
+    },
+    {
       "address": "0x140f302d0",
       "name": "Retirement_SignKeptRegens",
       "confidence": "probable",
@@ -8437,9 +8485,9 @@
     {
       "address": "0x141534290",
       "name": "PlayerDev_TrainingAmount",
-      "confidence": "guess",
+      "confidence": "probable",
       "reviewed": "no",
-      "evidence": "(&ref, &ability, &out_flag, kind, flag) training amount of one ability for a user-table player (EditData +0x1676324 entry +0xF8 training kind, +0xFC 7 bytes); decompile incomplete (return value lost), needs disassembly",
+      "evidence": "(&key, &ability, &flag_out, kind, raw) int sum: kind 0x1E (raw 0) takes the user-table entry +0xF8; 0x16 = 7 custom weights +0xFC; 0x17..0x1D = multiplier +0xFC[kind-0x17]; sums 364 rows of 0x142982B50 {ability, kind, amount} (disassembly read 2026-12-03, b10/notes.md)",
       "source": "db/seeds/s1b1.tsv"
     },
     {
@@ -10307,6 +10355,30 @@
       "field3": "probable",
       "evidence": "no",
       "source": "db/seeds/data/b1.tsv"
+    },
+    {
+      "address": "0x142982b50",
+      "field1": "table",
+      "field2": "PlayerDev_TrainingAmountRows",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/b10.tsv"
+    },
+    {
+      "address": "0x1415a1720",
+      "field1": "site",
+      "field2": "ImportThunks@memset",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/b10.tsv"
+    },
+    {
+      "address": "0x14252fd98",
+      "field1": "global",
+      "field2": "ImportSlot_memset",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/b10.tsv"
     },
     {
       "address": "0x14158b70a",
@@ -17065,6 +17137,11 @@
       "date": "2026-12-03",
       "title": "B6 F6 and F7, prize list and the club-block clear (Track C; static read)",
       "body": "- **F6 (read):** `ML_Finance_DailyUpdate` (`0x14133DA00`) walks `Competition_UserClub_ListCompetitions` (`0x141522010`) from the season date `+0x16F0724` and skips a regulation whose row `+0x230` is not 0. The list holds the user's regulations (team slots `+0x2EC` or the regulation's list) with a final record dated from that date to today: a played round-0x35 record of a root cup (type 3), the last round `(+0x300 >> 19 & 0x3F) - 1` of a root league (type 1) or of a type-5 child. **probable**. Ported: the `+0x230` filter. Kept: our \"all records have results and the user played in it\" rule, because the record round code is not checked against `Match::round`; documented in `user_finance.cpp`.\n- **F7:** `Finance_ClearClubBlock`'s tail call (`0x1447E3190`, relocated) stays unread; the block is exact on 11 careers. Closed as behaviourally exact (low priority, guide 18.5)."
+    },
+    {
+      "date": "2026-12-03",
+      "title": "B10 start, the user training table (static read, probe 40 dumps; Track C)",
+      "body": "- **Classifier extension (user decision 2026-12-03):** `classify_relocated.py` accepts a call to a `.trace` import thunk (exactly `jmp qword ptr [rip + disp32]`) whose slot's hint/name entry in the file names a pure C runtime routine (`memset`, `memcpy`, `memmove`, `memcmp`, `strlen`, `wcslen`, `strcmp`, `strncmp`). Allowlist 1,545 to 1,584 bodies (39 added, 0 removed, every previous row byte-equal). `pe_dis.py` now reads an allowlisted body only, by the recorded instruction starts, after checking its hash; anything else in `.impdata` stays refused. the memset import thunk 0x1415A1720 (slot 0x14252FD98): **probable** (hint/name).\n- **`PlayerDev_TrainingAmount` 0x141534290, read from the disassembly** (the decompile drops the return value): with kind 0x1E and the raw flag 0, the kind is the player's user-table entry +0xF8. Custom kind 0x16 takes the entry's seven signed bytes +0xFC as weights; kinds 0x17..0x1D take +0xFC[kind - 0x17] as a multiplier (1 otherwise). The sum runs over 364 rows of 12 bytes at 0x142982B50 {ability, kind, amount}: a row of the ability sets the flag; the same kind adds amount x multiplier; under kind 0x16 a row of kind 0x17..0x1D adds weight[row kind - 0x17] x amount. **probable** (exact static read, no capture yet).\n- **`MLUser_TrainingTable_FillEntry` (stub 0x141530E90, body 0x144AE00F0):** the first free entry of the 82 (key id 0) is cleared (memset 0x170), +0x13C = 0xB, +0x154 = 0x6C (qword), key at +0. It draws nothing; the 1,553 creation draws are the caller's. **probable**.\n- **The table is live daily state** (probe 40, 19 daily dumps, `private-reference/b10/table_fields_p40.txt`): 78 of 82 entries used; kind +0xF8 non-zero on 43 entries (1..21) with no user training input, so the game assigns kinds; +0xFC weights all 0; +0x10C and +0x110 count up by one per day; +0x110 = 15 on 23-24 entries (D2b's lock reads +0x110 <= 14). **confirmed** (dumps).\n- **Writers, from a linear scan of the 76 `UserPlayerTable_Find` call sites** (candidates, not read): kind at `UserPlayerTable_SetCustomKind` 0x140B38A60 (0x16) and `UserPlayerTable_SetKind` 0x140B390F0; +0xFC / +0x100 / +0xF8 at `MLUser_Training_SetKindWeights` 0x141534978; +0x110 = 0xF at `MLUser_Training_LockReset` 0x141328120 and a store in `MLUser_DevPass_Notify` 0x141328AA0. The daily +0x10C / +0x110 increments are not found yet (no table-relative displacement; no store after a Find call). **guess**.\n- **Scope (user decision 2026-12-03, continue B10):** an exact D2b port needs the table's kind assignment, the daily counters and the lock reset first; the D2b pass, NextPhase's team gates and save v5 follow."
     }
   ]
 }
