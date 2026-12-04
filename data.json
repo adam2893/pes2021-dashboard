@@ -69,9 +69,9 @@
     {
       "address": "0x1415346d0",
       "name": "MLUser_Training_KindGate",
-      "confidence": "guess",
+      "confidence": "probable",
       "reviewed": "no",
-      "evidence": "(edit, key) gate of MLUser_Training_SetKindWeights before the kind is set (not read)",
+      "evidence": "(edit, &key): true when a player record (0x17C each, count at +0xD0BCE8) holds the key at +0x2C (disassembly read 2026-12-04, b10/dis_1415346d0.txt)",
       "source": "db/seeds/b10.tsv"
     },
     {
@@ -297,6 +297,62 @@
       "reviewed": "no",
       "evidence": "(match record, &ref): the ref is one of the 2 x 17 lineup entries (index and id compared; the played bit is not read)",
       "source": "db/seeds/b10b.tsv"
+    },
+    {
+      "address": "0x1415314d0",
+      "name": "MLUser_TrainingTable_Remove",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "(&ref, 0): FUN_141535700(ref), Contains -> Find -> MLUser_TrainingTable_ClearEntry, then FUN_141531560 (second table); callers MLUser_OnPlayerLeaves and YouthManager_OnMoveRecord (disassembly + decompile); probe 48: 25 of 25 removals at the switch",
+      "source": "db/seeds/b10c.tsv"
+    },
+    {
+      "address": "0x141534730",
+      "name": "MLUser_TrainingTable_ClearEntry",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "(entry): memset 0x170, key = invalid ref, +0x13C = 0xB, +0x154 = 0x6C (the fill's zeros); only caller MLUser_TrainingTable_Remove (disassembly)",
+      "source": "db/seeds/b10c.tsv"
+    },
+    {
+      "address": "0x140fabdb0",
+      "name": "YouthManager_OnMoveRecord",
+      "confidence": "guess",
+      "reviewed": "no",
+      "evidence": "(_, move record): move kind 5 of a state-3 player to a team other than EditData_FindTeamByKind's -> MLUser_TrainingTable_Remove, then posts 0x10C0013 (decompile)",
+      "source": "db/seeds/b10c.tsv"
+    },
+    {
+      "address": "0x141535700",
+      "name": "MLUser_Training_RebuildRecordWord",
+      "confidence": "guess",
+      "reviewed": "no",
+      "evidence": "(ref): for a player in the table, rebuilds the record word at +0x1676324 + 0x186A4 + 8 x index from entry +8..+0x15 over the 14 rows of 0x142981284 (FUN_1412DC950); not modelled (decompile)",
+      "source": "db/seeds/b10c.tsv"
+    },
+    {
+      "address": "0x141531560",
+      "name": "MLUser_TrainingTable2_Clear",
+      "confidence": "guess",
+      "reviewed": "no",
+      "evidence": "(table, ref): when FUN_140B53750 holds, clears the ref's entry of the second table (FUN_140B50080: invalid key, 0x5A x 2 bytes zeroed); not modelled (decompile)",
+      "source": "db/seeds/b10c.tsv"
+    },
+    {
+      "address": "0x141400bc0",
+      "name": "UserPlayerTable_Construct",
+      "confidence": "guess",
+      "reviewed": "no",
+      "evidence": "clears the record-word array (+0x186A4), the 82 training entries (same fill as ClearEntry), the 0x64 x 0x560 block at +0x509DC and the 82 x 0xC0 table at +0x72B24 (disassembly; callers 0x141401323, 0x1414BBB21, 0x1414BBFC7)",
+      "source": "db/seeds/b10c.tsv"
+    },
+    {
+      "address": "0x140f02ec0",
+      "name": "MLUser_TrainingTable_ClearAll",
+      "confidence": "guess",
+      "reviewed": "no",
+      "evidence": "(table): the 82 training entries cleared as by ClearEntry; caller 0x140EF9653 (disassembly)",
+      "source": "db/seeds/b10c.tsv"
     },
     {
       "address": "0x140f302d0",
@@ -5277,9 +5333,9 @@
     {
       "address": "0x1415305f0",
       "name": "MLUser_Player_InitTraining",
-      "confidence": "guess",
+      "confidence": "probable",
       "reviewed": "no",
-      "evidence": "per user-squad player: fills the player's 0x170-byte entry under EditData +0x1676324 (+0x493EC area) with Random_Xorshift128_Below(10000) values per listed position and 10000/5000 marks from Player_GetField; called by Finance_UserClubSetup and the youth path (2026-11-20)",
+      "evidence": "(&ref, flag): Allocate; FUN_141535470(ref, flag); a new entry draws Below(10000) per MLUser_TrainingAbilityList id (goalkeeper ids with field 0xD) into its accumulators, then position marks (field 2 -> 10000, 1 -> 5000) and skill marks (ids 60..107 -> 10000); then SetKindWeights and FUN_14152FE10. Probe 48: 20 of 20 youth entries exact except the kind (regen_test E1, 2026-12-04)",
       "source": "db/seeds/competition1.tsv"
     },
     {
@@ -14135,6 +14191,30 @@
       "source": "db/seeds/ports/b10b.tsv"
     },
     {
+      "address": "0x1415305f0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/user_training.cpp training_init",
+      "evidence": "allocation, draws, position and skill marks exact on probe 48 (20 of 20 new entries, 82 of 82 slot keys; tests/game/regen_test.cpp E1); the kind (MLUser_Training_DefaultKind, relocated, not allowlisted) is not ported and reported unsupported",
+      "source": "db/seeds/ports/b10c.tsv"
+    },
+    {
+      "address": "0x1415314d0",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/user_training.cpp training_remove",
+      "evidence": "the modelled fields of the entry cleared; probe 48: 25 of 25 removals (regen_test E1); the record word and the second table are not modelled",
+      "source": "db/seeds/ports/b10c.tsv"
+    },
+    {
+      "address": "0x141530880",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/user_training.cpp training_init, training_evict_slot",
+      "evidence": "first free slot in slot order (probe 48: 20 of 20 slots); the eviction passes are read, not exercised by a capture",
+      "source": "db/seeds/ports/b10c.tsv"
+    },
+    {
       "address": "0x1413f3c30",
       "status": "reimplemented",
       "fidelity": "exact",
@@ -17823,7 +17903,7 @@
     {
       "date": "2026-12-04",
       "title": "one name for 0x141512D00 (Track B, naming correction)",
-      "body": "- **Conflict:** the seeds named 0x141512D00 twice: `Competition_Regulation_KindOf` (competition1.tsv, probable) and\n  `Competition_Regulation_ParentOrSelf` (b10.tsv, confirmed). Found while generating Kuna name assertions.\n- **Disassembly (confirmed, pe_dis of 0x141512D00 through both returns):** argument `u16* id`. The function scans the regulation table\n  (count at EditData+0x48 -> +0xD0BCF4, ids at +0xC12E9C, stride 0x314). Not found: it returns the id. Found: it takes the row\n  (0x1414BB000) and returns word +0x76 when it is not 0xFFFF, else the row's own id. The result is a regulation id, not a kind.\n- **Correction:** `Competition_Regulation_ParentOrSelf` is kept. The KindOf row is removed and its caller evidence merged.\n  The port `regulation_kind_of` is renamed to `regulation_parent_or_self` (regulation_queries.h/.cpp and its four call sites).\n  It already matched the assembly (`w76 != -1 ? w76 : reg`). Every consumer uses the value as a regulation id (`is_cup`,\n  `reg_period_in`, `competition_slot`, comparisons with ids 1 and 7), so no behaviour changes. Earlier entries that say\n  `Competition_Regulation_KindOf` (for example ScDomestic above) mean this function.\n- Not changed: `OwnerObjective_NextMatch_GetRegulationKind` (0x140ED6CE0) also returns this parent-or-self id despite its name.\n  It is not renamed here, because its body was not re-read in this pass."
+      "body": "- **Conflict:** the seeds named 0x141512D00 twice: `Competition_Regulation_KindOf` (competition1.tsv, probable) and\n  `Competition_Regulation_ParentOrSelf` (b10.tsv, confirmed). Found while generating Kuna name assertions.\n- **Disassembly (confirmed, pe_dis of 0x141512D00 through both returns):** argument `u16* id`. The function scans the regulation table\n  (count at EditData+0x48 -> +0xD0BCF4, ids at +0xC12E9C, stride 0x314). Not found: it returns the id. Found: it takes the row\n  (0x1414BB000) and returns word +0x76 when it is not 0xFFFF, else the row's own id. The result is a regulation id, not a kind.\n- **Correction:** `Competition_Regulation_ParentOrSelf` is kept. The KindOf row is removed and its caller evidence merged.\n  The port `regulation_kind_of` is renamed to `regulation_parent_or_self` (regulation_queries.h/.cpp and its four call sites).\n  It already matched the assembly (`w76 != -1 ? w76 : reg`). Every consumer uses the value as a regulation id (`is_cup`,\n  `reg_period_in`, `competition_slot`, comparisons with ids 1 and 7), so no behaviour changes. Earlier entries that say\n  `Competition_Regulation_KindOf` (for example ScDomestic above) mean this function.\n- Not changed: `OwnerObjective_NextMatch_GetRegulationKind` (0x140ED6CE0) also returns this parent-or-self id despite its name.\n  It is not renamed here, because its body was not re-read in this pass.\n\n## 2026-12-04 (session 83): the user training table's lifecycle, entry creation and removal (Track B/C)\n\nWhat changed: `training_init`, `training_remove` and `training_evict_slot` in `ml/user_training.{h,cpp}` (career_growth uses the\nshared eviction); `pes::team::position_field` (rating.h); `Player_GetField` 0x3C..0x3F in the dump loader and the constructor;\n`SwitchReport::unsupported`. Wired: the season switch's youth picks get entries (the draws the host already took are now stored),\nevery retiree's entry is removed before the picks, a loan-in sent back from the manager's club and `player_leaves` /\n`contract_expires` from it remove the entry. No draw added or removed. Acceptance E1 (written first, b10/notes.md \"session 83\").\n- `MLUser_TrainingTable_Remove` (0x1415314D0) clears the entry through `MLUser_TrainingTable_ClearEntry` (0x141534730: the key becomes\n  the invalid ref; the rest is the fill's zeros). Its callers are `MLUser_OnPlayerLeaves` (0x140F069E0, every message type but 1) and\n  `YouthManager_OnMoveRecord` (0x140FABDB0: a state-3 player's move of kind 5 away from the user team). **probable** (decompile and\n  disassembly). Not modelled: the record word `MLUser_Training_RebuildRecordWord` (0x141535700) rewrites, and the second table\n  `MLUser_TrainingTable2_Clear` (0x141531560) clears.\n- `MLUser_Player_InitTraining` (0x1415305F0) allocates the first free entry in slot order. The fill body is the stub\n  `MLUser_TrainingTable_FillEntry` (0x141530E90), now readable. A new entry draws one Below(10000) per ability of the 28-id list\n  (goalkeeper ids only with field 0xD), stored as the accumulator. Each position field (PlayerSearch_PositionIdxToField order) then sets\n  10000 for a value of 2 and 5000 for 1, and each set skill field 60..107 sets 10000. `MLUser_Training_KindGate` (0x1415346D0) only\n  checks that a record holds the key. `MLUser_Training_SetKindWeights` then sets the weights to 0 and +0x103/+0x104 to 5. The kind\n  comes from `MLUser_Training_DefaultKind` (0x141531250), whose relocated body is not allowlisted: **not read, unsupported**. The\n  port leaves the kind unchanged and reports it. In probe 48 the game's kind equals the style key on 15 of 20 new entries. That is not\n  used (no fitting).\n- `Player_GetField` 0x3C..0x3F are single bits: record dword 6 bit 31, dword 7 bit 31, dword 8 bits 30 and 31 (decompile of\n  `Player_GetField`). **confirmed**. The Player.bin source bits are 489, 531, 526 and 510. Each is the only bit that equals the probe 52\n  creation dump for all 17,289 players (`b10/tools/scan_field3c.cpp`). **probable** (data; the loader was not read for them).\n- **E1, probe 48 switch (dump 5 to 6).** The steps: remove every entry whose player is not in the user club in dump 6, then\n  InitTraining the 20 picks in the game's order, from the logged generator. Result: 25 of 25 removals (18 youth-list departures and\n  7 loan-ins sent back); all 82 slot keys equal; all 20 new entries equal in their 108 accumulators, +0x103/+0x104, weights and\n  counters. **confirmed** (`regen_test`). The kind matches on 1 of 20 (not ported).\n- Inferred, not captured: first-team retirees with an entry lose it at the switch (none in probe 48), and the eviction passes (probe\n  48 had free slots). Still not ported: entries for mid-season signings (`MLUser_OnPlayerJoins` with its draws) and\n  `Finance_UserClubSetup`'s entries. **Track C:** the user club's youth players now have entries and grow from their own accumulators.\n- **Gates tlife3 (branch b10c-training-life), against C20.** build 0, ctest 126/126. Metrics and step trace are identical. The log\n  differs only in the switch lines, which now print the youth picks. State differs in three components: dev (from start, the\n  0x3C..0x3F fields), training (from S2021.build, entries of departed players removed), and all. The audit's five switches make **0\n  youth picks**, so InitTraining is not exercised there. This is pre-existing (C20 has the same draws); the cause is not investigated.\n  Details: `private-reference/remediation/tlife_gate_diff.md`.\n- **Baseline C21 (user-approved 2026-12-04, merge 9adbe71)** = gates tlife3. C20's files are kept (`*_c20.*`), and gates.sh\n  defaults to c21."
     }
   ]
 }
