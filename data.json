@@ -172,10 +172,10 @@
     },
     {
       "address": "0x141535ae0",
-      "name": "MLUser_Training_WeeklyGrowth",
-      "confidence": "guess",
+      "name": "MLUser_TrainingGrowth_Player",
+      "confidence": "probable",
       "reviewed": "no",
-      "evidence": "(rec, &x, 0, 0) the user training growth per player, called by ML_UserClub_WeeklyStep; reads lineup participation, regulations, PlayerDev_TrainingAmount; not read in full (B10b)",
+      "evidence": "(rec, &days, param3, param4, kind) per ability of MLUser_TrainingAbilityList: age, training and match terms summed per chunk of days, applied by MLUser_TrainingGrowth_ApplyAbility; ported exact on probe 81 pairs 1-4 (ml/user_growth, 2026-12-04 session 82)",
       "source": "db/seeds/b10.tsv"
     },
     {
@@ -217,6 +217,86 @@
       "reviewed": "no",
       "evidence": "(&reg id) the regulation row +0x76 parent when the id is in the table and the parent is not 0xFFFF, else the id (disassembly read 2026-12-04)",
       "source": "db/seeds/b10.tsv"
+    },
+    {
+      "address": "0x1415358d0",
+      "name": "MLUser_TrainingGrowth_ApplyAbility",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "(rec, &id, &sum, 2, flag): value bounds (ids 0x20/0x2C < 3, 0x28 < 7, 0x29 < 2; others 41..98), then MLUser_TrainingTable_Accumulate on the player's entry (a zeroed temporary when not in the table) and Player_SetField(id, v + carry); exact on probe 81",
+      "source": "db/seeds/b10b.tsv"
+    },
+    {
+      "address": "0x1412db3a0",
+      "name": "MLUser_TrainingTable_Accumulate",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "(entry, id, n): int16 at entry +0x16 + 2 id; ids 14..59 carry by 10000 (remainder kept 0..9999), ids 1..13 and 60..107 capped at 10000 with their own returns; id > 0x6B no-op",
+      "source": "db/seeds/b10b.tsv"
+    },
+    {
+      "address": "0x141531ff0",
+      "name": "Player_GrowthFactorByBand",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "(rec, band): the growth word (EditData +0x1676324 + 4 idx) bits 9..16 / 100 for band 2, else bits 0..8 / 100",
+      "source": "db/seeds/b10b.tsv"
+    },
+    {
+      "address": "0x141534b50",
+      "name": "MLUser_IsExtraTrainingAbility",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "(id): id is one of 0x1429829E0's three (32, 40, 41); the growth zeroes their age term",
+      "source": "db/seeds/b10b.tsv"
+    },
+    {
+      "address": "0x141532060",
+      "name": "MLUser_ExtraTrainingAbilityList",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "fills a vector with the three ids of 0x1429829E0",
+      "source": "db/seeds/b10b.tsv"
+    },
+    {
+      "address": "0x14153c6b0",
+      "name": "MLUser_TrainingGrowth_TeammateFactor",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "(slot team, rec): teammates' phase class (byte 2 of 0x142984F60 rows) by bucket, x0.5 at playable level 1, x1.5 for a goalkeeper; own trait-0 term 5/10/20; min(1, (2 sum + 2 - 2 count + own) / 100); exact on probe 81",
+      "source": "db/seeds/b10b.tsv"
+    },
+    {
+      "address": "0x141538430",
+      "name": "MLUser_TrainingGrowth_RatingFactor",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "(&ref): phase trait 1 -> 1.05 / 1.1 / 1.2 by bucket (2 when PlayerDev_Phases byte 0x27 is 0), else 1",
+      "source": "db/seeds/b10b.tsv"
+    },
+    {
+      "address": "0x141538720",
+      "name": "MLUser_TrainingGrowth_SquadMatchFactor",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "(slot team, match record): captain (formation +0x251) traits 3 (bucket x 0.05 + 1), 4 (1.3), 5 (1.4) from row ints +4..+0xC; members with trait 8 in the match by rating (<51 0.7, 56-60 1.1, 61-65 1.2, >=66 1.3); exact on probe 81 match days",
+      "source": "db/seeds/b10b.tsv"
+    },
+    {
+      "address": "0x140af9a50",
+      "name": "Competition_RegulationTable_Has",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "(edit, reg): the regulation table (count +0xD0BCF4, stride 0x314) has a row with the id",
+      "source": "db/seeds/b10b.tsv"
+    },
+    {
+      "address": "0x140fc28f0",
+      "name": "Match_HasLineupRef",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "(match record, &ref): the ref is one of the 2 x 17 lineup entries (index and id compared; the played bit is not read)",
+      "source": "db/seeds/b10b.tsv"
     },
     {
       "address": "0x140f302d0",
@@ -3444,10 +3524,10 @@
     },
     {
       "address": "0x1412e3500",
-      "name": "ML_UserClub_WeeklyStep",
-      "confidence": "guess",
+      "name": "ML_UserClub_DailyStep",
+      "confidence": "probable",
       "reviewed": "no",
-      "evidence": "calls ML_YoungPlayer_WeeklyRoll; starts from the user club (kind 3); called from 0x1412FD680; not read (2026-11-07)",
+      "evidence": "was ML_UserClub_WeeklyStep: runs every day (probe 81 leg B, WS_IN on 30 of 30 days, days = 1); per user-club record (Player_IsInUserClub) MLUser_TrainingGrowth_Player then AddProgress(2) when position rating 0xD rose; then ML_YoungPlayer_WeeklyRoll etc. (2026-12-04)",
       "source": "db/seeds/competition1.tsv"
     },
     {
@@ -4533,9 +4613,9 @@
     {
       "address": "0x141532120",
       "name": "Player_AgeCurveHelper",
-      "confidence": "guess",
+      "confidence": "probable",
       "reviewed": "no",
-      "evidence": "age-curve helper (pes-porter, probe 45, 2026-11-09)",
+      "evidence": "(ref, id, age, &band, &value): id 0x6C the age curve of the registered position, else the MLSeason_DevCoefficients row of id at column clamp(age - age_adj); band 0 / 1 / 2 by the sign of the value (2 negative, 1 zero); false only for an invalid ref (disassembly, 2026-12-04)",
       "source": "db/seeds/competition1.tsv"
     },
     {
@@ -10677,6 +10757,22 @@
       "source": "db/seeds/data/b10.tsv"
     },
     {
+      "address": "0x142982a58",
+      "field1": "table",
+      "field2": "MLUser_GrowthTermTables",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/b10b.tsv"
+    },
+    {
+      "address": "0x1429829e0",
+      "field1": "table",
+      "field2": "MLUser_ExtraTrainingAbilities",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/b10b.tsv"
+    },
+    {
       "address": "0x14158b70a",
       "field1": "site",
       "field2": "Competition_Standings_Get@JmpStandingsRows",
@@ -13989,6 +14085,62 @@
       "implementation": "src/game/ml/user_dev_pass.cpp (gate lambda)",
       "evidence": "phases 14..17 (squad uniqueness) ported; 1, 2, 18, 19, 20, 21 unsupported, reported, taken as false (user decision 2026-12-03: provisional, tracked)",
       "source": "db/seeds/ports/b10.tsv"
+    },
+    {
+      "address": "0x141535ae0",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/user_growth.cpp grow_player",
+      "evidence": "game kind 9, (rec, &days, 0, 0, 0x1E): probe 81 pairs 1-4 (days 176-179, two match days) 2,128 of 2,128 accumulators and abilities each (tests/game/user_growth_probe_test.cpp); kind 10 and param 3 / 4 paths not ported",
+      "source": "db/seeds/ports/b10b.tsv"
+    },
+    {
+      "address": "0x1415358d0",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/user_growth.cpp grow_player",
+      "evidence": "the bounds and the apply; same evidence",
+      "source": "db/seeds/ports/b10b.tsv"
+    },
+    {
+      "address": "0x1412db3a0",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/user_growth.cpp growth_accumulate",
+      "evidence": "all three id ranges (static read); the 14..59 range checked on probe 81",
+      "source": "db/seeds/ports/b10b.tsv"
+    },
+    {
+      "address": "0x14153c6b0",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/user_growth.cpp growth_teammate_factor",
+      "evidence": "probe 81 pairs 1-4",
+      "source": "db/seeds/ports/b10b.tsv"
+    },
+    {
+      "address": "0x141538430",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/user_growth.cpp growth_rating_factor",
+      "evidence": "probe 81 pairs 2 and 4",
+      "source": "db/seeds/ports/b10b.tsv"
+    },
+    {
+      "address": "0x141538720",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/user_growth.cpp growth_squad_match_factor",
+      "evidence": "probe 81 pairs 2 and 4",
+      "source": "db/seeds/ports/b10b.tsv"
+    },
+    {
+      "address": "0x1412dc6c0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/user_growth.cpp in_user_club",
+      "evidence": "Master League only: the kind-10 key (+0x1819540) and FUN_140B388C0 not read; members equal the GROW_IN refs on 4 of 4 days",
+      "source": "db/seeds/ports/b10b.tsv"
     },
     {
       "address": "0x1413f3c30",
@@ -17674,7 +17826,7 @@
     {
       "date": "2026-12-04",
       "title": "S1d N3, the stop purge of the message store (Track B/C, branch s1d-n3-stop-purge; baseline change pending approval)",
-      "body": "What changed: `ml/messages.{h,cpp}` (`message_clear`, `messages_keep_only`, `kStopPurgeKeep`), called in `run_day` where the model\nalready stamps `duty_from` (EditData +0x1789474) on a status-2 stop. Tests `messages_unit` and `messages_stop_purge_probe`.\n- `Manager_Messages_StopPurge` (0x1412F8780) keeps ids 3, 0x1B, 0x37 and 0x6E-0x70 and clears every other store record. Its only\n  caller, `MLScene_MatchDayPrep_StoreStatusDate` (0x1412F8E60), runs it when +0x178950D is set, just before it writes today into\n  +0x1789474 (0x1412F9075-0x1412F90A0). **confirmed** (disassembly; the only other writer of +0x1789474 is the setup, 0x1412697A0).\n- On all 70 one-day probe pairs (probes 38-75) where +0x1789474 changed, the purge applied to the before dump keeps every record the\n  game kept byte-identical and clears only records the game also freed or overwrote: 365 cleared, 0 failures. 13,670 of 14,000\n  slots equal the after dump exactly; the rest are posts and frees by paths not yet ported. **confirmed** (`messages_stop_purge_probe`).\n- The cleared image (`Manager_Message_Clear` 0x140AC6EA0) equals every free record of probes 42 and 74 (1,091 of 1,091). **confirmed**.\n- Gates s1dn3 against C18: build 0, ctest 123/123, audit 0, metrics, log and steps SAME. State differs only in `messages` (and `all`)\n  on 19 rows. This is a baseline change (C18 -> C19): awaiting the user's approval before merge.\n- Not wired: the event-0x19 keep purge (`Manager_Messages_KeepOnly` 0x1414DC910 from ML_DayDriver 0x1413060C6). Its keep-list\n  register r13d and the gate cStack_7c7 are unread. Its effect could not be observed: on every captured event-0x19 day the store held only\n  keep-list ids already. The other clear callers are event-driven player removals (0x140ACADB0 for id 0x16, 0x140EF8E30 for\n  0x1C/0x41) and the manager reset 0x140AFCE60. None is a UI path. 0x1B's own free (70-85 days) is not found statically.\n- **Baseline C19 (user-approved 2026-12-04, merge 225e752).** C19 = gates s1dn3. Its expected divergence from C18 is only the\n  `messages` component (and `all`) on 19 state rows; metrics, log and steps are equal. Cause: the stop purge clears the\n  non-kept records on status-2 stops. C18's files stay in private-reference/remediation (`*_c18.*`); gates.sh now defaults\n  to c19. Still outstanding and not inferred from the stop purge: the event-0x19 (season-end) keep purge and 0x1B's own removal."
+      "body": "What changed: `ml/messages.{h,cpp}` (`message_clear`, `messages_keep_only`, `kStopPurgeKeep`), called in `run_day` where the model\nalready stamps `duty_from` (EditData +0x1789474) on a status-2 stop. Tests `messages_unit` and `messages_stop_purge_probe`.\n- `Manager_Messages_StopPurge` (0x1412F8780) keeps ids 3, 0x1B, 0x37 and 0x6E-0x70 and clears every other store record. Its only\n  caller, `MLScene_MatchDayPrep_StoreStatusDate` (0x1412F8E60), runs it when +0x178950D is set, just before it writes today into\n  +0x1789474 (0x1412F9075-0x1412F90A0). **confirmed** (disassembly; the only other writer of +0x1789474 is the setup, 0x1412697A0).\n- On all 70 one-day probe pairs (probes 38-75) where +0x1789474 changed, the purge applied to the before dump keeps every record the\n  game kept byte-identical and clears only records the game also freed or overwrote: 365 cleared, 0 failures. 13,670 of 14,000\n  slots equal the after dump exactly; the rest are posts and frees by paths not yet ported. **confirmed** (`messages_stop_purge_probe`).\n- The cleared image (`Manager_Message_Clear` 0x140AC6EA0) equals every free record of probes 42 and 74 (1,091 of 1,091). **confirmed**.\n- Gates s1dn3 against C18: build 0, ctest 123/123, audit 0, metrics, log and steps SAME. State differs only in `messages` (and `all`)\n  on 19 rows. This is a baseline change (C18 -> C19): awaiting the user's approval before merge.\n- Not wired: the event-0x19 keep purge (`Manager_Messages_KeepOnly` 0x1414DC910 from ML_DayDriver 0x1413060C6). Its keep-list\n  register r13d and the gate cStack_7c7 are unread. Its effect could not be observed: on every captured event-0x19 day the store held only\n  keep-list ids already. The other clear callers are event-driven player removals (0x140ACADB0 for id 0x16, 0x140EF8E30 for\n  0x1C/0x41) and the manager reset 0x140AFCE60. None is a UI path. 0x1B's own free (70-85 days) is not found statically.\n- **Baseline C19 (user-approved 2026-12-04, merge 225e752).** C19 = gates s1dn3. Its expected divergence from C18 is only the\n  `messages` component (and `all`) on 19 state rows; metrics, log and steps are equal. Cause: the stop purge clears the\n  non-kept records on status-2 stops. C18's files stay in private-reference/remediation (`*_c18.*`); gates.sh now defaults\n  to c19. Still outstanding and not inferred from the stop purge: the event-0x19 (season-end) keep purge and 0x1B's own removal.\n\n## 2026-12-04 (session 82): B10b, the user club's daily training growth (Track B/C, branch b10b-growth)\n\nWhat changed: `ml/user_growth.{h,cpp}` (`user_growth_step`, `growth_accumulate`, `in_user_club`, the three factor functions);\n`World::TrainingEntry::acc` (the 108 int16 accumulators at entry +0x16); `Match::result` (the per-match result record of the\n2026-12-04 decision, loaded from recorded match records); `MlTables::user_growth` (exe tables); save version 8. Not yet called by\n`run_day` (integration is a separate, baseline-changing step). Tests `user_growth_unit`, `user_growth_probe`.\n- `ML_UserClub_DailyStep` (0x1412E3500, renamed from WeeklyStep) runs once per day with days = 1. For each record that\n  `Player_IsInUserClub` (0x1412DC6C0) accepts, in record order, it calls `MLUser_TrainingGrowth_Player` (0x141535AE0) with a fifth\n  stack argument 0x1E (the training kind). It then calls `PlayerDev_AddProgress(rec, 2)` when position rating 0xD rose.\n  **confirmed** (probe 81 leg B log; disassembly for the fifth argument).\n- Per ability of `MLUser_TrainingAbilityList` (25 + 3 ids), the growth sums over chunks of days:\n  - an age term: (coefficient - t0) x a / 365 x 0.9. The coefficient comes from MLSeason_DevCoefficients at the age column.\n  - a training term: amount x t1 / 100 x a / 365 x (1 + teammate factor) x 0.8. It is 0 when record +0x148 is set.\n  - a match term: t2 x minutes factor x rating / 6 x amount / 100 x a / league rounds x rating factor x squad match factor.\n    It applies only in the first chunk, and only when the player has an entry in today's user match and the club has a league.\n  The sum is multiplied by 10 and truncated. `MLUser_TrainingTable_Accumulate` (0x1412DB3A0) adds it to the entry's int16 at\n  +0x16 + 2 id, and the ability moves by the carry over 10,000. Band, a (growth-word factor), tables and bounds are in the notes.\n  **probable** (static read). The port is exact on the captures below.\n- On all four probe-81 dump pairs (days 176-179, two of them user-match days), `user_growth_step` from the in-dump gives the\n  out-dump's 28 accumulators of every table entry and the 28 abilities of every member, exactly: 2,128 of 2,128 each, 0 issues.\n  The member set equals the logged GROW_IN refs (76 of 76), and progress (+0x155) is equal. **confirmed** (`user_growth_probe`).\n- A player with no table entry still grows: the sum goes into a zeroed temporary, so the ability moves only when one call's sum\n  reaches 10,000. **probable** (decompile of 0x1415358D0; no such member in probe 81).\n- Not ported, and reported if reached: the kind-10 path and the param-3 / param-4 table sets. Also not ported: the other helpers in\n  the daily step's loop (`FUN_1415315C0`, `FUN_1412E0540`, `FUN_1412E1590`, `FUN_1412DC210`). In probe 81 they changed no\n  accumulator and no ability. `Player_IsInUserClub` omits the kind-10 key and `FUN_140B388C0` (Master League only).\n- The host's match paths do not fill `Match::result`; no ratings exist without the match engine. On a user-match day without a\n  record, the match term stays off and an issue is reported. **Track C**: this moves the host's user-club development closer to\n  the game. The match term waits for the match engine."
     }
   ]
 }
