@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "description": "Community research metadata, not game source or assets. Confidence labels are provisional.",
   "functions": [
     {
@@ -9347,6 +9347,54 @@
       "source": "db/seeds/s1b2.tsv"
     },
     {
+      "address": "0x140ac6ea0",
+      "name": "Manager_Message_Clear",
+      "confidence": "confirmed",
+      "reviewed": "no",
+      "evidence": "clears a 0x38 store record to the free image (id 0xFF ...); 1,091 of 1,091 free records in probes 42/74 match",
+      "source": "db/seeds/s1d_n3.tsv"
+    },
+    {
+      "address": "0x1414dc910",
+      "name": "Manager_Messages_KeepOnly",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "clears every record whose id is not in the given list (empty list: all); one caller, the event-0x19 purge in ML_DayDriver 0x1413060C6",
+      "source": "db/seeds/s1d_n3.tsv"
+    },
+    {
+      "address": "0x1412f8780",
+      "name": "Manager_Messages_StopPurge",
+      "confidence": "confirmed",
+      "reviewed": "no",
+      "evidence": "keeps ids 3, 0x1B, 0x37, 0x6E-0x70 (mask 0x80000008000008), clears the rest; called by MLScene_MatchDayPrep_StoreStatusDate when +0x178950D; 70 one-day probe pairs, 0 failures (messages_stop_purge_probe)",
+      "source": "db/seeds/s1d_n3.tsv"
+    },
+    {
+      "address": "0x140acadb0",
+      "name": "Manager_Messages_ClearPlayer16",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "when its mode word is 0xA, clears every id-0x16 record whose +4 ref is the given player",
+      "source": "db/seeds/s1d_n3.tsv"
+    },
+    {
+      "address": "0x140ef8e30",
+      "name": "SdComponent_ClearPlayerMessages1C41",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "clears the id 0x1C and 0x41 records of a given player ref",
+      "source": "db/seeds/s1d_n3.tsv"
+    },
+    {
+      "address": "0x140afce60",
+      "name": "Manager_Messages_Reset",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "manager object reset: clears all 200 store slots, then FUN_140AFC480 / 0x140AFC7C0 / 0x140AFCC80; callers at load / new game (unread)",
+      "source": "db/seeds/s1d_n3.tsv"
+    },
+    {
       "address": "0x140f31e50",
       "name": "MLSetup_TransferSteps_Scouting",
       "confidence": "probable",
@@ -13349,6 +13397,38 @@
       "source": "db/seeds/data/s1b1.tsv"
     },
     {
+      "address": "0x1412697a0",
+      "field1": "site",
+      "field2": "Competition_MLSetup_BuildRankings@StoreStatusDate",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/s1d_n3.tsv"
+    },
+    {
+      "address": "0x1412f9075",
+      "field1": "site",
+      "field2": "MLScene_MatchDayPrep_StoreStatusDate@StopFlagTest",
+      "field3": "confirmed",
+      "evidence": "no",
+      "source": "db/seeds/data/s1d_n3.tsv"
+    },
+    {
+      "address": "0x1412f90a0",
+      "field1": "site",
+      "field2": "MLScene_MatchDayPrep_StoreStatusDate@StoreStatusDate",
+      "field3": "confirmed",
+      "evidence": "no",
+      "source": "db/seeds/data/s1d_n3.tsv"
+    },
+    {
+      "address": "0x1413060c6",
+      "field1": "site",
+      "field2": "ML_DayDriver@Event19KeepPurge",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/s1d_n3.tsv"
+    },
+    {
       "address": "0x140f1dca1",
       "field1": "site",
       "field2": "ScoutComponent_CallerB@GateArg2Zero",
@@ -16135,6 +16215,30 @@
       "source": "db/seeds/ports/referee.tsv"
     },
     {
+      "address": "0x140ac6ea0",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/messages.cpp message_clear",
+      "evidence": "disassembly read; dump free image; messages_unit",
+      "source": "db/seeds/ports/s1d.tsv"
+    },
+    {
+      "address": "0x1412f8780",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/messages.cpp messages_keep_only(kStopPurgeKeep), wired in ml_day.cpp at the duty_from stamp",
+      "evidence": "disassembly read; messages_stop_purge_probe 70 pairs 0 failures",
+      "source": "db/seeds/ports/s1d.tsv"
+    },
+    {
+      "address": "0x1414dc910",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/messages.cpp messages_keep_only",
+      "evidence": "disassembly read; its event-0x19 caller is not wired (keep list r13d and cStack_7c7 unread)",
+      "source": "db/seeds/ports/s1d.tsv"
+    },
+    {
       "address": "0x140f32470",
       "status": "reimplemented",
       "fidelity": "exact",
@@ -17566,6 +17670,11 @@
       "date": "2026-12-04",
       "title": "session 81 staged (legs A and B), leg C dropped (Track B)",
       "body": "What changed: probe 81's two legs are written and staged on the VM (`private-reference/probe81/`, README81.md holds the one-sitting\ninstruction sheet). No game logic changed; no gates affected. Nothing here moves the host closer to running by itself; it unblocks\nB3's audit start and B10b.\n\n- **Scout caller, disassembly.** `ScoutComponent_CallerB` calls its gate `0x141571900` with edx = 0 (0x140F1DCA1), so the gate's\n  `FUN_14151E340` branch is never taken from CallerB. `FUN_140F1D080` receives the component in rcx (0x140F1DD4C). **confirmed**\n  (disassembly). The date test compares today with EditData +0x178946C, the season start, so D080 and the Below(1000) draws run on\n  every gated day except the season start day. **probable**.\n- **B10b, ML_UserClub_WeeklyStep's gate.** Its only call site, in `ML_UserMatch_PostFlow`, runs it only when EditData +0x1795D25\n  (the August-start flag) is 0 and the game kind is 9 or 10 (0x1412FE479-0x1412FE49A). **confirmed** (disassembly). The flag is 0\n  in both probe save lineages (edit72_1, edit74_1, edit74_9). Because the caller runs after the user's match, the step probably runs\n  once per user match, with days = `FUN_1415120D0`'s span, not on a weekly timer. **guess**; leg B's WS_IN lines settle it.\n  - In kind 9 the step calls `FUN_141535AE0` once for each user-club player. It adds `PlayerDev_AddProgress(rec, 2)` when the\n    player's position rating 0xD rose during the step. **probable** (full decompile read; helpers unread).\n  - The growth formula after the last-match block is read in structure. It uses age, training and match terms from four constant\n    table triples. The match term scales with the club's league round count. **probable** structure, **guess** term names.\n    Details: `private-reference/b10/notes.md` \"leg B prep\".\n- **Leg C dropped.** No late-December 2022 save of the probe 51 lineage exists on the VM. All 12 distinct ML saves were\n  decrypted; that lineage exists only at 29/8/2022 and 7/3/2023. The T7 January question goes on offline only. **confirmed**\n  (MD5 plus decrypted description.bin).\n- **T7 January youth signings, mechanism narrowed** (offline; `private-reference/t7/plan_t7d.md` 2026-12-04).\n  - The game's January free signings are almost all club-less 15-19 youths: 70 of 72, all by layer-3 clubs (ranking byte 0-2),\n    through the deal path. **confirmed** (probe 51 log and dumps).\n  - Most of them have a 0xD rating of 51-64: 56 of 70. **confirmed**.\n  - Ours signs youths only through process 12 (FormationYoungHigh). Its floor is max(0x41, tier band), as in the decompile.\n  - Ours stops on about 13 January. By then it has used up every club-less youth that has an invalid contract word (index bit 0x8,\n    from +0x138 at 0x140F991C6) and a rating of 65 or more. **confirmed** (trace).\n  - So another process signs the game's 55-64 youths, or ours reads one wrong. The leading candidate is process 10 (floor average-5),\n    which in ours fills its quota with kind-1 results before trying kind 3. **guess**.\n  - Our process 20 gate matches the disassembly (FUN_141517C30 = field 0x30 capped at 7). **confirmed**.\n  - The burst timing also depends on the 1 January layer state, which is a shortcut. With 1/20/40/62 advance passes ours signs\n    32/24/10/28 youths, against the game's 70.\n  - `pes_host`: new research output (per-step `layers:` line; club-less 15-19 rating bands; `PES_ML_SIGNED_FROM`). T7 stays not\n    promoted."
+    },
+    {
+      "date": "2026-12-04",
+      "title": "S1d N3, the stop purge of the message store (Track B/C, branch s1d-n3-stop-purge; baseline change pending approval)",
+      "body": "What changed: `ml/messages.{h,cpp}` (`message_clear`, `messages_keep_only`, `kStopPurgeKeep`), called in `run_day` where the model\nalready stamps `duty_from` (EditData +0x1789474) on a status-2 stop. Tests `messages_unit` and `messages_stop_purge_probe`.\n- `Manager_Messages_StopPurge` (0x1412F8780) keeps ids 3, 0x1B, 0x37 and 0x6E-0x70 and clears every other store record. Its only\n  caller, `MLScene_MatchDayPrep_StoreStatusDate` (0x1412F8E60), runs it when +0x178950D is set, just before it writes today into\n  +0x1789474 (0x1412F9075-0x1412F90A0). **confirmed** (disassembly; the only other writer of +0x1789474 is the setup, 0x1412697A0).\n- On all 70 one-day probe pairs (probes 38-75) where +0x1789474 changed, the purge applied to the before dump keeps every record the\n  game kept byte-identical and clears only records the game also freed or overwrote: 365 cleared, 0 failures. 13,670 of 14,000\n  slots equal the after dump exactly; the rest are posts and frees by paths not yet ported. **confirmed** (`messages_stop_purge_probe`).\n- The cleared image (`Manager_Message_Clear` 0x140AC6EA0) equals every free record of probes 42 and 74 (1,091 of 1,091). **confirmed**.\n- Gates s1dn3 against C18: build 0, ctest 123/123, audit 0, metrics, log and steps SAME. State differs only in `messages` (and `all`)\n  on 19 rows. This is a baseline change (C18 -> C19): awaiting the user's approval before merge.\n- Not wired: the event-0x19 keep purge (`Manager_Messages_KeepOnly` 0x1414DC910 from ML_DayDriver 0x1413060C6). Its keep-list\n  register r13d and the gate cStack_7c7 are unread. Its effect could not be observed: on every captured event-0x19 day the store held only\n  keep-list ids already. The other clear callers are event-driven player removals (0x140ACADB0 for id 0x16, 0x140EF8E30 for\n  0x1C/0x41) and the manager reset 0x140AFCE60. None is a UI path. 0x1B's own free (70-85 days) is not found statically.\n- **Baseline C19 (user-approved 2026-12-04, merge 225e752).** C19 = gates s1dn3. Its expected divergence from C18 is only the\n  `messages` component (and `all`) on 19 state rows; metrics, log and steps are equal. Cause: the stop purge clears the\n  non-kept records on status-2 stops. C18's files stay in private-reference/remediation (`*_c18.*`); gates.sh now defaults\n  to c19. Still outstanding and not inferred from the stop purge: the event-0x19 (season-end) keep purge and 0x1B's own removal."
     }
   ]
 }
