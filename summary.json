@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05 10:51 UTC",
+  "updated": "2026-12-05 11:10 UTC",
   "headline": {
     "sim_percent": [
       80,
@@ -269,8 +269,8 @@
       "named": 0
     },
     "port_rows_by_fidelity": {
-      "exact": 263,
-      "behavioural": 65
+      "exact": 264,
+      "behavioural": 64
     },
     "findings_entries": 350
   },
@@ -297,5 +297,5 @@
       "as_of": "2026-11-02"
     }
   },
-  "source_commit": "48ae6c0"
+  "source_commit": "f6fadc8"
 }
