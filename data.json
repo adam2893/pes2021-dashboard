@@ -359,7 +359,7 @@
       "name": "MLOwner_HandleSet100_Update",
       "confidence": "probable",
       "reviewed": "no",
-      "evidence": "(block, handle, add): 100-entry handle set at block +0xFA4 (block = owner +0x1674E90 in the callers); add != 0: no-op when present, else stored in the first empty entry; add == 0: every matching entry reset to SquadRef_Invalid; callers include UserClubTracker_DailyStep, SdComponent_OnUserMove_StatusSeven, YouthManager_PostPlayerLeaves (decompile); meaning of the set not read",
+      "evidence": "(block, handle, add): 100-entry handle set at block +0xFA4 (block = EditData +0x1674D90 in the callers, constant 23547280; session 101 corrected the earlier \"+0x1674E90\" hex slip; the set is EditData +0x1675D34..+0x1676054, cleared whole by UserClubTracker_DailyStep on a calendar event-31 day); add != 0: no-op when present, else stored in the first empty entry; add == 0: every matching entry reset to SquadRef_Invalid; callers include UserClubTracker_DailyStep, SdComponent_OnUserMove_StatusSeven, YouthManager_PostPlayerLeaves (decompile); meaning of the set not read",
       "source": "db/seeds/a7s99.tsv"
     },
     {
