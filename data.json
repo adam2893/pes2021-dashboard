@@ -14911,6 +14911,62 @@
   ],
   "ports": [
     {
+      "address": "0x140f58050",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/user_tracker.cpp register_contract",
+      "evidence": "static, A7 stage 1; user_tracker_unit; no capture; free list else max id + 1; status 1 from the queue, 5 for an in-force contract",
+      "source": "db/seeds/ports/a7s1.tsv"
+    },
+    {
+      "address": "0x140f58730",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/user_tracker.cpp unregister_contract",
+      "evidence": "static, A7 stage 1; user_tracker_unit; no capture; unknown id no-op; reports 0x10C0014",
+      "source": "db/seeds/ports/a7s1.tsv"
+    },
+    {
+      "address": "0x140f584a0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/user_tracker.cpp on_slot_closed",
+      "evidence": "static, A7 stage 1; user_tracker_unit; no capture; every round's live contract; deferred date; shortcut: processing day not read, first stop not before the date",
+      "source": "db/seeds/ports/a7s1.tsv"
+    },
+    {
+      "address": "0x140ef64a0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/user_tracker.cpp close_slot",
+      "evidence": "static, A7 stage 1; user_tracker_unit; no capture; five-entry subject table of list 0 not ported (no consumer)",
+      "source": "db/seeds/ports/a7s1.tsv"
+    },
+    {
+      "address": "0x140f04c70",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/user_tracker.cpp tracker_daily_step, wired in ml_day.cpp before the user growth step",
+      "evidence": "static, A7 stage 1; user_tracker_unit; no capture; DailyStepFirst not ported; handle-set removal and messages 118/109 reported only",
+      "source": "db/seeds/ports/a7s1.tsv"
+    },
+    {
+      "address": "0x140f566e0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/user_tracker.cpp station_daily_step, wired in ml_day.cpp after the transfer block",
+      "evidence": "static, A7 stage 1; user_tracker_unit; no capture; shortcut: apply step not ported, activated contract stays registered and is reported",
+      "source": "db/seeds/ports/a7s1.tsv"
+    },
+    {
+      "address": "0x140f093e0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/user_tracker.cpp add_negotiation",
+      "evidence": "static, A7 stage 1; user_tracker_unit; no capture; list 2 not read: Unsupported result",
+      "source": "db/seeds/ports/a7s1.tsv"
+    },
+    {
       "address": "0x141534290",
       "status": "reimplemented",
       "fidelity": "exact",
