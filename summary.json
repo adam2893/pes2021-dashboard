@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-11 02:39 UTC",
+  "updated": "2026-12-11 06:11 UTC",
   "headline": {
     "sim_percent": [
       80,
       85
     ],
     "mode_percent": 35,
-    "note": "Historical editorial estimates as of 29 November 2026, not measured completion. Current verified regression baseline: C27D. Career creation is complete for the tested scope; daily simulation and transfer negotiation are in progress. Current focus: Independent club and player negotiation responses. Subsystem descriptions last reviewed 2026-12-11."
+    "note": "Historical editorial estimates as of 29 November 2026, not measured completion. Current verified regression baseline: C27D. Career creation is complete for the tested scope; daily simulation and transfer negotiation are in progress. Current focus: Counteroffers to user transfer offers. Subsystem descriptions last reviewed 2026-12-11."
   },
   "areas": [
     {
@@ -22,7 +22,7 @@
     {
       "name": "Daily and seasonal simulation (S1b)",
       "status": "mixed",
-      "text": "Career simulation, scouting, development, contracts and seasonal transitions have undergone repeated regression checks. User negotiation responses and original computer transfer search remain in progress."
+      "text": "Career simulation, scouting, development, contracts and seasonal transitions have undergone repeated regression checks. User counteroffers and original computer transfer search remain in progress."
     },
     {
       "name": "Initial development and scouting",
@@ -77,7 +77,7 @@
     {
       "name": "User transfer negotiations",
       "status": "mixed",
-      "text": "Offer submission and agreed permanent-transfer execution are implemented for tested paths. Independent club and player responses, counteroffers and remaining loan and incoming-offer paths are in progress."
+      "text": "Offer submission, independent club and player responses and agreed permanent-transfer execution are implemented for tested paths. Counteroffers and remaining loan and incoming-offer paths are in progress."
     },
     {
       "name": "Career persistence",
@@ -147,7 +147,7 @@
     {
       "group": "Current simulation work",
       "items": [
-        "Club and player offer responses, counteroffers, loans and incoming offers.",
+        "Counteroffers, loans and incoming offers.",
         "Original computer transfer search verification and activation.",
         "Remaining career settings, objectives and lifecycle checks."
       ]
@@ -281,21 +281,26 @@
       "date": "2026-12-11",
       "title": "User offer submission and numerical fidelity",
       "text": "Offer submission verified against captured examples; floating-point consistency policy established. Club and player response research continues using both platforms."
+    },
+    {
+      "date": "2026-12-11",
+      "title": "Club and player offer responses",
+      "text": "Computer clubs and players now answer user offers independently, with save/resume and regression checks. Counteroffers are the next step."
     }
   ],
   "counts": {
-    "named_addresses": 2030,
-    "tests": 142,
-    "port_rows_total": 373,
+    "named_addresses": 2033,
+    "tests": 143,
+    "port_rows_total": 397,
     "port_rows_by_status": {
-      "reimplemented": 362,
+      "reimplemented": 386,
       "in host": 11,
       "verified": 0,
       "named": 0
     },
     "port_rows_by_fidelity": {
       "exact": 275,
-      "behavioural": 98
+      "behavioural": 122
     },
     "findings_entries": 350,
     "ps4_named_function_records": 35
@@ -329,5 +334,5 @@
     "verified_as_of": "2026-12-11"
   },
   "editorial_as_of": "2026-12-11",
-  "source_commit": "91fd70d"
+  "source_commit": "08abc37"
 }
