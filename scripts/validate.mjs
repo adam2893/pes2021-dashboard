@@ -12,7 +12,7 @@ const begin = html.indexOf(marker), finish = html.indexOf("</script>", begin + m
 assert(begin >= 0 && finish > begin, "Embedded summary missing");
 assert.deepEqual(JSON.parse(html.slice(begin + marker.length, finish)), summary,
   "Inline summary and summary.json differ; publish both together");
-for (const id of ["headline","stats","areas","checks","match","research","left","timeline","error","footer","date-stamp"]) {
+for (const id of ["overview","roadmap","master-league","verification","research","changelog","error","footer","freshness"]) {
   assert(html.includes('id="' + id + '"'), "Missing dashboard mount: " + id);
 }
 for (const path of ["dashboard.js","research.js"]) new vm.Script(read(path), {filename:path});

@@ -1,159 +1,49 @@
-// Evidence-first view of the generated summary. No external dependencies or HTML injection.
+// Render approved public data only; no HTML interpolation.
 (() => {
-  "use strict";
-  const $ = id => document.getElementById(id);
-  const el = (tag, cls, value) => {
-    const node = document.createElement(tag);
-    if (cls) node.className = cls;
-    if (value !== undefined && value !== null) node.textContent = String(value);
-    return node;
-  };
-  const add = (parent, ...kids) => { kids.forEach(child => parent.appendChild(child)); return parent; };
-  const format = value => Number(value || 0).toLocaleString("en-US");
-  const section = (host, id, title, caption) => {
-    const head = el("div", "section-title");
-    const h = el("h2", null, title); h.id = id;
-    add(head, h, el("span", "section-index", caption));
-    host.appendChild(head);
-  };
-  const clamped = value => Math.max(0, Math.min(100, Number(value) || 0));
-  function segments(percent, upper, colour, label, total = 64) {
-    const row = el("div", "segments");
-    row.style.setProperty("--segments", total);
-    row.setAttribute("role", "img");
-    row.setAttribute("aria-label", label);
-    const lo = Math.round(clamped(percent) / 100 * total);
-    const hi = Math.round(clamped(upper ?? percent) / 100 * total);
-    for (let i = 0; i < total; i++) row.appendChild(el("i", i < lo ? colour : i < hi ? "soft" : ""));
-    return row;
-  }
-  function progress(host, name, value, label, colour, upper) {
-    const item = el("div");
-    const top = el("div", "progress-head");
-    add(top, el("strong", null, name), el("span", "progress-count", label));
-    add(item, top, segments(value, upper, colour, name + ": " + label));
-    host.appendChild(item);
-    return item;
-  }
-  function stat(host, label, value, detail) {
-    const node = el("div", "stat");
-    add(node, el("div", "stat-label", label), el("div", "stat-value", value), el("div", "stat-caption", detail));
-    host.appendChild(node);
-  }
-  function render(d) {
-    const headline = d.headline || {};
-    const range = Array.isArray(headline.sim_percent) ? headline.sim_percent : [0, 0];
-    const lo = clamped(range[0]), hi = clamped(range[1]);
-    const counts = d.counts || {};
-    const exact = (counts.port_rows_by_fidelity || {}).exact || 0;
-    const ports = counts.port_rows_total || 0;
-    $("date-stamp").textContent = "DATA SNAPSHOT " + (d.updated || "UNKNOWN");
-
-    let host = $("headline");
-    section(host, "h-head", "Project overview", "01 / ESTIMATES, NOT COVERAGE");
-    const overview = el("div", "overview");
-    const left = el("div", "hero-panel");
-    add(left, el("div", "eyebrow", "Master League simulation rules"),
-      el("div", "range-label", lo + "–" + hi + "%"));
-    const p1 = el("div"); p1.style.marginTop = "16px";
-    progress(p1, "Estimated simulation completeness", lo, lo + "–" + hi + "%", "partial", hi);
-    add(left, p1, el("p", "note", headline.note || "Completion figures are estimates, not measured reconstruction coverage."));
-    const right = el("div", "panel score-stack");
-    add(right, el("div", "eyebrow", "Entire Master League mode"));
-    progress(right, "Whole-mode estimate", headline.mode_percent || 0,
-      "≈" + (headline.mode_percent || 0) + "%", "partial");
-    const caution = el("p", "note", "The whole mode includes user interfaces, negotiation, news, saving and other features beyond the simulation rules.");
-    right.appendChild(caution);
-    const legend = el("div", "legend");
-    for (const [cls, name] of [["exact", "Exact on tested inputs"], ["partial", "Partial / behavioural"], ["blocked", "Blocked"], ["", "Outstanding"]]) {
-      const key = el("span", "key"); add(key, el("i", "swatch " + cls), el("span", null, name)); legend.appendChild(key);
-    }
-    right.appendChild(legend);
-    add(overview, left, right); host.appendChild(overview);
-
-    host = $("stats");
-    section(host, "h-stats", "Research at a glance", "02 / PUBLISHED DATABASE");
-    const metrics = el("div", "stats");
-    stat(metrics, "Named addresses", format(counts.named_addresses), "Identity, not implementation");
-    stat(metrics, "Port inventory", format(ports), "Tracked port rows");
-    stat(metrics, "Exact-labelled ports", format(exact), "Recorded fidelity classification");
-    stat(metrics, "Automated tests", format(counts.tests), "Count reported in snapshot");
-    host.appendChild(metrics);
-    const caution2 = el("p", "smallnote", "An exact fidelity label is not necessarily independent differential verification. The published port inventory is not a denominator for the entire executable.");
-    host.appendChild(caution2);
-
-    host = $("areas");
-    section(host, "h-areas", "System reconstruction", "03 / REPORTED FIDELITY");
-    const areas = el("div", "areas");
-    (d.areas || []).forEach(area => {
-      const card = el("article", "area");
-      const top = el("div", "area-top");
-      const label = area.status === "exact" ? "exact on checks" : area.status === "mixed" ? "mixed" : "behavioural";
-      add(top, el("h3", null, area.name), el("span", "tag " + area.status, label));
-      add(card, top, el("p", null, area.text)); areas.appendChild(card);
-    });
-    host.appendChild(areas);
-
-    host = $("checks");
-    section(host, "h-checks", "Independent verification", "04 / REFERENCE COMPARISONS");
-    host.appendChild(el("p", "smallnote", (d.checks || {}).intro));
-    const grid = el("div", "checks");
-    ((d.checks || {}).items || []).forEach(item => {
-      const row = el("div", "check");
-      add(row, el("strong", null, item.value), el("span", null, item.label)); grid.appendChild(row);
-    });
-    host.appendChild(grid);
-
-    host = $("match");
-    section(host, "h-match", "Cross-version research", "05 / NARROW CHECKS");
-    const metricsData = d.match_metrics || {};
-    Object.values(metricsData).forEach(item => {
-      if (!item || !Number.isFinite(Number(item.total))) return;
-      const row = el("div", "track");
-      const top = el("div", "track-head");
-      const matched = Number(item.matched || 0), total = Number(item.total || 0);
-      add(top, el("strong", null, item.label), el("span", "track-value", format(matched) + " / " + format(total)));
-      add(row, top, el("p", "track-text", (item.scope || "") + (item.as_of ? " · " + item.as_of : "")),
-        segments(total ? 100 * matched / total : 0, null, "exact", matched + " of " + total + " matches"));
-      host.appendChild(row);
-    });
-
-    host = $("left");
-    section(host, "h-left", "Open work and limitations", "06 / TRACKED OBLIGATIONS");
-    const groups = el("div", "left-grid");
-    (d.left || []).forEach(group => {
-      const card = el("div", "left-group");
-      add(card, el("h3", null, group.group));
-      const ul = el("ul");
-      (group.items || []).forEach(item => add(ul, el("li", null, item)));
-      add(card, ul); groups.appendChild(card);
-    });
-    host.appendChild(groups);
-
-    host = $("timeline");
-    section(host, "h-time", "Development history", "07 / REPORTED MILESTONES");
-    const timeline = el("div", "timeline");
-    (d.timeline || []).slice().reverse().forEach(item => {
-      const card = el("article", "event");
-      const time = el("time", null, item.date); time.dateTime = item.date;
-      add(card, time, el("b", null, item.title), el("p", null, item.text)); timeline.appendChild(card);
-    });
-    host.appendChild(timeline);
-    $("footer").textContent = "Data updated " + (d.updated || "unknown") +
-      " · Source: project-published summary.json and data.json · Counts and classifications are scoped to their stated tests.";
-  }
-  function fail() {
-    const err = $("error"); err.hidden = false;
-    err.textContent = "Could not load the published summary data. Run this site through a web server rather than opening the HTML file directly.";
-  }
-  // The generator embeds a snapshot between the SUMMARY markers; honour it to
-  // preserve its existing deployment workflow and provide an offline fallback.
-  const inline = $("summary-data");
-  if (inline && inline.textContent.trim()) {
-    try { render(JSON.parse(inline.textContent)); return; } catch (_) {}
-  }
-  fetch("summary.json").then(response => {
-    if (!response.ok) throw Error("HTTP " + response.status);
-    return response.json();
-  }).then(render).catch(fail);
+"use strict";
+const $=id=>document.getElementById(id);
+function el(tag,cls,text,...children){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;e.append(...children);return e;}
+const n=x=>x==null?"Unavailable":Number(x).toLocaleString("en-US");
+const title=(s,t)=>s.append(el("h2",null,t));
+const tile=(v,l)=>el("div","tile",null,el("strong",null,v),el("small",null,l));
+function render(d){
+const c=d.counts||{},v=d.verification||{},h=d.headline||{},events=[...(d.timeline||[])].reverse();
+$("freshness").textContent=d.updated||"Update date unavailable";
+const overview=$("overview");
+const focus=d.focus||(h.note||"").match(/Current focus: (.*?)\./)?.[1]||"See latest development";
+overview.append(el("div","hero",null,el("div","eyebrow","Current development"),el("h1",null,"PES 2021 reconstruction"),el("h3",null,focus),el("p","muted","Rebuilding the original game's systems in portable native code. Not yet a playable replacement.")));
+overview.append(el("div","grid",null,tile(n(c.named_addresses),"Named addresses"),tile(n(c.port_rows_total),"Port records"),tile(v.verified_tests==null?"Unavailable":v.verified_tests+"/"+v.verified_tests,"Verified baseline tests"),tile(v.baseline||"Unavailable","Regression baseline"),tile(n(c.tests),"Registered tests"),tile(n(c.ps4_named_function_records),"PS4 seed records")));
+const fidelity=c.port_rows_by_fidelity||{},total=Object.values(fidelity).reduce((a,b)=>a+Number(b),0);
+const panel=el("div","panel",null,el("h3",null,"Implementation fidelity"),el("p","muted","Classification of recorded ports, not percentage of the game reconstructed."));
+const bar=el("div","stack");bar.setAttribute("aria-label","Port fidelity distribution");
+for(const [key,value] of Object.entries(fidelity)){const seg=el("span");seg.style.width=(total?value/total*100:0)+"%";seg.title=key+": "+value;bar.append(seg);}
+panel.append(bar,el("p",null,Object.entries(fidelity).map(([k,x])=>n(x)+" "+k).join(" · ")||"Unavailable"));overview.append(panel);
+const recent=el("div","panel",null,el("h3",null,"Latest integrations"));events.slice(0,3).forEach(t=>recent.append(el("p",null,t.date+" — "+t.title)));overview.append(recent);
+const road=$("roadmap");title(road,"Project roadmap");
+const stages=d.roadmap||[
+["S1a","Career creation","complete","Complete for tested scope"],
+["S1b","Master League simulation","active","Daily simulation and transfer negotiation"],
+["S1c","Compatibility and cleanup","pending","Remaining shortcuts and compatibility"],
+["S1d","News and narrative","mixed","Partial implementation"],
+["S1e","Management lifecycle","pending","Club and national management"],
+["S2","Architecture and integration","pending","Integration and architecture review"],
+["UI","Original interface","mixed","Early resource and rendering work"],
+["ME","Match engine","pending","Future reconstruction"]];
+for(const [id,name,status,desc] of stages){const detail=el("details",null,null,el("summary",null,id+" · "+name+" — "+status),el("p",null,desc));road.append(detail);}
+road.append(el("p","muted","Roadmap status is editorial, not a measured completion percentage. Review: "+(d.editorial_as_of||"unavailable")));
+for(const group of d.left||[]){const ul=el("ul");group.items.forEach(i=>ul.append(el("li",null,i)));road.append(el("div","panel",null,el("h3",null,group.group),ul));}
+const ml=$("master-league");title(ml,"Master League systems");
+ml.append(el("p","muted","Expand a subsystem to see its scope and limitations. Exact refers to tested scope, not universal equivalence."));
+for(const a of d.areas||[]){ml.append(el("details",null,null,el("summary","line",null,el("span",null,a.name),el("span","tag "+a.status,a.status)),el("p",null,a.text)));}
+const verify=$("verification");title(verify,"Verification");
+verify.append(el("div","panel",null,el("h3",null,"Baseline evidence"),el("p",null,(v.baseline||"Unavailable")+" · "+(v.verified_as_of||"Date unavailable")),el("p","muted","Baseline pass count is distinct from registered tests and later integration runs. Regression equivalence is not original-game equivalence.")));
+verify.append(el("h3",null,"Recorded checks"),el("p","muted","Historical reference comparisons and simulation runs; not a current test suite."));
+const checks=el("div","grid");for(const item of d.checks?.items||[])checks.append(tile(item.value,item.label));verify.append(checks);
+const hist=el("details",null,null,el("summary",null,"Historical executable comparison metrics"));for(const m of Object.values(d.match_metrics||{}))hist.append(el("p",null,m.as_of+" · "+m.matched+"/"+m.total+" — "+m.label+". "+m.scope));verify.append(hist);
+const log=$("changelog");title(log,"Development history");const search=el("input");search.type="search";search.placeholder="Filter development history";search.setAttribute("aria-label","Filter development history");const list=el("div");log.append(search,list);
+function filter(){const q=search.value.toLowerCase();list.replaceChildren();for(const t of events.filter(t=>(t.date+" "+t.title+" "+t.text).toLowerCase().includes(q)))list.append(el("article","event",null,el("time",null,t.date),el("h3",null,t.title),el("p",null,t.text)));}search.addEventListener("input",filter);filter();
+$("footer").textContent="Generated "+(d.updated||"unknown")+" · Source "+(d.source_commit||"unknown")+" · Editorial review "+(d.editorial_as_of||"unknown");
+}
+function fail(){const e=$("error");e.hidden=false;e.textContent="Unable to load dashboard data.";}
+if(location.protocol==="file:"){try{render(JSON.parse($("summary-data").textContent));}catch(e){fail();}}else{fetch("summary.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(render).catch(fail);}
 })();
