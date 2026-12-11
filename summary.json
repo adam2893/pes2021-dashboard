@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11 10:35 UTC",
+  "updated": "2026-12-11 10:43 UTC",
   "headline": {
     "sim_percent": [
       80,
@@ -406,5 +406,5 @@
   ],
   "focus": "Replies to counteroffers and later negotiation rounds",
   "editorial_as_of": "2026-12-11",
-  "source_commit": "ec5fe7a"
+  "source_commit": "874e598"
 }
