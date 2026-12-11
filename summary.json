@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11 09:22 UTC",
+  "updated": "2026-12-11 09:23 UTC",
   "headline": {
     "sim_percent": [
       80,
@@ -333,6 +333,57 @@
     "verified_tests": 141,
     "verified_as_of": "2026-12-11"
   },
+  "roadmap": [
+    [
+      "S1a",
+      "Career creation",
+      "complete",
+      "Complete for tested scope"
+    ],
+    [
+      "S1b",
+      "Master League simulation",
+      "active",
+      "Daily simulation and transfer negotiation"
+    ],
+    [
+      "S1c",
+      "Compatibility and cleanup",
+      "pending",
+      "Remaining shortcuts and compatibility"
+    ],
+    [
+      "S1d",
+      "News and narrative",
+      "mixed",
+      "Partial implementation"
+    ],
+    [
+      "S1e",
+      "Management lifecycle",
+      "pending",
+      "Club and national management"
+    ],
+    [
+      "S2",
+      "Architecture and integration",
+      "pending",
+      "Integration and architecture review"
+    ],
+    [
+      "UI",
+      "Original interface",
+      "mixed",
+      "Early resource and rendering work"
+    ],
+    [
+      "ME",
+      "Match engine",
+      "pending",
+      "Future reconstruction"
+    ]
+  ],
+  "focus": "Counteroffers to user transfer offers",
   "editorial_as_of": "2026-12-11",
-  "source_commit": "80e3b2a"
+  "source_commit": "e7417d4"
 }
