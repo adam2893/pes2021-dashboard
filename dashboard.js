@@ -17,7 +17,21 @@ const fidelity=c.port_rows_by_fidelity||{},total=Object.values(fidelity).reduce(
 const panel=el("div","panel",null,el("h3",null,"Implementation fidelity"),el("p","muted","Classification of recorded ports, not percentage of the game reconstructed."));
 const bar=el("div","stack");bar.setAttribute("aria-label","Port fidelity distribution");
 for(const [key,value] of Object.entries(fidelity)){const seg=el("span");seg.style.width=(total?value/total*100:0)+"%";seg.title=key+": "+value;bar.append(seg);}
-panel.append(bar,el("p",null,Object.entries(fidelity).map(([k,x])=>n(x)+" "+k).join(" · ")||"Unavailable"));overview.append(panel);
+panel.append(bar,el("p",null,Object.entries(fidelity).map(([k,x])=>n(x)+" "+k).join(" · ")||"Unavailable"));panel.append(el("p","muted",n(total)+" classified port records. A port record tracks a reconstructed routine or implementation unit from the original game. Records are not equally sized and do not represent every function in PES 2021."));
+const guide=el("details",null,null,el("summary",null,"What do these numbers and fidelity labels mean?"));
+guide.open=true;
+const definitions=[
+["Exact","The implementation aims to reproduce the original game's rules and results, including arithmetic, ordering and random-number consumption where relevant. For example, a competition draw can be compared against captured original-game fixtures. Exact is a fidelity classification, not proof that every possible input has been tested."],
+["Behavioural","The implementation reproduces the intended behaviour or statistical patterns without necessarily reproducing every original decision or random draw. For example, computer clubs can buy, sell and loan players with plausible squad sizes and transfer volumes while choosing different individual players."],
+["Approximate","A provisional or simplified model used where the original rules are not yet sufficiently understood or implemented. It may produce useful results, but known differences remain. Behavioural and approximate can overlap; approximate is also used as a broad subsystem label."],
+["Mixed","A subsystem contains a combination of exact, behavioural, approximate or unfinished parts. For example, contract renewals may be reconstructed while counteroffers remain incomplete. Mixed is not a percentage or an individual port classification."],
+["Free","An implementation choice made independently of the original game, such as host-specific infrastructure where reproducing the original implementation is unnecessary."],
+["Planned / pending","Work identified but not yet implemented for the stated scope."],
+["Active / complete","Roadmap progress labels, separate from fidelity. Complete means the defined scope is complete, not that every possible game behaviour is verified."]
+];
+for(const [label,description] of definitions)guide.append(el("h3",null,label),el("p",null,description));
+guide.append(el("h3",null,"How to read the totals"),el("p",null,Object.entries(fidelity).map(([k,x])=>n(x)+" "+k).join(" · ")+" means the current port inventory contains those numbers of records assigned to each fidelity category. These are counts of records, not lines of code, unique functions proven equivalent, or percentages of the entire game."),el("p",null,"Implementation, verification and activation are separate: a routine can be implemented but not yet independently verified, or integrated but disabled by default. Passing regression tests establishes consistency with a project baseline, not necessarily equivalence to the original executable."));
+panel.append(guide);overview.append(panel);
 const recent=el("div","panel",null,el("h3",null,"Latest integrations"));events.slice(0,3).forEach(t=>recent.append(el("p",null,t.date+" — "+t.title)));overview.append(recent);
 const road=$("roadmap");title(road,"Project roadmap");
 const stages=d.roadmap||[
@@ -33,7 +47,7 @@ for(const [id,name,status,desc] of stages){const detail=el("details",null,null,e
 road.append(el("p","muted","Roadmap status is editorial, not a measured completion percentage. Review: "+(d.editorial_as_of||"unavailable")));
 for(const group of d.left||[]){const ul=el("ul");group.items.forEach(i=>ul.append(el("li",null,i)));road.append(el("div","panel",null,el("h3",null,group.group),ul));}
 const ml=$("master-league");title(ml,"Master League systems");
-ml.append(el("p","muted","Expand a subsystem to see its scope and limitations. Exact refers to tested scope, not universal equivalence."));
+ml.append(el("p","muted","Expand a subsystem to see its scope and limitations. See the fidelity explainer in Overview for the meaning of exact, mixed and approximate. These labels describe scope and implementation fidelity, not overall completion."));
 for(const a of d.areas||[]){ml.append(el("details",null,null,el("summary","line",null,el("span",null,a.name),el("span","tag "+a.status,a.status)),el("p",null,a.text)));}
 const verify=$("verification");title(verify,"Verification");
 verify.append(el("div","panel",null,el("h3",null,"Baseline evidence"),el("p",null,(v.baseline||"Unavailable")+" · "+(v.verified_as_of||"Date unavailable")),el("p","muted","Baseline pass count is distinct from registered tests and later integration runs. Regression equivalence is not original-game equivalence.")));
