@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-11 02:36 UTC",
+  "updated": "2026-12-11 02:39 UTC",
   "headline": {
     "sim_percent": [
       80,
       85
     ],
     "mode_percent": 35,
-    "note": "Historical editorial estimates as of 29 November 2026, not measured completion. Current verified regression baseline: C27D. Career creation is complete for the tested scope; daily simulation and transfer negotiation are in progress. Subsystem descriptions last reviewed 2026-12-11."
+    "note": "Historical editorial estimates as of 29 November 2026, not measured completion. Current verified regression baseline: C27D. Career creation is complete for the tested scope; daily simulation and transfer negotiation are in progress. Current focus: Independent club and player negotiation responses. Subsystem descriptions last reviewed 2026-12-11."
   },
   "areas": [
     {
@@ -93,6 +93,10 @@
   "checks": {
     "intro": "We saved snapshots of the real game on a Windows virtual machine, logged every random dice roll it made between them, and replayed the same days in our own engine. A result only counts when the model lands on the same numbers.",
     "items": [
+      {
+        "value": "35",
+        "label": "Distinct PS4 function seed records (not verified equivalence)."
+      },
       {
         "value": "141 of 141",
         "label": "Regression tests passed with zero skips at baseline C27D on 2026-12-11 (not a measure of game equivalence)."
@@ -293,7 +297,8 @@
       "exact": 275,
       "behavioural": 98
     },
-    "findings_entries": 350
+    "findings_entries": 350,
+    "ps4_named_function_records": 35
   },
   "match_metrics": {
     "unique_signatures": {
@@ -324,5 +329,5 @@
     "verified_as_of": "2026-12-11"
   },
   "editorial_as_of": "2026-12-11",
-  "source_commit": "eab9188"
+  "source_commit": "91fd70d"
 }
