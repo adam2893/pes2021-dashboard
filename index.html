@@ -3,14 +3,14 @@
 <body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><div class="brand"><span class="mark">21</span><div><b>PES 2021</b><small>RECONSTRUCTION</small></div></div><nav aria-label="Dashboard sections"><a href="#overview">Overview</a><a href="#roadmap">Roadmap</a><a href="#master-league">Master League</a><a href="#verification">Verification</a><a href="#research">Research</a><a href="#changelog">Changelog</a></nav><p class="side-note">Independent research project<br>Portable native implementation</p></aside>
 <main id="main"><header class="top"><span>PROJECT TRACKER / DEVELOPMENT</span><span id="freshness"></span></header><noscript>JavaScript is required to display the project data.</noscript><p id="error" hidden></p><section id="overview"></section><section id="roadmap"></section><section id="master-league"></section><section id="verification"></section><section id="research"></section><section id="changelog"></section><footer id="footer"></footer></main>
 <script type="application/json" id="summary-data">{
-  "updated": "2026-12-11 10:43 UTC",
+  "updated": "2026-12-11 11:29 UTC",
   "headline": {
     "sim_percent": [
       80,
       85
     ],
     "mode_percent": 35,
-    "note": "Historical editorial estimates as of 29 November 2026, not measured completion. Current verified regression baseline: C27D. Career creation is complete for the tested scope; daily simulation and transfer negotiation are in progress. Current focus: Replies to counteroffers and later negotiation rounds. Subsystem descriptions last reviewed 2026-12-11."
+    "note": "Historical editorial estimates as of 29 November 2026, not measured completion. Current verified regression baseline: C27D. Career creation is complete for the tested scope; daily simulation and transfer negotiation are in progress. Current focus: Loan negotiations for the user's club. Subsystem descriptions last reviewed 2026-12-11."
   },
   "areas": [
     {
@@ -28,7 +28,7 @@
     {
       "name": "Daily and seasonal simulation (S1b)",
       "status": "mixed",
-      "text": "Career simulation, scouting, development, contracts and seasonal transitions have undergone repeated regression checks. Replies to counteroffers and original computer transfer search remain in progress.",
+      "text": "Career simulation, scouting, development, contracts and seasonal transitions have undergone repeated regression checks. Loan negotiations, incoming offers and original computer transfer search remain in progress.",
       "why": "The day driver, competition scheduling, condition updates and substantial contract and development rules are implemented. Regression runs establish consistency with the project baseline. Transfer negotiations and original CPU recruitment still have unfinished paths; a stable multi-season run does not prove every daily decision matches the game."
     },
     {
@@ -94,8 +94,8 @@
     {
       "name": "User transfer negotiations",
       "status": "mixed",
-      "text": "Offer submission, independent club and player responses, first-round counteroffers and agreed permanent-transfer execution are implemented for tested paths. Replies to counteroffers, later rounds and remaining loan and incoming-offer paths are in progress.",
-      "why": "Offer creation, independent player and club responses, first-round counteroffer generation and agreed permanent-transfer execution are implemented for tested paths. Replies to counteroffers, later rounds, loans and incoming offers remain incomplete. Regression tests and compatible observed outcomes do not yet prove exact negotiation probabilities or random-draw sequences."
+      "text": "Offer submission, independent club and player responses, counteroffers, the user's acceptance of a counteroffer, revised offers in later rounds and agreed permanent-transfer execution are implemented for tested paths. Loans and incoming offers are in progress.",
+      "why": "Offer creation, club and player responses, counteroffers with their limits from earlier rounds, the user's replies and agreed permanent-transfer execution are implemented for tested paths. Loans and incoming offers remain incomplete, and the user's editing of revised terms is taken as input rather than reconstructed from the original screens. Regression tests and compatible observed outcomes do not yet prove exact negotiation probabilities or random-draw sequences."
     },
     {
       "name": "Career persistence",
@@ -114,7 +114,7 @@
     "intro": "We saved snapshots of the real game on a Windows virtual machine, logged every random dice roll it made between them, and replayed the same days in our own engine. A result only counts when the model lands on the same numbers.",
     "items": [
       {
-        "value": "38",
+        "value": "40",
         "label": "Distinct PS4 function seed records (not verified equivalence)."
       },
       {
@@ -167,7 +167,7 @@
     {
       "group": "Current simulation work",
       "items": [
-        "Replies to counteroffers, later negotiation rounds, loans and incoming offers.",
+        "Loans and incoming offers in user negotiations.",
         "Original computer transfer search verification and activation.",
         "Remaining career settings, objectives and lifecycle checks."
       ]
@@ -311,24 +311,29 @@
       "date": "2026-12-11",
       "title": "Counteroffers to user offers",
       "text": "Computer clubs and players can now answer a first user offer with a counteroffer on new terms, with regression checks. Replying to a counteroffer is the next step."
+    },
+    {
+      "date": "2026-12-11",
+      "title": "Replies to counteroffers and later rounds",
+      "text": "The user can now accept a counteroffer or make a revised offer, and computer clubs and players answer later rounds with limits taken from earlier rounds, with regression checks. Loans are the next step."
     }
   ],
   "counts": {
-    "named_addresses": 2044,
+    "named_addresses": 2055,
     "tests": 143,
-    "port_rows_total": 400,
+    "port_rows_total": 402,
     "port_rows_by_status": {
-      "reimplemented": 389,
+      "reimplemented": 391,
       "in host": 11,
       "verified": 0,
       "named": 0
     },
     "port_rows_by_fidelity": {
       "exact": 275,
-      "behavioural": 125
+      "behavioural": 127
     },
     "findings_entries": 350,
-    "ps4_named_function_records": 38
+    "ps4_named_function_records": 40
   },
   "match_metrics": {
     "unique_signatures": {
@@ -408,8 +413,8 @@
       "Future reconstruction"
     ]
   ],
-  "focus": "Replies to counteroffers and later negotiation rounds",
+  "focus": "Loan negotiations for the user's club",
   "editorial_as_of": "2026-12-11",
-  "source_commit": "874e598"
+  "source_commit": "bc66250"
 }</script>
 <script src="dashboard.js"></script><script src="research.js" defer></script></body></html>
