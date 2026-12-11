@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11 00:33 UTC",
+  "updated": "2026-12-11 01:00 UTC",
   "headline": {
     "sim_percent": [
       80,
@@ -259,7 +259,7 @@
     }
   ],
   "counts": {
-    "named_addresses": 2009,
+    "named_addresses": 2030,
     "tests": 142,
     "port_rows_total": 373,
     "port_rows_by_status": {
@@ -297,5 +297,5 @@
       "as_of": "2026-11-02"
     }
   },
-  "source_commit": "a6daaf2"
+  "source_commit": "3c45675"
 }
