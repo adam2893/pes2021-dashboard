@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-11 09:53 UTC",
+  "updated": "2026-12-11 10:18 UTC",
   "headline": {
     "sim_percent": [
       80,
       85
     ],
     "mode_percent": 35,
-    "note": "Historical editorial estimates as of 29 November 2026, not measured completion. Current verified regression baseline: C27D. Career creation is complete for the tested scope; daily simulation and transfer negotiation are in progress. Current focus: Counteroffers to user transfer offers. Subsystem descriptions last reviewed 2026-12-11."
+    "note": "Historical editorial estimates as of 29 November 2026, not measured completion. Current verified regression baseline: C27D. Career creation is complete for the tested scope; daily simulation and transfer negotiation are in progress. Current focus: Replies to counteroffers and later negotiation rounds. Subsystem descriptions last reviewed 2026-12-11."
   },
   "areas": [
     {
@@ -24,7 +24,7 @@
     {
       "name": "Daily and seasonal simulation (S1b)",
       "status": "mixed",
-      "text": "Career simulation, scouting, development, contracts and seasonal transitions have undergone repeated regression checks. User counteroffers and original computer transfer search remain in progress.",
+      "text": "Career simulation, scouting, development, contracts and seasonal transitions have undergone repeated regression checks. Replies to counteroffers and original computer transfer search remain in progress.",
       "why": "The day driver, competition scheduling, condition updates and substantial contract and development rules are implemented. Regression runs establish consistency with the project baseline. Transfer negotiations and original CPU recruitment still have unfinished paths; a stable multi-season run does not prove every daily decision matches the game."
     },
     {
@@ -90,8 +90,8 @@
     {
       "name": "User transfer negotiations",
       "status": "mixed",
-      "text": "Offer submission, independent club and player responses and agreed permanent-transfer execution are implemented for tested paths. Counteroffers and remaining loan and incoming-offer paths are in progress.",
-      "why": "Offer creation, independent player and club responses and agreed permanent-transfer execution are implemented for tested paths. Counteroffer generation, later rounds, loans and incoming offers remain incomplete. Regression tests and compatible observed outcomes do not yet prove exact negotiation probabilities or random-draw sequences."
+      "text": "Offer submission, independent club and player responses, first-round counteroffers and agreed permanent-transfer execution are implemented for tested paths. Replies to counteroffers, later rounds and remaining loan and incoming-offer paths are in progress.",
+      "why": "Offer creation, independent player and club responses, first-round counteroffer generation and agreed permanent-transfer execution are implemented for tested paths. Replies to counteroffers, later rounds, loans and incoming offers remain incomplete. Regression tests and compatible observed outcomes do not yet prove exact negotiation probabilities or random-draw sequences."
     },
     {
       "name": "Career persistence",
@@ -110,7 +110,7 @@
     "intro": "We saved snapshots of the real game on a Windows virtual machine, logged every random dice roll it made between them, and replayed the same days in our own engine. A result only counts when the model lands on the same numbers.",
     "items": [
       {
-        "value": "35",
+        "value": "38",
         "label": "Distinct PS4 function seed records (not verified equivalence)."
       },
       {
@@ -163,7 +163,7 @@
     {
       "group": "Current simulation work",
       "items": [
-        "Counteroffers, loans and incoming offers.",
+        "Replies to counteroffers, later negotiation rounds, loans and incoming offers.",
         "Original computer transfer search verification and activation.",
         "Remaining career settings, objectives and lifecycle checks."
       ]
@@ -302,24 +302,29 @@
       "date": "2026-12-11",
       "title": "Club and player offer responses",
       "text": "Computer clubs and players now answer user offers independently, with save/resume and regression checks. Counteroffers are the next step."
+    },
+    {
+      "date": "2026-12-11",
+      "title": "Counteroffers to user offers",
+      "text": "Computer clubs and players can now answer a first user offer with a counteroffer on new terms, with regression checks. Replying to a counteroffer is the next step."
     }
   ],
   "counts": {
-    "named_addresses": 2033,
+    "named_addresses": 2044,
     "tests": 143,
-    "port_rows_total": 397,
+    "port_rows_total": 400,
     "port_rows_by_status": {
-      "reimplemented": 386,
+      "reimplemented": 389,
       "in host": 11,
       "verified": 0,
       "named": 0
     },
     "port_rows_by_fidelity": {
       "exact": 275,
-      "behavioural": 122
+      "behavioural": 125
     },
     "findings_entries": 350,
-    "ps4_named_function_records": 35
+    "ps4_named_function_records": 38
   },
   "match_metrics": {
     "unique_signatures": {
@@ -399,7 +404,7 @@
       "Future reconstruction"
     ]
   ],
-  "focus": "Counteroffers to user transfer offers",
+  "focus": "Replies to counteroffers and later negotiation rounds",
   "editorial_as_of": "2026-12-11",
-  "source_commit": "dd79637"
+  "source_commit": "a9171ae"
 }
