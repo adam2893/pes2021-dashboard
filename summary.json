@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12 06:45 UTC",
+  "updated": "2026-12-12 06:46 UTC",
   "headline": {
     "sim_percent": [
       80,
@@ -426,5 +426,5 @@
   ],
   "focus": "Incoming offers for the user's players",
   "editorial_as_of": "2026-12-11",
-  "source_commit": "7decb8a"
+  "source_commit": "edcfcfc"
 }
