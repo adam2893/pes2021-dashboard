@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12 01:11 UTC",
+  "updated": "2026-12-12 01:25 UTC",
   "headline": {
     "sim_percent": [
       80,
@@ -416,5 +416,5 @@
   ],
   "focus": "Loan negotiations for the user's club",
   "editorial_as_of": "2026-12-11",
-  "source_commit": "5843f38"
+  "source_commit": "226b88d"
 }
