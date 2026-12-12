@@ -3,14 +3,14 @@
 <body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><div class="brand"><span class="mark">21</span><div><b>PES 2021</b><small>RECONSTRUCTION</small></div></div><nav aria-label="Dashboard sections"><a href="#overview">Overview</a><a href="#roadmap">Roadmap</a><a href="#master-league">Master League</a><a href="#verification">Verification</a><a href="#research">Research</a><a href="#changelog">Changelog</a></nav><p class="side-note">Independent research project<br>Portable native implementation</p></aside>
 <main id="main"><header class="top"><span>PROJECT TRACKER / DEVELOPMENT</span><span id="freshness"></span></header><noscript>JavaScript is required to display the project data.</noscript><p id="error" hidden></p><section id="overview"></section><section id="roadmap"></section><section id="master-league"></section><section id="verification"></section><section id="research"></section><section id="changelog"></section><footer id="footer"></footer></main>
 <script type="application/json" id="summary-data">{
-  "updated": "2026-12-12 06:27 UTC",
+  "updated": "2026-12-12 06:45 UTC",
   "headline": {
     "sim_percent": [
       80,
       85
     ],
     "mode_percent": 35,
-    "note": "Historical editorial estimates as of 29 November 2026, not measured completion. Current verified regression baseline: C27D. Career creation is complete for the tested scope; daily simulation and transfer negotiation are in progress. Current focus: Incoming offers for the user's players. Subsystem descriptions last reviewed 2026-12-11."
+    "note": "Historical editorial estimates as of 29 November 2026, not measured completion. Current verified regression baseline: C27E. Career creation is complete for the tested scope; daily simulation and transfer negotiation are in progress. Current focus: Incoming offers for the user's players. Subsystem descriptions last reviewed 2026-12-11."
   },
   "areas": [
     {
@@ -118,8 +118,8 @@
         "label": "Distinct PS4 function seed records (not verified equivalence)."
       },
       {
-        "value": "141 of 141",
-        "label": "Regression tests passed with zero skips at baseline C27D on 2026-12-11 (not a measure of game equivalence)."
+        "value": "143 of 143",
+        "label": "Regression tests passed with zero skips at baseline C27E on 2026-12-12 (not a measure of game equivalence)."
       },
       {
         "value": "661 of 662",
@@ -326,6 +326,11 @@
       "date": "2026-12-12",
       "title": "Loans with an optional purchase clause",
       "text": "The user's loan offers can now include a purchase clause, as an observed game run showed; accepted loans move the player on loan, and exercising the clause later completes a permanent transfer, with save/resume and regression checks. Incoming offers are the next step."
+    },
+    {
+      "date": "2026-12-12",
+      "title": "Contract renewals corrected; new regression reference",
+      "text": "Automatic contract-renewal offers no longer keep optional bonus terms, as an observed game run showed. The change affects only stored contract details, and the regression reference was updated with approval after every difference was explained."
     }
   ],
   "counts": {
@@ -369,9 +374,9 @@
     }
   },
   "verification": {
-    "baseline": "C27D",
-    "verified_tests": 141,
-    "verified_as_of": "2026-12-11"
+    "baseline": "C27E",
+    "verified_tests": 143,
+    "verified_as_of": "2026-12-12"
   },
   "roadmap": [
     [
@@ -425,6 +430,6 @@
   ],
   "focus": "Incoming offers for the user's players",
   "editorial_as_of": "2026-12-11",
-  "source_commit": "4d39f1c"
+  "source_commit": "7decb8a"
 }</script>
 <script src="dashboard.js"></script><script src="research.js" defer></script></body></html>
