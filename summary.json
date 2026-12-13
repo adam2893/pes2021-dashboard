@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13 08:50 UTC",
+  "updated": "2026-12-13 09:09 UTC",
   "headline": {
     "sim_percent": [
       80,
@@ -340,7 +340,7 @@
     }
   ],
   "counts": {
-    "named_addresses": 2121,
+    "named_addresses": 2123,
     "tests": 149,
     "port_rows_total": 433,
     "port_rows_by_status": {
@@ -436,5 +436,5 @@
   ],
   "focus": "Incoming offers for the user's players",
   "editorial_as_of": "2026-12-13",
-  "source_commit": "a8212c7"
+  "source_commit": "60e56a4"
 }
