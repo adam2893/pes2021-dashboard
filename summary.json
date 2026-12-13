@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-13 03:18 UTC",
+  "updated": "2026-12-13 08:07 UTC",
   "headline": {
     "sim_percent": [
       80,
       85
     ],
     "mode_percent": 35,
-    "note": "Historical editorial estimates as of 29 November 2026, not measured completion. Current verified regression baseline: C27E. Career creation is complete for the tested scope; daily simulation and transfer negotiation are in progress. Current focus: Incoming offers for the user's players. Subsystem descriptions last reviewed 2026-12-13."
+    "note": "Historical editorial estimates as of 29 November 2026, not measured completion. Current verified regression baseline: C27F. Career creation is complete for the tested scope; daily simulation and transfer negotiation are in progress. Current focus: Incoming offers for the user's players. Subsystem descriptions last reviewed 2026-12-13."
   },
   "areas": [
     {
@@ -114,8 +114,8 @@
         "label": "Distinct PS4 function seed records (not verified equivalence)."
       },
       {
-        "value": "143 of 143",
-        "label": "Regression tests passed with zero skips at baseline C27E on 2026-12-12 (not a measure of game equivalence)."
+        "value": "Not detected",
+        "label": "Latest verified regression result unavailable; registered test count is not a pass count."
       },
       {
         "value": "661 of 662",
@@ -342,16 +342,16 @@
   "counts": {
     "named_addresses": 2117,
     "tests": 149,
-    "port_rows_total": 429,
+    "port_rows_total": 433,
     "port_rows_by_status": {
-      "reimplemented": 418,
+      "reimplemented": 422,
       "in host": 11,
       "verified": 0,
       "named": 0
     },
     "port_rows_by_fidelity": {
-      "exact": 279,
-      "behavioural": 150
+      "exact": 282,
+      "behavioural": 151
     },
     "findings_entries": 350,
     "ps4_named_function_records": 61
@@ -380,9 +380,9 @@
     }
   },
   "verification": {
-    "baseline": "C27E",
-    "verified_tests": 143,
-    "verified_as_of": "2026-12-12"
+    "baseline": "C27F",
+    "verified_tests": null,
+    "verified_as_of": null
   },
   "roadmap": [
     [
@@ -436,5 +436,5 @@
   ],
   "focus": "Incoming offers for the user's players",
   "editorial_as_of": "2026-12-13",
-  "source_commit": "7bd6c22"
+  "source_commit": "95fda66"
 }
