@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13 02:10 UTC",
+  "updated": "2026-12-13 02:47 UTC",
   "headline": {
     "sim_percent": [
       80,
@@ -110,7 +110,7 @@
     "intro": "We saved snapshots of the real game on a Windows virtual machine, logged every random dice roll it made between them, and replayed the same days in our own engine. A result only counts when the model lands on the same numbers.",
     "items": [
       {
-        "value": "52",
+        "value": "54",
         "label": "Distinct PS4 function seed records (not verified equivalence)."
       },
       {
@@ -335,8 +335,8 @@
     }
   ],
   "counts": {
-    "named_addresses": 2108,
-    "tests": 148,
+    "named_addresses": 2117,
+    "tests": 149,
     "port_rows_total": 429,
     "port_rows_by_status": {
       "reimplemented": 418,
@@ -349,7 +349,7 @@
       "behavioural": 150
     },
     "findings_entries": 350,
-    "ps4_named_function_records": 52
+    "ps4_named_function_records": 54
   },
   "match_metrics": {
     "unique_signatures": {
@@ -431,5 +431,5 @@
   ],
   "focus": "Incoming offers for the user's players",
   "editorial_as_of": "2026-12-11",
-  "source_commit": "589a1f0"
+  "source_commit": "5f6b24c"
 }
