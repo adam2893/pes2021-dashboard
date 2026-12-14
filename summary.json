@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14 04:21 UTC",
+  "updated": "2026-12-14 07:29 UTC",
   "freshness": {
     "published": "2026-12-14",
     "editorial_reviewed_at": "2026-12-14",
@@ -9,12 +9,12 @@
   },
   "headline": {
     "stages": {
-      "complete": 1,
       "blocked": 0,
-      "pending": 3,
-      "deferred": 1,
       "active": 1,
-      "partial": 2
+      "complete": 1,
+      "deferred": 1,
+      "partial": 2,
+      "pending": 3
     },
     "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Incoming offers: integrated audits while completing an accepted sale waits for a recorded game run."
   },
@@ -739,20 +739,20 @@
     }
   ],
   "counts": {
-    "named_addresses": 2123,
-    "tests": 150,
-    "port_rows_total": 438,
+    "named_addresses": 2135,
+    "tests": 151,
+    "port_rows_total": 442,
     "port_rows_by_status": {
-      "reimplemented": 427,
+      "reimplemented": 431,
       "in host": 11,
       "verified": 0,
       "named": 0
     },
     "port_rows_by_fidelity": {
       "exact": 282,
-      "behavioural": 156
+      "behavioural": 160
     },
-    "findings_entries": 434,
+    "findings_entries": 436,
     "ps4_named_function_records": 64
   },
   "verification": {
@@ -763,10 +763,10 @@
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "4888d4c",
-    "commits_since_verified": 2,
+    "master_commit": "6283076",
+    "commits_since_verified": 3,
     "master_is_verified": false,
-    "code_changed_since_verified": false,
+    "code_changed_since_verified": true,
     "fresh": {
       "date": "2026-12-13",
       "commit": "c6feb9e",
@@ -1004,5 +1004,5 @@
   },
   "review_flags": [],
   "editorial_as_of": "2026-12-14",
-  "source_commit": "4888d4c"
+  "source_commit": "6283076"
 }
