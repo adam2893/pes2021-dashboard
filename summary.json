@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14 03:50 UTC",
+  "updated": "2026-12-14 04:16 UTC",
   "freshness": {
     "published": "2026-12-14",
     "editorial_reviewed_at": "2026-12-14",
@@ -9,10 +9,10 @@
   },
   "headline": {
     "stages": {
-      "blocked": 0,
-      "deferred": 1,
       "pending": 3,
+      "deferred": 1,
       "active": 1,
+      "blocked": 0,
       "partial": 2,
       "complete": 1
     },
@@ -337,7 +337,7 @@
     "items": [
       {
         "value": "149 of 149",
-        "label": "tests passed at the latest verified master commit (8bcf8cf, baseline C27F, 2026-12-14; 0 skipped). Equivalence with the approved baseline, not with the original game.",
+        "label": "tests passed at the latest verified master commit (0657d70, baseline C27F, 2026-12-14; 0 skipped). Equivalence with the approved baseline, not with the original game.",
         "kind": "regression",
         "as_of": "2026-12-14"
       },
@@ -756,17 +756,17 @@
     "ps4_named_function_records": 64
   },
   "verification": {
-    "verified_commit": "8bcf8cf",
+    "verified_commit": "0657d70",
     "verified_as_of": "2026-12-14",
     "baseline": "C27F",
     "tests_total": 149,
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "0657d70",
-    "commits_since_verified": 2,
+    "master_commit": "4b4d63e",
+    "commits_since_verified": 1,
     "master_is_verified": false,
-    "code_changed_since_verified": true,
+    "code_changed_since_verified": false,
     "fresh": {
       "date": "2026-12-13",
       "commit": "c6feb9e",
@@ -777,6 +777,34 @@
       "unsupported_classes": "5"
     },
     "recent": [
+      {
+        "date": "2026-12-14",
+        "kind": "post-merge",
+        "commit": "0657d70",
+        "baseline": "C27FOFF",
+        "tests_total": "149",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "post-merge: IA2a scripted user audit (scouting off)"
+      },
+      {
+        "date": "2026-12-14",
+        "kind": "post-merge",
+        "commit": "0657d70",
+        "baseline": "C27F",
+        "tests_total": "149",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "post-merge: IA2a scripted user audit"
+      },
       {
         "date": "2026-12-14",
         "kind": "gate",
@@ -976,5 +1004,5 @@
   },
   "review_flags": [],
   "editorial_as_of": "2026-12-14",
-  "source_commit": "0657d70"
+  "source_commit": "4b4d63e"
 }
