@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14 20:53 UTC",
+  "updated": "2026-12-14 22:07 UTC",
   "freshness": {
     "published": "2026-12-14",
     "editorial_reviewed_at": "2026-12-14",
@@ -9,11 +9,11 @@
   },
   "headline": {
     "stages": {
-      "pending": 3,
+      "blocked": 0,
       "active": 1,
+      "pending": 3,
       "partial": 2,
       "complete": 1,
-      "blocked": 0,
       "deferred": 1
     },
     "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Incoming offers: integrated audits while completing an accepted sale waits for a recorded game run."
@@ -749,8 +749,8 @@
     }
   ],
   "counts": {
-    "named_addresses": 2145,
-    "tests": 151,
+    "named_addresses": 2147,
+    "tests": 152,
     "port_rows_total": 442,
     "port_rows_by_status": {
       "reimplemented": 431,
@@ -773,10 +773,10 @@
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "8947b77",
-    "commits_since_verified": 3,
+    "master_commit": "7767c0d",
+    "commits_since_verified": 4,
     "master_is_verified": false,
-    "code_changed_since_verified": false,
+    "code_changed_since_verified": true,
     "fresh": {
       "date": "2026-12-13",
       "commit": "c6feb9e",
@@ -787,6 +787,34 @@
       "unsupported_classes": "5"
     },
     "recent": [
+      {
+        "date": "2026-12-15",
+        "kind": "gate",
+        "commit": "3ddc148",
+        "baseline": "C27FOFF",
+        "tests_total": "151",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "August-start flag clear, scouting off"
+      },
+      {
+        "date": "2026-12-15",
+        "kind": "gate",
+        "commit": "3ddc148",
+        "baseline": "C27F",
+        "tests_total": "151",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "August-start flag clear (branch ia2-deadline)"
+      },
       {
         "date": "2026-12-14",
         "kind": "post-merge",
@@ -982,34 +1010,6 @@
         "resume": "n/a",
         "inputs": "unchanged",
         "note": "post-merge: IA2a scripted user audit"
-      },
-      {
-        "date": "2026-12-14",
-        "kind": "gate",
-        "commit": "abb3521",
-        "baseline": "C27FOFF",
-        "tests_total": "149",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "IA2a scripted user audit (test harness; scouting off)"
-      },
-      {
-        "date": "2026-12-14",
-        "kind": "gate",
-        "commit": "abb3521",
-        "baseline": "C27F",
-        "tests_total": "149",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "IA2a scripted user audit (test harness)"
       }
     ],
     "configurations": 2
@@ -1028,5 +1028,5 @@
   },
   "review_flags": [],
   "editorial_as_of": "2026-12-14",
-  "source_commit": "8947b77"
+  "source_commit": "7767c0d"
 }

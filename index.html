@@ -3,7 +3,7 @@
 <body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><div class="brand"><span class="mark">21</span><div><b>PES 2021</b><small>RECONSTRUCTION</small></div></div><nav aria-label="Dashboard sections"><a href="#overview">Overview</a><a href="#roadmap">Roadmap</a><a href="#master-league">Master League</a><a href="#verification">Verification</a><a href="#research">Research</a><a href="#ps4-eboot">PS4 Eboot Analysis</a><a href="#changelog">Changelog</a></nav><p class="side-note">Independent research project<br>Portable native implementation</p></aside>
 <main id="main"><header class="top"><span>PROJECT TRACKER / DEVELOPMENT</span><span id="freshness"></span></header><noscript>JavaScript is required to display the project data.</noscript><p id="error" hidden></p><section id="overview"></section><section id="roadmap"></section><section id="master-league"></section><section id="verification"></section><section id="research"></section><section id="ps4-eboot"></section><section id="changelog"></section><footer id="footer"></footer></main>
 <script type="application/json" id="summary-data">{
-  "updated": "2026-12-14 20:53 UTC",
+  "updated": "2026-12-14 22:07 UTC",
   "freshness": {
     "published": "2026-12-14",
     "editorial_reviewed_at": "2026-12-14",
@@ -13,11 +13,11 @@
   },
   "headline": {
     "stages": {
-      "pending": 3,
+      "blocked": 0,
       "active": 1,
+      "pending": 3,
       "partial": 2,
       "complete": 1,
-      "blocked": 0,
       "deferred": 1
     },
     "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Incoming offers: integrated audits while completing an accepted sale waits for a recorded game run."
@@ -753,8 +753,8 @@
     }
   ],
   "counts": {
-    "named_addresses": 2145,
-    "tests": 151,
+    "named_addresses": 2147,
+    "tests": 152,
     "port_rows_total": 442,
     "port_rows_by_status": {
       "reimplemented": 431,
@@ -777,10 +777,10 @@
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "8947b77",
-    "commits_since_verified": 3,
+    "master_commit": "7767c0d",
+    "commits_since_verified": 4,
     "master_is_verified": false,
-    "code_changed_since_verified": false,
+    "code_changed_since_verified": true,
     "fresh": {
       "date": "2026-12-13",
       "commit": "c6feb9e",
@@ -791,6 +791,34 @@
       "unsupported_classes": "5"
     },
     "recent": [
+      {
+        "date": "2026-12-15",
+        "kind": "gate",
+        "commit": "3ddc148",
+        "baseline": "C27FOFF",
+        "tests_total": "151",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "August-start flag clear, scouting off"
+      },
+      {
+        "date": "2026-12-15",
+        "kind": "gate",
+        "commit": "3ddc148",
+        "baseline": "C27F",
+        "tests_total": "151",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "August-start flag clear (branch ia2-deadline)"
+      },
       {
         "date": "2026-12-14",
         "kind": "post-merge",
@@ -986,34 +1014,6 @@
         "resume": "n/a",
         "inputs": "unchanged",
         "note": "post-merge: IA2a scripted user audit"
-      },
-      {
-        "date": "2026-12-14",
-        "kind": "gate",
-        "commit": "abb3521",
-        "baseline": "C27FOFF",
-        "tests_total": "149",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "IA2a scripted user audit (test harness; scouting off)"
-      },
-      {
-        "date": "2026-12-14",
-        "kind": "gate",
-        "commit": "abb3521",
-        "baseline": "C27F",
-        "tests_total": "149",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "IA2a scripted user audit (test harness)"
       }
     ],
     "configurations": 2
@@ -1032,6 +1032,6 @@
   },
   "review_flags": [],
   "editorial_as_of": "2026-12-14",
-  "source_commit": "8947b77"
+  "source_commit": "7767c0d"
 }</script>
 <script src="dashboard.js"></script><script src="research.js" defer></script><script src="ps4.js" defer></script></body></html>
