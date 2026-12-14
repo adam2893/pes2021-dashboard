@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14 01:55 UTC",
+  "updated": "2026-12-14 02:09 UTC",
   "headline": {
     "sim_percent": [
       80,
@@ -342,16 +342,16 @@
   "counts": {
     "named_addresses": 2123,
     "tests": 150,
-    "port_rows_total": 437,
+    "port_rows_total": 438,
     "port_rows_by_status": {
-      "reimplemented": 426,
+      "reimplemented": 427,
       "in host": 11,
       "verified": 0,
       "named": 0
     },
     "port_rows_by_fidelity": {
       "exact": 282,
-      "behavioural": 155
+      "behavioural": 156
     },
     "findings_entries": 350,
     "ps4_named_function_records": 64
@@ -436,5 +436,5 @@
   ],
   "focus": "Incoming offers for the user's players",
   "editorial_as_of": "2026-12-13",
-  "source_commit": "dae4bdc"
+  "source_commit": "bab3f22"
 }
