@@ -1,20 +1,20 @@
 {
-  "updated": "2026-12-14 22:07 UTC",
+  "updated": "2026-12-14 23:04 UTC",
   "freshness": {
     "published": "2026-12-14",
     "editorial_reviewed_at": "2026-12-14",
     "oldest_subsystem_review": "2026-12-14",
-    "verification_as_of": "2026-12-14",
+    "verification_as_of": "2026-12-15",
     "ps4_reference_as_of": "2026-12-14T10:34:47"
   },
   "headline": {
     "stages": {
-      "blocked": 0,
+      "deferred": 1,
       "active": 1,
-      "pending": 3,
-      "partial": 2,
       "complete": 1,
-      "deferred": 1
+      "blocked": 0,
+      "pending": 3,
+      "partial": 2
     },
     "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Incoming offers: integrated audits while completing an accepted sale waits for a recorded game run."
   },
@@ -336,10 +336,10 @@
     "intro": "Recorded comparisons with the real game (snapshots and every random roll logged on a virtual machine, the same days replayed in the reconstruction), regression results and long runs of the model alone. Each item names its kind and date.",
     "items": [
       {
-        "value": "150 of 150",
-        "label": "tests passed at the latest verified master commit (a49b39b, baseline C27F, 2026-12-14; 0 skipped). Equivalence with the approved baseline, not with the original game.",
+        "value": "151 of 151",
+        "label": "tests passed at the latest verified master commit (7767c0d, baseline C27F, 2026-12-15; 0 skipped). Equivalence with the approved baseline, not with the original game.",
         "kind": "regression",
-        "as_of": "2026-12-14"
+        "as_of": "2026-12-15"
       },
       {
         "value": "661 of 662",
@@ -746,6 +746,11 @@
       "date": "2026-12-14",
       "title": "Eligibility check for every user command",
       "text": "Accepting an incoming offer and exercising a loan's buy-out clause now get the game's own eligibility check, using the same negotiation data the game's screen passes. Every user command first passes this check and is either run, refused with the game's message code, or not run when a case is not yet reconstructed. The scripted audits found and fixed one wrong case and pass without errors."
+    },
+    {
+      "date": "2026-12-15",
+      "title": "Season-start flag cleared like the game",
+      "text": "A flag the game sets on the creation day of a career whose league starts in August is now cleared on the season's first day, as the game does. It had stayed set for the whole career, which kept several daily routines off and left some offer deadlines without a valid date. The scripted five-season audit now completes without those deadline failures; the standard regression checks are unchanged, and the fresh-career references were re-recorded with approval."
     }
   ],
   "counts": {
@@ -766,17 +771,17 @@
     "ps4_named_function_records": 64
   },
   "verification": {
-    "verified_commit": "a49b39b",
-    "verified_as_of": "2026-12-14",
+    "verified_commit": "7767c0d",
+    "verified_as_of": "2026-12-15",
     "baseline": "C27F",
-    "tests_total": 150,
+    "tests_total": 151,
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "7767c0d",
-    "commits_since_verified": 4,
+    "master_commit": "c75f63c",
+    "commits_since_verified": 1,
     "master_is_verified": false,
-    "code_changed_since_verified": true,
+    "code_changed_since_verified": false,
     "fresh": {
       "date": "2026-12-13",
       "commit": "c6feb9e",
@@ -787,6 +792,62 @@
       "unsupported_classes": "5"
     },
     "recent": [
+      {
+        "date": "2026-12-15",
+        "kind": "gate",
+        "commit": "cd0064c",
+        "baseline": "C27FOFF",
+        "tests_total": "151",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "slot lookup consolidation, scouting off"
+      },
+      {
+        "date": "2026-12-15",
+        "kind": "gate",
+        "commit": "cd0064c",
+        "baseline": "C27F",
+        "tests_total": "151",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "slot lookup consolidation (branch slot-consolidate); fresh s129slfc vs fc1c SAME"
+      },
+      {
+        "date": "2026-12-15",
+        "kind": "post-merge",
+        "commit": "7767c0d",
+        "baseline": "C27FOFF",
+        "tests_total": "151",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "merge of ia2-deadline, scouting off"
+      },
+      {
+        "date": "2026-12-15",
+        "kind": "post-merge",
+        "commit": "7767c0d",
+        "baseline": "C27F",
+        "tests_total": "151",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "merge of ia2-deadline (August-start flag clear); fresh s129pmfc vs fc1c SAME"
+      },
       {
         "date": "2026-12-15",
         "kind": "gate",
@@ -954,62 +1015,6 @@
         "resume": "n/a",
         "inputs": "unchanged",
         "note": "post-merge: UP1 + IA2b"
-      },
-      {
-        "date": "2026-12-14",
-        "kind": "gate",
-        "commit": "789bfe8",
-        "baseline": "C27FOFF",
-        "tests_total": "150",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "UP1 + IA2b (scouting off)"
-      },
-      {
-        "date": "2026-12-14",
-        "kind": "gate",
-        "commit": "789bfe8",
-        "baseline": "C27F",
-        "tests_total": "150",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "UP1 UI offer pre-check + IA2b scripted scenarios"
-      },
-      {
-        "date": "2026-12-14",
-        "kind": "post-merge",
-        "commit": "0657d70",
-        "baseline": "C27FOFF",
-        "tests_total": "149",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "post-merge: IA2a scripted user audit (scouting off)"
-      },
-      {
-        "date": "2026-12-14",
-        "kind": "post-merge",
-        "commit": "0657d70",
-        "baseline": "C27F",
-        "tests_total": "149",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "post-merge: IA2a scripted user audit"
       }
     ],
     "configurations": 2
@@ -1028,5 +1033,5 @@
   },
   "review_flags": [],
   "editorial_as_of": "2026-12-14",
-  "source_commit": "7767c0d"
+  "source_commit": "c75f63c"
 }
