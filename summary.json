@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14 23:04 UTC",
+  "updated": "2026-12-14 23:36 UTC",
   "freshness": {
     "published": "2026-12-14",
     "editorial_reviewed_at": "2026-12-14",
@@ -9,12 +9,12 @@
   },
   "headline": {
     "stages": {
-      "deferred": 1,
-      "complete": 1,
-      "pending": 3,
       "blocked": 0,
+      "complete": 1,
+      "deferred": 1,
       "active": 1,
-      "partial": 2
+      "partial": 2,
+      "pending": 3
     },
     "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Incoming offers: integrated audits while completing an accepted sale waits for a recorded game run."
   },
@@ -337,7 +337,7 @@
     "items": [
       {
         "value": "151 of 151",
-        "label": "tests passed at the latest verified master commit (7767c0d, baseline C27F, 2026-12-15; 0 skipped). Equivalence with the approved baseline, not with the original game.",
+        "label": "tests passed at the latest verified master commit (ebf26cb, baseline C27F, 2026-12-15; 0 skipped). Equivalence with the approved baseline, not with the original game.",
         "kind": "regression",
         "as_of": "2026-12-15"
       },
@@ -771,17 +771,17 @@
     "ps4_named_function_records": 64
   },
   "verification": {
-    "verified_commit": "7767c0d",
+    "verified_commit": "ebf26cb",
     "verified_as_of": "2026-12-15",
     "baseline": "C27F",
     "tests_total": 151,
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "ebf26cb",
-    "commits_since_verified": 2,
+    "master_commit": "1a906bc",
+    "commits_since_verified": 1,
     "master_is_verified": false,
-    "code_changed_since_verified": true,
+    "code_changed_since_verified": false,
     "fresh": {
       "date": "2026-12-13",
       "commit": "c6feb9e",
@@ -792,6 +792,34 @@
       "unsupported_classes": "5"
     },
     "recent": [
+      {
+        "date": "2026-12-15",
+        "kind": "post-merge",
+        "commit": "ebf26cb",
+        "baseline": "C27FOFF",
+        "tests_total": "151",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "merge of slot-consolidate, scouting off"
+      },
+      {
+        "date": "2026-12-15",
+        "kind": "post-merge",
+        "commit": "ebf26cb",
+        "baseline": "C27F",
+        "tests_total": "151",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "merge of slot-consolidate; fresh s129pm2fc vs fc1c SAME"
+      },
       {
         "date": "2026-12-15",
         "kind": "gate",
@@ -987,34 +1015,6 @@
         "resume": "n/a",
         "inputs": "unchanged",
         "note": "PostDeal_B close scope (own slot only)"
-      },
-      {
-        "date": "2026-12-14",
-        "kind": "post-merge",
-        "commit": "6283076",
-        "baseline": "C27FOFF",
-        "tests_total": "150",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "post-merge: UP1 + IA2b (scouting off)"
-      },
-      {
-        "date": "2026-12-14",
-        "kind": "post-merge",
-        "commit": "6283076",
-        "baseline": "C27F",
-        "tests_total": "150",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "post-merge: UP1 + IA2b"
       }
     ],
     "configurations": 2
@@ -1033,5 +1033,5 @@
   },
   "review_flags": [],
   "editorial_as_of": "2026-12-14",
-  "source_commit": "ebf26cb"
+  "source_commit": "1a906bc"
 }
