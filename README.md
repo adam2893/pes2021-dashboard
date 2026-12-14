@@ -13,7 +13,7 @@ Open `http://localhost:8000/` in a browser. No build step is required.
 
 ## Data contract
 
-- `summary.json`: headline estimates, descriptions, checks, timeline and reported counts.
+- `summary.json`: milestone progress, subsystem records (implemented, verified, remaining, blocked, next, evidence kinds, review date), verification (latest verified master commit, baseline, tests run, failed and skipped, recent gates, fresh-career audit), evidence kinds, recorded checks with kind and date, roadmap, changelog, counts, freshness (publication, editorial review, verification) and review flags. Generated in the private project by `docs/build_data.py` from its progress registry and gate record; no percentages of game completion.
 - `data.json`: published function, port, data-seed and research-finding records.
 - `index.html`: retains the generator-managed `<!--SUMMARY-->` / `<!--/SUMMARY-->` embedded JSON block for the existing snapshot-publishing workflow. Its JSON must be identical to `summary.json`.
 - `dashboard.js`: summaries, segmented estimate bars and reference checks.

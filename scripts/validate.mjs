@@ -17,6 +17,16 @@ for (const id of ["overview","roadmap","master-league","verification","research"
 }
 for (const path of ["dashboard.js","research.js","ps4.js"]) new vm.Script(read(path), {filename:path});
 assert(Array.isArray(summary.areas) && Array.isArray(summary.checks?.items), "Invalid summary shape");
+if (summary.verification?.recent) {  // registry v2 shape (docs/build_data.py)
+  for (const a of summary.areas) assert(a.implemented && a.next && a.reviewed_at && Array.isArray(a.verification),
+    "Subsystem without implemented / next / review date: " + a.name);
+  assert(summary.roadmap.every(s => s.id && ["complete","active","partial","blocked","deferred","pending"].includes(s.status)),
+    "Invalid roadmap stage");
+  assert(summary.freshness?.published && summary.freshness?.editorial_reviewed_at, "Missing freshness record");
+  const v = summary.verification;
+  assert(v.verified_commit == null || (v.tests_total >= v.tests_failed + v.tests_skipped), "Inconsistent verification counts");
+  assert(!JSON.stringify(summary).match(/0x[0-9A-Fa-f]|\/Users\/|\.sqlite\b/), "Summary contains an address or path");
+}
 assert(Array.isArray(data.functions) && Array.isArray(data.ports) && Array.isArray(data.findings),
   "Invalid research data shape");
 assert(summary.counts?.port_rows_total === data.ports.length, "Port summary count differs from data.json");

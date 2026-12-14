@@ -130,7 +130,7 @@ mount.append(el("h2", null, "PS4 Eboot Analysis"));
 const nav = el("nav", "subnav");
 nav.setAttribute("aria-label", "PS4 Eboot Analysis subsections");
 [["ps4-overview", "Overview"], ["ps4-matching", "Cross-platform matching"], ["ps4-classes", "Classes and structures"],
- ["ps4-architecture", "Architecture"], ["ps4-benchmarks", "Benchmarks"], ["ps4-history", "History"]]
+ ["ps4-architecture", "Architecture"], ["ps4-benchmarks", "Benchmarks"], ["ps4-practice", "In practice"], ["ps4-history", "History"]]
   .forEach(([id, t]) => { const a = el("a", null, t); a.href = "#" + id; nav.append(a); });
 mount.append(el("div", "hero", null, el("div", "eyebrow", "Reference enrichment · " + (d.status.state === "complete" ? "complete, on-demand support" : d.status.state)),
   el("h3", null, "Static analysis of the decrypted PS4 executable as a second view of PES 2021's code"),
@@ -154,6 +154,7 @@ ov.append(el("div", "grid", null,
   tile(n(cls.with_size), "Object sizes", n(cls.with_one_size) + " with a single size"),
   tile(n(lay.fields), "Recovered fields", "in " + n(lay.classes_with_fields) + " classes"),
   tile(n(lay.embedded_members), "Embedded polymorphic objects", n(lay.embedded_members_named) + " with known class"),
+  o.indirect ? tile(n(o.indirect.pointer_tables), "Pointer tables", n(o.indirect.indirect_strings) + " indirect string references") : null,
   tile(pc(ann.rewritten_expressions, ann.expressions), "Pseudocode annotation coverage", n(ann.functions) + " class functions in the query tool")));
 ov.append(panel("Decompilation results", bars([["ok", dec.ok || 0], ["partial", dec.partial || 0], ["failed", dec.fail || 0], ["timed out", dec.timeout || 0]],
   {label: "Decompilation results", total: o.functions})),
@@ -166,6 +167,17 @@ const st = m.status_counts;
 const order = ["project-pair", "reviewed-anchor", "string-anchor", "auto-strong", "vslot-strong", "candidate", "vslot-candidate"];
 ma.append(panel("Function matches by class", bars(order.filter(k => st[k] != null).map(k => [k, st[k], STATUS_NOTE[k]]),
   {label: "Matches by class", muted: k => !ACCEPTED.includes(k)})));
+const ic = m.identity_categories;
+if (ic) ma.append(panel("What a pair does and does not establish",
+  el("p", "muted", "Separate categories, never added together. A pair locates the counterpart; it does not prove identical behaviour."),
+  table(["Category", "Count", "Meaning"], [
+    ["Automatic candidates", n(ic.automatic_candidates), "one weak signal; not an identity"],
+    ["Automatic accepted pairs", n(ic.automatic_accepted), "two or more independent signals or a unique string; unreviewed"],
+    ["Reviewed pairs", n(ic.reviewed_pairs), "read side by side by a reviewer or recorded by the main project"],
+    ["Project PS4 identities", n(ic.project_identities), "recorded by the main project with three confidences"],
+    ["  Windows equivalence: probable / guess", n((ic.project_equivalence_conf || {}).probable || 0) + " / " + n((ic.project_equivalence_conf || {}).guess || 0), "none confirmed"],
+    ["  Run-time behaviour: probable / not assessed", n((ic.project_behaviour_conf || {}).probable || 0) + " / " + n(((ic.project_behaviour_conf || {}).none || 0) + ((ic.project_behaviour_conf || {}).guess || 0)), "behaviour needs a game run"],
+    ["Pairs whose Windows function is reimplemented", n(ic.pairs_with_reimplemented_windows_function) + " of " + n(ic.reimplemented_windows_functions), "implemented in the reconstruction; the PS4 twin is research evidence"]])));
 ma.append(panel("Signal families behind accepted pairs", el("p", "muted", "A pair counts once for every family that supported it. Graph families propagate from anchors; vslot comes from mapped classes."),
   bars(Object.entries(m.signal_families), {label: "Signal families"})));
 ma.append(panel("Windows RTTI class map", bars(["reviewed", "auto-strong", "candidate", "ambiguous", "unresolved"].filter(k => o.rtti_status[k] != null)
@@ -341,6 +353,17 @@ bm.append(panel("Structure validation", table(["Check", "Result"], [
   ["Same field accessed by the paired Windows function", xp ? n(xp.paired_hits) + " / " + n(xp.accesses) + " (" + pc(xp.paired_hits, xp.accesses) + ") vs control " + pc(xp.control_hits, xp.accesses) + " · " + n(xp.pairs) + " pairs" : "n/a"]]),
   el("p", "muted", "Small samples: the cross-platform field check covers few pairs and is a lower bound (Windows accesses through other registers are missed).")));
 mount.append(bm);
+
+// ---------- in practice ----------
+if (d.practice) {
+  const pr = sub("ps4-practice", "In practice", "", "How the reference is used by the reconstruction, and what it cannot establish.");
+  pr.append(panel("Searchable reference (" + d.practice.query_tool.name + ")", el("p", null, d.practice.query_tool.text)));
+  const ex = el("div");
+  d.practice.examples.forEach(x => ex.append(el("article", "event", null, el("time", null, x.date), el("h3", null, x.title), el("p", null, x.text))));
+  pr.append(panel("Examples from the reconstruction", ex));
+  pr.append(panel("Limitations", el("ul", null, null, ...d.practice.limitations.map(x => el("li", null, x)))));
+  mount.append(pr);
+}
 
 // ---------- history ----------
 const hi = sub("ps4-history", "Enrichment history", "", "Completed stages, why each stopped, and what it gives the reconstruction. Commit references are to the private research repository.");
