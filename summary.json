@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14 02:25 UTC",
+  "updated": "2026-12-14 02:45 UTC",
   "freshness": {
     "published": "2026-12-14",
     "editorial_reviewed_at": "2026-12-14",
@@ -9,12 +9,12 @@
   },
   "headline": {
     "stages": {
-      "partial": 2,
-      "active": 1,
+      "deferred": 1,
       "blocked": 0,
       "complete": 1,
-      "deferred": 1,
-      "pending": 3
+      "pending": 3,
+      "active": 1,
+      "partial": 2
     },
     "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Incoming offers: integrated audits while completing an accepted sale waits for a recorded game run."
   },
@@ -337,7 +337,7 @@
     "items": [
       {
         "value": "149 of 149",
-        "label": "tests passed at the latest verified master commit (9c29238, baseline C27F, 2026-12-14; 0 skipped). Equivalence with the approved baseline, not with the original game.",
+        "label": "tests passed at the latest verified master commit (8bcf8cf, baseline C27F, 2026-12-14; 0 skipped). Equivalence with the approved baseline, not with the original game.",
         "kind": "regression",
         "as_of": "2026-12-14"
       },
@@ -751,17 +751,17 @@
     "ps4_named_function_records": 64
   },
   "verification": {
-    "verified_commit": "9c29238",
+    "verified_commit": "8bcf8cf",
     "verified_as_of": "2026-12-14",
     "baseline": "C27F",
     "tests_total": 149,
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "8bcf8cf",
-    "commits_since_verified": 5,
+    "master_commit": "b8620fb",
+    "commits_since_verified": 1,
     "master_is_verified": false,
-    "code_changed_since_verified": true,
+    "code_changed_since_verified": false,
     "fresh": {
       "date": "2026-12-13",
       "commit": "c6feb9e",
@@ -772,6 +772,34 @@
       "unsupported_classes": "5"
     },
     "recent": [
+      {
+        "date": "2026-12-14",
+        "kind": "post-merge",
+        "commit": "8bcf8cf",
+        "baseline": "C27FOFF",
+        "tests_total": "149",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "post-merge: I4b, PS4 reference policy, dashboard overhaul (scouting off)"
+      },
+      {
+        "date": "2026-12-14",
+        "kind": "post-merge",
+        "commit": "8bcf8cf",
+        "baseline": "C27F",
+        "tests_total": "149",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "post-merge: I4b, PS4 reference policy, dashboard overhaul"
+      },
       {
         "date": "2026-12-14",
         "kind": "gate",
@@ -915,5 +943,5 @@
   },
   "review_flags": [],
   "editorial_as_of": "2026-12-14",
-  "source_commit": "8bcf8cf"
+  "source_commit": "b8620fb"
 }
