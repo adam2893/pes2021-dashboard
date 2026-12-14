@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14 13:07 UTC",
+  "updated": "2026-12-14 13:30 UTC",
   "freshness": {
     "published": "2026-12-14",
     "editorial_reviewed_at": "2026-12-14",
@@ -9,12 +9,12 @@
   },
   "headline": {
     "stages": {
-      "active": 1,
       "partial": 2,
-      "pending": 3,
       "blocked": 0,
       "deferred": 1,
-      "complete": 1
+      "active": 1,
+      "complete": 1,
+      "pending": 3
     },
     "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Incoming offers: integrated audits while completing an accepted sale waits for a recorded game run."
   },
@@ -337,7 +337,7 @@
     "items": [
       {
         "value": "150 of 150",
-        "label": "tests passed at the latest verified master commit (cdfeb81, baseline C27F, 2026-12-14; 0 skipped). Equivalence with the approved baseline, not with the original game.",
+        "label": "tests passed at the latest verified master commit (a49b39b, baseline C27F, 2026-12-14; 0 skipped). Equivalence with the approved baseline, not with the original game.",
         "kind": "regression",
         "as_of": "2026-12-14"
       },
@@ -766,17 +766,17 @@
     "ps4_named_function_records": 64
   },
   "verification": {
-    "verified_commit": "cdfeb81",
+    "verified_commit": "a49b39b",
     "verified_as_of": "2026-12-14",
     "baseline": "C27F",
     "tests_total": 150,
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "a49b39b",
-    "commits_since_verified": 5,
+    "master_commit": "09fbdb7",
+    "commits_since_verified": 2,
     "master_is_verified": false,
-    "code_changed_since_verified": true,
+    "code_changed_since_verified": false,
     "fresh": {
       "date": "2026-12-13",
       "commit": "c6feb9e",
@@ -787,6 +787,62 @@
       "unsupported_classes": "5"
     },
     "recent": [
+      {
+        "date": "2026-12-14",
+        "kind": "post-merge",
+        "commit": "a49b39b",
+        "baseline": "C27FOFF",
+        "tests_total": "150",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "post-merge: UP2 (scouting off)"
+      },
+      {
+        "date": "2026-12-14",
+        "kind": "post-merge",
+        "commit": "a49b39b",
+        "baseline": "C27F",
+        "tests_total": "150",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "post-merge: UP2 and session-128 docs"
+      },
+      {
+        "date": "2026-12-14",
+        "kind": "gate",
+        "commit": "8682c44",
+        "baseline": "C27FOFF",
+        "tests_total": "150",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "UP2 (scouting off)"
+      },
+      {
+        "date": "2026-12-14",
+        "kind": "gate",
+        "commit": "8682c44",
+        "baseline": "C27F",
+        "tests_total": "150",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "UP2 eligibility check for incoming acceptance and buy-out, validated commands"
+      },
       {
         "date": "2026-12-14",
         "kind": "post-merge",
@@ -954,62 +1010,6 @@
         "resume": "n/a",
         "inputs": "unchanged",
         "note": "IA2a scripted user audit (test harness)"
-      },
-      {
-        "date": "2026-12-14",
-        "kind": "post-merge",
-        "commit": "8bcf8cf",
-        "baseline": "C27FOFF",
-        "tests_total": "149",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "post-merge: I4b, PS4 reference policy, dashboard overhaul (scouting off)"
-      },
-      {
-        "date": "2026-12-14",
-        "kind": "post-merge",
-        "commit": "8bcf8cf",
-        "baseline": "C27F",
-        "tests_total": "149",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "post-merge: I4b, PS4 reference policy, dashboard overhaul"
-      },
-      {
-        "date": "2026-12-14",
-        "kind": "gate",
-        "commit": "e6afa62",
-        "baseline": "C27FOFF",
-        "tests_total": "149",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "I4b branch, options-off configuration"
-      },
-      {
-        "date": "2026-12-14",
-        "kind": "gate",
-        "commit": "e6afa62",
-        "baseline": "C27F",
-        "tests_total": "149",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "I4b branch"
       }
     ],
     "configurations": 2
@@ -1028,5 +1028,5 @@
   },
   "review_flags": [],
   "editorial_as_of": "2026-12-14",
-  "source_commit": "a49b39b"
+  "source_commit": "09fbdb7"
 }
