@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-14 23:36 UTC",
+  "updated": "2026-12-15 03:18 UTC",
   "freshness": {
-    "published": "2026-12-14",
+    "published": "2026-12-15",
     "editorial_reviewed_at": "2026-12-14",
     "oldest_subsystem_review": "2026-12-14",
     "verification_as_of": "2026-12-15",
@@ -10,9 +10,9 @@
   "headline": {
     "stages": {
       "blocked": 0,
+      "active": 1,
       "complete": 1,
       "deferred": 1,
-      "active": 1,
       "partial": 2,
       "pending": 3
     },
@@ -778,8 +778,8 @@
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "1a906bc",
-    "commits_since_verified": 1,
+    "master_commit": "1b901bf",
+    "commits_since_verified": 2,
     "master_is_verified": false,
     "code_changed_since_verified": false,
     "fresh": {
@@ -1033,5 +1033,5 @@
   },
   "review_flags": [],
   "editorial_as_of": "2026-12-14",
-  "source_commit": "1a906bc"
+  "source_commit": "1b901bf"
 }
