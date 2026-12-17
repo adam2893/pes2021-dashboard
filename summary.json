@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17 08:47 UTC",
+  "updated": "2026-12-17 09:23 UTC",
   "freshness": {
     "published": "2026-12-17",
     "editorial_reviewed_at": "2026-12-17",
@@ -9,21 +9,21 @@
   },
   "headline": {
     "stages": {
+      "complete": 1,
+      "pending": 3,
       "active": 1,
       "deferred": 1,
-      "blocked": 0,
       "partial": 2,
-      "pending": 3,
-      "complete": 1
+      "blocked": 0
     },
-    "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Career settings audit, then the contract-renewal processing order and the remaining user-transfer closure steps."
+    "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Contract-renewal processing order, then the remaining user-transfer closure steps and computer-club transfers; runtime captures prepared for when the test machine returns."
   },
-  "focus": "Career settings audit, then the contract-renewal processing order and the remaining user-transfer closure steps",
+  "focus": "Contract-renewal processing order, then the remaining user-transfer closure steps and computer-club transfers; runtime captures prepared for when the test machine returns",
   "areas": [
     {
       "name": "Standard career creation",
       "status": "exact",
-      "text": "Constructed from original files without captured-state dependencies; verification is scoped to tested careers.",
+      "text": "Constructed from original files without captured-state dependencies, including the Master League general settings the simulation reads (with the game's defaults); verification is scoped to tested careers.",
       "why": "The constructor reads original game data and creation settings rather than loading a captured career as its starting state. Reference comparisons establish that the tested initial careers reproduce the expected state. The label applies to those constructor paths, not every possible modded database or rare creation branch.",
       "implemented": "A new career is built from the original game files and creation settings, without loading a captured career.",
       "verified": "Tested reference careers reproduce the game's initial state; fresh-career audits with save and resume run on every integration.",
@@ -35,7 +35,7 @@
         "regression",
         "resume"
       ],
-      "reviewed_at": "2026-12-14"
+      "reviewed_at": "2026-12-17"
     },
     {
       "name": "Original Lineup career creation",
@@ -266,7 +266,7 @@
         "resume",
         "regression"
       ],
-      "reviewed_at": "2026-12-14"
+      "reviewed_at": "2026-12-17"
     },
     {
       "name": "Cross-platform research",
@@ -337,7 +337,7 @@
     "items": [
       {
         "value": "152 of 152",
-        "label": "tests passed at the latest verified master commit (8082cb8, baseline C27F, 2026-12-17; 0 skipped). Equivalence with the approved baseline, not with the original game.",
+        "label": "tests passed at the latest verified master commit (a684514, baseline C27G, 2026-12-17; 0 skipped). Equivalence with the approved baseline, not with the original game.",
         "kind": "regression",
         "as_of": "2026-12-17"
       },
@@ -756,10 +756,15 @@
       "date": "2026-12-17",
       "title": "User wake date kept like the game",
       "text": "The date the game uses to wake its transfer logic for the user's club is now maintained the way the game does it: every window day it moves to the next due negotiation round, and the calendar reads it only for today. Regression results are unchanged apart from the removal of an obsolete warning, and the reference logs were re-recorded with approval. It is not yet confirmed by a recorded game run."
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Master League settings follow the game",
+      "text": "The nine Master League general settings were traced in the original game: what each stores, its default, and which parts of the simulation read it. New careers now start with the game's defaults (Normal transfer activity and negotiation difficulty), and the settings for first-window transfers and time stops during the transfer window work for every value. Display-only settings (currency, salary display) and match settings are recorded for later stages. Regression results are unchanged; the fresh-career reference changes only by the corrected negotiation value, and the scripted user-offer checks were re-recorded."
     }
   ],
   "counts": {
-    "named_addresses": 2176,
+    "named_addresses": 2182,
     "tests": 153,
     "port_rows_total": 444,
     "port_rows_by_status": {
@@ -776,17 +781,17 @@
     "ps4_named_function_records": 64
   },
   "verification": {
-    "verified_commit": "8082cb8",
+    "verified_commit": "a684514",
     "verified_as_of": "2026-12-17",
-    "baseline": "C27F",
+    "baseline": "C27G",
     "tests_total": 152,
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "60115a5",
-    "commits_since_verified": 8,
+    "master_commit": "b10cc1d",
+    "commits_since_verified": 3,
     "master_is_verified": false,
-    "code_changed_since_verified": true,
+    "code_changed_since_verified": false,
     "fresh": {
       "date": "2026-12-13",
       "commit": "c6feb9e",
@@ -797,6 +802,34 @@
       "unsupported_classes": "5"
     },
     "recent": [
+      {
+        "date": "2026-12-17",
+        "kind": "post-merge",
+        "commit": "a684514",
+        "baseline": "C27GOFF",
+        "tests_total": "152",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "merge of settings131; every comparison SAME; fresh s131pmfc vs fc1d: STATE only the negotiation value (0 -> 2) in user_tracker, recorded as fc1e (approved)"
+      },
+      {
+        "date": "2026-12-17",
+        "kind": "post-merge",
+        "commit": "a684514",
+        "baseline": "C27G",
+        "tests_total": "152",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "merge of settings131; every comparison SAME; fresh s131pmfc vs fc1d: STATE only the negotiation value (0 -> 2) in user_tracker, recorded as fc1e (approved)"
+      },
       {
         "date": "2026-12-17",
         "kind": "post-merge",
@@ -992,34 +1025,6 @@
         "resume": "n/a",
         "inputs": "unchanged",
         "note": "post-merge: UP2 and session-128 docs"
-      },
-      {
-        "date": "2026-12-14",
-        "kind": "gate",
-        "commit": "8682c44",
-        "baseline": "C27FOFF",
-        "tests_total": "150",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "UP2 (scouting off)"
-      },
-      {
-        "date": "2026-12-14",
-        "kind": "gate",
-        "commit": "8682c44",
-        "baseline": "C27F",
-        "tests_total": "150",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "UP2 eligibility check for incoming acceptance and buy-out, validated commands"
       }
     ],
     "configurations": 2
@@ -1036,12 +1041,7 @@
     "rtti_mapped": 1034,
     "rtti_vtables": 13745
   },
-  "review_flags": [
-    {
-      "kind": "baseline",
-      "text": "The session handoff names baseline C27G but the latest verified gate used C27F."
-    }
-  ],
+  "review_flags": [],
   "editorial_as_of": "2026-12-17",
-  "source_commit": "60115a5"
+  "source_commit": "b10cc1d"
 }
