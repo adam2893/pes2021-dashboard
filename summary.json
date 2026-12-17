@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-15 03:18 UTC",
+  "updated": "2026-12-17 04:31 UTC",
   "freshness": {
-    "published": "2026-12-15",
+    "published": "2026-12-17",
     "editorial_reviewed_at": "2026-12-14",
     "oldest_subsystem_review": "2026-12-14",
     "verification_as_of": "2026-12-15",
@@ -9,12 +9,12 @@
   },
   "headline": {
     "stages": {
+      "deferred": 1,
       "blocked": 0,
       "active": 1,
-      "complete": 1,
-      "deferred": 1,
+      "pending": 3,
       "partial": 2,
-      "pending": 3
+      "complete": 1
     },
     "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Incoming offers: integrated audits while completing an accepted sale waits for a recorded game run."
   },
@@ -778,8 +778,8 @@
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "1b901bf",
-    "commits_since_verified": 2,
+    "master_commit": "2ce866c",
+    "commits_since_verified": 3,
     "master_is_verified": false,
     "code_changed_since_verified": false,
     "fresh": {
@@ -1033,5 +1033,5 @@
   },
   "review_flags": [],
   "editorial_as_of": "2026-12-14",
-  "source_commit": "1b901bf"
+  "source_commit": "2ce866c"
 }
