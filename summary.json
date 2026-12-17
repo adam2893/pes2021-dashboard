@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17 05:24 UTC",
+  "updated": "2026-12-17 07:08 UTC",
   "freshness": {
     "published": "2026-12-17",
     "editorial_reviewed_at": "2026-12-17",
@@ -9,12 +9,12 @@
   },
   "headline": {
     "stages": {
-      "pending": 3,
-      "partial": 2,
-      "active": 1,
       "complete": 1,
+      "partial": 2,
       "deferred": 1,
-      "blocked": 0
+      "pending": 3,
+      "blocked": 0,
+      "active": 1
     },
     "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Career settings audit, then the contract-renewal processing order and the remaining user-transfer closure steps."
   },
@@ -759,7 +759,7 @@
     }
   ],
   "counts": {
-    "named_addresses": 2158,
+    "named_addresses": 2176,
     "tests": 153,
     "port_rows_total": 444,
     "port_rows_by_status": {
@@ -783,8 +783,8 @@
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "62c4f8f",
-    "commits_since_verified": 2,
+    "master_commit": "88fdacb",
+    "commits_since_verified": 3,
     "master_is_verified": false,
     "code_changed_since_verified": false,
     "fresh": {
@@ -1043,5 +1043,5 @@
     }
   ],
   "editorial_as_of": "2026-12-17",
-  "source_commit": "62c4f8f"
+  "source_commit": "88fdacb"
 }
