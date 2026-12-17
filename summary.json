@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17 08:42 UTC",
+  "updated": "2026-12-17 08:47 UTC",
   "freshness": {
     "published": "2026-12-17",
     "editorial_reviewed_at": "2026-12-17",
@@ -9,10 +9,10 @@
   },
   "headline": {
     "stages": {
-      "active": 1,
       "pending": 3,
-      "deferred": 1,
       "partial": 2,
+      "active": 1,
+      "deferred": 1,
       "complete": 1,
       "blocked": 0
     },
@@ -783,8 +783,8 @@
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "a684514",
-    "commits_since_verified": 6,
+    "master_commit": "9853917",
+    "commits_since_verified": 7,
     "master_is_verified": false,
     "code_changed_since_verified": true,
     "fresh": {
@@ -1043,5 +1043,5 @@
     }
   ],
   "editorial_as_of": "2026-12-17",
-  "source_commit": "a684514"
+  "source_commit": "9853917"
 }
