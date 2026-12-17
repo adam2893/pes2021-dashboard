@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17 07:08 UTC",
+  "updated": "2026-12-17 07:09 UTC",
   "freshness": {
     "published": "2026-12-17",
     "editorial_reviewed_at": "2026-12-17",
@@ -11,10 +11,10 @@
     "stages": {
       "complete": 1,
       "partial": 2,
-      "deferred": 1,
+      "active": 1,
       "pending": 3,
       "blocked": 0,
-      "active": 1
+      "deferred": 1
     },
     "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Career settings audit, then the contract-renewal processing order and the remaining user-transfer closure steps."
   },
@@ -783,8 +783,8 @@
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "88fdacb",
-    "commits_since_verified": 3,
+    "master_commit": "0ab27e5",
+    "commits_since_verified": 4,
     "master_is_verified": false,
     "code_changed_since_verified": false,
     "fresh": {
@@ -1043,5 +1043,5 @@
     }
   ],
   "editorial_as_of": "2026-12-17",
-  "source_commit": "88fdacb"
+  "source_commit": "0ab27e5"
 }
