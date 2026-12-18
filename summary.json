@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18 10:10 UTC",
+  "updated": "2026-12-18 10:55 UTC",
   "freshness": {
     "published": "2026-12-18",
     "editorial_reviewed_at": "2026-12-18",
@@ -9,12 +9,12 @@
   },
   "headline": {
     "stages": {
-      "active": 1,
       "complete": 1,
-      "partial": 2,
+      "deferred": 1,
+      "active": 1,
       "pending": 3,
-      "blocked": 0,
-      "deferred": 1
+      "partial": 2,
+      "blocked": 0
     },
     "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Closing the user-transfer lifecycle (A7), then the computer clubs' original transfer search (T7) and the S1b acceptance audit; runtime captures prepared for when the test machine returns."
   },
@@ -798,10 +798,10 @@
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "39369ab",
-    "commits_since_verified": 1,
+    "master_commit": "3f9a537",
+    "commits_since_verified": 2,
     "master_is_verified": false,
-    "code_changed_since_verified": false,
+    "code_changed_since_verified": true,
     "fresh": {
       "date": "2026-12-13",
       "commit": "c6feb9e",
@@ -814,6 +814,34 @@
     "recent": [
       {
         "date": "2026-12-18",
+        "kind": "gate",
+        "commit": "55a7a3e",
+        "baseline": "C27GOFF",
+        "tests_total": "154",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "a7-close (End negotiations, PostDeal_B v105 route, fee-field and ordering readings): every comparison SAME; fresh s133a7fc SAME vs fc1g, RESUME SAME; IA2 mixed / _retry metrics = ia2s133; boundary scenario identical to master (v105 not reached: unit coverage only)"
+      },
+      {
+        "date": "2026-12-18",
+        "kind": "gate",
+        "commit": "55a7a3e",
+        "baseline": "C27G",
+        "tests_total": "154",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "a7-close (End negotiations, PostDeal_B v105 route, fee-field and ordering readings): every comparison SAME; fresh s133a7fc SAME vs fc1g, RESUME SAME; IA2 mixed / _retry metrics = ia2s133; boundary scenario identical to master (v105 not reached: unit coverage only)"
+      },
+      {
+        "date": "2026-12-18",
         "kind": "post-merge",
         "commit": "8bb5c60",
         "baseline": "C27GOFF",
@@ -1007,34 +1035,6 @@
         "resume": "n/a",
         "inputs": "unchanged",
         "note": "wake-date branch; idle LOG differs only by the removed obsolete wake-date warning lines (688 / 700); fresh s130wkfc vs fc1c METRICS/STATE/STEPS/RESUME SAME, LOG -872 same lines"
-      },
-      {
-        "date": "2026-12-15",
-        "kind": "post-merge",
-        "commit": "ebf26cb",
-        "baseline": "C27FOFF",
-        "tests_total": "151",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "merge of slot-consolidate, scouting off"
-      },
-      {
-        "date": "2026-12-15",
-        "kind": "post-merge",
-        "commit": "ebf26cb",
-        "baseline": "C27F",
-        "tests_total": "151",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "merge of slot-consolidate; fresh s129pm2fc vs fc1c SAME"
       }
     ],
     "configurations": 2
@@ -1053,5 +1053,5 @@
   },
   "review_flags": [],
   "editorial_as_of": "2026-12-18",
-  "source_commit": "39369ab"
+  "source_commit": "3f9a537"
 }
