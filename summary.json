@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18 09:23 UTC",
+  "updated": "2026-12-18 10:10 UTC",
   "freshness": {
     "published": "2026-12-18",
     "editorial_reviewed_at": "2026-12-18",
@@ -9,16 +9,16 @@
   },
   "headline": {
     "stages": {
-      "deferred": 1,
+      "active": 1,
       "complete": 1,
       "partial": 2,
-      "active": 1,
+      "pending": 3,
       "blocked": 0,
-      "pending": 3
+      "deferred": 1
     },
-    "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: The first July of August-start careers, then the remaining user-transfer closure steps and computer-club transfers; runtime captures prepared for when the test machine returns."
+    "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Closing the user-transfer lifecycle (A7), then the computer clubs' original transfer search (T7) and the S1b acceptance audit; runtime captures prepared for when the test machine returns."
   },
-  "focus": "The first July of August-start careers, then the remaining user-transfer closure steps and computer-club transfers; runtime captures prepared for when the test machine returns",
+  "focus": "Closing the user-transfer lifecycle (A7), then the computer clubs' original transfer search (T7) and the S1b acceptance audit; runtime captures prepared for when the test machine returns",
   "areas": [
     {
       "name": "Standard career creation",
@@ -336,8 +336,8 @@
     "intro": "Recorded comparisons with the real game (snapshots and every random roll logged on a virtual machine, the same days replayed in the reconstruction), regression results and long runs of the model alone. Each item names its kind and date.",
     "items": [
       {
-        "value": "153 of 153",
-        "label": "tests passed at the latest verified master commit (9d0d36c, baseline C27G, 2026-12-18; 0 skipped). Equivalence with the approved baseline, not with the original game.",
+        "value": "154 of 154",
+        "label": "tests passed at the latest verified master commit (8bb5c60, baseline C27G, 2026-12-18; 0 skipped). Equivalence with the approved baseline, not with the original game.",
         "kind": "regression",
         "as_of": "2026-12-18"
       },
@@ -429,7 +429,7 @@
       "items": [
         "Completing a sale the user accepted (blocked on one recorded game run).",
         "Integrated audits of accepting, refusing, letting lapse and countering incoming offers.",
-        "The first July of careers starting in August, owner objectives and the remaining lifecycle checks before closing S1b.",
+        "Owner objectives and the remaining lifecycle checks before closing S1b.",
         "Verification and activation of the computer clubs' original transfer search."
       ]
     },
@@ -766,6 +766,11 @@
       "date": "2026-12-18",
       "title": "Contract renewals in the game's order; computer clubs respect the user's negotiations",
       "text": "Contract renewals agreed by the user's club are now processed at the same point of the day as in the game, and the days the game skips at the start of an August-start career are skipped too. Testing this exposed a missing rule: in the game, computer clubs do not pursue a player the user has an open offer for, or has agreed to sign, so a player could not end up in two squads. That rule is now reconstructed from the game; it is not yet confirmed by a recorded game run. Regression results are unchanged; the fresh-career and scripted user-offer references were re-recorded with approval."
+    },
+    {
+      "date": "2026-12-18",
+      "title": "The first July of an August-start career follows the game",
+      "text": "In a career whose league starts in August, the game pauses most of its daily club routine during the first July: no youth rolls or training points, no injury or stamina updates, no finance update, no objective checks and almost no transfers between computer clubs. The reconstruction now pauses the same things. The reference results for new careers and the scripted user-offer checks were re-recorded with approval; results for loaded careers are unchanged. This comes from reading the game's code and its saved data; a recorded run of that first July is still pending."
     }
   ],
   "counts": {
@@ -786,17 +791,17 @@
     "ps4_named_function_records": 67
   },
   "verification": {
-    "verified_commit": "9d0d36c",
+    "verified_commit": "8bb5c60",
     "verified_as_of": "2026-12-18",
     "baseline": "C27G",
-    "tests_total": 153,
+    "tests_total": 154,
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "8bb5c60",
-    "commits_since_verified": 5,
+    "master_commit": "39369ab",
+    "commits_since_verified": 1,
     "master_is_verified": false,
-    "code_changed_since_verified": true,
+    "code_changed_since_verified": false,
     "fresh": {
       "date": "2026-12-13",
       "commit": "c6feb9e",
@@ -807,6 +812,34 @@
       "unsupported_classes": "5"
     },
     "recent": [
+      {
+        "date": "2026-12-18",
+        "kind": "post-merge",
+        "commit": "8bb5c60",
+        "baseline": "C27GOFF",
+        "tests_total": "154",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "merges of august-start and audit-config; every comparison SAME; fresh s133pm2fc = s133agfc byte for byte, recorded as fc1g; IA2 s133pm2_mixed / _retry (run.sh default / retry) = branch runs, recorded as ia2s133"
+      },
+      {
+        "date": "2026-12-18",
+        "kind": "post-merge",
+        "commit": "8bb5c60",
+        "baseline": "C27G",
+        "tests_total": "154",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "merges of august-start and audit-config; every comparison SAME; fresh s133pm2fc = s133agfc byte for byte, recorded as fc1g; IA2 s133pm2_mixed / _retry (run.sh default / retry) = branch runs, recorded as ia2s133"
+      },
       {
         "date": "2026-12-18",
         "kind": "gate",
@@ -1002,34 +1035,6 @@
         "resume": "n/a",
         "inputs": "unchanged",
         "note": "merge of slot-consolidate; fresh s129pm2fc vs fc1c SAME"
-      },
-      {
-        "date": "2026-12-15",
-        "kind": "gate",
-        "commit": "cd0064c",
-        "baseline": "C27FOFF",
-        "tests_total": "151",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "slot lookup consolidation, scouting off"
-      },
-      {
-        "date": "2026-12-15",
-        "kind": "gate",
-        "commit": "cd0064c",
-        "baseline": "C27F",
-        "tests_total": "151",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "slot lookup consolidation (branch slot-consolidate); fresh s129slfc vs fc1c SAME"
       }
     ],
     "configurations": 2
@@ -1048,5 +1053,5 @@
   },
   "review_flags": [],
   "editorial_as_of": "2026-12-18",
-  "source_commit": "8bb5c60"
+  "source_commit": "39369ab"
 }
