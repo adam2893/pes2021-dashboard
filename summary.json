@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-17 11:36 UTC",
+  "updated": "2026-12-18 05:23 UTC",
   "freshness": {
-    "published": "2026-12-17",
+    "published": "2026-12-18",
     "editorial_reviewed_at": "2026-12-17",
     "oldest_subsystem_review": "2026-12-14",
     "verification_as_of": "2026-12-17",
@@ -9,11 +9,11 @@
   },
   "headline": {
     "stages": {
-      "complete": 1,
-      "deferred": 1,
       "blocked": 0,
-      "pending": 3,
+      "deferred": 1,
       "active": 1,
+      "complete": 1,
+      "pending": 3,
       "partial": 2
     },
     "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Contract-renewal processing order, then the remaining user-transfer closure steps and computer-club transfers; runtime captures prepared for when the test machine returns."
@@ -764,8 +764,8 @@
     }
   ],
   "counts": {
-    "named_addresses": 2182,
-    "tests": 153,
+    "named_addresses": 2184,
+    "tests": 154,
     "port_rows_total": 444,
     "port_rows_by_status": {
       "reimplemented": 433,
@@ -778,7 +778,7 @@
       "behavioural": 162
     },
     "findings_entries": 438,
-    "ps4_named_function_records": 64
+    "ps4_named_function_records": 67
   },
   "verification": {
     "verified_commit": "a684514",
@@ -788,10 +788,10 @@
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "ae352ae",
-    "commits_since_verified": 11,
+    "master_commit": "9d0d36c",
+    "commits_since_verified": 12,
     "master_is_verified": false,
-    "code_changed_since_verified": false,
+    "code_changed_since_verified": true,
     "fresh": {
       "date": "2026-12-13",
       "commit": "c6feb9e",
@@ -802,6 +802,34 @@
       "unsupported_classes": "5"
     },
     "recent": [
+      {
+        "date": "2026-12-17",
+        "kind": "gate",
+        "commit": "bc8c4ec",
+        "baseline": "C27GOFF",
+        "tests_total": "153",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "renewal-order + CPU search exclusions (session 132, branch); every comparison SAME; IA2 s132_mixed / _retry exit 0, 0 structural / transition violations; fresh s132rofc byte-identical to s131rofc, vs fc1e from STEP 1 (FINDINGS session 132); RESUME STATE SAME"
+      },
+      {
+        "date": "2026-12-17",
+        "kind": "gate",
+        "commit": "bc8c4ec",
+        "baseline": "C27G",
+        "tests_total": "153",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "renewal-order + CPU search exclusions (session 132, branch); every comparison SAME; IA2 s132_mixed / _retry exit 0, 0 structural / transition violations; fresh s132rofc byte-identical to s131rofc, vs fc1e from STEP 1 (FINDINGS session 132); RESUME STATE SAME"
+      },
       {
         "date": "2026-12-17",
         "kind": "post-merge",
@@ -997,34 +1025,6 @@
         "resume": "n/a",
         "inputs": "unchanged",
         "note": "August-start flag clear (branch ia2-deadline)"
-      },
-      {
-        "date": "2026-12-14",
-        "kind": "post-merge",
-        "commit": "a49b39b",
-        "baseline": "C27FOFF",
-        "tests_total": "150",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "post-merge: UP2 (scouting off)"
-      },
-      {
-        "date": "2026-12-14",
-        "kind": "post-merge",
-        "commit": "a49b39b",
-        "baseline": "C27F",
-        "tests_total": "150",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "post-merge: UP2 and session-128 docs"
       }
     ],
     "configurations": 2
@@ -1041,7 +1041,12 @@
     "rtti_mapped": 1034,
     "rtti_vtables": 13745
   },
-  "review_flags": [],
+  "review_flags": [
+    {
+      "kind": "ps4",
+      "text": "PS4 project identities differ between the seeds (67) and the PS4 export (64): regenerate the export."
+    }
+  ],
   "editorial_as_of": "2026-12-17",
-  "source_commit": "ae352ae"
+  "source_commit": "9d0d36c"
 }
