@@ -1,20 +1,20 @@
 {
-  "updated": "2026-12-19 06:46 UTC",
+  "updated": "2026-12-19 22:40 UTC",
   "freshness": {
     "published": "2026-12-19",
-    "editorial_reviewed_at": "2026-12-18",
+    "editorial_reviewed_at": "2026-12-19",
     "oldest_subsystem_review": "2026-12-14",
-    "verification_as_of": "2026-12-18",
+    "verification_as_of": "2026-12-20",
     "ps4_reference_as_of": "2026-12-18T16:22:49"
   },
   "headline": {
     "stages": {
-      "deferred": 1,
-      "pending": 3,
-      "blocked": 0,
       "partial": 2,
-      "active": 1,
-      "complete": 1
+      "complete": 1,
+      "blocked": 0,
+      "pending": 3,
+      "deferred": 1,
+      "active": 1
     },
     "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Closing the user-transfer lifecycle (A7), then the computer clubs' original transfer search (T7) and the S1b acceptance audit; runtime captures prepared for when the test machine returns."
   },
@@ -62,7 +62,7 @@
       "verified": "Every integration passes the full regression gate against the approved baseline and a fresh-career audit with a save-and-resume round trip; many individual rules match recorded game runs.",
       "remaining": "Completing a sale the user accepts, the original computer transfer search (built, not enabled by default), owner objectives, some lifecycle rules and a settings coverage audit.",
       "blocked": "Completing an accepted sale needs one more recorded game run (the probe virtual machine was unreachable).",
-      "next": "Integrated audits of the accept, refuse, expire and counter paths, then the settings coverage audit before closing S1b.",
+      "next": "Finish the computer clubs' original transfer search (T7) closure items, then the S1b acceptance matrix.",
       "verification": [
         "regression",
         "resume",
@@ -71,7 +71,7 @@
         "runtime",
         "static"
       ],
-      "reviewed_at": "2026-12-14"
+      "reviewed_at": "2026-12-19"
     },
     {
       "name": "Initial development and scouting",
@@ -336,10 +336,10 @@
     "intro": "Recorded comparisons with the real game (snapshots and every random roll logged on a virtual machine, the same days replayed in the reconstruction), regression results and long runs of the model alone. Each item names its kind and date.",
     "items": [
       {
-        "value": "154 of 154",
-        "label": "tests passed at the latest verified master commit (3f9a537, baseline C27G, 2026-12-18; 0 skipped). Equivalence with the approved baseline, not with the original game.",
+        "value": "156 of 156",
+        "label": "tests passed at the latest verified master commit (1d05836, baseline C27H, 2026-12-20; 0 skipped). Equivalence with the approved baseline, not with the original game.",
         "kind": "regression",
-        "as_of": "2026-12-18"
+        "as_of": "2026-12-20"
       },
       {
         "value": "661 of 662",
@@ -771,11 +771,16 @@
       "date": "2026-12-18",
       "title": "The first July of an August-start career follows the game",
       "text": "In a career whose league starts in August, the game pauses most of its daily club routine during the first July: no youth rolls or training points, no injury or stamina updates, no finance update, no objective checks and almost no transfers between computer clubs. The reconstruction now pauses the same things. The reference results for new careers and the scripted user-offer checks were re-recorded with approval; results for loaded careers are unchanged. This comes from reading the game's code and its saved data; a recorded run of that first July is still pending."
+    },
+    {
+      "date": "2026-12-19",
+      "title": "Retired players' regenerated records: refused contract offers handled as in the game",
+      "text": "When a retiring player's record is regenerated as a young player and his club cannot take him (for example because the squad is full), the game turns him into a free agent. The project previously left such a record in an invalid state; it now follows the game's code. The change was read from the game's executable and is not yet confirmed by a recorded game run. In the five-season regression run it affects one player in 2024; the regression baseline was re-recorded with approval, and the fresh-career and scripted user-offer references are unchanged."
     }
   ],
   "counts": {
     "named_addresses": 2195,
-    "tests": 156,
+    "tests": 157,
     "port_rows_total": 444,
     "port_rows_by_status": {
       "reimplemented": 433,
@@ -791,27 +796,125 @@
     "ps4_named_function_records": 67
   },
   "verification": {
-    "verified_commit": "3f9a537",
-    "verified_as_of": "2026-12-18",
-    "baseline": "C27G",
-    "tests_total": 154,
+    "verified_commit": "1d05836",
+    "verified_as_of": "2026-12-20",
+    "baseline": "C27H",
+    "tests_total": 156,
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "129025c",
-    "commits_since_verified": 11,
+    "master_commit": "13ebf55",
+    "commits_since_verified": 1,
     "master_is_verified": false,
-    "code_changed_since_verified": true,
+    "code_changed_since_verified": false,
     "fresh": {
-      "date": "2026-12-13",
-      "commit": "c6feb9e",
-      "baseline": "FC1B",
+      "date": "2026-12-20",
+      "commit": "1d05836",
+      "baseline": "FC1G",
       "kind": "fresh",
       "comparison": "SAME",
-      "resume": "SAME",
-      "unsupported_classes": "5"
+      "resume": "n/a",
+      "unsupported_classes": "n/a"
     },
     "recent": [
+      {
+        "date": "2026-12-20",
+        "kind": "fresh",
+        "commit": "1d05836",
+        "baseline": "FC1G",
+        "tests_total": "n/a",
+        "tests_failed": "n/a",
+        "tests_skipped": "n/a",
+        "regression": "SAME",
+        "idle": "n/a",
+        "resume": "n/a",
+        "inputs": "n/a",
+        "note": "master post-merge fresh-career vs fc1g (resume SAME)"
+      },
+      {
+        "date": "2026-12-20",
+        "kind": "post-merge",
+        "commit": "1d05836",
+        "baseline": "C27HOFF",
+        "tests_total": "156",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "master post-merge of a1-regens vs c27hoff"
+      },
+      {
+        "date": "2026-12-20",
+        "kind": "post-merge",
+        "commit": "1d05836",
+        "baseline": "C27H",
+        "tests_total": "156",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "master post-merge of a1-regens (A1-2) vs the promoted C27h: reproduces s136a2"
+      },
+      {
+        "date": "2026-12-20",
+        "kind": "fresh",
+        "commit": "2525589",
+        "baseline": "FC1G",
+        "tests_total": "n/a",
+        "tests_failed": "n/a",
+        "tests_skipped": "n/a",
+        "regression": "SAME",
+        "idle": "n/a",
+        "resume": "n/a",
+        "inputs": "n/a",
+        "note": "a1-regens A1-2 fresh-career vs fc1g: unchanged (resume SAME)"
+      },
+      {
+        "date": "2026-12-20",
+        "kind": "promotion",
+        "commit": "2525589",
+        "baseline": "C27G",
+        "tests_total": "156",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "DIFF",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "C27h / c27hoff promoted from s136a2 / s136a2off (user approval); dummy-draw check: the one extra Below(2) explains the whole divergence; fc1g, ia2s133 unchanged"
+      },
+      {
+        "date": "2026-12-20",
+        "kind": "gate",
+        "commit": "2525589",
+        "baseline": "C27GOFF",
+        "tests_total": "156",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "DIFF",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "a1-regens A1-2 scouting-off: same divergence as s136a2 (STEP 659), CPU audit files byte-identical to s136a2; idle SAME"
+      },
+      {
+        "date": "2026-12-19",
+        "kind": "gate",
+        "commit": "2525589",
+        "baseline": "C27G",
+        "tests_total": "156",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "DIFF",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "a1-regens A1-2: regression DIFF from STEP 659 2024-07-01 (one refused kept regen, idx 12038, its club at 40 players, now freed with Below(2)); idle SAME; promotion pending user approval"
+      },
       {
         "date": "2026-12-19",
         "kind": "gate",
@@ -937,104 +1040,6 @@
         "resume": "n/a",
         "inputs": "unchanged",
         "note": "merges of august-start and audit-config; every comparison SAME; fresh s133pm2fc = s133agfc byte for byte, recorded as fc1g; IA2 s133pm2_mixed / _retry (run.sh default / retry) = branch runs, recorded as ia2s133"
-      },
-      {
-        "date": "2026-12-18",
-        "kind": "post-merge",
-        "commit": "8bb5c60",
-        "baseline": "C27G",
-        "tests_total": "154",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "merges of august-start and audit-config; every comparison SAME; fresh s133pm2fc = s133agfc byte for byte, recorded as fc1g; IA2 s133pm2_mixed / _retry (run.sh default / retry) = branch runs, recorded as ia2s133"
-      },
-      {
-        "date": "2026-12-18",
-        "kind": "gate",
-        "commit": "cd6c6f9",
-        "baseline": "C27GOFF",
-        "tests_total": "154",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "august-start gates (session 133, branch): every comparison SAME; fresh s133agfc vs fc1f from STEP 1 (attributed: weekly and points rolls and the summer-window model days skipped while the flag is set); RESUME STATE SAME; IA2 s133ag_mixed / _retry exit 0, 0 violations"
-      },
-      {
-        "date": "2026-12-18",
-        "kind": "gate",
-        "commit": "cd6c6f9",
-        "baseline": "C27G",
-        "tests_total": "154",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "august-start gates (session 133, branch): every comparison SAME; fresh s133agfc vs fc1f from STEP 1 (attributed: weekly and points rolls and the summer-window model days skipped while the flag is set); RESUME STATE SAME; IA2 s133ag_mixed / _retry exit 0, 0 violations"
-      },
-      {
-        "date": "2026-12-18",
-        "kind": "post-merge",
-        "commit": "9d0d36c",
-        "baseline": "C27GOFF",
-        "tests_total": "153",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "merge of renewal-order (renewal order, August-start skip, CPU search exclusions); every comparison SAME; fresh s133pmfc = s132rofc byte for byte, recorded as fc1f; IA2 s133pm_mixed / _retry = s132 runs, recorded as ia2s132"
-      },
-      {
-        "date": "2026-12-18",
-        "kind": "post-merge",
-        "commit": "9d0d36c",
-        "baseline": "C27G",
-        "tests_total": "153",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "merge of renewal-order (renewal order, August-start skip, CPU search exclusions); every comparison SAME; fresh s133pmfc = s132rofc byte for byte, recorded as fc1f; IA2 s133pm_mixed / _retry = s132 runs, recorded as ia2s132"
-      },
-      {
-        "date": "2026-12-17",
-        "kind": "gate",
-        "commit": "bc8c4ec",
-        "baseline": "C27GOFF",
-        "tests_total": "153",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "renewal-order + CPU search exclusions (session 132, branch); every comparison SAME; IA2 s132_mixed / _retry exit 0, 0 structural / transition violations; fresh s132rofc byte-identical to s131rofc, vs fc1e from STEP 1 (FINDINGS session 132); RESUME STATE SAME"
-      },
-      {
-        "date": "2026-12-17",
-        "kind": "gate",
-        "commit": "bc8c4ec",
-        "baseline": "C27G",
-        "tests_total": "153",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "renewal-order + CPU search exclusions (session 132, branch); every comparison SAME; IA2 s132_mixed / _retry exit 0, 0 structural / transition violations; fresh s132rofc byte-identical to s131rofc, vs fc1e from STEP 1 (FINDINGS session 132); RESUME STATE SAME"
       }
     ],
     "configurations": 2
@@ -1052,6 +1057,6 @@
     "rtti_vtables": 13745
   },
   "review_flags": [],
-  "editorial_as_of": "2026-12-18",
-  "source_commit": "129025c"
+  "editorial_as_of": "2026-12-19",
+  "source_commit": "13ebf55"
 }
