@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19 06:33 UTC",
+  "updated": "2026-12-19 06:46 UTC",
   "freshness": {
     "published": "2026-12-19",
     "editorial_reviewed_at": "2026-12-18",
@@ -9,11 +9,11 @@
   },
   "headline": {
     "stages": {
-      "active": 1,
+      "deferred": 1,
       "pending": 3,
       "blocked": 0,
-      "deferred": 1,
       "partial": 2,
+      "active": 1,
       "complete": 1
     },
     "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Closing the user-transfer lifecycle (A7), then the computer clubs' original transfer search (T7) and the S1b acceptance audit; runtime captures prepared for when the test machine returns."
@@ -798,8 +798,8 @@
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "e567175",
-    "commits_since_verified": 10,
+    "master_commit": "129025c",
+    "commits_since_verified": 11,
     "master_is_verified": false,
     "code_changed_since_verified": true,
     "fresh": {
@@ -812,6 +812,20 @@
       "unsupported_classes": "5"
     },
     "recent": [
+      {
+        "date": "2026-12-19",
+        "kind": "gate",
+        "commit": "e567175",
+        "baseline": "C27G",
+        "tests_total": "155",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "master post-merge of a1-paths (A1 fee fix, A1-1)"
+      },
       {
         "date": "2026-12-19",
         "kind": "gate",
@@ -1021,20 +1035,6 @@
         "resume": "n/a",
         "inputs": "unchanged",
         "note": "renewal-order + CPU search exclusions (session 132, branch); every comparison SAME; IA2 s132_mixed / _retry exit 0, 0 structural / transition violations; fresh s132rofc byte-identical to s131rofc, vs fc1e from STEP 1 (FINDINGS session 132); RESUME STATE SAME"
-      },
-      {
-        "date": "2026-12-17",
-        "kind": "post-merge",
-        "commit": "a684514",
-        "baseline": "C27GOFF",
-        "tests_total": "152",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "merge of settings131; every comparison SAME; fresh s131pmfc vs fc1d: STATE only the negotiation value (0 -> 2) in user_tracker, recorded as fc1e (approved)"
       }
     ],
     "configurations": 2
@@ -1053,5 +1053,5 @@
   },
   "review_flags": [],
   "editorial_as_of": "2026-12-18",
-  "source_commit": "e567175"
+  "source_commit": "129025c"
 }
