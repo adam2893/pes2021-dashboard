@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19 22:40 UTC",
+  "updated": "2026-12-19 23:02 UTC",
   "freshness": {
     "published": "2026-12-19",
     "editorial_reviewed_at": "2026-12-19",
@@ -9,12 +9,12 @@
   },
   "headline": {
     "stages": {
-      "partial": 2,
-      "complete": 1,
-      "blocked": 0,
-      "pending": 3,
       "deferred": 1,
-      "active": 1
+      "complete": 1,
+      "active": 1,
+      "pending": 3,
+      "partial": 2,
+      "blocked": 0
     },
     "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Closing the user-transfer lifecycle (A7), then the computer clubs' original transfer search (T7) and the S1b acceptance audit; runtime captures prepared for when the test machine returns."
   },
@@ -780,7 +780,7 @@
   ],
   "counts": {
     "named_addresses": 2195,
-    "tests": 157,
+    "tests": 158,
     "port_rows_total": 444,
     "port_rows_by_status": {
       "reimplemented": 433,
@@ -803,10 +803,10 @@
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "13ebf55",
-    "commits_since_verified": 1,
+    "master_commit": "0687bba",
+    "commits_since_verified": 2,
     "master_is_verified": false,
-    "code_changed_since_verified": false,
+    "code_changed_since_verified": true,
     "fresh": {
       "date": "2026-12-20",
       "commit": "1d05836",
@@ -1058,5 +1058,5 @@
   },
   "review_flags": [],
   "editorial_as_of": "2026-12-19",
-  "source_commit": "13ebf55"
+  "source_commit": "0687bba"
 }
