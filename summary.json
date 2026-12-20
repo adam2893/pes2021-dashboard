@@ -1,20 +1,20 @@
 {
-  "updated": "2026-12-20 22:27 UTC",
+  "updated": "2026-12-20 22:56 UTC",
   "freshness": {
     "published": "2026-12-20",
     "editorial_reviewed_at": "2026-12-20",
     "oldest_subsystem_review": "2026-12-20",
-    "verification_as_of": "2026-12-20",
+    "verification_as_of": "2026-12-21",
     "ps4_reference_as_of": "2026-12-18T16:22:49"
   },
   "headline": {
     "stages": {
-      "blocked": 0,
       "deferred": 1,
+      "blocked": 0,
       "complete": 1,
-      "partial": 2,
       "active": 1,
-      "pending": 3
+      "pending": 3,
+      "partial": 2
     },
     "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Incoming transfer offers now complete when accepted; next, the remaining runtime checks on the test machine (S1b acceptance paused until the runtime review)."
   },
@@ -352,10 +352,10 @@
     "intro": "Recorded comparisons with the real game (snapshots and every random roll logged on a virtual machine, the same days replayed in the reconstruction), regression results and long runs of the model alone. Each item names its kind and date.",
     "items": [
       {
-        "value": "158 of 158",
-        "label": "tests passed at the latest verified master commit (0cf950f, baseline C27I, 2026-12-20; 0 skipped). Equivalence with the approved baseline, not with the original game.",
+        "value": "159 of 159",
+        "label": "tests passed at the latest verified master commit (6d4deff, baseline C27I, 2026-12-21; 0 skipped). Equivalence with the approved baseline, not with the original game.",
         "kind": "regression",
-        "as_of": "2026-12-20"
+        "as_of": "2026-12-21"
       },
       {
         "value": "661 of 662",
@@ -864,20 +864,20 @@
     "ps4_named_function_records": 70
   },
   "verification": {
-    "verified_commit": "0cf950f",
-    "verified_as_of": "2026-12-20",
+    "verified_commit": "6d4deff",
+    "verified_as_of": "2026-12-21",
     "baseline": "C27I",
-    "tests_total": 158,
+    "tests_total": 159,
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "6d4deff",
-    "commits_since_verified": 5,
+    "master_commit": "16b4932",
+    "commits_since_verified": 1,
     "master_is_verified": false,
-    "code_changed_since_verified": true,
+    "code_changed_since_verified": false,
     "fresh": {
       "date": "2026-12-21",
-      "commit": "29b1225",
+      "commit": "6d4deff",
       "baseline": "IA2S138",
       "kind": "integrated",
       "comparison": "SAME",
@@ -885,6 +885,62 @@
       "unsupported_classes": "n/a"
     },
     "recent": [
+      {
+        "date": "2026-12-21",
+        "kind": "integrated",
+        "commit": "6d4deff",
+        "baseline": "IA2S138",
+        "tests_total": "n/a",
+        "tests_failed": "n/a",
+        "tests_skipped": "n/a",
+        "regression": "SAME",
+        "idle": "n/a",
+        "resume": "n/a",
+        "inputs": "n/a",
+        "note": "IA2 mixed default and retry identical to ia2s138 (post-merge of s140)"
+      },
+      {
+        "date": "2026-12-21",
+        "kind": "fresh",
+        "commit": "6d4deff",
+        "baseline": "FC1H",
+        "tests_total": "n/a",
+        "tests_failed": "n/a",
+        "tests_skipped": "n/a",
+        "regression": "SAME",
+        "idle": "n/a",
+        "resume": "SAME",
+        "inputs": "n/a",
+        "note": "master post-merge of s140 fresh-career vs fc1h (resume SAME, 16 round trips)"
+      },
+      {
+        "date": "2026-12-21",
+        "kind": "post-merge",
+        "commit": "6d4deff",
+        "baseline": "C27IOFF",
+        "tests_total": "159",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "master post-merge of s140 vs c27ioff"
+      },
+      {
+        "date": "2026-12-21",
+        "kind": "post-merge",
+        "commit": "6d4deff",
+        "baseline": "C27I",
+        "tests_total": "159",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "master post-merge of s140 vs c27i"
+      },
       {
         "date": "2026-12-21",
         "kind": "integrated",
@@ -1052,62 +1108,6 @@
         "resume": "n/a",
         "inputs": "unchanged",
         "note": "master post-merge of s139 vs c27ioff"
-      },
-      {
-        "date": "2026-12-20",
-        "kind": "post-merge",
-        "commit": "b8ef3ab",
-        "baseline": "C27I",
-        "tests_total": "158",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "master post-merge of s139 (exchange-player release fix, VM input replayer) vs c27i"
-      },
-      {
-        "date": "2026-12-20",
-        "kind": "integrated",
-        "commit": "b55b340",
-        "baseline": "IA2S138",
-        "tests_total": "n/a",
-        "tests_failed": "n/a",
-        "tests_skipped": "n/a",
-        "regression": "SAME",
-        "idle": "n/a",
-        "resume": "n/a",
-        "inputs": "n/a",
-        "note": "branch s139: IA2 mixed default and retry identical to ia2s138"
-      },
-      {
-        "date": "2026-12-20",
-        "kind": "fresh",
-        "commit": "b55b340",
-        "baseline": "FC1H",
-        "tests_total": "n/a",
-        "tests_failed": "n/a",
-        "tests_skipped": "n/a",
-        "regression": "SAME",
-        "idle": "n/a",
-        "resume": "SAME",
-        "inputs": "n/a",
-        "note": "branch s139 fresh-career vs fc1h (resume SAME, 16 round trips)"
-      },
-      {
-        "date": "2026-12-20",
-        "kind": "gate",
-        "commit": "b55b340",
-        "baseline": "C27IOFF",
-        "tests_total": "158",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "branch s139 vs c27ioff"
       }
     ],
     "configurations": 2
@@ -1131,5 +1131,5 @@
     }
   ],
   "editorial_as_of": "2026-12-20",
-  "source_commit": "6d4deff"
+  "source_commit": "16b4932"
 }
