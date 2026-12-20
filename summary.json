@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20 09:31 UTC",
+  "updated": "2026-12-20 10:36 UTC",
   "freshness": {
     "published": "2026-12-20",
     "editorial_reviewed_at": "2026-12-20",
@@ -9,11 +9,11 @@
   },
   "headline": {
     "stages": {
-      "pending": 3,
       "deferred": 1,
+      "complete": 1,
+      "pending": 3,
       "blocked": 0,
       "partial": 2,
-      "complete": 1,
       "active": 1
     },
     "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Incoming transfer offers now complete when accepted; next, the remaining runtime checks on the test machine (S1b acceptance paused until the runtime review)."
@@ -810,11 +810,16 @@
       "date": "2026-12-20",
       "title": "External projects reviewed",
       "text": "Three public console and compatibility projects were reviewed for techniques that could help testing; findings are recorded privately and no outside code was brought in."
+    },
+    {
+      "date": "2026-12-20",
+      "title": "Exchange-player contract release corrected; VM input replayer built",
+      "text": "When a computer club's offer is withdrawn piece by piece, the reconstruction now decides whether the remaining transfer contract still owns the deal the way the game does, by checking the players offered in exchange. A keyboard replayer for the test virtual machine was built and passed five of its six acceptance tests; the full game test is on hold."
     }
   ],
   "counts": {
     "named_addresses": 2208,
-    "tests": 158,
+    "tests": 159,
     "port_rows_total": 446,
     "port_rows_by_status": {
       "reimplemented": 435,
@@ -837,13 +842,13 @@
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "e378f02",
-    "commits_since_verified": 3,
+    "master_commit": "b8ef3ab",
+    "commits_since_verified": 4,
     "master_is_verified": false,
-    "code_changed_since_verified": false,
+    "code_changed_since_verified": true,
     "fresh": {
       "date": "2026-12-20",
-      "commit": "15aa65a",
+      "commit": "b55b340",
       "baseline": "IA2S138",
       "kind": "integrated",
       "comparison": "SAME",
@@ -851,6 +856,62 @@
       "unsupported_classes": "n/a"
     },
     "recent": [
+      {
+        "date": "2026-12-20",
+        "kind": "integrated",
+        "commit": "b55b340",
+        "baseline": "IA2S138",
+        "tests_total": "n/a",
+        "tests_failed": "n/a",
+        "tests_skipped": "n/a",
+        "regression": "SAME",
+        "idle": "n/a",
+        "resume": "n/a",
+        "inputs": "n/a",
+        "note": "branch s139: IA2 mixed default and retry identical to ia2s138"
+      },
+      {
+        "date": "2026-12-20",
+        "kind": "fresh",
+        "commit": "b55b340",
+        "baseline": "FC1H",
+        "tests_total": "n/a",
+        "tests_failed": "n/a",
+        "tests_skipped": "n/a",
+        "regression": "SAME",
+        "idle": "n/a",
+        "resume": "SAME",
+        "inputs": "n/a",
+        "note": "branch s139 fresh-career vs fc1h (resume SAME, 16 round trips)"
+      },
+      {
+        "date": "2026-12-20",
+        "kind": "gate",
+        "commit": "b55b340",
+        "baseline": "C27IOFF",
+        "tests_total": "158",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "branch s139 vs c27ioff"
+      },
+      {
+        "date": "2026-12-20",
+        "kind": "gate",
+        "commit": "b55b340",
+        "baseline": "C27I",
+        "tests_total": "158",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "branch s139 (exchange-player release fix, VM input replayer) vs c27i"
+      },
       {
         "date": "2026-12-20",
         "kind": "integrated",
@@ -1018,62 +1079,6 @@
         "resume": "n/a",
         "inputs": "unchanged",
         "note": "master post-merge of v5-station (V5-1) vs c27i"
-      },
-      {
-        "date": "2026-12-20",
-        "kind": "integrated",
-        "commit": "d8c5635",
-        "baseline": "IA2S133",
-        "tests_total": "n/a",
-        "tests_failed": "n/a",
-        "tests_skipped": "n/a",
-        "regression": "DIFF",
-        "idle": "n/a",
-        "resume": "n/a",
-        "inputs": "n/a",
-        "note": "IA2 mixed default / retry (metrics identical between modes): 3,339 of 6,302 metric lines differ; first state difference 2020-07-08 (user_station: three deferred ids released 2020-07-07 in ascending id 31 32 34 instead of insertion order, so the free-id order and later ids differ), RNG from 2020-10-20; 0 violations, boundary unchanged (2020-07-16), renewals accepted 54 -> 58; promotion pending approval"
-      },
-      {
-        "date": "2026-12-20",
-        "kind": "fresh",
-        "commit": "d8c5635",
-        "baseline": "FC1H",
-        "tests_total": "n/a",
-        "tests_failed": "n/a",
-        "tests_skipped": "n/a",
-        "regression": "SAME",
-        "idle": "n/a",
-        "resume": "SAME",
-        "inputs": "n/a",
-        "note": "v5-station fresh-career vs fc1h (resume SAME)"
-      },
-      {
-        "date": "2026-12-20",
-        "kind": "gate",
-        "commit": "d8c5635",
-        "baseline": "C27IOFF",
-        "tests_total": "157",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "v5-station scouting-off"
-      },
-      {
-        "date": "2026-12-20",
-        "kind": "gate",
-        "commit": "d8c5635",
-        "baseline": "C27I",
-        "tests_total": "157",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "v5-station V5-1 (station block on stops, activation then deferred in ascending id): gates SAME; IA2 changes (approval pending)"
       }
     ],
     "configurations": 2
@@ -1097,5 +1102,5 @@
     }
   ],
   "editorial_as_of": "2026-12-20",
-  "source_commit": "e378f02"
+  "source_commit": "b8ef3ab"
 }
