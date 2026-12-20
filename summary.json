@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20 03:42 UTC",
+  "updated": "2026-12-20 05:56 UTC",
   "freshness": {
     "published": "2026-12-20",
     "editorial_reviewed_at": "2026-12-19",
@@ -10,10 +10,10 @@
   "headline": {
     "stages": {
       "complete": 1,
+      "blocked": 0,
       "active": 1,
       "pending": 3,
       "partial": 2,
-      "blocked": 0,
       "deferred": 1
     },
     "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Closing the user-transfer lifecycle (A7), then the computer clubs' original transfer search (T7) and the S1b acceptance audit; runtime captures prepared for when the test machine returns."
@@ -784,7 +784,7 @@
     }
   ],
   "counts": {
-    "named_addresses": 2199,
+    "named_addresses": 2201,
     "tests": 158,
     "port_rows_total": 446,
     "port_rows_by_status": {
@@ -799,7 +799,7 @@
       "approximate": 1
     },
     "findings_entries": 438,
-    "ps4_named_function_records": 67
+    "ps4_named_function_records": 68
   },
   "verification": {
     "verified_commit": "c5d26cb",
@@ -809,8 +809,8 @@
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "baebc01",
-    "commits_since_verified": 4,
+    "master_commit": "7a55c6c",
+    "commits_since_verified": 5,
     "master_is_verified": false,
     "code_changed_since_verified": true,
     "fresh": {
@@ -1062,7 +1062,12 @@
     "rtti_mapped": 1034,
     "rtti_vtables": 13745
   },
-  "review_flags": [],
+  "review_flags": [
+    {
+      "kind": "ps4",
+      "text": "PS4 project identities differ between the seeds (68) and the PS4 export (67): regenerate the export."
+    }
+  ],
   "editorial_as_of": "2026-12-19",
-  "source_commit": "baebc01"
+  "source_commit": "7a55c6c"
 }
