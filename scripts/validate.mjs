@@ -21,6 +21,9 @@ assert(summary.verification?.recent && summary.freshness, "summary.json must use
 {
   for (const a of summary.areas) assert(a.implemented && a.next && a.reviewed_at && Array.isArray(a.verification),
     "Subsystem without implemented / next / review date: " + a.name);
+  // Schema 3 (source schema since 2026-12-20): the statically supported, runtime-confirmed and uncertain parts are stated separately.
+  for (const a of summary.areas) assert(a.verified !== undefined || (a.static && a.runtime && a.uncertainties),
+    "Subsystem without static / runtime / uncertainties: " + a.name);
   assert(summary.roadmap.every(s => s.id && ["complete","active","partial","blocked","deferred","pending"].includes(s.status)),
     "Invalid roadmap stage");
   assert(summary.freshness?.published && summary.freshness?.editorial_reviewed_at, "Missing freshness record");

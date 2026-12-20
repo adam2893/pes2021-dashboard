@@ -55,11 +55,11 @@ for(const s of stages){const detail=el("details",null,null,el("summary","line",n
 road.append(el("p","muted","Roadmap status is editorial, not a measured completion percentage. Review: "+(d.editorial_as_of||"unavailable")));
 for(const group of d.left||[]){const ul=el("ul");group.items.forEach(i=>ul.append(el("li",null,i)));road.append(el("div","panel",null,el("h3",null,group.group),ul));}
 const ml=$("master-league");title(ml,"Master League systems");
-ml.append(el("p","muted","Each subsystem says what is implemented, how it is verified, what remains, what is blocked and what comes next. See the fidelity explainer in Overview; labels describe scope and fidelity, not completion."));
+ml.append(el("p","muted","Each subsystem says what is implemented, what reading the executable supports, what recorded game runs confirm, what is still uncertain, what is blocked and what comes next. See the fidelity explainer in Overview; labels describe scope and fidelity, not completion."));
 const kindLabel=k=>KIND_LABEL[k]||k;
 for(const a of d.areas||[]){
   const detail=el("details",null,null,el("summary","line",null,el("span",null,a.name),el("span","tag "+a.status,a.status)),el("p",null,a.text));
-  const rows=[["Implemented",a.implemented],["Verified",a.verified],["Remaining",a.remaining],["Blocked",a.blocked],["Next",a.next]].filter(r=>r[1]);
+  const rows=[["Implemented",a.implemented],["Supported by reading the executable",a.static],["Confirmed in recorded game runs",a.runtime],["Outstanding uncertainties",a.uncertainties],["Verified",a.verified],["Remaining",a.remaining],["Blocked",a.blocked],["Next",a.next]].filter(r=>r[1]);
   if(rows.length){const dl=el("dl","facts");rows.forEach(([k,x])=>dl.append(el("dt",null,k),el("dd",null,x)));detail.append(dl);}
   if(Array.isArray(a.verification)&&a.verification.length){const chips=el("p","chips");a.verification.forEach(k=>chips.append(el("span","tag kind",kindLabel(k))));detail.append(chips);}
   if(a.why)detail.append(el("h3",null,"Why this is classified as "+a.status),el("p",null,a.why));
