@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20 10:36 UTC",
+  "updated": "2026-12-20 11:02 UTC",
   "freshness": {
     "published": "2026-12-20",
     "editorial_reviewed_at": "2026-12-20",
@@ -9,11 +9,11 @@
   },
   "headline": {
     "stages": {
+      "blocked": 0,
+      "partial": 2,
       "deferred": 1,
       "complete": 1,
       "pending": 3,
-      "blocked": 0,
-      "partial": 2,
       "active": 1
     },
     "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Incoming transfer offers now complete when accepted; next, the remaining runtime checks on the test machine (S1b acceptance paused until the runtime review)."
@@ -336,8 +336,8 @@
     "intro": "Recorded comparisons with the real game (snapshots and every random roll logged on a virtual machine, the same days replayed in the reconstruction), regression results and long runs of the model alone. Each item names its kind and date.",
     "items": [
       {
-        "value": "157 of 157",
-        "label": "tests passed at the latest verified master commit (15aa65a, baseline C27I, 2026-12-20; 0 skipped). Equivalence with the approved baseline, not with the original game.",
+        "value": "158 of 158",
+        "label": "tests passed at the latest verified master commit (b8ef3ab, baseline C27I, 2026-12-20; 0 skipped). Equivalence with the approved baseline, not with the original game.",
         "kind": "regression",
         "as_of": "2026-12-20"
       },
@@ -835,20 +835,20 @@
     "ps4_named_function_records": 70
   },
   "verification": {
-    "verified_commit": "15aa65a",
+    "verified_commit": "b8ef3ab",
     "verified_as_of": "2026-12-20",
     "baseline": "C27I",
-    "tests_total": 157,
+    "tests_total": 158,
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "b8ef3ab",
-    "commits_since_verified": 4,
+    "master_commit": "e7a109f",
+    "commits_since_verified": 1,
     "master_is_verified": false,
-    "code_changed_since_verified": true,
+    "code_changed_since_verified": false,
     "fresh": {
       "date": "2026-12-20",
-      "commit": "b55b340",
+      "commit": "b8ef3ab",
       "baseline": "IA2S138",
       "kind": "integrated",
       "comparison": "SAME",
@@ -856,6 +856,62 @@
       "unsupported_classes": "n/a"
     },
     "recent": [
+      {
+        "date": "2026-12-20",
+        "kind": "integrated",
+        "commit": "b8ef3ab",
+        "baseline": "IA2S138",
+        "tests_total": "n/a",
+        "tests_failed": "n/a",
+        "tests_skipped": "n/a",
+        "regression": "SAME",
+        "idle": "n/a",
+        "resume": "n/a",
+        "inputs": "n/a",
+        "note": "IA2 mixed default and retry identical to ia2s138 (post-merge of s139)"
+      },
+      {
+        "date": "2026-12-20",
+        "kind": "fresh",
+        "commit": "b8ef3ab",
+        "baseline": "FC1H",
+        "tests_total": "n/a",
+        "tests_failed": "n/a",
+        "tests_skipped": "n/a",
+        "regression": "SAME",
+        "idle": "n/a",
+        "resume": "SAME",
+        "inputs": "n/a",
+        "note": "master post-merge fresh-career vs fc1h (resume SAME)"
+      },
+      {
+        "date": "2026-12-20",
+        "kind": "post-merge",
+        "commit": "b8ef3ab",
+        "baseline": "C27IOFF",
+        "tests_total": "158",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "master post-merge of s139 vs c27ioff"
+      },
+      {
+        "date": "2026-12-20",
+        "kind": "post-merge",
+        "commit": "b8ef3ab",
+        "baseline": "C27I",
+        "tests_total": "158",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "master post-merge of s139 (exchange-player release fix, VM input replayer) vs c27i"
+      },
       {
         "date": "2026-12-20",
         "kind": "integrated",
@@ -1023,62 +1079,6 @@
         "resume": "n/a",
         "inputs": "unchanged",
         "note": "branch i3b (A7 I3b) vs c27i; pesemu_relocated skipped in the worktree (no eFootball-PES-2021 link), passed after adding the link"
-      },
-      {
-        "date": "2026-12-20",
-        "kind": "integrated",
-        "commit": "e02dbd9",
-        "baseline": "IA2S136",
-        "tests_total": "n/a",
-        "tests_failed": "n/a",
-        "tests_skipped": "n/a",
-        "regression": "SAME",
-        "idle": "n/a",
-        "resume": "n/a",
-        "inputs": "n/a",
-        "note": "IA2 mixed default and retry identical to ia2s136 (post-merge of v5-station)"
-      },
-      {
-        "date": "2026-12-20",
-        "kind": "fresh",
-        "commit": "e02dbd9",
-        "baseline": "FC1H",
-        "tests_total": "n/a",
-        "tests_failed": "n/a",
-        "tests_skipped": "n/a",
-        "regression": "SAME",
-        "idle": "n/a",
-        "resume": "SAME",
-        "inputs": "n/a",
-        "note": "master post-merge fresh-career vs fc1h (resume SAME); IA2 s137pm_mixed / _retry identical to ia2s136"
-      },
-      {
-        "date": "2026-12-20",
-        "kind": "post-merge",
-        "commit": "e02dbd9",
-        "baseline": "C27IOFF",
-        "tests_total": "157",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "master post-merge of v5-station vs c27ioff"
-      },
-      {
-        "date": "2026-12-20",
-        "kind": "post-merge",
-        "commit": "e02dbd9",
-        "baseline": "C27I",
-        "tests_total": "157",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "master post-merge of v5-station (V5-1) vs c27i"
       }
     ],
     "configurations": 2
@@ -1102,5 +1102,5 @@
     }
   ],
   "editorial_as_of": "2026-12-20",
-  "source_commit": "b8ef3ab"
+  "source_commit": "e7a109f"
 }
