@@ -1,6 +1,6 @@
 // Dependency-free predeployment validation for the static dashboard.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import vm from "node:vm";
 
 const read = p => readFileSync(new URL("../" + p, import.meta.url), "utf8");
@@ -15,7 +15,7 @@ assert.deepEqual(JSON.parse(html.slice(begin + marker.length, finish)), summary,
 for (const id of ["overview","roadmap","master-league","verification","research","ps4-eboot","changelog","error","footer","freshness"]) {
   assert(html.includes('id="' + id + '"'), "Missing dashboard mount: " + id);
 }
-for (const path of ["dashboard.js","research.js","ps4.js"]) new vm.Script(read(path), {filename:path});
+for (const path of ["dashboard.js","research.js","ps4.js","external.js"]) new vm.Script(read(path), {filename:path});
 assert(Array.isArray(summary.areas) && Array.isArray(summary.checks?.items), "Invalid summary shape");
 assert(summary.verification?.recent && summary.freshness, "summary.json must use the registry v2 shape (docs/build_data.py)");
 {
@@ -43,3 +43,10 @@ assert(ps4.matching.pairs.every(p => ["project-pair","reviewed-anchor","string-a
 assert(!/\/Users\/|private-reference|\.sqlite\b|\*\(_[A-Z]+ \*\)|__fastcall/.test(read("ps4-eboot.json")),
   "PS4 data contains a path or pseudocode marker");
 console.log("Dashboard validation passed: summary, DOM mounts, JavaScript syntax, research data and PS4 reference data.");
+// External reference catalogue (published from 2026-12-20; optional until the first publication).
+if (existsSync(new URL("../external-reference.json", import.meta.url))) {
+  const ext = JSON.parse(read("external-reference.json"));
+  assert(ext.schema === 1 && Array.isArray(ext.rows) && ext.rows.every(r => r.id && r.repo && r.kind && r.item !== undefined),
+    "Invalid external reference catalogue shape");
+  assert(!JSON.stringify(ext).match(/\/Users\/|\.sqlite\b|private-reference/), "External catalogue contains a private path");
+}
