@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20 07:00 UTC",
+  "updated": "2026-12-20 08:40 UTC",
   "freshness": {
     "published": "2026-12-20",
     "editorial_reviewed_at": "2026-12-20",
@@ -9,16 +9,16 @@
   },
   "headline": {
     "stages": {
-      "blocked": 0,
       "deferred": 1,
+      "blocked": 0,
       "pending": 3,
       "complete": 1,
-      "partial": 2,
-      "active": 1
+      "active": 1,
+      "partial": 2
     },
-    "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Reviewing the runtime verification programme with the test machine back in use (S1b acceptance paused until then); porting how incoming transfer offers complete, now that a game capture has shown it."
+    "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Incoming transfer offers now complete when accepted; next, the remaining runtime checks on the test machine (S1b acceptance paused until the runtime review)."
   },
-  "focus": "Reviewing the runtime verification programme with the test machine back in use (S1b acceptance paused until then); porting how incoming transfer offers complete, now that a game capture has shown it",
+  "focus": "Incoming transfer offers now complete when accepted; next, the remaining runtime checks on the test machine (S1b acceptance paused until the runtime review)",
   "areas": [
     {
       "name": "Standard career creation",
@@ -236,8 +236,8 @@
     {
       "name": "User transfer negotiations",
       "status": "mixed",
-      "text": "Offers, club and player responses, counteroffers, later rounds, permanent transfers and loans with a purchase clause work for tested paths. Incoming offers from computer clubs are generated, received, refused, accepted or countered by the user; completing an accepted sale is the open step.",
-      "why": "Every user-side step is implemented for tested paths and regression-tested, and several match recorded game runs. The subsystem stays mixed because completing an accepted sale is not implemented, the user's editing screens are taken as input, and regression tests do not prove exact negotiation probabilities or random-draw sequences.",
+      "text": "Offers, club and player responses, counteroffers, later rounds, permanent transfers and loans with a purchase clause work for tested paths. Incoming offers from computer clubs are generated, received, refused, accepted or countered by the user; an accepted sale now completes as the game does, through the player's agreement given when the offer is made.",
+      "why": "Every user-side step is implemented for tested paths and regression-tested, and several match recorded game runs. The subsystem stays mixed because a player's refusal or counter to an incoming offer is not yet handled, the user's editing screens are taken as input, and regression tests do not prove exact negotiation probabilities or random-draw sequences.",
       "implemented": "Offer submission with optional terms, independent club and player responses, counteroffers and later rounds, loans with a purchase clause; incoming offers: generation from player events (optional), the computer agent's offer list and contract release, the user's refusal, acceptance and counter-offers. The eligibility check the game's menus run before an offer or a purchase acceptance (full squad, budgets, five open negotiations, contract length for loans) is reconstructed for new offers, purchase acceptances, accepting an incoming offer and exercising a buy-out clause, and every user command now passes through it before it runs.",
       "verified": "Each step is regression-tested with save and resume; several are matched against recorded game runs. A scripted multi-season audit drives the user's offers, loans, revised offers, purchases, buy-out clauses, refusals and counter-offers through the normal commands, asks the eligibility check first, and counts each outcome.",
       "remaining": "Completing a sale the user accepted (moving the player, the buyer's records, loans); the 'End negotiations' command; the screens where the user edits terms; closing other clubs' pending offers when a player joins the user club (located in the game, not yet reconstructed).",
@@ -250,7 +250,7 @@
         "regression",
         "resume"
       ],
-      "reviewed_at": "2026-12-17"
+      "reviewed_at": "2026-12-20"
     },
     {
       "name": "Career persistence",
@@ -427,7 +427,7 @@
     {
       "group": "Current simulation work (S1b)",
       "items": [
-        "Completing a sale the user accepted (blocked on one recorded game run).",
+        "Handling a player who refuses or counters a computer club's offer (unread; the simulation stops cleanly there).",
         "Integrated audits of accepting, refusing, letting lapse and countering incoming offers.",
         "Owner objectives and the remaining lifecycle checks before closing S1b.",
         "Verification and activation of the computer clubs' original transfer search."
@@ -456,7 +456,7 @@
       "name": "Master League simulation",
       "status": "active",
       "summary": "Daily simulation implemented; user negotiations and incoming offers in progress; completing an accepted sale is blocked on a recorded game run; closure audits follow.",
-      "reviewed_at": "2026-12-18",
+      "reviewed_at": "2026-12-20",
       "track": "reconstruction"
     },
     {
@@ -791,10 +791,15 @@
       "date": "2026-12-20",
       "title": "Incoming offers explained by a game capture",
       "text": "A capture showed that a computer club's offer for one of the user's players is already agreed with the player when it is made, so accepting it completes the deal at once. Static reading had missed this twice."
+    },
+    {
+      "date": "2026-12-20",
+      "title": "Accepted incoming offers complete",
+      "text": "A computer club's offer for one of the user's players now carries the player's own answer from the day it is made, and accepting it completes the sale on the next day, matching a recorded game run. A player who refuses or counters is not yet handled."
     }
   ],
   "counts": {
-    "named_addresses": 2201,
+    "named_addresses": 2208,
     "tests": 158,
     "port_rows_total": 446,
     "port_rows_by_status": {
@@ -808,7 +813,7 @@
       "behavioural": 164
     },
     "findings_entries": 438,
-    "ps4_named_function_records": 68
+    "ps4_named_function_records": 70
   },
   "verification": {
     "verified_commit": "e02dbd9",
@@ -818,20 +823,76 @@
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "644e743",
-    "commits_since_verified": 2,
+    "master_commit": "15aa65a",
+    "commits_since_verified": 3,
     "master_is_verified": false,
-    "code_changed_since_verified": false,
+    "code_changed_since_verified": true,
     "fresh": {
       "date": "2026-12-20",
-      "commit": "e02dbd9",
+      "commit": "4a448cb",
       "baseline": "IA2S136",
       "kind": "integrated",
-      "comparison": "SAME",
+      "comparison": "DIFF",
       "resume": "n/a",
       "unsupported_classes": "n/a"
     },
     "recent": [
+      {
+        "date": "2026-12-20",
+        "kind": "integrated",
+        "commit": "4a448cb",
+        "baseline": "IA2S136",
+        "tests_total": "n/a",
+        "tests_failed": "n/a",
+        "tests_skipped": "n/a",
+        "regression": "DIFF",
+        "idle": "n/a",
+        "resume": "n/a",
+        "inputs": "n/a",
+        "note": "IA2 mixed default and retry (same boundary; metrics differ after it, retry re-attempts): the 2020-07-16 accept-offer boundary gone (accept offer 34 / 36 done, 0 unsupported); new first boundary 2020-07-20 (incoming PlayerContract refused / countered, contracts 36 / 32); promoted as ia2s138 (user approval session 138; ia2s136 kept)"
+      },
+      {
+        "date": "2026-12-20",
+        "kind": "fresh",
+        "commit": "4a448cb",
+        "baseline": "FC1H",
+        "tests_total": "n/a",
+        "tests_failed": "n/a",
+        "tests_skipped": "n/a",
+        "regression": "SAME",
+        "idle": "n/a",
+        "resume": "SAME",
+        "inputs": "n/a",
+        "note": "branch i3b fresh-career vs fc1h (resume SAME)"
+      },
+      {
+        "date": "2026-12-20",
+        "kind": "gate",
+        "commit": "4a448cb",
+        "baseline": "C27IOFF",
+        "tests_total": "157",
+        "tests_failed": "0",
+        "tests_skipped": "1",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "branch i3b (A7 I3b) vs c27ioff; pesemu_relocated skipped in the worktree (no eFootball-PES-2021 link), passed after adding the link"
+      },
+      {
+        "date": "2026-12-20",
+        "kind": "gate",
+        "commit": "4a448cb",
+        "baseline": "C27I",
+        "tests_total": "157",
+        "tests_failed": "0",
+        "tests_skipped": "1",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "branch i3b (A7 I3b) vs c27i; pesemu_relocated skipped in the worktree (no eFootball-PES-2021 link), passed after adding the link"
+      },
       {
         "date": "2026-12-20",
         "kind": "integrated",
@@ -999,62 +1060,6 @@
         "resume": "n/a",
         "inputs": "unchanged",
         "note": "master post-merge of t7-a8-1 vs the re-recorded C27i: reproduces s136k2"
-      },
-      {
-        "date": "2026-12-20",
-        "kind": "fresh",
-        "commit": "15054d3",
-        "baseline": "FC1G",
-        "tests_total": "n/a",
-        "tests_failed": "n/a",
-        "tests_skipped": "n/a",
-        "regression": "DIFF",
-        "idle": "n/a",
-        "resume": "SAME",
-        "inputs": "n/a",
-        "note": "t7-a8-1 fresh-career: METRICS / LOG / STEPS SAME, unsupported list SAME, resume SAME; STATE competitions hash only; IA2 s136k2_mixed / _retry identical to ia2s133"
-      },
-      {
-        "date": "2026-12-20",
-        "kind": "gate",
-        "commit": "15054d3",
-        "baseline": "C27HOFF",
-        "tests_total": "157",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "DIFF",
-        "idle": "DIFF",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "t7-a8-1 scouting-off: same as s136k2 (competitions hash only)"
-      },
-      {
-        "date": "2026-12-20",
-        "kind": "gate",
-        "commit": "15054d3",
-        "baseline": "C27H",
-        "tests_total": "157",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "DIFF",
-        "idle": "DIFF",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "t7-a8-1 (T7-A8-1, save v31): METRICS / LOG / STEPS SAME, idle METRICS / LOG SAME; STATE differs only in the competitions hash (RegWords::next) at every checkpoint; re-recording pending approval"
-      },
-      {
-        "date": "2026-12-20",
-        "kind": "post-merge",
-        "commit": "0687bba",
-        "baseline": "C27H",
-        "tests_total": "157",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "master post-merge of probe103-replay"
       }
     ],
     "configurations": 2
@@ -1074,9 +1079,9 @@
   "review_flags": [
     {
       "kind": "ps4",
-      "text": "PS4 project identities differ between the seeds (68) and the PS4 export (67): regenerate the export."
+      "text": "PS4 project identities differ between the seeds (70) and the PS4 export (67): regenerate the export."
     }
   ],
   "editorial_as_of": "2026-12-20",
-  "source_commit": "644e743"
+  "source_commit": "15aa65a"
 }
