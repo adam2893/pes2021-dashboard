@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20 00:32 UTC",
+  "updated": "2026-12-20 01:34 UTC",
   "freshness": {
     "published": "2026-12-20",
     "editorial_reviewed_at": "2026-12-19",
@@ -9,12 +9,12 @@
   },
   "headline": {
     "stages": {
-      "complete": 1,
       "pending": 3,
       "partial": 2,
-      "deferred": 1,
+      "active": 1,
       "blocked": 0,
-      "active": 1
+      "complete": 1,
+      "deferred": 1
     },
     "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Closing the user-transfer lifecycle (A7), then the computer clubs' original transfer search (T7) and the S1b acceptance audit; runtime captures prepared for when the test machine returns."
   },
@@ -337,7 +337,7 @@
     "items": [
       {
         "value": "157 of 157",
-        "label": "tests passed at the latest verified master commit (0687bba, baseline C27H, 2026-12-20; 0 skipped). Equivalence with the approved baseline, not with the original game.",
+        "label": "tests passed at the latest verified master commit (c5d26cb, baseline C27I, 2026-12-20; 0 skipped). Equivalence with the approved baseline, not with the original game.",
         "kind": "regression",
         "as_of": "2026-12-20"
       },
@@ -776,47 +776,95 @@
       "date": "2026-12-19",
       "title": "Retired players' regenerated records: refused contract offers handled as in the game",
       "text": "When a retiring player's record is regenerated as a young player and his club cannot take him (for example because the squad is full), the game turns him into a free agent. The project previously left such a record in an invalid state; it now follows the game's code. The change was read from the game's executable and is not yet confirmed by a recorded game run. In the five-season regression run it affects one player in 2024; the regression baseline was re-recorded with approval, and the fresh-career and scripted user-offer references are unchanged."
+    },
+    {
+      "date": "2026-12-19",
+      "title": "Knockout rounds follow the competition data",
+      "text": "Which knockout round a group stage feeds into is now read from the competition data, as the game does, instead of being fixed in the code. Unmodified data gives the same results as before; modified competition data now changes the draws accordingly, and a round the project cannot yet draw is reported instead of guessed. The regression references were re-recorded for the new saved field only, with approval."
     }
   ],
   "counts": {
-    "named_addresses": 2197,
+    "named_addresses": 2199,
     "tests": 158,
-    "port_rows_total": 445,
+    "port_rows_total": 446,
     "port_rows_by_status": {
-      "reimplemented": 434,
+      "reimplemented": 435,
       "in host": 11,
       "verified": 0,
       "named": 0
     },
     "port_rows_by_fidelity": {
       "exact": 282,
-      "behavioural": 163
+      "behavioural": 163,
+      "approximate": 1
     },
     "findings_entries": 438,
     "ps4_named_function_records": 67
   },
   "verification": {
-    "verified_commit": "0687bba",
+    "verified_commit": "c5d26cb",
     "verified_as_of": "2026-12-20",
-    "baseline": "C27H",
+    "baseline": "C27I",
     "tests_total": 157,
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "c5d26cb",
-    "commits_since_verified": 4,
+    "master_commit": "55d92ba",
+    "commits_since_verified": 1,
     "master_is_verified": false,
     "code_changed_since_verified": true,
     "fresh": {
       "date": "2026-12-20",
-      "commit": "15054d3",
-      "baseline": "FC1G",
+      "commit": "c5d26cb",
+      "baseline": "FC1H",
       "kind": "fresh",
-      "comparison": "DIFF",
+      "comparison": "SAME",
       "resume": "SAME",
       "unsupported_classes": "5"
     },
     "recent": [
+      {
+        "date": "2026-12-20",
+        "kind": "fresh",
+        "commit": "c5d26cb",
+        "baseline": "FC1H",
+        "tests_total": "n/a",
+        "tests_failed": "n/a",
+        "tests_skipped": "n/a",
+        "regression": "SAME",
+        "idle": "n/a",
+        "resume": "SAME",
+        "inputs": "n/a",
+        "note": "master post-merge fresh-career vs fc1h (resume SAME); IA2 both modes identical to ia2s133"
+      },
+      {
+        "date": "2026-12-20",
+        "kind": "post-merge",
+        "commit": "c5d26cb",
+        "baseline": "C27IOFF",
+        "tests_total": "157",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "master post-merge of t7-a8-1 vs c27ioff"
+      },
+      {
+        "date": "2026-12-20",
+        "kind": "post-merge",
+        "commit": "c5d26cb",
+        "baseline": "C27I",
+        "tests_total": "157",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "master post-merge of t7-a8-1 vs the re-recorded C27i: reproduces s136k2"
+      },
       {
         "date": "2026-12-20",
         "kind": "fresh",
@@ -998,51 +1046,9 @@
         "resume": "n/a",
         "inputs": "unchanged",
         "note": "master post-merge of a1-paths (A1 fee fix, A1-1)"
-      },
-      {
-        "date": "2026-12-19",
-        "kind": "gate",
-        "commit": "4548ae8",
-        "baseline": "C27G",
-        "tests_total": "155",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "a1-paths final tree pre-merge: + switch-level youth departure gate test (youth_departure_gate); no default change"
-      },
-      {
-        "date": "2026-12-19",
-        "kind": "gate",
-        "commit": "282adfc",
-        "baseline": "C27G",
-        "tests_total": "154",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "a1-paths: A1-1 age-20 youth leave gate + queued-deal exception (no default change: ICC-eligible user club)"
-      },
-      {
-        "date": "2026-12-19",
-        "kind": "gate",
-        "commit": "5e080dc",
-        "baseline": "C27G",
-        "tests_total": "154",
-        "tests_failed": "0",
-        "tests_skipped": "1",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "a1-paths: club pass fee via plan_flags_of; pesemu_relocated skipped in the gate (worktree lacked the eFootball-PES-2021 link), rerun after linking: passed"
       }
     ],
-    "configurations": 1
+    "configurations": 2
   },
   "ps4": {
     "snapshot": "2026-12-18T16:22:49",
@@ -1058,5 +1064,5 @@
   },
   "review_flags": [],
   "editorial_as_of": "2026-12-19",
-  "source_commit": "c5d26cb"
+  "source_commit": "55d92ba"
 }
