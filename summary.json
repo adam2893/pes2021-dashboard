@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-20 05:57 UTC",
+  "updated": "2026-12-20 06:56 UTC",
   "freshness": {
     "published": "2026-12-20",
-    "editorial_reviewed_at": "2026-12-19",
+    "editorial_reviewed_at": "2026-12-20",
     "oldest_subsystem_review": "2026-12-14",
     "verification_as_of": "2026-12-20",
     "ps4_reference_as_of": "2026-12-18T16:22:49"
@@ -10,15 +10,15 @@
   "headline": {
     "stages": {
       "blocked": 0,
-      "partial": 2,
       "deferred": 1,
-      "active": 1,
+      "partial": 2,
       "pending": 3,
+      "active": 1,
       "complete": 1
     },
-    "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Closing the user-transfer lifecycle (A7), then the computer clubs' original transfer search (T7) and the S1b acceptance audit; runtime captures prepared for when the test machine returns."
+    "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Reviewing the runtime verification programme with the test machine back in use (S1b acceptance paused until then); porting how incoming transfer offers complete, now that a game capture has shown it."
   },
-  "focus": "Closing the user-transfer lifecycle (A7), then the computer clubs' original transfer search (T7) and the S1b acceptance audit; runtime captures prepared for when the test machine returns",
+  "focus": "Reviewing the runtime verification programme with the test machine back in use (S1b acceptance paused until then); porting how incoming transfer offers complete, now that a game capture has shown it",
   "areas": [
     {
       "name": "Standard career creation",
@@ -337,7 +337,7 @@
     "items": [
       {
         "value": "157 of 157",
-        "label": "tests passed at the latest verified master commit (c5d26cb, baseline C27I, 2026-12-20; 0 skipped). Equivalence with the approved baseline, not with the original game.",
+        "label": "tests passed at the latest verified master commit (e02dbd9, baseline C27I, 2026-12-20; 0 skipped). Equivalence with the approved baseline, not with the original game.",
         "kind": "regression",
         "as_of": "2026-12-20"
       },
@@ -781,6 +781,16 @@
       "date": "2026-12-19",
       "title": "Knockout rounds follow the competition data",
       "text": "Which knockout round a group stage feeds into is now read from the competition data, as the game does, instead of being fixed in the code. Unmodified data gives the same results as before; modified competition data now changes the draws accordingly, and a round the project cannot yet draw is reported instead of guessed. The regression references were re-recorded for the new saved field only, with approval."
+    },
+    {
+      "date": "2026-12-20",
+      "title": "Contract releases follow the game's timing",
+      "text": "Contracts released at a transfer-window close now go on the game's day and in its order, backed by the program code and a game capture; all regression checks pass."
+    },
+    {
+      "date": "2026-12-20",
+      "title": "Incoming offers explained by a game capture",
+      "text": "A capture showed that a computer club's offer for one of the user's players is already agreed with the player when it is made, so accepting it completes the deal at once. Static reading had missed this twice."
     }
   ],
   "counts": {
@@ -801,27 +811,83 @@
     "ps4_named_function_records": 68
   },
   "verification": {
-    "verified_commit": "c5d26cb",
+    "verified_commit": "e02dbd9",
     "verified_as_of": "2026-12-20",
     "baseline": "C27I",
     "tests_total": 157,
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "e02dbd9",
-    "commits_since_verified": 6,
+    "master_commit": "1ccce36",
+    "commits_since_verified": 1,
     "master_is_verified": false,
-    "code_changed_since_verified": true,
+    "code_changed_since_verified": false,
     "fresh": {
       "date": "2026-12-20",
-      "commit": "d8c5635",
-      "baseline": "IA2S133",
+      "commit": "e02dbd9",
+      "baseline": "IA2S136",
       "kind": "integrated",
-      "comparison": "DIFF",
+      "comparison": "SAME",
       "resume": "n/a",
       "unsupported_classes": "n/a"
     },
     "recent": [
+      {
+        "date": "2026-12-20",
+        "kind": "integrated",
+        "commit": "e02dbd9",
+        "baseline": "IA2S136",
+        "tests_total": "n/a",
+        "tests_failed": "n/a",
+        "tests_skipped": "n/a",
+        "regression": "SAME",
+        "idle": "n/a",
+        "resume": "n/a",
+        "inputs": "n/a",
+        "note": "IA2 mixed default and retry identical to ia2s136 (post-merge of v5-station)"
+      },
+      {
+        "date": "2026-12-20",
+        "kind": "fresh",
+        "commit": "e02dbd9",
+        "baseline": "FC1H",
+        "tests_total": "n/a",
+        "tests_failed": "n/a",
+        "tests_skipped": "n/a",
+        "regression": "SAME",
+        "idle": "n/a",
+        "resume": "SAME",
+        "inputs": "n/a",
+        "note": "master post-merge fresh-career vs fc1h (resume SAME); IA2 s137pm_mixed / _retry identical to ia2s136"
+      },
+      {
+        "date": "2026-12-20",
+        "kind": "post-merge",
+        "commit": "e02dbd9",
+        "baseline": "C27IOFF",
+        "tests_total": "157",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "master post-merge of v5-station vs c27ioff"
+      },
+      {
+        "date": "2026-12-20",
+        "kind": "post-merge",
+        "commit": "e02dbd9",
+        "baseline": "C27I",
+        "tests_total": "157",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "master post-merge of v5-station (V5-1) vs c27i"
+      },
       {
         "date": "2026-12-20",
         "kind": "integrated",
@@ -989,62 +1055,6 @@
         "resume": "n/a",
         "inputs": "unchanged",
         "note": "master post-merge of probe103-replay"
-      },
-      {
-        "date": "2026-12-20",
-        "kind": "gate",
-        "commit": "35666bc",
-        "baseline": "C27H",
-        "tests_total": "157",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "probe103-replay (master merged in): replay test runs (V2 / V3 passes), no default change"
-      },
-      {
-        "date": "2026-12-20",
-        "kind": "fresh",
-        "commit": "1d05836",
-        "baseline": "FC1G",
-        "tests_total": "n/a",
-        "tests_failed": "n/a",
-        "tests_skipped": "n/a",
-        "regression": "SAME",
-        "idle": "n/a",
-        "resume": "n/a",
-        "inputs": "n/a",
-        "note": "master post-merge fresh-career vs fc1g (resume SAME)"
-      },
-      {
-        "date": "2026-12-20",
-        "kind": "post-merge",
-        "commit": "1d05836",
-        "baseline": "C27HOFF",
-        "tests_total": "156",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "master post-merge of a1-regens vs c27hoff"
-      },
-      {
-        "date": "2026-12-20",
-        "kind": "post-merge",
-        "commit": "1d05836",
-        "baseline": "C27H",
-        "tests_total": "156",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "master post-merge of a1-regens (A1-2) vs the promoted C27h: reproduces s136a2"
       }
     ],
     "configurations": 2
@@ -1067,6 +1077,6 @@
       "text": "PS4 project identities differ between the seeds (68) and the PS4 export (67): regenerate the export."
     }
   ],
-  "editorial_as_of": "2026-12-19",
-  "source_commit": "e02dbd9"
+  "editorial_as_of": "2026-12-20",
+  "source_commit": "1ccce36"
 }
