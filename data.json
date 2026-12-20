@@ -20969,9 +20969,9 @@
     {
       "address": "0x140f57460",
       "status": "reimplemented",
-      "fidelity": "approximate",
-      "implementation": "src/game/ml/user_tracker.cpp station_daily_step (deferred loop), called from ml_day.cpp",
-      "evidence": "V5 (session 136): the port releases deferred entries before the activation scan (game: after, ContractStation_DailyPass), in insertion order (game: ascending id) and on every passed date (game: once per stop, ML_DayStep_Outer tail; probe 103 run A TC dated 2/9 released 9/9); fixed on branch v5-station (V5-1)",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/user_tracker.cpp station_daily_step (after the activation scan), called on stops from ml_day.cpp",
+      "evidence": "V5-1 (session 136): ContractStation_DailyPass order (activation, then the deferred entries due on or before the stop in ascending id), once per stop (ML_DayStep_Outer's tail); user_tracker_unit (order, eight-day gap, save / resume, 7-day step); probe 103 run A consistent (TC dated 2/9 released 9/9); the early return's clearing site not read",
       "source": "db/seeds/ports/s136.tsv"
     },
     {
