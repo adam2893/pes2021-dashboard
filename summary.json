@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-19 23:48 UTC",
+  "updated": "2026-12-20 00:26 UTC",
   "freshness": {
-    "published": "2026-12-19",
+    "published": "2026-12-20",
     "editorial_reviewed_at": "2026-12-19",
     "oldest_subsystem_review": "2026-12-14",
     "verification_as_of": "2026-12-20",
@@ -9,12 +9,12 @@
   },
   "headline": {
     "stages": {
-      "blocked": 0,
-      "complete": 1,
       "pending": 3,
+      "complete": 1,
       "partial": 2,
       "deferred": 1,
-      "active": 1
+      "active": 1,
+      "blocked": 0
     },
     "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Closing the user-transfer lifecycle (A7), then the computer clubs' original transfer search (T7) and the S1b acceptance audit; runtime captures prepared for when the test machine returns."
   },
@@ -779,18 +779,18 @@
     }
   ],
   "counts": {
-    "named_addresses": 2195,
+    "named_addresses": 2197,
     "tests": 158,
-    "port_rows_total": 444,
+    "port_rows_total": 445,
     "port_rows_by_status": {
-      "reimplemented": 433,
+      "reimplemented": 434,
       "in host": 11,
       "verified": 0,
       "named": 0
     },
     "port_rows_by_fidelity": {
       "exact": 282,
-      "behavioural": 162
+      "behavioural": 163
     },
     "findings_entries": 438,
     "ps4_named_function_records": 67
@@ -803,20 +803,62 @@
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "45160f2",
-    "commits_since_verified": 1,
+    "master_commit": "6fc801c",
+    "commits_since_verified": 2,
     "master_is_verified": false,
-    "code_changed_since_verified": false,
+    "code_changed_since_verified": true,
     "fresh": {
       "date": "2026-12-20",
-      "commit": "1d05836",
+      "commit": "15054d3",
       "baseline": "FC1G",
       "kind": "fresh",
-      "comparison": "SAME",
-      "resume": "n/a",
-      "unsupported_classes": "n/a"
+      "comparison": "DIFF",
+      "resume": "SAME",
+      "unsupported_classes": "5"
     },
     "recent": [
+      {
+        "date": "2026-12-20",
+        "kind": "fresh",
+        "commit": "15054d3",
+        "baseline": "FC1G",
+        "tests_total": "n/a",
+        "tests_failed": "n/a",
+        "tests_skipped": "n/a",
+        "regression": "DIFF",
+        "idle": "n/a",
+        "resume": "SAME",
+        "inputs": "n/a",
+        "note": "t7-a8-1 fresh-career: METRICS / LOG / STEPS SAME, unsupported list SAME, resume SAME; STATE competitions hash only; IA2 s136k2_mixed / _retry identical to ia2s133"
+      },
+      {
+        "date": "2026-12-20",
+        "kind": "gate",
+        "commit": "15054d3",
+        "baseline": "C27HOFF",
+        "tests_total": "157",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "DIFF",
+        "idle": "DIFF",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "t7-a8-1 scouting-off: same as s136k2 (competitions hash only)"
+      },
+      {
+        "date": "2026-12-20",
+        "kind": "gate",
+        "commit": "15054d3",
+        "baseline": "C27H",
+        "tests_total": "157",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "DIFF",
+        "idle": "DIFF",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "t7-a8-1 (T7-A8-1, save v31): METRICS / LOG / STEPS SAME, idle METRICS / LOG SAME; STATE differs only in the competitions hash (RegWords::next) at every checkpoint; re-recording pending approval"
+      },
       {
         "date": "2026-12-20",
         "kind": "post-merge",
@@ -998,48 +1040,6 @@
         "resume": "n/a",
         "inputs": "unchanged",
         "note": "a1-paths: club pass fee via plan_flags_of; pesemu_relocated skipped in the gate (worktree lacked the eFootball-PES-2021 link), rerun after linking: passed"
-      },
-      {
-        "date": "2026-12-18",
-        "kind": "post-merge",
-        "commit": "3f9a537",
-        "baseline": "C27GOFF",
-        "tests_total": "154",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "merge of a7-close; every comparison SAME; fresh s133pm3fc SAME vs fc1g, RESUME SAME; no reference change"
-      },
-      {
-        "date": "2026-12-18",
-        "kind": "post-merge",
-        "commit": "3f9a537",
-        "baseline": "C27G",
-        "tests_total": "154",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "merge of a7-close; every comparison SAME; fresh s133pm3fc SAME vs fc1g, RESUME SAME; no reference change"
-      },
-      {
-        "date": "2026-12-18",
-        "kind": "gate",
-        "commit": "55a7a3e",
-        "baseline": "C27GOFF",
-        "tests_total": "154",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "a7-close (End negotiations, PostDeal_B v105 route, fee-field and ordering readings): every comparison SAME; fresh s133a7fc SAME vs fc1g, RESUME SAME; IA2 mixed / _retry metrics = ia2s133; boundary scenario identical to master (v105 not reached: unit coverage only)"
       }
     ],
     "configurations": 1
@@ -1058,5 +1058,5 @@
   },
   "review_flags": [],
   "editorial_as_of": "2026-12-19",
-  "source_commit": "45160f2"
+  "source_commit": "6fc801c"
 }
