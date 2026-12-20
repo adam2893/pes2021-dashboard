@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20 06:56 UTC",
+  "updated": "2026-12-20 07:00 UTC",
   "freshness": {
     "published": "2026-12-20",
     "editorial_reviewed_at": "2026-12-20",
@@ -11,10 +11,10 @@
     "stages": {
       "blocked": 0,
       "deferred": 1,
-      "partial": 2,
       "pending": 3,
-      "active": 1,
-      "complete": 1
+      "complete": 1,
+      "partial": 2,
+      "active": 1
     },
     "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Reviewing the runtime verification programme with the test machine back in use (S1b acceptance paused until then); porting how incoming transfer offers complete, now that a game capture has shown it."
   },
@@ -818,8 +818,8 @@
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "1ccce36",
-    "commits_since_verified": 1,
+    "master_commit": "644e743",
+    "commits_since_verified": 2,
     "master_is_verified": false,
     "code_changed_since_verified": false,
     "fresh": {
@@ -1078,5 +1078,5 @@
     }
   ],
   "editorial_as_of": "2026-12-20",
-  "source_commit": "1ccce36"
+  "source_commit": "644e743"
 }
