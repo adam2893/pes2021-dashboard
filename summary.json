@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20 09:25 UTC",
+  "updated": "2026-12-20 09:27 UTC",
   "freshness": {
     "published": "2026-12-20",
     "editorial_reviewed_at": "2026-12-20",
@@ -9,12 +9,12 @@
   },
   "headline": {
     "stages": {
-      "blocked": 0,
-      "partial": 2,
       "active": 1,
-      "complete": 1,
       "deferred": 1,
-      "pending": 3
+      "complete": 1,
+      "blocked": 0,
+      "pending": 3,
+      "partial": 2
     },
     "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Incoming transfer offers now complete when accepted; next, the remaining runtime checks on the test machine (S1b acceptance paused until the runtime review)."
   },
@@ -837,8 +837,8 @@
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "0e07b54",
-    "commits_since_verified": 1,
+    "master_commit": "aa206ed",
+    "commits_since_verified": 2,
     "master_is_verified": false,
     "code_changed_since_verified": false,
     "fresh": {
@@ -1097,5 +1097,5 @@
     }
   ],
   "editorial_as_of": "2026-12-20",
-  "source_commit": "0e07b54"
+  "source_commit": "aa206ed"
 }
