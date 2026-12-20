@@ -11,6 +11,11 @@
   const c = d.counts || {};
   add('p', (c.rows || d.rows.length) + ' catalogue rows from ' + (c.repositories || '?') + ' repositories (generated ' + (d.generated || '?') +
     '); ' + (c.addresses_named_by_project || 0) + ' external addresses coincide with functions this project has named from its own reading.');
+  const rel = c.address_relations || {};
+  if (Object.keys(rel).length) add('p', 'Addresses compared with the project: ' + Object.entries(rel).map(([k, v]) => v + ' ' + k).join(', ') +
+    '. Corroborated by the project\'s own reading: ' + (c.corroborated_by_project_reading || 0) + '. Outstanding Master League leads: ' +
+    (c.outstanding_s1b_leads || 0) + '.');
+  if (Array.isArray(c.discrepancies) && c.discrepancies.length) add('p', 'Discrepancies with the project\'s earlier names: ' + c.discrepancies.join('; ') + '.');
   const input = add('input', null, 'width:100%;padding:.75rem;margin:1rem 0;border:1px solid #888;border-radius:6px;background:transparent;color:inherit');
   input.type = 'search'; input.placeholder = 'Search repositories, kinds, addresses, limits or milestones'; input.setAttribute('aria-label', 'Search external references');
   const shown = add('p'); const list = add('div');
