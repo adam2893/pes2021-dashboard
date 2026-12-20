@@ -3,7 +3,7 @@
 <body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><div class="brand"><span class="mark">21</span><div><b>PES 2021</b><small>RECONSTRUCTION</small></div></div><nav aria-label="Dashboard sections"><a href="#overview">Overview</a><a href="#roadmap">Roadmap</a><a href="#master-league">Master League</a><a href="#verification">Verification</a><a href="#research">Research</a><a href="#ps4-eboot">PS4 Eboot Analysis</a><a href="#changelog">Changelog</a></nav><p class="side-note">Independent research project<br>Portable native implementation</p></aside>
 <main id="main"><header class="top"><span>PROJECT TRACKER / DEVELOPMENT</span><span id="freshness"></span></header><noscript>JavaScript is required to display the project data.</noscript><p id="error" hidden></p><section id="overview"></section><section id="roadmap"></section><section id="master-league"></section><section id="verification"></section><section id="research"></section><section id="ps4-eboot"></section><section id="external"></section><section id="changelog"></section><footer id="footer"></footer></main>
 <script type="application/json" id="summary-data">{
-  "updated": "2026-12-20 11:19 UTC",
+  "updated": "2026-12-20 11:40 UTC",
   "freshness": {
     "published": "2026-12-20",
     "editorial_reviewed_at": "2026-12-20",
@@ -13,12 +13,12 @@
   },
   "headline": {
     "stages": {
-      "partial": 2,
       "pending": 3,
       "deferred": 1,
+      "blocked": 0,
       "complete": 1,
-      "active": 1,
-      "blocked": 0
+      "partial": 2,
+      "active": 1
     },
     "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Incoming transfer offers now complete when accepted; next, the remaining runtime checks on the test machine (S1b acceptance paused until the runtime review)."
   },
@@ -357,7 +357,7 @@
     "items": [
       {
         "value": "158 of 158",
-        "label": "tests passed at the latest verified master commit (b8ef3ab, baseline C27I, 2026-12-20; 0 skipped). Equivalence with the approved baseline, not with the original game.",
+        "label": "tests passed at the latest verified master commit (0cf950f, baseline C27I, 2026-12-20; 0 skipped). Equivalence with the approved baseline, not with the original game.",
         "kind": "regression",
         "as_of": "2026-12-20"
       },
@@ -868,20 +868,20 @@
     "ps4_named_function_records": 70
   },
   "verification": {
-    "verified_commit": "b8ef3ab",
+    "verified_commit": "0cf950f",
     "verified_as_of": "2026-12-20",
     "baseline": "C27I",
     "tests_total": 158,
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "0cf950f",
-    "commits_since_verified": 2,
+    "master_commit": "c5ace48",
+    "commits_since_verified": 1,
     "master_is_verified": false,
     "code_changed_since_verified": false,
     "fresh": {
       "date": "2026-12-20",
-      "commit": "b8ef3ab",
+      "commit": "0cf950f",
       "baseline": "IA2S138",
       "kind": "integrated",
       "comparison": "SAME",
@@ -889,6 +889,76 @@
       "unsupported_classes": "n/a"
     },
     "recent": [
+      {
+        "date": "2026-12-20",
+        "kind": "integrated",
+        "commit": "0cf950f",
+        "baseline": "IA2S138",
+        "tests_total": "n/a",
+        "tests_failed": "n/a",
+        "tests_skipped": "n/a",
+        "regression": "SAME",
+        "idle": "n/a",
+        "resume": "n/a",
+        "inputs": "n/a",
+        "note": "IA2 mixed default and retry identical to ia2s138 (post-merge of dash3)"
+      },
+      {
+        "date": "2026-12-20",
+        "kind": "fresh",
+        "commit": "0cf950f",
+        "baseline": "FC1H",
+        "tests_total": "n/a",
+        "tests_failed": "n/a",
+        "tests_skipped": "n/a",
+        "regression": "SAME",
+        "idle": "n/a",
+        "resume": "SAME",
+        "inputs": "n/a",
+        "note": "master post-merge of dash3 fresh-career vs fc1h (resume SAME)"
+      },
+      {
+        "date": "2026-12-20",
+        "kind": "post-merge",
+        "commit": "0cf950f",
+        "baseline": "C27IOFF",
+        "tests_total": "158",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "master post-merge of dash3 vs c27ioff"
+      },
+      {
+        "date": "2026-12-20",
+        "kind": "post-merge",
+        "commit": "0cf950f",
+        "baseline": "C27I",
+        "tests_total": "158",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "master post-merge of dash3 vs c27i"
+      },
+      {
+        "date": "2026-12-20",
+        "kind": "gate",
+        "commit": "7879cdd",
+        "baseline": "C27I",
+        "tests_total": "158",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "branch dash3 (dashboard schema 3, external catalogue publication, ref.py external_refs) vs c27i"
+      },
       {
         "date": "2026-12-20",
         "kind": "integrated",
@@ -1042,76 +1112,6 @@
         "resume": "n/a",
         "inputs": "unchanged",
         "note": "master post-merge of i3b (A7 I3b) vs c27ioff"
-      },
-      {
-        "date": "2026-12-20",
-        "kind": "post-merge",
-        "commit": "15aa65a",
-        "baseline": "C27I",
-        "tests_total": "157",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "master post-merge of i3b (A7 I3b) vs c27i"
-      },
-      {
-        "date": "2026-12-20",
-        "kind": "integrated",
-        "commit": "4a448cb",
-        "baseline": "IA2S136",
-        "tests_total": "n/a",
-        "tests_failed": "n/a",
-        "tests_skipped": "n/a",
-        "regression": "DIFF",
-        "idle": "n/a",
-        "resume": "n/a",
-        "inputs": "n/a",
-        "note": "IA2 mixed default and retry (same boundary; metrics differ after it, retry re-attempts): the 2020-07-16 accept-offer boundary gone (accept offer 34 / 36 done, 0 unsupported); new first boundary 2020-07-20 (incoming PlayerContract refused / countered, contracts 36 / 32); promoted as ia2s138 (user approval session 138; ia2s136 kept)"
-      },
-      {
-        "date": "2026-12-20",
-        "kind": "fresh",
-        "commit": "4a448cb",
-        "baseline": "FC1H",
-        "tests_total": "n/a",
-        "tests_failed": "n/a",
-        "tests_skipped": "n/a",
-        "regression": "SAME",
-        "idle": "n/a",
-        "resume": "SAME",
-        "inputs": "n/a",
-        "note": "branch i3b fresh-career vs fc1h (resume SAME)"
-      },
-      {
-        "date": "2026-12-20",
-        "kind": "gate",
-        "commit": "4a448cb",
-        "baseline": "C27IOFF",
-        "tests_total": "157",
-        "tests_failed": "0",
-        "tests_skipped": "1",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "branch i3b (A7 I3b) vs c27ioff; pesemu_relocated skipped in the worktree (no eFootball-PES-2021 link), passed after adding the link"
-      },
-      {
-        "date": "2026-12-20",
-        "kind": "gate",
-        "commit": "4a448cb",
-        "baseline": "C27I",
-        "tests_total": "157",
-        "tests_failed": "0",
-        "tests_skipped": "1",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "branch i3b (A7 I3b) vs c27i; pesemu_relocated skipped in the worktree (no eFootball-PES-2021 link), passed after adding the link"
       }
     ],
     "configurations": 2
@@ -1135,6 +1135,6 @@
     }
   ],
   "editorial_as_of": "2026-12-20",
-  "source_commit": "0cf950f"
+  "source_commit": "c5ace48"
 }</script>
 <script src="dashboard.js"></script><script src="research.js" defer></script><script src="ps4.js" defer></script><script src="external.js" defer></script></body></html>
