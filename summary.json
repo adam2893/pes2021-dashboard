@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21 13:11 UTC",
+  "updated": "2026-12-21 22:04 UTC",
   "freshness": {
     "published": "2026-12-21",
     "editorial_reviewed_at": "2026-12-21",
@@ -9,12 +9,12 @@
   },
   "headline": {
     "stages": {
-      "partial": 2,
-      "deferred": 1,
-      "blocked": 0,
-      "active": 1,
       "pending": 3,
-      "complete": 1
+      "blocked": 0,
+      "complete": 1,
+      "partial": 2,
+      "active": 1,
+      "deferred": 1
     },
     "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Manager contract renewals added and checked against in-game captures; next, the remaining runtime checks on the test machine (S1b acceptance paused until the runtime review)."
   },
@@ -857,7 +857,7 @@
     }
   ],
   "counts": {
-    "named_addresses": 2224,
+    "named_addresses": 2232,
     "tests": 161,
     "port_rows_total": 446,
     "port_rows_by_status": {
@@ -881,20 +881,76 @@
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "073a88f",
-    "commits_since_verified": 9,
+    "master_commit": "3436bb9",
+    "commits_since_verified": 10,
     "master_is_verified": false,
     "code_changed_since_verified": true,
     "fresh": {
       "date": "2026-12-22",
-      "commit": "07b881c",
-      "baseline": "IA2S141",
-      "kind": "integrated",
+      "commit": "66cc4cc",
+      "baseline": "FC1H",
+      "kind": "fresh",
       "comparison": "SAME",
-      "resume": "n/a",
-      "unsupported_classes": "n/a"
+      "resume": "SAME",
+      "unsupported_classes": "5"
     },
     "recent": [
+      {
+        "date": "2026-12-22",
+        "kind": "fresh",
+        "commit": "66cc4cc",
+        "baseline": "FC1H",
+        "tests_total": "n/a",
+        "tests_failed": "n/a",
+        "tests_skipped": "n/a",
+        "regression": "SAME",
+        "idle": "n/a",
+        "resume": "SAME",
+        "inputs": "n/a",
+        "note": "branch reoffer fresh-career vs fc1h (resume SAME)"
+      },
+      {
+        "date": "2026-12-22",
+        "kind": "gate",
+        "commit": "66cc4cc",
+        "baseline": "C27IOFF",
+        "tests_total": "160",
+        "tests_failed": "0",
+        "tests_skipped": "1",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "branch reoffer (renewal re-offer) vs c27ioff; pesemu_relocated skipped (worktree lacked the game-dir link), rerun with the link: passed"
+      },
+      {
+        "date": "2026-12-22",
+        "kind": "gate",
+        "commit": "66cc4cc",
+        "baseline": "C27I",
+        "tests_total": "160",
+        "tests_failed": "0",
+        "tests_skipped": "1",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "branch reoffer (renewal re-offer) vs c27i; pesemu_relocated skipped (worktree lacked the game-dir link), rerun with the link: passed"
+      },
+      {
+        "date": "2026-12-22",
+        "kind": "integrated",
+        "commit": "66cc4cc",
+        "baseline": "IA2S141",
+        "tests_total": "n/a",
+        "tests_failed": "n/a",
+        "tests_skipped": "n/a",
+        "regression": "SAME",
+        "idle": "n/a",
+        "resume": "n/a",
+        "inputs": "n/a",
+        "note": "IA2 mixed default and retry identical to ia2s141 (branch reoffer)"
+      },
       {
         "date": "2026-12-22",
         "kind": "integrated",
@@ -1062,62 +1118,6 @@
         "resume": "n/a",
         "inputs": "unchanged",
         "note": "master post-merge of s141 vs c27i"
-      },
-      {
-        "date": "2026-12-21",
-        "kind": "integrated",
-        "commit": "2596a16",
-        "baseline": "IA2S138",
-        "tests_total": "n/a",
-        "tests_failed": "n/a",
-        "tests_skipped": "n/a",
-        "regression": "DIFF",
-        "idle": "n/a",
-        "resume": "n/a",
-        "inputs": "n/a",
-        "note": "branch s141: IA2 default and retry differ from ia2s138 (earliest STEP 15 2020-07-16, incoming PC draws removed; FINDINGS session 141); new reference pending user approval"
-      },
-      {
-        "date": "2026-12-21",
-        "kind": "fresh",
-        "commit": "2596a16",
-        "baseline": "FC1H",
-        "tests_total": "n/a",
-        "tests_failed": "n/a",
-        "tests_skipped": "n/a",
-        "regression": "SAME",
-        "idle": "n/a",
-        "resume": "SAME",
-        "inputs": "n/a",
-        "note": "branch s141 fresh-career vs fc1h (resume SAME, 16 round trips)"
-      },
-      {
-        "date": "2026-12-21",
-        "kind": "gate",
-        "commit": "2596a16",
-        "baseline": "C27IOFF",
-        "tests_total": "159",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "branch s141 vs c27ioff"
-      },
-      {
-        "date": "2026-12-21",
-        "kind": "gate",
-        "commit": "2596a16",
-        "baseline": "C27I",
-        "tests_total": "159",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "branch s141 (incoming PlayerContract agreed with no draw) vs c27i"
       }
     ],
     "configurations": 2
@@ -1141,5 +1141,5 @@
     }
   ],
   "editorial_as_of": "2026-12-21",
-  "source_commit": "073a88f"
+  "source_commit": "3436bb9"
 }
