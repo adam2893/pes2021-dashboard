@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21 22:04 UTC",
+  "updated": "2026-12-21 22:17 UTC",
   "freshness": {
     "published": "2026-12-21",
     "editorial_reviewed_at": "2026-12-21",
@@ -10,11 +10,11 @@
   "headline": {
     "stages": {
       "pending": 3,
-      "blocked": 0,
       "complete": 1,
       "partial": 2,
+      "deferred": 1,
       "active": 1,
-      "deferred": 1
+      "blocked": 0
     },
     "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Manager contract renewals added and checked against in-game captures; next, the remaining runtime checks on the test machine (S1b acceptance paused until the runtime review)."
   },
@@ -881,8 +881,8 @@
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "3436bb9",
-    "commits_since_verified": 10,
+    "master_commit": "bb4cc1d",
+    "commits_since_verified": 11,
     "master_is_verified": false,
     "code_changed_since_verified": true,
     "fresh": {
@@ -1141,5 +1141,5 @@
     }
   ],
   "editorial_as_of": "2026-12-21",
-  "source_commit": "3436bb9"
+  "source_commit": "bb4cc1d"
 }
