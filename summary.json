@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21 11:53 UTC",
+  "updated": "2026-12-21 12:46 UTC",
   "freshness": {
     "published": "2026-12-21",
     "editorial_reviewed_at": "2026-12-21",
@@ -9,12 +9,12 @@
   },
   "headline": {
     "stages": {
+      "partial": 2,
+      "active": 1,
       "deferred": 1,
       "complete": 1,
-      "blocked": 0,
-      "partial": 2,
       "pending": 3,
-      "active": 1
+      "blocked": 0
     },
     "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Player answers to transfer offers corrected from in-game captures; next, the remaining runtime checks on the test machine (S1b acceptance paused until the runtime review)."
   },
@@ -853,7 +853,7 @@
   ],
   "counts": {
     "named_addresses": 2224,
-    "tests": 160,
+    "tests": 161,
     "port_rows_total": 446,
     "port_rows_by_status": {
       "reimplemented": 435,
@@ -876,13 +876,13 @@
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "90efa4c",
-    "commits_since_verified": 7,
+    "master_commit": "07b881c",
+    "commits_since_verified": 8,
     "master_is_verified": false,
-    "code_changed_since_verified": false,
+    "code_changed_since_verified": true,
     "fresh": {
       "date": "2026-12-21",
-      "commit": "35f83f1",
+      "commit": "4f56a91",
       "baseline": "IA2S141",
       "kind": "integrated",
       "comparison": "SAME",
@@ -890,6 +890,62 @@
       "unsupported_classes": "n/a"
     },
     "recent": [
+      {
+        "date": "2026-12-21",
+        "kind": "integrated",
+        "commit": "4f56a91",
+        "baseline": "IA2S141",
+        "tests_total": "n/a",
+        "tests_failed": "n/a",
+        "tests_skipped": "n/a",
+        "regression": "SAME",
+        "idle": "n/a",
+        "resume": "n/a",
+        "inputs": "n/a",
+        "note": "IA2 mixed default and retry identical to ia2s141 (branch renewal)"
+      },
+      {
+        "date": "2026-12-21",
+        "kind": "gate",
+        "commit": "4f56a91",
+        "baseline": "C27IOFF",
+        "tests_total": "160",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "branch renewal (menu renewal port) vs c27ioff"
+      },
+      {
+        "date": "2026-12-21",
+        "kind": "gate",
+        "commit": "4f56a91",
+        "baseline": "C27I",
+        "tests_total": "160",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "branch renewal (menu renewal port) vs c27i"
+      },
+      {
+        "date": "2026-12-21",
+        "kind": "fresh",
+        "commit": "4f56a91",
+        "baseline": "FC1H",
+        "tests_total": "n/a",
+        "tests_failed": "n/a",
+        "tests_skipped": "n/a",
+        "regression": "SAME",
+        "idle": "n/a",
+        "resume": "SAME",
+        "inputs": "n/a",
+        "note": "branch renewal fresh-career vs fc1h (resume SAME, 16 round trips)"
+      },
       {
         "date": "2026-12-21",
         "kind": "integrated",
@@ -1057,62 +1113,6 @@
         "resume": "SAME",
         "inputs": "n/a",
         "note": "master post-merge of s140 fresh-career vs fc1h (resume SAME, 16 round trips)"
-      },
-      {
-        "date": "2026-12-21",
-        "kind": "post-merge",
-        "commit": "6d4deff",
-        "baseline": "C27IOFF",
-        "tests_total": "159",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "master post-merge of s140 vs c27ioff"
-      },
-      {
-        "date": "2026-12-21",
-        "kind": "post-merge",
-        "commit": "6d4deff",
-        "baseline": "C27I",
-        "tests_total": "159",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "master post-merge of s140 vs c27i"
-      },
-      {
-        "date": "2026-12-21",
-        "kind": "integrated",
-        "commit": "29b1225",
-        "baseline": "IA2S138",
-        "tests_total": "n/a",
-        "tests_failed": "n/a",
-        "tests_skipped": "n/a",
-        "regression": "SAME",
-        "idle": "n/a",
-        "resume": "n/a",
-        "inputs": "n/a",
-        "note": "branch s140: IA2 mixed default and retry identical to ia2s138"
-      },
-      {
-        "date": "2026-12-21",
-        "kind": "fresh",
-        "commit": "29b1225",
-        "baseline": "FC1H",
-        "tests_total": "n/a",
-        "tests_failed": "n/a",
-        "tests_skipped": "n/a",
-        "regression": "SAME",
-        "idle": "n/a",
-        "resume": "SAME",
-        "inputs": "n/a",
-        "note": "branch s140 fresh-career vs fc1h (resume SAME, 16 round trips)"
       }
     ],
     "configurations": 2
@@ -1136,5 +1136,5 @@
     }
   ],
   "editorial_as_of": "2026-12-21",
-  "source_commit": "90efa4c"
+  "source_commit": "07b881c"
 }
