@@ -3,10 +3,10 @@
 <body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><div class="brand"><span class="mark">21</span><div><b>PES 2021</b><small>RECONSTRUCTION</small></div></div><nav aria-label="Dashboard sections"><a href="#overview">Overview</a><a href="#roadmap">Roadmap</a><a href="#master-league">Master League</a><a href="#verification">Verification</a><a href="#research">Research</a><a href="#ps4-eboot">PS4 Eboot Analysis</a><a href="#changelog">Changelog</a></nav><p class="side-note">Independent research project<br>Portable native implementation</p></aside>
 <main id="main"><header class="top"><span>PROJECT TRACKER / DEVELOPMENT</span><span id="freshness"></span></header><noscript>JavaScript is required to display the project data.</noscript><p id="error" hidden></p><section id="overview"></section><section id="roadmap"></section><section id="master-league"></section><section id="verification"></section><section id="research"></section><section id="ps4-eboot"></section><section id="external"></section><section id="changelog"></section><footer id="footer"></footer></main>
 <script type="application/json" id="summary-data">{
-  "updated": "2026-12-22 02:23 UTC",
+  "updated": "2026-12-22 03:24 UTC",
   "freshness": {
     "published": "2026-12-22",
-    "editorial_reviewed_at": "2026-12-21",
+    "editorial_reviewed_at": "2026-12-22",
     "oldest_subsystem_review": "2026-12-20",
     "verification_as_of": "2026-12-21",
     "ps4_reference_as_of": "2026-12-18T16:22:49"
@@ -16,9 +16,9 @@
       "deferred": 1,
       "blocked": 0,
       "active": 1,
+      "complete": 1,
       "partial": 2,
-      "pending": 3,
-      "complete": 1
+      "pending": 3
     },
     "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Renewal negotiations completed (re-offers after a counter); next, the remaining runtime checks on the test machine (S1b acceptance paused until the runtime review)."
   },
@@ -863,10 +863,15 @@
       "date": "2026-12-22",
       "title": "Renewal re-offers",
       "text": "After a player asks for more, the manager can now make him a new renewal offer, as in the game; a player who broke off talks gets no new offer, as observed on the test machine. The one open difference in the renewal chance was traced to a wage bonus the game gives players named in season awards, which the reconstruction does not model yet; it is recorded as an open item, not adjusted by hand. All regression checks are unchanged."
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Season turnover of young players checked in the game",
+      "text": "When a club has no room for a newly generated young player, the game releases him as a free player. A debugger run on the test machine forced five such cases; the order, the random draws and the resulting player states are the ones the reconstruction already uses. No simulation code changed."
     }
   ],
   "counts": {
-    "named_addresses": 2239,
+    "named_addresses": 2244,
     "tests": 161,
     "port_rows_total": 446,
     "port_rows_by_status": {
@@ -890,8 +895,8 @@
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "2bf0375",
-    "commits_since_verified": 14,
+    "master_commit": "994da36",
+    "commits_since_verified": 15,
     "master_is_verified": false,
     "code_changed_since_verified": true,
     "fresh": {
@@ -1149,7 +1154,7 @@
       "text": "PS4 project identities differ between the seeds (70) and the PS4 export (67): regenerate the export."
     }
   ],
-  "editorial_as_of": "2026-12-21",
-  "source_commit": "2bf0375"
+  "editorial_as_of": "2026-12-22",
+  "source_commit": "994da36"
 }</script>
 <script src="dashboard.js"></script><script src="research.js" defer></script><script src="ps4.js" defer></script><script src="external.js" defer></script></body></html>
