@@ -1,19 +1,19 @@
 {
-  "updated": "2026-12-22 23:14 UTC",
+  "updated": "2026-12-22 23:46 UTC",
   "freshness": {
     "published": "2026-12-22",
     "editorial_reviewed_at": "2026-12-22",
     "oldest_subsystem_review": "2026-12-20",
-    "verification_as_of": "2026-12-22",
+    "verification_as_of": "2026-12-23",
     "ps4_reference_as_of": "2026-12-23T00:14:52"
   },
   "headline": {
     "stages": {
-      "pending": 3,
       "partial": 3,
       "blocked": 0,
-      "deferred": 1,
+      "pending": 3,
       "active": 1,
+      "deferred": 1,
       "complete": 1
     },
     "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Closing the career simulation stage (S1b): all planned recorded runs are done, finished features are on by default, and the final report is in preparation; next, the computer clubs' original transfer search."
@@ -352,10 +352,10 @@
     "intro": "Recorded comparisons with the real game (snapshots and every random roll logged on a virtual machine, the same days replayed in the reconstruction), regression results and long runs of the model alone. Each item names its kind and date.",
     "items": [
       {
-        "value": "160 of 160",
-        "label": "tests passed at the latest verified master commit (4a1c037, baseline C27J, 2026-12-22; 0 skipped). Equivalence with the approved baseline, not with the original game.",
+        "value": "161 of 161",
+        "label": "tests passed at the latest verified master commit (54e3506, baseline C27K, 2026-12-23; 0 skipped). Equivalence with the approved baseline, not with the original game.",
         "kind": "regression",
-        "as_of": "2026-12-22"
+        "as_of": "2026-12-23"
       },
       {
         "value": "661 of 662",
@@ -900,27 +900,97 @@
     "ps4_named_function_records": 70
   },
   "verification": {
-    "verified_commit": "4a1c037",
-    "verified_as_of": "2026-12-22",
-    "baseline": "C27J",
-    "tests_total": 160,
+    "verified_commit": "54e3506",
+    "verified_as_of": "2026-12-23",
+    "baseline": "C27K",
+    "tests_total": 161,
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "54e3506",
-    "commits_since_verified": 5,
+    "master_commit": "2897fe3",
+    "commits_since_verified": 1,
     "master_is_verified": false,
-    "code_changed_since_verified": true,
+    "code_changed_since_verified": false,
     "fresh": {
       "date": "2026-12-23",
-      "commit": "576d90f",
-      "baseline": "S145D_IA2",
-      "kind": "integrated",
+      "commit": "54e3506",
+      "baseline": "FD1",
+      "kind": "fresh",
       "comparison": "SAME",
-      "resume": "n/a",
-      "unsupported_classes": "n/a"
+      "resume": "SAME",
+      "unsupported_classes": "3"
     },
     "recent": [
+      {
+        "date": "2026-12-23",
+        "kind": "fresh",
+        "commit": "54e3506",
+        "baseline": "FD1",
+        "tests_total": "n/a",
+        "tests_failed": "n/a",
+        "tests_skipped": "n/a",
+        "regression": "SAME",
+        "idle": "n/a",
+        "resume": "SAME",
+        "inputs": "n/a",
+        "note": "post-merge: career defaults (scouting, player events, incoming offers; PES_AUDIT_DEFAULTS=1), idle user, save / resume, SAME"
+      },
+      {
+        "date": "2026-12-23",
+        "kind": "fresh",
+        "commit": "54e3506",
+        "baseline": "FC1J",
+        "tests_total": "n/a",
+        "tests_failed": "n/a",
+        "tests_skipped": "n/a",
+        "regression": "SAME",
+        "idle": "n/a",
+        "resume": "SAME",
+        "inputs": "n/a",
+        "note": "post-merge: fresh career with save / resume, SAME"
+      },
+      {
+        "date": "2026-12-23",
+        "kind": "integrated",
+        "commit": "54e3506",
+        "baseline": "IA2S145F",
+        "tests_total": "n/a",
+        "tests_failed": "n/a",
+        "tests_skipped": "n/a",
+        "regression": "SAME",
+        "idle": "n/a",
+        "resume": "n/a",
+        "inputs": "n/a",
+        "note": "post-merge: IA2 mixed default, mixed retry and loan_buy identical to ia2s145f; agents-on fresh career metrics and state identical to s145fag"
+      },
+      {
+        "date": "2026-12-23",
+        "kind": "post-merge",
+        "commit": "54e3506",
+        "baseline": "C27KOFF",
+        "tests_total": "161",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "scouting off, SAME; ctest 161 of 161"
+      },
+      {
+        "date": "2026-12-23",
+        "kind": "post-merge",
+        "commit": "54e3506",
+        "baseline": "C27K",
+        "tests_total": "161",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "master after the s1b-close merge, SAME; ctest 161 of 161"
+      },
       {
         "date": "2026-12-23",
         "kind": "integrated",
@@ -1074,76 +1144,6 @@
         "resume": "n/a",
         "inputs": "unchanged",
         "note": "s1b-close packages A-E, same causes"
-      },
-      {
-        "date": "2026-12-22",
-        "kind": "gate",
-        "commit": "fb74e4b",
-        "baseline": "C27J",
-        "tests_total": "160",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "DIFF METRICS,LOG,STATE,STEPS",
-        "idle": "DIFF METRICS,LOG,STATE",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "s1b-close packages A-E; DIFF from step 159 (1 January order) and stored wages; superseded by s145d"
-      },
-      {
-        "date": "2026-12-22",
-        "kind": "fresh",
-        "commit": "fb74e4b",
-        "baseline": "FC1I",
-        "tests_total": "n/a",
-        "tests_failed": "n/a",
-        "tests_skipped": "n/a",
-        "regression": "DIFF METRICS,LOG,STATE,STEPS",
-        "idle": "n/a",
-        "resume": "SAME",
-        "inputs": "n/a",
-        "note": "s1b-close packages A-E; DIFF from step 32 (scouting)"
-      },
-      {
-        "date": "2026-12-22",
-        "kind": "integrated",
-        "commit": "4a1c037",
-        "baseline": "IA2S145",
-        "tests_total": "n/a",
-        "tests_failed": "n/a",
-        "tests_skipped": "n/a",
-        "regression": "SAME",
-        "idle": "n/a",
-        "resume": "n/a",
-        "inputs": "n/a",
-        "note": "IA2 mixed default and retry identical to ia2s145 (post-merge of winter-order)"
-      },
-      {
-        "date": "2026-12-22",
-        "kind": "fresh",
-        "commit": "4a1c037",
-        "baseline": "FC1I",
-        "tests_total": "n/a",
-        "tests_failed": "n/a",
-        "tests_skipped": "n/a",
-        "regression": "SAME",
-        "idle": "n/a",
-        "resume": "SAME",
-        "inputs": "n/a",
-        "note": "master post-merge of winter-order fresh-career vs fc1i (resume SAME)"
-      },
-      {
-        "date": "2026-12-22",
-        "kind": "post-merge",
-        "commit": "4a1c037",
-        "baseline": "C27JOFF",
-        "tests_total": "160",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "master post-merge of winter-order vs c27joff"
       }
     ],
     "configurations": 2
@@ -1160,12 +1160,7 @@
     "rtti_mapped": 1034,
     "rtti_vtables": 13745
   },
-  "review_flags": [
-    {
-      "kind": "baseline",
-      "text": "The session handoff names baseline C27K but the latest verified gate used C27J."
-    }
-  ],
+  "review_flags": [],
   "editorial_as_of": "2026-12-22",
-  "source_commit": "54e3506"
+  "source_commit": "2897fe3"
 }
