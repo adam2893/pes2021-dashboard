@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-21 22:40 UTC",
+  "updated": "2026-12-22 02:21 UTC",
   "freshness": {
-    "published": "2026-12-21",
+    "published": "2026-12-22",
     "editorial_reviewed_at": "2026-12-21",
     "oldest_subsystem_review": "2026-12-20",
     "verification_as_of": "2026-12-21",
@@ -9,12 +9,12 @@
   },
   "headline": {
     "stages": {
+      "complete": 1,
+      "partial": 2,
       "deferred": 1,
       "pending": 3,
-      "complete": 1,
-      "blocked": 0,
-      "partial": 2,
-      "active": 1
+      "active": 1,
+      "blocked": 0
     },
     "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Renewal negotiations completed (re-offers after a counter); next, the remaining runtime checks on the test machine (S1b acceptance paused until the runtime review)."
   },
@@ -862,7 +862,7 @@
     }
   ],
   "counts": {
-    "named_addresses": 2232,
+    "named_addresses": 2239,
     "tests": 161,
     "port_rows_total": 446,
     "port_rows_by_status": {
@@ -886,8 +886,8 @@
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "97b6f3c",
-    "commits_since_verified": 12,
+    "master_commit": "d02b95c",
+    "commits_since_verified": 13,
     "master_is_verified": false,
     "code_changed_since_verified": true,
     "fresh": {
@@ -1146,5 +1146,5 @@
     }
   ],
   "editorial_as_of": "2026-12-21",
-  "source_commit": "97b6f3c"
+  "source_commit": "d02b95c"
 }
