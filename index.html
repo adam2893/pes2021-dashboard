@@ -3,7 +3,7 @@
 <body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><div class="brand"><span class="mark">21</span><div><b>PES 2021</b><small>RECONSTRUCTION</small></div></div><nav aria-label="Dashboard sections"><a href="#overview">Overview</a><a href="#roadmap">Roadmap</a><a href="#master-league">Master League</a><a href="#verification">Verification</a><a href="#research">Research</a><a href="#ps4-eboot">PS4 Eboot Analysis</a><a href="#changelog">Changelog</a></nav><p class="side-note">Independent research project<br>Portable native implementation</p></aside>
 <main id="main"><header class="top"><span>PROJECT TRACKER / DEVELOPMENT</span><span id="freshness"></span></header><noscript>JavaScript is required to display the project data.</noscript><p id="error" hidden></p><section id="overview"></section><section id="roadmap"></section><section id="master-league"></section><section id="verification"></section><section id="research"></section><section id="ps4-eboot"></section><section id="external"></section><section id="changelog"></section><footer id="footer"></footer></main>
 <script type="application/json" id="summary-data">{
-  "updated": "2026-12-23 00:33 UTC",
+  "updated": "2026-12-23 07:05 UTC",
   "freshness": {
     "published": "2026-12-23",
     "editorial_reviewed_at": "2026-12-23",
@@ -13,16 +13,16 @@
   },
   "headline": {
     "stages": {
-      "deferred": 1,
-      "partial": 2,
       "blocked": 0,
-      "pending": 3,
+      "active": 1,
+      "deferred": 1,
       "complete": 2,
-      "active": 1
+      "partial": 2,
+      "pending": 3
     },
-    "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: The career simulation stage (S1b) was accepted on 23 December 2026. Now: the computer clubs' original transfer search (T7), starting with its one open difference, too few transfers in January."
+    "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: The computer clubs' original transfer search (T7) was approved on 23 December 2026 and is now the default in every career, so the 'transfer frequency' setting works. The full check after the merge closes the stage; next is compatibility and clean-up (S1c)."
   },
-  "focus": "The career simulation stage (S1b) was accepted on 23 December 2026. Now: the computer clubs' original transfer search (T7), starting with its one open difference, too few transfers in January",
+  "focus": "The computer clubs' original transfer search (T7) was approved on 23 December 2026 and is now the default in every career, so the 'transfer frequency' setting works. The full check after the merge closes the stage; next is compatibility and clean-up (S1c)",
   "areas": [
     {
       "name": "Standard career creation",
@@ -62,14 +62,14 @@
     {
       "name": "Daily and seasonal simulation (S1b)",
       "status": "mixed",
-      "text": "The day-by-day career simulation runs for many seasons with competitions, condition, contracts, development, scouting, offers and the season switch. Scouting, daily player events and computer clubs' offers for the manager's players are now on in every new career. The computer clubs' original transfer search is a separate next stage.",
-      "why": "The day driver, competition scheduling, condition updates and substantial contract and development rules are implemented. Regression runs establish consistency with the project baseline. The original search the computer clubs use for transfers is not switched on; a stable multi-season run does not prove every daily decision matches the game.",
+      "text": "The day-by-day career simulation runs for many seasons with competitions, condition, contracts, development, scouting, offers and the season switch. Scouting, daily player events and computer clubs' offers for the manager's players are now on in every new career. So is the computer clubs' original transfer search.",
+      "why": "The day driver, competition scheduling, condition updates and substantial contract and development rules are implemented. Regression runs establish consistency with the project baseline. The original search the computer clubs use for transfers is the default since 23 December 2026; a stable multi-season run does not prove every daily decision matches the game.",
       "implemented": "Day driver, competition scheduling, condition updates, contract and development rules, scouting, user negotiations and incoming offers (including completing an accepted sale), season-switch processing, native save and resume. Finished features are switched on by default.",
       "static": "Many daily rules, their order and their gating (including the August-start rules) are reconstructed from the Windows executable and cross-checked against the PS4 build.",
       "runtime": "Many individual rules match recorded game runs. In three recorded careers the computer clubs' moves of 1 August 2020 agree completely, and the days on which the simulation stops follow the game's rule. Every integration passes the full regression gate and a fresh-career audit with a save-and-resume round trip (regression consistency, not proof against the game).",
-      "uncertainties": "The computer clubs' original transfer search (built, not enabled), most owner objectives not seen in a recorded run, and rare cases listed as limits in the closure report.",
+      "uncertainties": "Small differences of the transfer search with no known cause, most owner objectives not seen in a recorded run, and rare cases listed as limits in the closure report.",
       "blocked": "",
-      "next": "Stage accepted within its documented limits. Its open points are assigned to later stages; the computer clubs' original transfer search (T7) comes first.",
+      "next": "Stage accepted within its documented limits. Its open points are assigned to later stages; compatibility and clean-up (S1c) comes first.",
       "verification": [
         "regression",
         "resume",
@@ -189,7 +189,7 @@
       "why": "Loan returns, renewal rules, youth intake, development and retirement replacement have reconstructed paths. The January development check matched 16,646 of 16,668 players in the historical comparison. Retirement selection and other lifecycle details have incomplete or approximate coverage, so the combined subsystem is not classified as exact.",
       "implemented": "Loan returns, renewals, youth intake, development at the season switch and on 1 January, retirement replacement.",
       "static": "Loan returns, renewals and their processing order, youth intake, development and retirement replacement follow the game's code.",
-      "runtime": "16,646 of 16,668 players fit the January development rule; 775 of 775 retirements identified at a recorded season switch.",
+      "runtime": "16,646 of 16,668 players fit the January development rule; 775 of 775 retirements identified at a recorded season switch. With the original transfer search on, 17,165 of 17,719 contract renewal decisions at four recorded season switches equal the game's.",
       "uncertainties": "Which players choose to retire is still an approximation in general.",
       "blocked": "",
       "next": "One loan seen open after its end date for a few weeks in a scripted test career, in the clean-up stage (S1c); wage adjustments of star players and the choice of retiring players in later stages.",
@@ -202,14 +202,14 @@
     {
       "name": "Computer-club transfers",
       "status": "approximate",
-      "text": "The default simulation uses a behavioural transfer model. A reconstruction of the original search exists and is close to the game in the summer windows, but its January windows are too quiet, so it stays off and becomes its own stage. Until then the game's 'transfer frequency' setting has no effect. The setting that switches the first transfer window off is respected.",
-      "why": "The default model aims to maintain plausible squads, free-agent pools, transfer volumes and loan activity over multiple seasons. It does not select the same players as the original or spread the moves over the window in the same way. The reconstruction of the original search follows the recorded volumes in August 2020 and summer 2023 closely, also at the lowest and highest transfer frequency; in January it makes too few moves and the cause is not found.",
-      "implemented": "A behavioural transfer model by default; a reconstruction of the original search and negotiation exists behind an option. The search exclusion of players in the user's open offers and agreed deals is reconstructed from the game in the original-rule search and applied the same way in the default model.",
-      "static": "The original search and negotiation, including the exclusion of players in the user's open offers and agreed deals, are reconstructed from the executable behind an option.",
-      "runtime": "Four recorded careers. The computer clubs' moves on 1 August 2020 (25, 24 and 23 deals) agree completely with the game. With the original search switched on, summer 2023 gives 875 to 904 permanent moves against the game's 888, January 2024 151 to 176 against 213; the default model gives 989 to 998 and about 250. With the first window disabled the game and both models make the same 2 moves.",
-      "uncertainties": "The original search made too few January moves; most of that came from starting a cycle of the search at the wrong point, a small difference may remain; the default model ignores the transfer frequency setting and spreads the moves differently from the game.",
+      "text": "The computer clubs' original transfer search is reconstructed and, since 23 December 2026, the default in every career. It is close to the game in summer and in January, and the 'transfer frequency' and first-window settings work. An older behavioural model remains as an option for comparison runs only.",
+      "why": "The original search follows the recorded volumes in August 2020 (also at the lowest and highest transfer frequency), summer 2023 and January 2023 and 2024. Of 390 varying measures of squads and deals the game lies outside ten simulated courses in 15 percent; two of our own courses differ that much in 12 percent, the behavioural model in 83 percent. A few small differences have no known cause and are accepted as current limits.",
+      "implemented": "The original search and negotiation, on by default, including the exclusion of players in the user's open offers and agreed deals. The search position is part of the saved career. The earlier behavioural model is kept behind an option.",
+      "static": "The original search and negotiation, including the exclusion of players in the user's open offers and agreed deals, are reconstructed from the executable.",
+      "runtime": "Four recorded careers. The computer clubs' moves on 1 August 2020 (25, 24 and 23 deals) agree completely with the game. With the original search on, ten simulated courses give 227 to 256 permanent moves in January 2023 against the game's 244, 193 to 228 in January 2024 against 213, and 873 to 950 in summer 2023 against 881; the behavioural model gives about 1,000 in summer 2023 and about 250 in January 2024. With the first window disabled the game and both models make the same 2 moves.",
+      "uncertainties": "With the original search on, new loans are about 8 percent fewer than in three of the recorded windows, a few more players are released in summer and a few fewer loans end in January; the causes are not known. The game repeats its work on a transfer deadline day while the user acts; the reconstruction runs that day once, and the reason for the repeats is a provisional reading. No full career played by a person has been run with the search.",
       "blocked": "",
-      "next": "Active stage (T7): find why January has too few moves, first by comparing recorded game states and running original functions in the emulator; then the remaining rules, long runs and a check with a modded database.",
+      "next": "The deadline-day clock and the twice-yearly rebuild of the club ranking, in the clean-up stage (S1c).",
       "verification": [
         "behavioural",
         "longrun"
@@ -445,17 +445,16 @@
   ],
   "left": [
     {
-      "group": "Current work: the computer clubs' original transfer search (T7)",
+      "group": "Current work: closing the transfer search stage (T7)",
       "items": [
-        "Find why January has too few transfers, from recorded game states and original functions run in the emulator.",
-        "Finish the remaining rules: the second daily club pass, player valuations, the clubs' lists after loading a career, and bids for the manager's players.",
-        "Long runs, repeated random courses and a modded database; then the search becomes the default."
+        "The full check after the merge.",
+        "Then the plan for the compatibility and clean-up stage (S1c)."
       ]
     },
     {
       "group": "Playable mode and beyond",
       "items": [
-        "Compatibility clean-up (S1c), including the knockout rounds of the national tournaments; news (S1d) and management lifecycle (S1e).",
+        "Compatibility clean-up (S1c), including the knockout rounds of the national tournaments and the club ranking; news (S1d) and management lifecycle (S1e).",
         "Architecture audit and career creation in the program (S2), then the original menus and screens (UI).",
         "Match engine reconstruction (ME)."
       ]
@@ -491,7 +490,7 @@
       "id": "T7",
       "name": "Original transfer search",
       "status": "active",
-      "summary": "The computer clubs' own search and negotiation rules. Close to the game in summer. The quiet January is largely explained: the clubs' search follows a cycle that the game keeps in the save, which the reconstruction must learn to do. A bounded checklist defines when the stage is done; the search stays off until then.",
+      "summary": "The computer clubs' own search and negotiation rules, approved as the default on 23 December 2026 with three small accepted differences. The full check after the merge closes the stage.",
       "reviewed_at": "2026-12-23",
       "track": "reconstruction"
     },
@@ -499,7 +498,7 @@
       "id": "S1c",
       "name": "Compatibility and cleanup",
       "status": "pending",
-      "summary": "Remove remaining compatibility shortcuts and handle the rare cases left by the career simulation stage, including one late loan return and the national tournaments' knockout rounds.",
+      "summary": "Remove remaining compatibility shortcuts and handle the cases left by the career simulation stage: the national tournaments' knockout rounds, the twice-yearly club ranking, one late loan return, rare negotiation commands, and competition faults with a large community database.",
       "reviewed_at": "2026-12-23",
       "track": "reconstruction"
     },
@@ -890,21 +889,36 @@
       "date": "2026-12-23",
       "title": "Career simulation stage accepted",
       "text": "The Master League simulation stage (S1b) is formally accepted within its documented scope and limits. After the merge, all 161 tests passed and every long comparison run was identical to the approved references. A check of the emulator evidence compared the program file's initial data with the running game: no result the stage rests on is affected. Known gaps are assigned to later stages: one loan returned late in a scripted career, the knockout rounds of national tournaments, wage adjustments of star players, and creating a career in the program itself. The next stage is the computer clubs' original transfer search."
+    },
+    {
+      "date": "2026-12-23",
+      "title": "The quiet January is explained and fixed",
+      "text": "With the original transfer search switched on, computer clubs made too few deals in January. Three causes were found in the game's code and confirmed on recorded careers: the clubs' search follows a cycle that belongs to the saved career, every club gets a second look for players each day, and clubs keep planning with a slightly old picture of their own squad. January 2023 and 2024 now lie inside the spread of ten simulated courses. The search is still off by default until its stage is complete."
+    },
+    {
+      "date": "2026-12-23",
+      "title": "The original transfer search is complete",
+      "text": "The last rules of the computer clubs' transfer search are in: the value of loaned players, contract renewals decided with each club's own squad plan, players back from loan being available again at once, and released players leaving the game in January as they should. Whole transfer windows and squad sizes now differ from the recorded careers hardly more than two of our own simulations differ from each other. Five simulated seasons ran cleanly, also with a large community database. The search becomes the default after a final combined check and approval."
+    },
+    {
+      "date": "2026-12-23",
+      "title": "The original transfer search is now the default",
+      "text": "Computer clubs now look for players, bid and lend by the game's own rules in every career, and the 'transfer frequency' setting works. Three small differences are accepted as current limits: slightly more releases in summer 2023, fewer loan returns in January 2024, and about 8 percent fewer new loans in three windows. Saves of earlier development versions can no longer be read. Why one recorded January had five extra search days has a provisional explanation, and no full career played by a person has been tested yet."
     }
   ],
   "counts": {
-    "named_addresses": 2265,
-    "tests": 162,
-    "port_rows_total": 451,
+    "named_addresses": 2280,
+    "tests": 164,
+    "port_rows_total": 457,
     "port_rows_by_status": {
-      "reimplemented": 440,
+      "reimplemented": 446,
       "in host": 11,
       "verified": 0,
       "named": 0
     },
     "port_rows_by_fidelity": {
-      "exact": 285,
-      "behavioural": 166
+      "exact": 286,
+      "behavioural": 171
     },
     "findings_entries": 438,
     "ps4_named_function_records": 70
@@ -917,20 +931,118 @@
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "d8e9aeb",
-    "commits_since_verified": 4,
+    "master_commit": "1707c34",
+    "commits_since_verified": 16,
     "master_is_verified": false,
-    "code_changed_since_verified": false,
+    "code_changed_since_verified": true,
     "fresh": {
       "date": "2026-12-23",
-      "commit": "54e3506",
-      "baseline": "FD1",
-      "kind": "fresh",
-      "comparison": "SAME",
-      "resume": "SAME",
-      "unsupported_classes": "3"
+      "commit": "d9bdb2a",
+      "baseline": "none",
+      "kind": "integrated",
+      "comparison": "n/a",
+      "resume": "n/a",
+      "unsupported_classes": "n/a"
     },
     "recent": [
+      {
+        "date": "2026-12-23",
+        "kind": "integrated",
+        "commit": "d9bdb2a",
+        "baseline": "none",
+        "tests_total": "n/a",
+        "tests_failed": "n/a",
+        "tests_skipped": "n/a",
+        "regression": "n/a",
+        "idle": "n/a",
+        "resume": "n/a",
+        "inputs": "n/a",
+        "note": "FIRST REFERENCE RUNS with the search on (proposed ag1, ia2ag1): main, idle, IA2 mixed default, mixed retry and loan_buy; main, idle, mixed default and loan_buy identical to the earlier runs of the same code (W6)"
+      },
+      {
+        "date": "2026-12-23",
+        "kind": "integrated",
+        "commit": "d9bdb2a",
+        "baseline": "IA2S145F",
+        "tests_total": "n/a",
+        "tests_failed": "n/a",
+        "tests_skipped": "n/a",
+        "regression": "SAME",
+        "idle": "n/a",
+        "resume": "n/a",
+        "inputs": "n/a",
+        "note": "search off: IA2 mixed default, mixed retry and loan_buy identical to ia2s145f"
+      },
+      {
+        "date": "2026-12-23",
+        "kind": "fresh",
+        "commit": "d9bdb2a",
+        "baseline": "none",
+        "tests_total": "n/a",
+        "tests_failed": "n/a",
+        "tests_skipped": "n/a",
+        "regression": "n/a",
+        "idle": "n/a",
+        "resume": "SAME",
+        "inputs": "n/a",
+        "note": "FIRST REFERENCE RUN of the career defaults with the original transfer search on (proposed fd2): five seasons, idle user; resume identical; state identical to the earlier run of the same code (W7)"
+      },
+      {
+        "date": "2026-12-23",
+        "kind": "fresh",
+        "commit": "d9bdb2a",
+        "baseline": "FD1",
+        "tests_total": "n/a",
+        "tests_failed": "n/a",
+        "tests_skipped": "n/a",
+        "regression": "SAME",
+        "idle": "n/a",
+        "resume": "SAME",
+        "inputs": "n/a",
+        "note": "earlier career defaults with the search off (PES_AUDIT_AGENTS=0 PES_AUDIT_DEFAULTS=1), save / resume: SAME"
+      },
+      {
+        "date": "2026-12-23",
+        "kind": "fresh",
+        "commit": "d9bdb2a",
+        "baseline": "FC1J",
+        "tests_total": "n/a",
+        "tests_failed": "n/a",
+        "tests_skipped": "n/a",
+        "regression": "SAME",
+        "idle": "n/a",
+        "resume": "SAME",
+        "inputs": "n/a",
+        "note": "fresh career with save / resume, search off: SAME"
+      },
+      {
+        "date": "2026-12-23",
+        "kind": "gate",
+        "commit": "d9bdb2a",
+        "baseline": "C27KOFF",
+        "tests_total": "163",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "scouting off, search off: SAME; ctest 163 of 163"
+      },
+      {
+        "date": "2026-12-23",
+        "kind": "gate",
+        "commit": "d9bdb2a",
+        "baseline": "C27K",
+        "tests_total": "163",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "t7-january final tree (original transfer search the career default), search off as in the reference: SAME; ctest 163 of 163"
+      },
       {
         "date": "2026-12-23",
         "kind": "fresh",
@@ -1056,104 +1168,6 @@
         "resume": "n/a",
         "inputs": "unchanged",
         "note": "scouting off, SAME as s145doff"
-      },
-      {
-        "date": "2026-12-23",
-        "kind": "gate",
-        "commit": "576d90f",
-        "baseline": "S145D",
-        "tests_total": "161",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "s1b-close final tree (first window Disabled, career defaults): SAME as s145d; ctest 161 of 161"
-      },
-      {
-        "date": "2026-12-23",
-        "kind": "integrated",
-        "commit": "415bec1",
-        "baseline": "IA2S145",
-        "tests_total": "n/a",
-        "tests_failed": "n/a",
-        "tests_skipped": "n/a",
-        "regression": "DIFF",
-        "idle": "n/a",
-        "resume": "n/a",
-        "inputs": "n/a",
-        "note": "IA2 mixed default and retry differ from ia2s145 (August-start career: scouting, club pass of 1 August); 0 status transition violations in both and in loan_buy; agents-on fresh exit 0"
-      },
-      {
-        "date": "2026-12-23",
-        "kind": "fresh",
-        "commit": "415bec1",
-        "baseline": "FC1I",
-        "tests_total": "n/a",
-        "tests_failed": "n/a",
-        "tests_skipped": "n/a",
-        "regression": "DIFF METRICS,LOG,STATE,STEPS",
-        "idle": "n/a",
-        "resume": "SAME",
-        "inputs": "n/a",
-        "note": "s1b-close with rows 30 and 5: DIFF from step 31, the club pass of 1 August 2020"
-      },
-      {
-        "date": "2026-12-23",
-        "kind": "gate",
-        "commit": "415bec1",
-        "baseline": "C27JOFF",
-        "tests_total": "161",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "DIFF METRICS,LOG,STATE,STEPS",
-        "idle": "DIFF METRICS,LOG,STATE",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "s1b-close with rows 30 and 5, same causes"
-      },
-      {
-        "date": "2026-12-23",
-        "kind": "gate",
-        "commit": "415bec1",
-        "baseline": "C27J",
-        "tests_total": "161",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "DIFF METRICS,LOG,STATE,STEPS",
-        "idle": "DIFF METRICS,LOG,STATE",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "s1b-close with rows 30 and 5: vs s145c only the 5 August 2023 tournaments' fixtures (first state change S2023.oct matches), then step 662 when they are played"
-      },
-      {
-        "date": "2026-12-22",
-        "kind": "integrated",
-        "commit": "fb74e4b",
-        "baseline": "IA2S145",
-        "tests_total": "n/a",
-        "tests_failed": "n/a",
-        "tests_skipped": "n/a",
-        "regression": "DIFF",
-        "idle": "n/a",
-        "resume": "n/a",
-        "inputs": "n/a",
-        "note": "IA2 mixed default and retry differ from ia2s145 (packages A-E); loan_buy and agents-on fresh exit 0"
-      },
-      {
-        "date": "2026-12-22",
-        "kind": "gate",
-        "commit": "fb74e4b",
-        "baseline": "C27JOFF",
-        "tests_total": "160",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "DIFF METRICS,LOG,STATE,STEPS",
-        "idle": "DIFF METRICS,LOG,STATE",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "s1b-close packages A-E, same causes"
       }
     ],
     "configurations": 2
@@ -1172,6 +1186,6 @@
   },
   "review_flags": [],
   "editorial_as_of": "2026-12-23",
-  "source_commit": "d8e9aeb"
+  "source_commit": "1707c34"
 }</script>
 <script src="dashboard.js"></script><script src="research.js" defer></script><script src="ps4.js" defer></script><script src="external.js" defer></script></body></html>
