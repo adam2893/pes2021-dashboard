@@ -3,7 +3,7 @@
 <body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><div class="brand"><span class="mark">21</span><div><b>PES 2021</b><small>RECONSTRUCTION</small></div></div><nav aria-label="Dashboard sections"><a href="#overview">Overview</a><a href="#roadmap">Roadmap</a><a href="#master-league">Master League</a><a href="#verification">Verification</a><a href="#research">Research</a><a href="#ps4-eboot">PS4 Eboot Analysis</a><a href="#changelog">Changelog</a></nav><p class="side-note">Independent research project<br>Portable native implementation</p></aside>
 <main id="main"><header class="top"><span>PROJECT TRACKER / DEVELOPMENT</span><span id="freshness"></span></header><noscript>JavaScript is required to display the project data.</noscript><p id="error" hidden></p><section id="overview"></section><section id="roadmap"></section><section id="master-league"></section><section id="verification"></section><section id="research"></section><section id="ps4-eboot"></section><section id="external"></section><section id="changelog"></section><footer id="footer"></footer></main>
 <script type="application/json" id="summary-data">{
-  "updated": "2026-12-23 07:05 UTC",
+  "updated": "2026-12-23 07:39 UTC",
   "freshness": {
     "published": "2026-12-23",
     "editorial_reviewed_at": "2026-12-23",
@@ -13,16 +13,16 @@
   },
   "headline": {
     "stages": {
-      "blocked": 0,
-      "active": 1,
       "deferred": 1,
-      "complete": 2,
+      "pending": 2,
+      "active": 1,
+      "blocked": 0,
       "partial": 2,
-      "pending": 3
+      "complete": 3
     },
-    "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: The computer clubs' original transfer search (T7) was approved on 23 December 2026 and is now the default in every career, so the 'transfer frequency' setting works. The full check after the merge closes the stage; next is compatibility and clean-up (S1c)."
+    "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: The computer clubs' original transfer search (T7) is finished and is the default in every career since 23 December 2026. Next is compatibility and clean-up (S1c): the club ranking that changes twice a year, the knockout rounds of the national tournaments, rare transfer commands and a large community database."
   },
-  "focus": "The computer clubs' original transfer search (T7) was approved on 23 December 2026 and is now the default in every career, so the 'transfer frequency' setting works. The full check after the merge closes the stage; next is compatibility and clean-up (S1c)",
+  "focus": "The computer clubs' original transfer search (T7) is finished and is the default in every career since 23 December 2026. Next is compatibility and clean-up (S1c): the club ranking that changes twice a year, the knockout rounds of the national tournaments, rare transfer commands and a large community database",
   "areas": [
     {
       "name": "Standard career creation",
@@ -356,8 +356,8 @@
     "intro": "Recorded comparisons with the real game (snapshots and every random roll logged on a virtual machine, the same days replayed in the reconstruction), regression results and long runs of the model alone. Each item names its kind and date.",
     "items": [
       {
-        "value": "161 of 161",
-        "label": "tests passed at the latest verified master commit (54e3506, baseline C27K, 2026-12-23; 0 skipped). Equivalence with the approved baseline, not with the original game.",
+        "value": "163 of 163",
+        "label": "tests passed at the latest verified master commit (1707c34, baseline C27K, 2026-12-23; 0 skipped). Equivalence with the approved baseline, not with the original game.",
         "kind": "regression",
         "as_of": "2026-12-23"
       },
@@ -445,16 +445,18 @@
   ],
   "left": [
     {
-      "group": "Current work: closing the transfer search stage (T7)",
+      "group": "Current work: compatibility and clean-up (S1c)",
       "items": [
-        "The full check after the merge.",
-        "Then the plan for the compatibility and clean-up stage (S1c)."
+        "Club ranking rebuilt twice a year and the knockout rounds of the national tournaments; recorded careers for both are already held.",
+        "Rare transfer commands of the user, and rules that no recorded career shows.",
+        "Competition faults with a large community database (Football Life 2027).",
+        "A verdict for every documented shortcut in the code."
       ]
     },
     {
       "group": "Playable mode and beyond",
       "items": [
-        "Compatibility clean-up (S1c), including the knockout rounds of the national tournaments and the club ranking; news (S1d) and management lifecycle (S1e).",
+        "News (S1d) and management lifecycle (S1e).",
         "Architecture audit and career creation in the program (S2), then the original menus and screens (UI).",
         "Match engine reconstruction (ME)."
       ]
@@ -489,15 +491,15 @@
     {
       "id": "T7",
       "name": "Original transfer search",
-      "status": "active",
-      "summary": "The computer clubs' own search and negotiation rules, approved as the default on 23 December 2026 with three small accepted differences. The full check after the merge closes the stage.",
+      "status": "complete",
+      "summary": "The computer clubs' own search and negotiation rules are the default since 23 December 2026, with three small accepted differences. All comparison runs repeated exactly after the merge.",
       "reviewed_at": "2026-12-23",
       "track": "reconstruction"
     },
     {
       "id": "S1c",
       "name": "Compatibility and cleanup",
-      "status": "pending",
+      "status": "active",
       "summary": "Remove remaining compatibility shortcuts and handle the cases left by the career simulation stage: the national tournaments' knockout rounds, the twice-yearly club ranking, one late loan return, rare negotiation commands, and competition faults with a large community database.",
       "reviewed_at": "2026-12-23",
       "track": "reconstruction"
@@ -904,6 +906,11 @@
       "date": "2026-12-23",
       "title": "The original transfer search is now the default",
       "text": "Computer clubs now look for players, bid and lend by the game's own rules in every career, and the 'transfer frequency' setting works. Three small differences are accepted as current limits: slightly more releases in summer 2023, fewer loan returns in January 2024, and about 8 percent fewer new loans in three windows. Saves of earlier development versions can no longer be read. Why one recorded January had five extra search days has a provisional explanation, and no full career played by a person has been tested yet."
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Transfer search stage closed",
+      "text": "After the merge, all 163 tests passed and every long comparison run, with the original transfer search on and off, was identical to the approved references. The stage is closed. A first look at the next stage showed that recorded careers already cover two of its main items day by day: the club ranking that changes in late June and late December, and the knockout rounds of the European finals."
     }
   ],
   "counts": {
@@ -924,27 +931,125 @@
     "ps4_named_function_records": 70
   },
   "verification": {
-    "verified_commit": "54e3506",
+    "verified_commit": "1707c34",
     "verified_as_of": "2026-12-23",
     "baseline": "C27K",
-    "tests_total": 161,
+    "tests_total": 163,
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "1707c34",
-    "commits_since_verified": 16,
+    "master_commit": "db458d9",
+    "commits_since_verified": 1,
     "master_is_verified": false,
-    "code_changed_since_verified": true,
+    "code_changed_since_verified": false,
     "fresh": {
       "date": "2026-12-23",
-      "commit": "d9bdb2a",
-      "baseline": "none",
+      "commit": "1707c34",
+      "baseline": "AG1+IA2AG1",
       "kind": "integrated",
-      "comparison": "n/a",
+      "comparison": "SAME",
       "resume": "n/a",
       "unsupported_classes": "n/a"
     },
     "recent": [
+      {
+        "date": "2026-12-23",
+        "kind": "integrated",
+        "commit": "1707c34",
+        "baseline": "AG1+IA2AG1",
+        "tests_total": "n/a",
+        "tests_failed": "n/a",
+        "tests_skipped": "n/a",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "n/a",
+        "note": "post-merge of T7, search on: main and idle audit identical to ag1; IA2 mixed default, mixed retry and loan_buy identical to ia2ag1"
+      },
+      {
+        "date": "2026-12-23",
+        "kind": "integrated",
+        "commit": "1707c34",
+        "baseline": "IA2S145F",
+        "tests_total": "n/a",
+        "tests_failed": "n/a",
+        "tests_skipped": "n/a",
+        "regression": "SAME",
+        "idle": "n/a",
+        "resume": "n/a",
+        "inputs": "n/a",
+        "note": "post-merge of T7, search off: IA2 mixed default, mixed retry and loan_buy identical to ia2s145f"
+      },
+      {
+        "date": "2026-12-23",
+        "kind": "fresh",
+        "commit": "1707c34",
+        "baseline": "FD2",
+        "tests_total": "n/a",
+        "tests_failed": "n/a",
+        "tests_skipped": "n/a",
+        "regression": "SAME",
+        "idle": "n/a",
+        "resume": "SAME",
+        "inputs": "n/a",
+        "note": "post-merge of T7: career defaults with the original transfer search on, five seasons, save / resume: SAME"
+      },
+      {
+        "date": "2026-12-23",
+        "kind": "fresh",
+        "commit": "1707c34",
+        "baseline": "FD1",
+        "tests_total": "n/a",
+        "tests_failed": "n/a",
+        "tests_skipped": "n/a",
+        "regression": "SAME",
+        "idle": "n/a",
+        "resume": "SAME",
+        "inputs": "n/a",
+        "note": "post-merge of T7: earlier career defaults with the search off, save / resume: SAME"
+      },
+      {
+        "date": "2026-12-23",
+        "kind": "fresh",
+        "commit": "1707c34",
+        "baseline": "FC1J",
+        "tests_total": "n/a",
+        "tests_failed": "n/a",
+        "tests_skipped": "n/a",
+        "regression": "SAME",
+        "idle": "n/a",
+        "resume": "SAME",
+        "inputs": "n/a",
+        "note": "post-merge of T7: fresh career with save / resume, search off: SAME"
+      },
+      {
+        "date": "2026-12-23",
+        "kind": "post-merge",
+        "commit": "1707c34",
+        "baseline": "C27KOFF",
+        "tests_total": "163",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "post-merge of T7, scouting off, search off: SAME; ctest 163 of 163"
+      },
+      {
+        "date": "2026-12-23",
+        "kind": "post-merge",
+        "commit": "1707c34",
+        "baseline": "C27K",
+        "tests_total": "163",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "post-merge of T7 on master (gate125), search off as in the reference: SAME; ctest 163 of 163"
+      },
       {
         "date": "2026-12-23",
         "kind": "integrated",
@@ -1070,104 +1175,6 @@
         "resume": "SAME",
         "inputs": "n/a",
         "note": "post-merge: fresh career with save / resume, SAME"
-      },
-      {
-        "date": "2026-12-23",
-        "kind": "integrated",
-        "commit": "54e3506",
-        "baseline": "IA2S145F",
-        "tests_total": "n/a",
-        "tests_failed": "n/a",
-        "tests_skipped": "n/a",
-        "regression": "SAME",
-        "idle": "n/a",
-        "resume": "n/a",
-        "inputs": "n/a",
-        "note": "post-merge: IA2 mixed default, mixed retry and loan_buy identical to ia2s145f; agents-on fresh career metrics and state identical to s145fag"
-      },
-      {
-        "date": "2026-12-23",
-        "kind": "post-merge",
-        "commit": "54e3506",
-        "baseline": "C27KOFF",
-        "tests_total": "161",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "scouting off, SAME; ctest 161 of 161"
-      },
-      {
-        "date": "2026-12-23",
-        "kind": "post-merge",
-        "commit": "54e3506",
-        "baseline": "C27K",
-        "tests_total": "161",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "master after the s1b-close merge, SAME; ctest 161 of 161"
-      },
-      {
-        "date": "2026-12-23",
-        "kind": "integrated",
-        "commit": "576d90f",
-        "baseline": "S145D_IA2",
-        "tests_total": "n/a",
-        "tests_failed": "n/a",
-        "tests_skipped": "n/a",
-        "regression": "SAME",
-        "idle": "n/a",
-        "resume": "n/a",
-        "inputs": "n/a",
-        "note": "IA2 mixed default, mixed retry and loan_buy identical to s145d_*; agents-on fresh career metrics and state identical to s145dag"
-      },
-      {
-        "date": "2026-12-23",
-        "kind": "fresh",
-        "commit": "576d90f",
-        "baseline": "none",
-        "tests_total": "n/a",
-        "tests_failed": "n/a",
-        "tests_skipped": "n/a",
-        "regression": "n/a",
-        "idle": "n/a",
-        "resume": "SAME",
-        "inputs": "n/a",
-        "note": "FIRST REFERENCE RUN of the career defaults (PES_AUDIT_DEFAULTS=1): scouting, player events and incoming offers together, five seasons, idle user; 152 offers queued and posted, 305 event posts, 132 scout steps; no new invariant break; state and steps equal the earlier configuration with PES_AUDIT_OFFERS=1"
-      },
-      {
-        "date": "2026-12-23",
-        "kind": "fresh",
-        "commit": "576d90f",
-        "baseline": "S145DFC",
-        "tests_total": "n/a",
-        "tests_failed": "n/a",
-        "tests_skipped": "n/a",
-        "regression": "SAME",
-        "idle": "n/a",
-        "resume": "SAME",
-        "inputs": "n/a",
-        "note": "fresh career, earlier configuration, SAME as s145dfc"
-      },
-      {
-        "date": "2026-12-23",
-        "kind": "gate",
-        "commit": "576d90f",
-        "baseline": "S145DOFF",
-        "tests_total": "161",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "scouting off, SAME as s145doff"
       }
     ],
     "configurations": 2
@@ -1186,6 +1193,6 @@
   },
   "review_flags": [],
   "editorial_as_of": "2026-12-23",
-  "source_commit": "1707c34"
+  "source_commit": "db458d9"
 }</script>
 <script src="dashboard.js"></script><script src="research.js" defer></script><script src="ps4.js" defer></script><script src="external.js" defer></script></body></html>
