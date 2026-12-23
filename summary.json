@@ -9,12 +9,12 @@
   },
   "headline": {
     "stages": {
-      "active": 1,
-      "pending": 3,
-      "blocked": 0,
       "deferred": 1,
       "partial": 2,
-      "complete": 2
+      "blocked": 0,
+      "pending": 3,
+      "complete": 2,
+      "active": 1
     },
     "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: The career simulation stage (S1b) was accepted on 23 December 2026. Now: the computer clubs' original transfer search (T7), starting with its one open difference, too few transfers in January."
   },
@@ -913,8 +913,8 @@
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "d140316",
-    "commits_since_verified": 3,
+    "master_commit": "d8e9aeb",
+    "commits_since_verified": 4,
     "master_is_verified": false,
     "code_changed_since_verified": false,
     "fresh": {
@@ -1168,5 +1168,5 @@
   },
   "review_flags": [],
   "editorial_as_of": "2026-12-23",
-  "source_commit": "d140316"
+  "source_commit": "d8e9aeb"
 }
