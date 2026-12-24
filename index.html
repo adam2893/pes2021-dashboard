@@ -3,7 +3,7 @@
 <body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><div class="brand"><span class="mark">21</span><div><b>PES 2021</b><small>RECONSTRUCTION</small></div></div><nav aria-label="Dashboard sections"><a href="#overview">Overview</a><a href="#roadmap">Roadmap</a><a href="#master-league">Master League</a><a href="#verification">Verification</a><a href="#research">Research</a><a href="#ps4-eboot">PS4 Eboot Analysis</a><a href="#changelog">Changelog</a></nav><p class="side-note">Independent research project<br>Portable native implementation</p></aside>
 <main id="main"><header class="top"><span>PROJECT TRACKER / DEVELOPMENT</span><span id="freshness"></span></header><noscript>JavaScript is required to display the project data.</noscript><p id="error" hidden></p><section id="overview"></section><section id="roadmap"></section><section id="master-league"></section><section id="verification"></section><section id="research"></section><section id="ps4-eboot"></section><section id="external"></section><section id="changelog"></section><footer id="footer"></footer></main>
 <script type="application/json" id="summary-data">{
-  "updated": "2026-12-24 08:33 UTC",
+  "updated": "2026-12-24 08:46 UTC",
   "freshness": {
     "published": "2026-12-24",
     "editorial_reviewed_at": "2026-12-24",
@@ -13,12 +13,12 @@
   },
   "headline": {
     "stages": {
+      "deferred": 1,
       "blocked": 0,
-      "complete": 4,
       "pending": 2,
       "partial": 1,
       "active": 1,
-      "deferred": 1
+      "complete": 4
     },
     "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: News, messages and story events (S1d): careers now store the manager's messages on the right day. Next: the rules behind the remaining messages, then the story scenes.."
   },
@@ -374,8 +374,8 @@
     "intro": "Recorded comparisons with the real game (snapshots and every random roll logged on a virtual machine, the same days replayed in the reconstruction), regression results and long runs of the model alone. Each item names its kind and date.",
     "items": [
       {
-        "value": "175 of 175",
-        "label": "tests passed at the latest verified master commit (4707fb3, baseline AG3, 2026-12-24; 0 skipped). Equivalence with the approved baseline, not with the original game.",
+        "value": "176 of 176",
+        "label": "tests passed at the latest verified master commit (71b234f8, baseline AG4, 2026-12-24; 0 skipped). Equivalence with the approved baseline, not with the original game.",
         "kind": "regression",
         "as_of": "2026-12-24"
       },
@@ -977,17 +977,17 @@
     "ps4_named_function_records": 210
   },
   "verification": {
-    "verified_commit": "4707fb3",
+    "verified_commit": "71b234f8",
     "verified_as_of": "2026-12-24",
-    "baseline": "AG3",
-    "tests_total": 175,
+    "baseline": "AG4",
+    "tests_total": 176,
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "71b234f8",
-    "commits_since_verified": 3,
+    "master_commit": "b784c661",
+    "commits_since_verified": 1,
     "master_is_verified": false,
-    "code_changed_since_verified": true,
+    "code_changed_since_verified": false,
     "fresh": {
       "date": "2026-12-24",
       "commit": "3f9f40d",
@@ -998,6 +998,20 @@
       "unsupported_classes": "n/a"
     },
     "recent": [
+      {
+        "date": "2026-12-24",
+        "kind": "post-merge",
+        "commit": "71b234f8",
+        "baseline": "AG4",
+        "tests_total": "176",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "S1d integration 1 on master (package A to C and the first July of an August start): main, idle, career defaults, resume and scripted runs identical to the new references ag4, fd5 and ia2ag4"
+      },
       {
         "date": "2026-12-24",
         "kind": "gate",
@@ -1207,20 +1221,6 @@
         "resume": "n/a",
         "inputs": "n/a",
         "note": "scripted users mixed, mixed retry and loan_buy: 0 missing competitions, boundary none; new orphan entries led to a fault older than S1c (contracts of earlier offers stayed registered after a successful negotiation); corrected afterwards, not promoted"
-      },
-      {
-        "date": "2026-12-24",
-        "kind": "fresh",
-        "commit": "dff3df9",
-        "baseline": "FD3",
-        "tests_total": "n/a",
-        "tests_failed": "n/a",
-        "tests_skipped": "n/a",
-        "regression": "DIFF METRICS,LOG,STATE,STEPS",
-        "idle": "n/a",
-        "resume": "SAME",
-        "inputs": "n/a",
-        "note": "career defaults, five seasons: 0 missing competitions, save and resume identical, first difference from s146e on 6 March 2022 (the friendly); not promoted"
       }
     ],
     "configurations": 1
@@ -1239,6 +1239,6 @@
   },
   "review_flags": [],
   "editorial_as_of": "2026-12-24",
-  "source_commit": "71b234f8"
+  "source_commit": "b784c661"
 }</script>
 <script src="dashboard.js"></script><script src="research.js" defer></script><script src="ps4.js" defer></script><script src="external.js" defer></script></body></html>
