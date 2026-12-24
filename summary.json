@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24 08:46 UTC",
+  "updated": "2026-12-24 23:46 UTC",
   "freshness": {
     "published": "2026-12-24",
     "editorial_reviewed_at": "2026-12-24",
@@ -956,21 +956,21 @@
     }
   ],
   "counts": {
-    "named_addresses": 2622,
-    "tests": 177,
-    "port_rows_total": 493,
+    "named_addresses": 2841,
+    "tests": 186,
+    "port_rows_total": 505,
     "port_rows_by_status": {
-      "reimplemented": 482,
+      "reimplemented": 494,
       "in host": 11,
       "verified": 0,
       "named": 0
     },
     "port_rows_by_fidelity": {
-      "exact": 303,
-      "behavioural": 190
+      "exact": 312,
+      "behavioural": 193
     },
-    "findings_entries": 442,
-    "ps4_named_function_records": 210
+    "findings_entries": 448,
+    "ps4_named_function_records": 212
   },
   "verification": {
     "verified_commit": "71b234f8",
@@ -980,10 +980,10 @@
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "b784c661",
-    "commits_since_verified": 1,
+    "master_commit": "2e3f97a7",
+    "commits_since_verified": 2,
     "master_is_verified": false,
-    "code_changed_since_verified": false,
+    "code_changed_since_verified": true,
     "fresh": {
       "date": "2026-12-24",
       "commit": "3f9f40d",
@@ -994,6 +994,20 @@
       "unsupported_classes": "n/a"
     },
     "recent": [
+      {
+        "date": "2026-12-25",
+        "kind": "gate",
+        "commit": "09bfa949",
+        "baseline": "AG4",
+        "tests_total": "184",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "DIFF METRICS,LOG,STATE",
+        "idle": "DIFF METRICS,LOG,STATE",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "S1d packages D to G (integration 2 candidate): every career changes as planned (match results and awards, the user's pass on its own date, players of the year; first difference per commit proved by variants); resume equal, competition family failures 0 in all seven runs, scripted runs without an orphan contract"
+      },
       {
         "date": "2026-12-24",
         "kind": "post-merge",
@@ -1203,20 +1217,6 @@
         "resume": "n/a",
         "inputs": "unchanged",
         "note": "incomplete: the build had no build type (unoptimised), ctest reached its 3000 s limit after 150 passed and 0 failed, 17 not run; main, idle and career runs identical to s146f; repeated as s147b, not promoted"
-      },
-      {
-        "date": "2026-12-24",
-        "kind": "integrated",
-        "commit": "dff3df9",
-        "baseline": "IA2AG2",
-        "tests_total": "n/a",
-        "tests_failed": "n/a",
-        "tests_skipped": "n/a",
-        "regression": "DIFF",
-        "idle": "n/a",
-        "resume": "n/a",
-        "inputs": "n/a",
-        "note": "scripted users mixed, mixed retry and loan_buy: 0 missing competitions, boundary none; new orphan entries led to a fault older than S1c (contracts of earlier offers stayed registered after a successful negotiation); corrected afterwards, not promoted"
       }
     ],
     "configurations": 1
@@ -1233,7 +1233,12 @@
     "rtti_mapped": 1034,
     "rtti_vtables": 13745
   },
-  "review_flags": [],
+  "review_flags": [
+    {
+      "kind": "ps4",
+      "text": "PS4 project identities differ between the seeds (212) and the PS4 export (210): regenerate the export."
+    }
+  ],
   "editorial_as_of": "2026-12-24",
-  "source_commit": "b784c661"
+  "source_commit": "2e3f97a7"
 }
