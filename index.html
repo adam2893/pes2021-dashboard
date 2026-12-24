@@ -3,26 +3,26 @@
 <body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><div class="brand"><span class="mark">21</span><div><b>PES 2021</b><small>RECONSTRUCTION</small></div></div><nav aria-label="Dashboard sections"><a href="#overview">Overview</a><a href="#roadmap">Roadmap</a><a href="#master-league">Master League</a><a href="#verification">Verification</a><a href="#research">Research</a><a href="#ps4-eboot">PS4 Eboot Analysis</a><a href="#changelog">Changelog</a></nav><p class="side-note">Independent research project<br>Portable native implementation</p></aside>
 <main id="main"><header class="top"><span>PROJECT TRACKER / DEVELOPMENT</span><span id="freshness"></span></header><noscript>JavaScript is required to display the project data.</noscript><p id="error" hidden></p><section id="overview"></section><section id="roadmap"></section><section id="master-league"></section><section id="verification"></section><section id="research"></section><section id="ps4-eboot"></section><section id="external"></section><section id="changelog"></section><footer id="footer"></footer></main>
 <script type="application/json" id="summary-data">{
-  "updated": "2026-12-24 02:23 UTC",
+  "updated": "2026-12-24 02:43 UTC",
   "freshness": {
     "published": "2026-12-24",
-    "editorial_reviewed_at": "2026-12-23",
+    "editorial_reviewed_at": "2026-12-24",
     "oldest_subsystem_review": "2026-12-20",
-    "verification_as_of": "2026-12-23",
+    "verification_as_of": "2026-12-24",
     "ps4_reference_as_of": "2026-12-24T13:22:11"
   },
   "headline": {
     "stages": {
+      "blocked": 0,
+      "partial": 1,
       "pending": 2,
       "active": 1,
-      "complete": 3,
       "deferred": 1,
-      "blocked": 0,
-      "partial": 2
+      "complete": 4
     },
-    "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Compatibility and clean-up (S1c): all work packages are done, and the remaining limits are listed for acceptance. News, messages and story events (S1d) come next.."
+    "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: News, messages and story events (S1d): the plan is written and waits for approval. The compatibility and clean-up stage (S1c) is closed.."
   },
-  "focus": "Compatibility and clean-up (S1c): all work packages are done, and the remaining limits are listed for acceptance. News, messages and story events (S1d) come next.",
+  "focus": "News, messages and story events (S1d): the plan is written and waits for approval. The compatibility and clean-up stage (S1c) is closed.",
   "areas": [
     {
       "name": "Standard career creation",
@@ -69,7 +69,7 @@
       "runtime": "Many individual rules match recorded game runs. In three recorded careers the computer clubs' moves of 1 August 2020 agree completely, and the days on which the simulation stops follow the game's rule. Every integration passes the full regression gate and a fresh-career audit with a save-and-resume round trip (regression consistency, not proof against the game).",
       "uncertainties": "Small differences of the transfer search with no known cause, most owner objectives not seen in a recorded run, and rare cases listed as limits in the closure report.",
       "blocked": "",
-      "next": "Stage accepted within its documented limits. Its open points are assigned to later stages; compatibility and clean-up (S1c) comes first.",
+      "next": "Stage accepted within its documented limits. Its open points are assigned to later stages; compatibility and clean-up (S1c) is closed, news and messages (S1d) come next.",
       "verification": [
         "regression",
         "resume",
@@ -78,7 +78,7 @@
         "runtime",
         "static"
       ],
-      "reviewed_at": "2026-12-23"
+      "reviewed_at": "2026-12-24"
     },
     {
       "name": "Initial development and scouting",
@@ -207,14 +207,14 @@
       "implemented": "The original search and negotiation, on by default, including the exclusion of players in the user's open offers and agreed deals. The search position is part of the saved career. The earlier behavioural model is kept behind an option.",
       "static": "The original search and negotiation, including the exclusion of players in the user's open offers and agreed deals, are reconstructed from the executable.",
       "runtime": "Four recorded careers. The computer clubs' moves on 1 August 2020 (25, 24 and 23 deals) agree completely with the game. With the original search on, ten simulated courses give 227 to 256 permanent moves in January 2023 against the game's 244, 193 to 228 in January 2024 against 213, and 873 to 950 in summer 2023 against 881; the behavioural model gives about 1,000 in summer 2023 and about 250 in January 2024. With the first window disabled the game and both models make the same 2 moves.",
-      "uncertainties": "With the original search on, new loans are about 8 percent fewer than in three of the recorded windows, a few more players are released in summer and a few fewer loans end in January; the causes are not known. The game repeats its work on a transfer deadline day while the user acts; the reconstruction runs that day once, and the reason for the repeats is a provisional reading. No full career played by a person has been run with the search.",
+      "uncertainties": "With the original search on, new loans are about 8 percent fewer than in three of the recorded windows, a few more players are released in summer and a few fewer loans end in January; the causes are not known. On a transfer deadline day the game repeats its transfer work while the user acts; the reconstruction now does this hour by hour, and its hours equal one recorded deadline day. No full career played by a person has been run with the search.",
       "blocked": "",
-      "next": "The transfer deadline day, in the clean-up stage (S1c).",
+      "next": "Messages about transfers, in the news stage (S1d).",
       "verification": [
         "behavioural",
         "longrun"
       ],
-      "reviewed_at": "2026-12-23"
+      "reviewed_at": "2026-12-24"
     },
     {
       "name": "Finances",
@@ -356,10 +356,10 @@
     "intro": "Recorded comparisons with the real game (snapshots and every random roll logged on a virtual machine, the same days replayed in the reconstruction), regression results and long runs of the model alone. Each item names its kind and date.",
     "items": [
       {
-        "value": "165 of 165",
-        "label": "tests passed at the latest verified master commit (c1661f3, baseline AG2, 2026-12-23; 0 skipped). Equivalence with the approved baseline, not with the original game.",
+        "value": "167 of 167",
+        "label": "tests passed at the latest verified master commit (3f9f40d, baseline AG3, 2026-12-24; 0 skipped). Equivalence with the approved baseline, not with the original game.",
         "kind": "regression",
-        "as_of": "2026-12-23"
+        "as_of": "2026-12-24"
       },
       {
         "value": "661 of 662",
@@ -445,15 +445,15 @@
   ],
   "left": [
     {
-      "group": "Current work: compatibility and clean-up (S1c)",
+      "group": "Current work: news, messages and story events (S1d)",
       "items": [
-        "Acceptance of the remaining limits: a few exchange deals that stop with a report, and competition formats that only community databases have."
+        "Approval of the plan, then the messages of a career and the events that cause them."
       ]
     },
     {
       "group": "Playable mode and beyond",
       "items": [
-        "News (S1d) and management lifecycle (S1e).",
+        "Management lifecycle (S1e).",
         "Architecture audit and career creation in the program (S2), then the original menus and screens (UI).",
         "Match engine reconstruction (ME)."
       ]
@@ -496,17 +496,17 @@
     {
       "id": "S1c",
       "name": "Compatibility and cleanup",
-      "status": "active",
-      "summary": "Remove remaining compatibility shortcuts and handle the cases left by the career simulation stage. All five work packages are done: the check of every documented shortcut, the club ranking and national tournaments, the manager's rare transfer commands with the deadline day, rules no recorded career shows, and a new career's first season. The stage closes when the few remaining limits are accepted.",
-      "reviewed_at": "2026-12-23",
+      "status": "complete",
+      "summary": "Accepted on 24 December 2026: every documented shortcut checked, the club ranking and national tournaments, the manager's rare transfer commands with the deadline day, rules no recorded career shows, and a new career's first season. Accepted limits: three rare exchange deals stop with a report, and competition formats that only community databases have are not built.",
+      "reviewed_at": "2026-12-24",
       "track": "reconstruction"
     },
     {
       "id": "S1d",
       "name": "News and narrative",
-      "status": "partial",
-      "summary": "Some news and message generation exists; the rest is scheduled after S1b.",
-      "reviewed_at": "2026-12-14",
+      "status": "active",
+      "summary": "Some news and message generation exists. The plan for the rest is written; the work starts after its approval.",
+      "reviewed_at": "2026-12-24",
       "track": "reconstruction"
     },
     {
@@ -918,6 +918,11 @@
       "date": "2026-12-23",
       "title": "Rare transfer commands, the deadline day and a complete first season",
       "text": "The manager can offer own players in exchange, haggle over a sale and complete it, and play the last day of a transfer window hour by hour. The owner's objectives and prize money follow the game for every kind of league. A new career's first season has all its competitions; before, the calendar-year leagues and cups stood empty from January. Many of these rules were checked against the game's own code in an emulator, some only by reading that code; a few exchange deals still stop with a report."
+    },
+    {
+      "date": "2026-12-24",
+      "title": "Compatibility and clean-up stage closed",
+      "text": "The last three work packages are in the main version: rare transfer commands of the manager, the transfer deadline day, the owner's objectives and prize money, and a complete first season. A fault found on the way is fixed: contracts of earlier offers no longer stay behind after an agreed deal. All 167 tests passed and every long comparison run was identical to the new reference results. Three rare exchange deals still stop with a report."
     }
   ],
   "counts": {
@@ -938,27 +943,83 @@
     "ps4_named_function_records": 72
   },
   "verification": {
-    "verified_commit": "c1661f3",
-    "verified_as_of": "2026-12-23",
-    "baseline": "AG2",
-    "tests_total": 165,
+    "verified_commit": "3f9f40d",
+    "verified_as_of": "2026-12-24",
+    "baseline": "AG3",
+    "tests_total": 167,
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "3f9f40d",
-    "commits_since_verified": 2,
+    "master_commit": "ad0ecbb",
+    "commits_since_verified": 1,
     "master_is_verified": false,
-    "code_changed_since_verified": true,
+    "code_changed_since_verified": false,
     "fresh": {
       "date": "2026-12-24",
-      "commit": "15df694",
-      "baseline": "IA2AG2",
+      "commit": "3f9f40d",
+      "baseline": "IA2AG3",
       "kind": "integrated",
-      "comparison": "DIFF",
+      "comparison": "SAME",
       "resume": "n/a",
       "unsupported_classes": "n/a"
     },
     "recent": [
+      {
+        "date": "2026-12-24",
+        "kind": "promotion",
+        "commit": "15df694",
+        "baseline": "AG3",
+        "tests_total": "n/a",
+        "tests_failed": "n/a",
+        "tests_skipped": "n/a",
+        "regression": "n/a",
+        "idle": "n/a",
+        "resume": "n/a",
+        "inputs": "n/a",
+        "note": "references ag3, fd4 and ia2ag3 made from chain s147b (user approval 2026-12-24); earlier references unchanged"
+      },
+      {
+        "date": "2026-12-24",
+        "kind": "integrated",
+        "commit": "3f9f40d",
+        "baseline": "IA2AG3",
+        "tests_total": "n/a",
+        "tests_failed": "n/a",
+        "tests_skipped": "n/a",
+        "regression": "SAME",
+        "idle": "n/a",
+        "resume": "n/a",
+        "inputs": "n/a",
+        "note": "post-merge of S1c packages C, D and E: scripted users mixed, mixed retry and loan_buy identical to ia2ag3; 0 missing competitions"
+      },
+      {
+        "date": "2026-12-24",
+        "kind": "fresh",
+        "commit": "3f9f40d",
+        "baseline": "FD4",
+        "tests_total": "n/a",
+        "tests_failed": "n/a",
+        "tests_skipped": "n/a",
+        "regression": "SAME",
+        "idle": "n/a",
+        "resume": "SAME",
+        "inputs": "n/a",
+        "note": "post-merge of S1c packages C, D and E: career defaults, five seasons, save / resume: identical to fd4"
+      },
+      {
+        "date": "2026-12-24",
+        "kind": "post-merge",
+        "commit": "3f9f40d",
+        "baseline": "AG3",
+        "tests_total": "167",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "post-merge of S1c packages C, D and E on master (gate125): main and idle audit identical to ag3; ctest 167 of 167; closes S1c"
+      },
       {
         "date": "2026-12-24",
         "kind": "integrated",
@@ -1126,62 +1187,6 @@
         "resume": "SAME",
         "inputs": "n/a",
         "note": "post-merge of S1c package B: career defaults, five seasons, save / resume: identical to fd3"
-      },
-      {
-        "date": "2026-12-23",
-        "kind": "post-merge",
-        "commit": "c1661f3",
-        "baseline": "AG2",
-        "tests_total": "165",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "post-merge of S1c package B on master (gate125), search on: main and idle audit identical to ag2; ctest 165 of 165"
-      },
-      {
-        "date": "2026-12-23",
-        "kind": "fresh",
-        "commit": "4c7718a",
-        "baseline": "FD2",
-        "tests_total": "n/a",
-        "tests_failed": "n/a",
-        "tests_skipped": "n/a",
-        "regression": "DIFF METRICS,LOG,STATE,STEPS",
-        "idle": "n/a",
-        "resume": "SAME",
-        "inputs": "n/a",
-        "note": "career defaults, five seasons, idle user: becomes fd3; first difference 28 November 2020 (condition boost of the user's club); save and resume identical"
-      },
-      {
-        "date": "2026-12-23",
-        "kind": "integrated",
-        "commit": "4c7718a",
-        "baseline": "IA2AG1",
-        "tests_total": "n/a",
-        "tests_failed": "n/a",
-        "tests_skipped": "n/a",
-        "regression": "DIFF",
-        "idle": "n/a",
-        "resume": "n/a",
-        "inputs": "n/a",
-        "note": "scripted users mixed, mixed retry and loan_buy, all complete: become ia2ag2; one orphan squad entry of loan_buy explained (a loan that ends on the day of the purchase, as in the code of the game)"
-      },
-      {
-        "date": "2026-12-23",
-        "kind": "promotion",
-        "commit": "4c7718a",
-        "baseline": "AG1",
-        "tests_total": "165",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "DIFF METRICS,LOG,STATE",
-        "idle": "DIFF METRICS,LOG,STATE",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "s1c-calendar final tree, search on: becomes ag2; differences from ag1 are the documented corrections of package B (first difference per commit in FINDINGS); ctest 165 of 165"
       }
     ],
     "configurations": 1
@@ -1199,7 +1204,7 @@
     "rtti_vtables": 13745
   },
   "review_flags": [],
-  "editorial_as_of": "2026-12-23",
-  "source_commit": "3f9f40d"
+  "editorial_as_of": "2026-12-24",
+  "source_commit": "ad0ecbb"
 }</script>
 <script src="dashboard.js"></script><script src="research.js" defer></script><script src="ps4.js" defer></script><script src="external.js" defer></script></body></html>
