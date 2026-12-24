@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24 03:03 UTC",
+  "updated": "2026-12-24 03:14 UTC",
   "freshness": {
     "published": "2026-12-24",
     "editorial_reviewed_at": "2026-12-24",
@@ -9,12 +9,12 @@
   },
   "headline": {
     "stages": {
-      "complete": 4,
+      "active": 1,
       "pending": 2,
+      "deferred": 1,
       "partial": 1,
       "blocked": 0,
-      "deferred": 1,
-      "active": 1
+      "complete": 4
     },
     "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: News, messages and story events (S1d): the plan is written and waits for approval. The compatibility and clean-up stage (S1c) is closed.."
   },
@@ -352,8 +352,8 @@
     "intro": "Recorded comparisons with the real game (snapshots and every random roll logged on a virtual machine, the same days replayed in the reconstruction), regression results and long runs of the model alone. Each item names its kind and date.",
     "items": [
       {
-        "value": "167 of 167",
-        "label": "tests passed at the latest verified master commit (3f9f40d, baseline AG3, 2026-12-24; 0 skipped). Equivalence with the approved baseline, not with the original game.",
+        "value": "175 of 175",
+        "label": "tests passed at the latest verified master commit (4707fb3, baseline AG3, 2026-12-24; 0 skipped). Equivalence with the approved baseline, not with the original game.",
         "kind": "regression",
         "as_of": "2026-12-24"
       },
@@ -944,17 +944,17 @@
     "ps4_named_function_records": 72
   },
   "verification": {
-    "verified_commit": "3f9f40d",
+    "verified_commit": "4707fb3",
     "verified_as_of": "2026-12-24",
     "baseline": "AG3",
-    "tests_total": 167,
+    "tests_total": 175,
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "4707fb3",
-    "commits_since_verified": 2,
+    "master_commit": "ff5b9eb",
+    "commits_since_verified": 1,
     "master_is_verified": false,
-    "code_changed_since_verified": true,
+    "code_changed_since_verified": false,
     "fresh": {
       "date": "2026-12-24",
       "commit": "3f9f40d",
@@ -965,6 +965,20 @@
       "unsupported_classes": "n/a"
     },
     "recent": [
+      {
+        "date": "2026-12-24",
+        "kind": "post-merge",
+        "commit": "4707fb3",
+        "baseline": "AG3",
+        "tests_total": "175",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "post-merge of the match engine groundwork on master: main and idle audit identical to ag3"
+      },
       {
         "date": "2026-12-24",
         "kind": "gate",
@@ -1174,20 +1188,6 @@
         "resume": "n/a",
         "inputs": "unchanged",
         "note": "S1c packages C, D and E with the sale after a counter-offer: ctest 167 of 167, but the career runs lacked the yearly friendly in every second season; corrected in dff3df9, not promoted"
-      },
-      {
-        "date": "2026-12-24",
-        "kind": "gate",
-        "commit": "1e90016",
-        "baseline": "AG2",
-        "tests_total": "167",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "DIFF METRICS,LOG,STATE",
-        "idle": "DIFF METRICS,LOG,STATE",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "first run of S1c packages C, D and E, before the sale after a counter-offer was added: expected differences; ctest 167 of 167; not promoted"
       }
     ],
     "configurations": 1
@@ -1206,5 +1206,5 @@
   },
   "review_flags": [],
   "editorial_as_of": "2026-12-24",
-  "source_commit": "4707fb3"
+  "source_commit": "ff5b9eb"
 }
