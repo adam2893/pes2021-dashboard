@@ -3,7 +3,7 @@
 <body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><div class="brand"><span class="mark">21</span><div><b>PES 2021</b><small>RECONSTRUCTION</small></div></div><nav aria-label="Dashboard sections"><a href="#overview">Overview</a><a href="#roadmap">Roadmap</a><a href="#master-league">Master League</a><a href="#verification">Verification</a><a href="#research">Research</a><a href="#ps4-eboot">PS4 Eboot Analysis</a><a href="#changelog">Changelog</a></nav><p class="side-note">Independent research project<br>Portable native implementation</p></aside>
 <main id="main"><header class="top"><span>PROJECT TRACKER / DEVELOPMENT</span><span id="freshness"></span></header><noscript>JavaScript is required to display the project data.</noscript><p id="error" hidden></p><section id="overview"></section><section id="roadmap"></section><section id="master-league"></section><section id="verification"></section><section id="research"></section><section id="ps4-eboot"></section><section id="external"></section><section id="changelog"></section><footer id="footer"></footer></main>
 <script type="application/json" id="summary-data">{
-  "updated": "2026-12-24 02:43 UTC",
+  "updated": "2026-12-24 03:03 UTC",
   "freshness": {
     "published": "2026-12-24",
     "editorial_reviewed_at": "2026-12-24",
@@ -13,12 +13,12 @@
   },
   "headline": {
     "stages": {
-      "blocked": 0,
-      "partial": 1,
+      "complete": 4,
       "pending": 2,
-      "active": 1,
+      "partial": 1,
+      "blocked": 0,
       "deferred": 1,
-      "complete": 4
+      "active": 1
     },
     "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: News, messages and story events (S1d): the plan is written and waits for approval. The compatibility and clean-up stage (S1c) is closed.."
   },
@@ -537,8 +537,8 @@
       "id": "ME",
       "name": "Match engine",
       "status": "deferred",
-      "summary": "Playable match engine reconstruction, after the career mode; research entry points are recorded.",
-      "reviewed_at": "2026-12-14",
+      "summary": "The full reconstruction starts after the career mode. Groundwork is done early: the original engine can be run, recorded and repeated for tests. Two small parts are ported and tested, the original's mathematics and the ball's flight between two touches; the app does not use them yet, and nothing is playable.",
+      "reviewed_at": "2026-12-24",
       "track": "reconstruction"
     },
     {
@@ -923,11 +923,16 @@
       "date": "2026-12-24",
       "title": "Compatibility and clean-up stage closed",
       "text": "The last three work packages are in the main version: rare transfer commands of the manager, the transfer deadline day, the owner's objectives and prize money, and a complete first season. A fault found on the way is fixed: contracts of earlier offers no longer stay behind after an agreed deal. All 167 tests passed and every long comparison run was identical to the new reference results. Three rare exchange deals still stop with a report."
+    },
+    {
+      "date": "2026-12-24",
+      "title": "Match engine groundwork",
+      "text": "Tools for the later match engine work are in place. In a separate test copy of the game, a whole computer-versus-computer match was played twice with the same start numbers, and the ball, all 22 players and the random numbers moved the same way throughout, so an experiment can change one thing and compare. The original match code also runs outside the game and gave the same kicks as real matches in the tested scenes. These are checks of the original game. In the new engine itself only two small parts exist so far, the original's mathematics and the ball's flight between two touches, and the app does not use them yet."
     }
   ],
   "counts": {
     "named_addresses": 2429,
-    "tests": 168,
+    "tests": 176,
     "port_rows_total": 480,
     "port_rows_by_status": {
       "reimplemented": 469,
@@ -950,10 +955,10 @@
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "ad0ecbb",
-    "commits_since_verified": 1,
+    "master_commit": "4707fb3",
+    "commits_since_verified": 2,
     "master_is_verified": false,
-    "code_changed_since_verified": false,
+    "code_changed_since_verified": true,
     "fresh": {
       "date": "2026-12-24",
       "commit": "3f9f40d",
@@ -964,6 +969,20 @@
       "unsupported_classes": "n/a"
     },
     "recent": [
+      {
+        "date": "2026-12-24",
+        "kind": "gate",
+        "commit": "dcbf28f",
+        "baseline": "AG3",
+        "tests_total": "175",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "match engine groundwork merged with master (S1c closed): before the merge into master"
+      },
       {
         "date": "2026-12-24",
         "kind": "promotion",
@@ -1019,6 +1038,20 @@
         "resume": "n/a",
         "inputs": "unchanged",
         "note": "post-merge of S1c packages C, D and E on master (gate125): main and idle audit identical to ag3; ctest 167 of 167; closes S1c"
+      },
+      {
+        "date": "2026-12-24",
+        "kind": "gate",
+        "commit": "ed65a27",
+        "baseline": "AG2",
+        "tests_total": "173",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "match engine groundwork branch before integration: ball between contacts, exact mathematics, experiment tools"
       },
       {
         "date": "2026-12-24",
@@ -1159,34 +1192,6 @@
         "resume": "n/a",
         "inputs": "unchanged",
         "note": "first run of S1c packages C, D and E, before the sale after a counter-offer was added: expected differences; ctest 167 of 167; not promoted"
-      },
-      {
-        "date": "2026-12-23",
-        "kind": "integrated",
-        "commit": "c1661f3",
-        "baseline": "IA2AG2",
-        "tests_total": "n/a",
-        "tests_failed": "n/a",
-        "tests_skipped": "n/a",
-        "regression": "SAME",
-        "idle": "n/a",
-        "resume": "n/a",
-        "inputs": "n/a",
-        "note": "post-merge of S1c package B: scripted users mixed, mixed retry and loan_buy identical to ia2ag2"
-      },
-      {
-        "date": "2026-12-23",
-        "kind": "fresh",
-        "commit": "c1661f3",
-        "baseline": "FD3",
-        "tests_total": "n/a",
-        "tests_failed": "n/a",
-        "tests_skipped": "n/a",
-        "regression": "SAME",
-        "idle": "n/a",
-        "resume": "SAME",
-        "inputs": "n/a",
-        "note": "post-merge of S1c package B: career defaults, five seasons, save / resume: identical to fd3"
       }
     ],
     "configurations": 1
@@ -1205,6 +1210,6 @@
   },
   "review_flags": [],
   "editorial_as_of": "2026-12-24",
-  "source_commit": "ad0ecbb"
+  "source_commit": "4707fb3"
 }</script>
 <script src="dashboard.js"></script><script src="research.js" defer></script><script src="ps4.js" defer></script><script src="external.js" defer></script></body></html>
