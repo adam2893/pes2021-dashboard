@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25 00:08 UTC",
+  "updated": "2026-12-25 01:49 UTC",
   "freshness": {
     "published": "2026-12-25",
     "editorial_reviewed_at": "2026-12-25",
@@ -10,10 +10,10 @@
   "headline": {
     "stages": {
       "partial": 1,
-      "active": 1,
+      "deferred": 0,
       "pending": 1,
       "complete": 5,
-      "deferred": 1,
+      "active": 2,
       "blocked": 0
     },
     "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Management lifecycle (S1e) is being planned: job offers, changing clubs, national teams, dismissal and the coach market. The news and story stage (S1d) is closed.."
@@ -550,9 +550,9 @@
     {
       "id": "ME",
       "name": "Match engine",
-      "status": "deferred",
-      "summary": "The full reconstruction starts after the career mode. Groundwork is done early: the original engine can be run, recorded and repeated for tests. Two small parts are ported and tested, the original's mathematics and the ball's flight between two touches; the app does not use them yet, and nothing is playable.",
-      "reviewed_at": "2026-12-24",
+      "status": "active",
+      "summary": "The ball and the kick are rebuilt: shots, passes, crosses, headers, free kicks, corners, penalties, goal kicks and throw-ins are computed from the player's abilities, and the ball flies, bounces and hits posts, net and boards as in the original. Players, goalkeepers and decisions still come from recordings, so nothing is playable yet. This first part is accepted; in work now: one player who runs, controls the ball and dribbles.",
+      "reviewed_at": "2026-12-25",
       "track": "reconstruction"
     },
     {
@@ -957,11 +957,16 @@
       "date": "2026-12-25",
       "title": "Awards, owner meetings and story scenes are part of a career",
       "text": "Season awards, the players of the year and 104 story scenes now happen in a career for the game's own reasons and with the game's effects. A played career waits for the manager's answer. The wages of star players are now exactly the game's on four recorded renewal days. All 185 tests passed, and the news and story stage is closed."
+    },
+    {
+      "date": "2026-12-25",
+      "title": "The ball and every kind of kick work in the new match engine",
+      "text": "The first part of the playable match engine is rebuilt. From the recorded kicks of 38 real matches the new code moved the ball exactly as the game did in more than 1.2 million frames, and at six moments of real matches it took the place of the original code without a difference. A kick can be played from a text file without the original game. Players and goalkeepers follow in later parts."
     }
   ],
   "counts": {
     "named_addresses": 2841,
-    "tests": 186,
+    "tests": 191,
     "port_rows_total": 505,
     "port_rows_by_status": {
       "reimplemented": 494,
@@ -984,10 +989,10 @@
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "75dd5a3a",
-    "commits_since_verified": 1,
+    "master_commit": "e4aa2ea5",
+    "commits_since_verified": 2,
     "master_is_verified": false,
-    "code_changed_since_verified": false,
+    "code_changed_since_verified": true,
     "fresh": {
       "date": "2026-12-24",
       "commit": "3f9f40d",
@@ -998,6 +1003,20 @@
       "unsupported_classes": "n/a"
     },
     "recent": [
+      {
+        "date": "2026-12-25",
+        "kind": "gate",
+        "commit": "afd50708",
+        "baseline": "AG5",
+        "tests_total": "190",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "match engine slice A (ball contacts and kicks) merged with master (S1d closed), before the merge into master; the fresh career with defaults (me3def, uninterrupted and resumed) is identical to fd6"
+      },
       {
         "date": "2026-12-25",
         "kind": "post-merge",
@@ -1207,20 +1226,6 @@
         "resume": "SAME",
         "inputs": "n/a",
         "note": "career defaults, five seasons: 0 missing competitions, save and resume identical, first difference 1 December 2020 (package E); proposed as fd4, waits for approval"
-      },
-      {
-        "date": "2026-12-24",
-        "kind": "gate",
-        "commit": "15df694",
-        "baseline": "AG2",
-        "tests_total": "167",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "DIFF METRICS,LOG,STATE",
-        "idle": "DIFF METRICS,LOG,STATE",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "S1c packages C, D and E complete: ctest 167 of 167, 0 missing competitions; main and idle runs change through packages D and E (causes in FINDINGS); proposed as ag3, waits for approval"
       }
     ],
     "configurations": 1
@@ -1239,5 +1244,5 @@
   },
   "review_flags": [],
   "editorial_as_of": "2026-12-25",
-  "source_commit": "75dd5a3a"
+  "source_commit": "e4aa2ea5"
 }
