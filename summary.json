@@ -1,19 +1,19 @@
 {
-  "updated": "2026-12-25 06:42 UTC",
+  "updated": "2026-12-25 07:26 UTC",
   "freshness": {
     "published": "2026-12-25",
     "editorial_reviewed_at": "2026-12-25",
     "oldest_subsystem_review": "2026-12-20",
     "verification_as_of": "2026-12-25",
-    "ps4_reference_as_of": "2026-12-25T11:06:32"
+    "ps4_reference_as_of": "2026-12-25T18:19:45"
   },
   "headline": {
     "stages": {
-      "pending": 1,
-      "active": 2,
-      "deferred": 0,
       "partial": 1,
       "complete": 5,
+      "active": 2,
+      "pending": 1,
+      "deferred": 0,
       "blocked": 0
     },
     "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Management lifecycle (S1e): coaches change clubs, and clubs and national teams offer the manager a post. In work: moving to another club, managing a national team, and dismissal.."
@@ -370,8 +370,8 @@
     "intro": "Recorded comparisons with the real game (snapshots and every random roll logged on a virtual machine, the same days replayed in the reconstruction), regression results and long runs of the model alone. Each item names its kind and date.",
     "items": [
       {
-        "value": "185 of 185",
-        "label": "tests passed at the latest verified master commit (2e3f97a7, baseline AG5, 2026-12-25; 0 skipped). Equivalence with the approved baseline, not with the original game.",
+        "value": "194 of 194",
+        "label": "tests passed at the latest verified master commit (f68390ef, baseline AG6, 2026-12-25; 0 skipped). Equivalence with the approved baseline, not with the original game.",
         "kind": "regression",
         "as_of": "2026-12-25"
       },
@@ -962,6 +962,11 @@
       "date": "2026-12-25",
       "title": "The ball and every kind of kick work in the new match engine",
       "text": "The first part of the playable match engine is rebuilt. From the recorded kicks of 38 real matches the new code moved the ball exactly as the game did in more than 1.2 million frames, and at six moments of real matches it took the place of the original code without a difference. A kick can be played from a text file without the original game. Players and goalkeepers follow in later parts."
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Coaches move between clubs, and other teams want the manager",
+      "text": "The computer clubs' coaches now change clubs in January and July, a coach of the year is chosen, and clubs and national teams offer the manager a post by the game's own rules. All 11 recorded club offers and 33 recorded coach moves agree with the rebuilt rules. All 194 tests passed. Next: accepting an offer and moving, managing a national team, and dismissal."
     }
   ],
   "counts": {
@@ -978,21 +983,21 @@
       "exact": 332,
       "behavioural": 208
     },
-    "findings_entries": 454,
+    "findings_entries": 455,
     "ps4_named_function_records": 212
   },
   "verification": {
-    "verified_commit": "2e3f97a7",
+    "verified_commit": "f68390ef",
     "verified_as_of": "2026-12-25",
-    "baseline": "AG5",
-    "tests_total": 185,
+    "baseline": "AG6",
+    "tests_total": 194,
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "f68390ef",
-    "commits_since_verified": 3,
+    "master_commit": "9a9177dd",
+    "commits_since_verified": 1,
     "master_is_verified": false,
-    "code_changed_since_verified": true,
+    "code_changed_since_verified": false,
     "fresh": {
       "date": "2026-12-24",
       "commit": "3f9f40d",
@@ -1003,6 +1008,34 @@
       "unsupported_classes": "n/a"
     },
     "recent": [
+      {
+        "date": "2026-12-25",
+        "kind": "post-merge",
+        "commit": "f68390ef",
+        "baseline": "AG6",
+        "tests_total": "194",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "S1e integration 1 on master, tests repeated on the unchanged tree after the two recordings had moved to a folder of their branch: all 194 pass. The career results are those of s148b (not run again): identical to ag6, fd7 and ia2ag6"
+      },
+      {
+        "date": "2026-12-25",
+        "kind": "post-merge",
+        "commit": "f68390ef",
+        "baseline": "AG6",
+        "tests_total": "194",
+        "tests_failed": "1",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "The code and the career runs of S1e integration 1 on master: main, idle, career defaults, resume and scripted runs identical to the new references ag6, fd7 and ia2ag6; competition family failures 0 in all seven runs. One test failed: match_port read two new recordings that the match engine work had put into a shared private folder for a function not yet on master; not a fault of the code, the same test passes with every other recording. See s148c"
+      },
       {
         "date": "2026-12-25",
         "kind": "gate",
@@ -1198,51 +1231,23 @@
         "resume": "n/a",
         "inputs": "unchanged",
         "note": "post-merge of S1c packages C, D and E on master (gate125): main and idle audit identical to ag3; ctest 167 of 167; closes S1c"
-      },
-      {
-        "date": "2026-12-24",
-        "kind": "gate",
-        "commit": "ed65a27",
-        "baseline": "AG2",
-        "tests_total": "173",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "match engine groundwork branch before integration: ball between contacts, exact mathematics, experiment tools"
-      },
-      {
-        "date": "2026-12-24",
-        "kind": "integrated",
-        "commit": "15df694",
-        "baseline": "IA2AG2",
-        "tests_total": "n/a",
-        "tests_failed": "n/a",
-        "tests_skipped": "n/a",
-        "regression": "DIFF",
-        "idle": "n/a",
-        "resume": "n/a",
-        "inputs": "n/a",
-        "note": "scripted users mixed, mixed retry and loan_buy: 0 missing competitions, boundary none, no orphan entry but the known case of loan_buy (player 2833); proposed as ia2ag3, waits for approval"
       }
     ],
     "configurations": 1
   },
   "ps4": {
-    "snapshot": "2026-12-25T11:06:32",
+    "snapshot": "2026-12-25T18:19:45",
     "status": "complete",
     "functions": 169609,
     "decompiled": 169597,
     "accepted_pairs": 6992,
     "reviewed_identities": 286,
-    "automatic_identities": 7209,
+    "automatic_identities": 7210,
     "project_identities": 212,
     "rtti_mapped": 1034,
     "rtti_vtables": 13745
   },
   "review_flags": [],
   "editorial_as_of": "2026-12-25",
-  "source_commit": "f68390ef"
+  "source_commit": "9a9177dd"
 }
