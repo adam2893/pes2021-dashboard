@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26 12:19 UTC",
+  "updated": "2026-12-26 14:19 UTC",
   "freshness": {
     "published": "2026-12-26",
     "editorial_reviewed_at": "2026-12-26",
@@ -9,16 +9,16 @@
   },
   "headline": {
     "stages": {
-      "pending": 1,
-      "blocked": 0,
-      "deferred": 0,
-      "complete": 6,
       "partial": 1,
-      "active": 2
+      "complete": 6,
+      "deferred": 0,
+      "pending": 1,
+      "active": 2,
+      "blocked": 0
     },
-    "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Architecture stage (S2), approved in full on 26 December 2026. Done: save files, and a program in which a career is created and played by typed commands; the project owner still has to try it. In work: a build that works on a fresh computer.."
+    "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Architecture stage (S2), approved in full on 26 December 2026. Done: save files, and a program in which a career is created and played by typed commands; the project owner still has to try it. A fresh copy of the project now builds and tests itself without this computer's settings. In work: the four rules of S1 that were only approximated.."
   },
-  "focus": "Architecture stage (S2), approved in full on 26 December 2026. Done: save files, and a program in which a career is created and played by typed commands; the project owner still has to try it. In work: a build that works on a fresh computer.",
+  "focus": "Architecture stage (S2), approved in full on 26 December 2026. Done: save files, and a program in which a career is created and played by typed commands; the project owner still has to try it. A fresh copy of the project now builds and tests itself without this computer's settings. In work: the four rules of S1 that were only approximated.",
   "areas": [
     {
       "name": "Standard career creation",
@@ -463,9 +463,10 @@
       "items": [
         "Done: save files (about 2 working hours; planned were 4 to 6).",
         "Built and checked by machine: a career created and played by typed commands (about 2 working hours; planned were 6 to 9). It is closed by a test of the project owner, from the creation of a career to the winter transfer window.",
-        "Now: a build that works on a fresh computer (planned 3 to 5 hours).",
-        "Then: a second look at four approximations, squad morale first (5 at most), a cleaner structure for menus and match engine (8 to 12), closing (2 to 3).",
-        "Estimate for the rest of the stage: 18 to 25 working hours."
+        "Done: a fresh copy of the project builds and runs its tests in an empty account on a Mac (about 1.5 working hours; planned were 3 to 5). Windows and Linux are not tried yet.",
+        "Now: a second look at four approximations, squad morale first (5 hours at most).",
+        "Then: a cleaner structure for menus and match engine (8 to 12), closing (2 to 3).",
+        "Estimate for the rest of the stage: 14 to 19 working hours."
       ]
     },
     {
@@ -552,7 +553,7 @@
       "id": "S2",
       "name": "Architecture and integration",
       "status": "active",
-      "summary": "Approved on 26 December 2026. Done: save files. Built and checked by machine, waiting for a test by a person: a career that is created and played by typed commands. In work: a build for other computers. Then one more look at four approximations and a cleaner structure for the menus and the match engine.",
+      "summary": "Approved on 26 December 2026. Done: save files. Built and checked by machine, waiting for a test by a person: a career that is created and played by typed commands. A fresh copy of the project builds and tests itself. In work: one more look at four approximations. Then a cleaner structure for the menus and the match engine.",
       "reviewed_at": "2026-12-26",
       "track": "reconstruction"
     },
@@ -1027,11 +1028,16 @@
       "date": "2026-12-26",
       "title": "A career can be played by typing commands",
       "text": "The program can create a Master League career and play it: buy, loan and sell players, renew contracts, train, send scouts, answer story scenes, change clubs, save and load. Names and texts come from the user's own game. Test careers of five seasons, and one with some 260 decisions of a manager, were typed into the program and gave the same career as the tests at every stop that was compared. Every session keeps a log that repeats it exactly. Matches are still simulated, and there are no menus or pictures. All 208 tests pass and every reference career is unchanged."
+    },
+    {
+      "date": "2026-12-26",
+      "title": "A fresh copy of the project builds and tests itself",
+      "text": "A new copy of the project, taken into an empty account on the same Mac without game data, builds without warnings and runs its tests: 63 pass, 145 are reported as skipped with the reason, none fail. Before, tests without their data could count as passed. With game data all tests run as before and every reference career is unchanged. Windows and Linux are not tried yet."
     }
   ],
   "counts": {
     "named_addresses": 2963,
-    "tests": 208,
+    "tests": 0,
     "port_rows_total": 588,
     "port_rows_by_status": {
       "reimplemented": 577,
@@ -1043,7 +1049,7 @@
       "exact": 370,
       "behavioural": 218
     },
-    "findings_entries": 468,
+    "findings_entries": 469,
     "ps4_named_function_records": 212
   },
   "verification": {
@@ -1054,8 +1060,8 @@
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "2cd25211",
-    "commits_since_verified": 5,
+    "master_commit": "edb6ab5c",
+    "commits_since_verified": 6,
     "master_is_verified": false,
     "code_changed_since_verified": true,
     "fresh": {
@@ -1068,6 +1074,20 @@
       "unsupported_classes": "n/a"
     },
     "recent": [
+      {
+        "date": "2026-12-27",
+        "kind": "gate",
+        "commit": "5b83cc97",
+        "baseline": "AG8",
+        "tests_total": "207",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "S2 package D, build files by area and tests that say when they are skipped: main, idle, career defaults, resume and three scripted careers identical to the references ag8, fd9 and ia2ag8; 0 missing competitions. The four careers with changes of post are identical to their references (mp2), uninterrupted and with a save and reload after every step. Apart from the pass, a fresh copy in an empty account without game data: 208 tests, 63 passed, 145 skipped with their reason, 0 failed."
+      },
       {
         "date": "2026-12-26",
         "kind": "gate",
@@ -1277,20 +1297,6 @@
         "resume": "n/a",
         "inputs": "unchanged",
         "note": "S1d packages A to C and the first July of an August start: main and idle metrics equal ag3, state differs only in messages; career defaults and scripted runs differ from the July step on (planned); competition family failures 0 in all seven runs"
-      },
-      {
-        "date": "2026-12-24",
-        "kind": "gate",
-        "commit": "1a4f50f",
-        "baseline": "AG3",
-        "tests_total": "176",
-        "tests_failed": "1",
-        "tests_skipped": "0",
-        "regression": "DIFF STATE",
-        "idle": "DIFF STATE",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "S1d packages B and C: main, idle, career and scripted metrics identical to ag3, fd4, ia2ag3; state differs in the messages component only; agent_queue failed on its test world (fixed in ceb53d6)"
       }
     ],
     "configurations": 1
@@ -1309,5 +1315,5 @@
   },
   "review_flags": [],
   "editorial_as_of": "2026-12-26",
-  "source_commit": "2cd25211"
+  "source_commit": "edb6ab5c"
 }
