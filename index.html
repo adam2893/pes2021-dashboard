@@ -3,7 +3,7 @@
 <body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><div class="brand"><span class="mark">21</span><div><b>PES 2021</b><small>RECONSTRUCTION</small></div></div><nav aria-label="Dashboard sections"><a href="#overview">Overview</a><a href="#roadmap">Roadmap</a><a href="#master-league">Master League</a><a href="#verification">Verification</a><a href="#research">Research</a><a href="#ps4-eboot">PS4 Eboot Analysis</a><a href="#changelog">Changelog</a></nav><p class="side-note">Independent research project<br>Portable native implementation</p></aside>
 <main id="main"><header class="top"><span>PROJECT TRACKER / DEVELOPMENT</span><span id="freshness"></span></header><noscript>JavaScript is required to display the project data.</noscript><p id="error" hidden></p><section id="overview"></section><section id="roadmap"></section><section id="master-league"></section><section id="verification"></section><section id="research"></section><section id="ps4-eboot"></section><section id="external"></section><section id="changelog"></section><footer id="footer"></footer></main>
 <script type="application/json" id="summary-data">{
-  "updated": "2026-12-26 14:19 UTC",
+  "updated": "2026-12-26 16:02 UTC",
   "freshness": {
     "published": "2026-12-26",
     "editorial_reviewed_at": "2026-12-26",
@@ -13,16 +13,16 @@
   },
   "headline": {
     "stages": {
-      "partial": 1,
-      "complete": 6,
-      "deferred": 0,
-      "pending": 1,
       "active": 2,
-      "blocked": 0
+      "partial": 1,
+      "pending": 1,
+      "blocked": 0,
+      "deferred": 0,
+      "complete": 6
     },
-    "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Architecture stage (S2), approved in full on 26 December 2026. Done: save files, and a program in which a career is created and played by typed commands; the project owner still has to try it. A fresh copy of the project now builds and tests itself without this computer's settings. In work: the four rules of S1 that were only approximated.."
+    "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Architecture stage (S2), approved in full on 26 December 2026. Done: save files, and a program in which a career is created and played by typed commands; the project owner still has to try it. A fresh copy of the project now builds and tests itself without this computer's settings. Of four rules that were only approximated, one is replaced; three more are read and written, and wait for a decision because they change recorded results. In work: a cleaner structure for the menus and the match engine; its first part, plain views of a career and one report for every match, is done.."
   },
-  "focus": "Architecture stage (S2), approved in full on 26 December 2026. Done: save files, and a program in which a career is created and played by typed commands; the project owner still has to try it. A fresh copy of the project now builds and tests itself without this computer's settings. In work: the four rules of S1 that were only approximated.",
+  "focus": "Architecture stage (S2), approved in full on 26 December 2026. Done: save files, and a program in which a career is created and played by typed commands; the project owner still has to try it. A fresh copy of the project now builds and tests itself without this computer's settings. Of four rules that were only approximated, one is replaced; three more are read and written, and wait for a decision because they change recorded results. In work: a cleaner structure for the menus and the match engine; its first part, plain views of a career and one report for every match, is done.",
   "areas": [
     {
       "name": "Standard career creation",
@@ -468,9 +468,10 @@
         "Done: save files (about 2 working hours; planned were 4 to 6).",
         "Built and checked by machine: a career created and played by typed commands (about 2 working hours; planned were 6 to 9). It is closed by a test of the project owner, from the creation of a career to the winter transfer window.",
         "Done: a fresh copy of the project builds and runs its tests in an empty account on a Mac (about 1.5 working hours; planned were 3 to 5). Windows and Linux are not tried yet.",
-        "Now: a second look at four approximations, squad morale first (5 hours at most).",
-        "Then: a cleaner structure for menus and match engine (8 to 12), closing (2 to 3).",
-        "Estimate for the rest of the stage: 14 to 19 working hours."
+        "Four approximations read again (about 3 working hours; planned were 3 to 5): the calculation of player values is now the original's; squad morale, the days a career stops at and the squads of two exhibition teams are written and wait for a decision, because recorded results change with them.",
+        "Now: a cleaner structure for menus and match engine (8 to 12 planned). Done: plain views of a career, one report for a played and a simulated match.",
+        "Then: closing (2 to 3), after the project owner's test.",
+        "Estimate for the rest of the stage: 6 to 10 working hours."
       ]
     },
     {
@@ -557,7 +558,7 @@
       "id": "S2",
       "name": "Architecture and integration",
       "status": "active",
-      "summary": "Approved on 26 December 2026. Done: save files. Built and checked by machine, waiting for a test by a person: a career that is created and played by typed commands. A fresh copy of the project builds and tests itself. In work: one more look at four approximations. Then a cleaner structure for the menus and the match engine.",
+      "summary": "Approved on 26 December 2026. Done: save files. Built and checked by machine, waiting for a test by a person: a career that is created and played by typed commands. A fresh copy of the project builds and tests itself. Four approximations were read again: one is replaced, three wait for a decision. A cleaner structure for the menus and the match engine is half done.",
       "reviewed_at": "2026-12-26",
       "track": "reconstruction"
     },
@@ -1037,10 +1038,15 @@
       "date": "2026-12-26",
       "title": "A fresh copy of the project builds and tests itself",
       "text": "A new copy of the project, taken into an empty account on the same Mac without game data, builds without warnings and runs its tests: 63 pass, 145 are reported as skipped with the reason, none fail. Before, tests without their data could count as passed. With game data all tests run as before and every reference career is unchanged. Windows and Linux are not tried yet."
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Menus and matches get a plain view of a career",
+      "text": "Whatever shows a career now reads it through plain views: players, clubs, squads, calendar, tables, money, objectives, scouts. A test makes sure that nothing outside the career code reads the original's packed records any more. A match receives one description of both teams and gives back one report, the same for a simulated and later for a played match; 17,871 recorded matches went through that report without a difference. The calculation of player values is now the original's to the last digit. Every reference career is unchanged."
     }
   ],
   "counts": {
-    "named_addresses": 2963,
+    "named_addresses": 2983,
     "tests": 0,
     "port_rows_total": 588,
     "port_rows_by_status": {
@@ -1050,10 +1056,10 @@
       "named": 0
     },
     "port_rows_by_fidelity": {
-      "exact": 370,
-      "behavioural": 218
+      "exact": 369,
+      "behavioural": 219
     },
-    "findings_entries": 469,
+    "findings_entries": 471,
     "ps4_named_function_records": 212
   },
   "verification": {
@@ -1064,8 +1070,8 @@
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "edb6ab5c",
-    "commits_since_verified": 6,
+    "master_commit": "543b9f5f",
+    "commits_since_verified": 7,
     "master_is_verified": false,
     "code_changed_since_verified": true,
     "fresh": {
@@ -1078,6 +1084,20 @@
       "unsupported_classes": "n/a"
     },
     "recent": [
+      {
+        "date": "2026-12-27",
+        "kind": "gate",
+        "commit": "b7254d4c",
+        "baseline": "AG8",
+        "tests_total": "209",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "S2 package E (power function of the player value) and package C part 1 (read-only views of a career, match interface): full pass, every reference unchanged"
+      },
       {
         "date": "2026-12-27",
         "kind": "gate",
@@ -1287,20 +1307,6 @@
         "resume": "n/a",
         "inputs": "unchanged",
         "note": "S1d integration 1 candidate with the correction to the joining messages of a player who leaves: every audit, state, career and scripted file identical to s147o"
-      },
-      {
-        "date": "2026-12-24",
-        "kind": "gate",
-        "commit": "ceb53d68",
-        "baseline": "AG3",
-        "tests_total": "176",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "DIFF STATE",
-        "idle": "DIFF STATE",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "S1d packages A to C and the first July of an August start: main and idle metrics equal ag3, state differs only in messages; career defaults and scripted runs differ from the July step on (planned); competition family failures 0 in all seven runs"
       }
     ],
     "configurations": 1
@@ -1319,6 +1325,6 @@
   },
   "review_flags": [],
   "editorial_as_of": "2026-12-26",
-  "source_commit": "edb6ab5c"
+  "source_commit": "543b9f5f"
 }</script>
 <script src="dashboard.js"></script><script src="research.js" defer></script><script src="ps4.js" defer></script><script src="external.js" defer></script></body></html>
