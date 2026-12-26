@@ -1,24 +1,24 @@
 {
-  "updated": "2026-12-26 04:48 UTC",
+  "updated": "2026-12-26 05:45 UTC",
   "freshness": {
     "published": "2026-12-26",
     "editorial_reviewed_at": "2026-12-26",
     "oldest_subsystem_review": "2026-12-20",
-    "verification_as_of": "2026-12-25",
-    "ps4_reference_as_of": "2026-12-25T18:19:45"
+    "verification_as_of": "2026-12-26",
+    "ps4_reference_as_of": "2026-12-26T15:51:03"
   },
   "headline": {
     "stages": {
-      "active": 2,
-      "deferred": 0,
+      "blocked": 0,
       "partial": 1,
-      "complete": 5,
-      "pending": 1,
-      "blocked": 0
+      "active": 1,
+      "complete": 6,
+      "deferred": 0,
+      "pending": 1
     },
-    "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Management lifecycle (S1e): all parts are built. The manager can take a club or a national team, hold both posts, let a post end and be dismissed. The stage is checked as a whole before it is closed.."
+    "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Popularity awards (S1E-8): the end of a season, the turn of the year and the players of the year raise players' popularity, and with it a club's fans and income. After it, an assessment of the whole Master League work and a plan for the architecture stage (S2).."
   },
-  "focus": "Management lifecycle (S1e): all parts are built. The manager can take a club or a national team, hold both posts, let a post end and be dismissed. The stage is checked as a whole before it is closed.",
+  "focus": "Popularity awards (S1E-8): the end of a season, the turn of the year and the players of the year raise players' popularity, and with it a club's fans and income. After it, an assessment of the whole Master League work and a plan for the architecture stage (S2).",
   "areas": [
     {
       "name": "Standard career creation",
@@ -370,10 +370,10 @@
     "intro": "Recorded comparisons with the real game (snapshots and every random roll logged on a virtual machine, the same days replayed in the reconstruction), regression results and long runs of the model alone. Each item names its kind and date.",
     "items": [
       {
-        "value": "194 of 194",
-        "label": "tests passed at the latest verified master commit (f68390ef, baseline AG6, 2026-12-25; 0 skipped). Equivalence with the approved baseline, not with the original game.",
+        "value": "197 of 197",
+        "label": "tests passed at the latest verified master commit (332e03d7, baseline AG7, 2026-12-26; 0 skipped). Equivalence with the approved baseline, not with the original game.",
         "kind": "regression",
-        "as_of": "2026-12-25"
+        "as_of": "2026-12-26"
       },
       {
         "value": "661 of 662",
@@ -459,10 +459,10 @@
   ],
   "left": [
     {
-      "group": "In work: management lifecycle (S1e)",
+      "group": "In work: popularity awards (S1E-8)",
       "items": [
-        "Formal closing of the stage.",
-        "Next, if chosen: the awards that raise players' popularity and with it the fans and the income of a season."
+        "The awards that raise players' popularity and with it the fans and the income of a season.",
+        "After that: an assessment of the whole Master League work and a proposed plan for the architecture stage."
       ]
     },
     {
@@ -526,8 +526,8 @@
     {
       "id": "S1e",
       "name": "Management lifecycle",
-      "status": "active",
-      "summary": "The manager's career works: offers from clubs and national teams, changes of club, both posts at once, the end of a post and dismissal, while the computer clubs' coaches change clubs and a coach of the year is chosen. Final checks before the stage is closed. The screens come with the interface stage.",
+      "status": "complete",
+      "summary": "Accepted on 26 December 2026: offers from clubs and national teams, changes of club, both posts at once, the end of a post and dismissal, while the computer clubs' coaches change clubs and a coach of the year is chosen. All comparison runs repeated exactly after the merge. A dismissal has not yet been seen in the running original. The screens come with the interface stage.",
       "reviewed_at": "2026-12-26",
       "track": "reconstruction"
     },
@@ -972,6 +972,11 @@
       "date": "2026-12-26",
       "title": "The manager can change clubs and take a national team",
       "text": "The manager can now accept an offer and move: the new club has its own budget, objectives, training, scouts, youth list and kind of season, and what belonged to the old club ends there. He can manage a club and a national team at once, with the friendlies and squads of his nation, and an owner who has lost patience dismisses him. Recorded careers on the test machine and the game's own code in an emulator agree with the rebuilt rules; a dismissal has not been seen in a recorded game. Test careers of five seasons ran with ten changes of club, both posts at once and dismissals."
+    },
+    {
+      "date": "2026-12-26",
+      "title": "The manager's career is accepted",
+      "text": "The stage with offers, changes of club, national teams and dismissal is closed. All 197 tests pass on the main version, and eleven test careers of five seasons repeat exactly, four of them also when they are saved and loaded after every step. What a dismissal looks like in the running original stays to be checked."
     }
   ],
   "counts": {
@@ -988,21 +993,21 @@
       "exact": 354,
       "behavioural": 213
     },
-    "findings_entries": 461,
+    "findings_entries": 462,
     "ps4_named_function_records": 212
   },
   "verification": {
-    "verified_commit": "f68390ef",
-    "verified_as_of": "2026-12-25",
-    "baseline": "AG6",
-    "tests_total": 194,
+    "verified_commit": "332e03d7",
+    "verified_as_of": "2026-12-26",
+    "baseline": "AG7",
+    "tests_total": 197,
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "332e03d7",
-    "commits_since_verified": 2,
+    "master_commit": "3fc8533f",
+    "commits_since_verified": 1,
     "master_is_verified": false,
-    "code_changed_since_verified": true,
+    "code_changed_since_verified": false,
     "fresh": {
       "date": "2026-12-24",
       "commit": "3f9f40d",
@@ -1013,6 +1018,20 @@
       "unsupported_classes": "n/a"
     },
     "recent": [
+      {
+        "date": "2026-12-26",
+        "kind": "post-merge",
+        "commit": "332e03d7",
+        "baseline": "AG7",
+        "tests_total": "197",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "S1e integration 2 on master: main, idle, career defaults, resume and three scripted careers identical to the references ag7, fd8 and ia2ag7; 0 missing competitions in all runs. The four careers with changes of post are identical to their references (mp1), uninterrupted and with a save and reload after every step."
+      },
       {
         "date": "2026-12-26",
         "kind": "gate",
@@ -1222,26 +1241,12 @@
         "resume": "n/a",
         "inputs": "n/a",
         "note": "post-merge of S1c packages C, D and E: scripted users mixed, mixed retry and loan_buy identical to ia2ag3; 0 missing competitions"
-      },
-      {
-        "date": "2026-12-24",
-        "kind": "fresh",
-        "commit": "3f9f40d",
-        "baseline": "FD4",
-        "tests_total": "n/a",
-        "tests_failed": "n/a",
-        "tests_skipped": "n/a",
-        "regression": "SAME",
-        "idle": "n/a",
-        "resume": "SAME",
-        "inputs": "n/a",
-        "note": "post-merge of S1c packages C, D and E: career defaults, five seasons, save / resume: identical to fd4"
       }
     ],
     "configurations": 1
   },
   "ps4": {
-    "snapshot": "2026-12-25T18:19:45",
+    "snapshot": "2026-12-26T15:51:03",
     "status": "complete",
     "functions": 169609,
     "decompiled": 169597,
@@ -1254,5 +1259,5 @@
   },
   "review_flags": [],
   "editorial_as_of": "2026-12-26",
-  "source_commit": "332e03d7"
+  "source_commit": "3fc8533f"
 }
