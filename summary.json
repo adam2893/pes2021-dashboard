@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26 16:47 UTC",
+  "updated": "2026-12-26 18:02 UTC",
   "freshness": {
     "published": "2026-12-26",
     "editorial_reviewed_at": "2026-12-26",
@@ -9,12 +9,12 @@
   },
   "headline": {
     "stages": {
-      "active": 2,
-      "partial": 1,
       "blocked": 0,
+      "partial": 1,
+      "deferred": 0,
       "pending": 1,
       "complete": 6,
-      "deferred": 0
+      "active": 2
     },
     "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Architecture stage (S2), approved in full on 26 December 2026. Done: save files, and a program in which a career is created and played by typed commands; the project owner still has to try it. A fresh copy of the project now builds and tests itself without this computer's settings. Of four rules that were only approximated, one is replaced; three more are read and written, and wait for a decision because they change recorded results. The structure for the menus and the match engine is done as well: plain views of a career, one report for every match, and one owner for each part of a career's state. What remains are the test by the project owner, the decision, and the closing.."
   },
@@ -1071,8 +1071,8 @@
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "3c922ac1",
-    "commits_since_verified": 8,
+    "master_commit": "395525d6",
+    "commits_since_verified": 9,
     "master_is_verified": false,
     "code_changed_since_verified": true,
     "fresh": {
@@ -1326,5 +1326,5 @@
   },
   "review_flags": [],
   "editorial_as_of": "2026-12-26",
-  "source_commit": "3c922ac1"
+  "source_commit": "395525d6"
 }
