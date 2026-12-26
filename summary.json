@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26 08:55 UTC",
+  "updated": "2026-12-26 08:56 UTC",
   "freshness": {
     "published": "2026-12-26",
     "editorial_reviewed_at": "2026-12-26",
@@ -9,12 +9,12 @@
   },
   "headline": {
     "stages": {
-      "complete": 6,
-      "deferred": 0,
-      "blocked": 0,
-      "partial": 1,
+      "pending": 1,
       "active": 1,
-      "pending": 1
+      "partial": 1,
+      "deferred": 0,
+      "complete": 6,
+      "blocked": 0
     },
     "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Review of the plan for the architecture stage (S2) by the project owner: save files, a career inside the program, and a structure for menus and match engine to build on. The simulation part of the Master League (S1) is closed.."
   },
@@ -1032,8 +1032,8 @@
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "ba10a531",
-    "commits_since_verified": 1,
+    "master_commit": "efaa84a8",
+    "commits_since_verified": 2,
     "master_is_verified": false,
     "code_changed_since_verified": false,
     "fresh": {
@@ -1287,5 +1287,5 @@
   },
   "review_flags": [],
   "editorial_as_of": "2026-12-26",
-  "source_commit": "ba10a531"
+  "source_commit": "efaa84a8"
 }
