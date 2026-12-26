@@ -3,26 +3,26 @@
 <body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><div class="brand"><span class="mark">21</span><div><b>PES 2021</b><small>RECONSTRUCTION</small></div></div><nav aria-label="Dashboard sections"><a href="#overview">Overview</a><a href="#roadmap">Roadmap</a><a href="#master-league">Master League</a><a href="#verification">Verification</a><a href="#research">Research</a><a href="#ps4-eboot">PS4 Eboot Analysis</a><a href="#changelog">Changelog</a></nav><p class="side-note">Independent research project<br>Portable native implementation</p></aside>
 <main id="main"><header class="top"><span>PROJECT TRACKER / DEVELOPMENT</span><span id="freshness"></span></header><noscript>JavaScript is required to display the project data.</noscript><p id="error" hidden></p><section id="overview"></section><section id="roadmap"></section><section id="master-league"></section><section id="verification"></section><section id="research"></section><section id="ps4-eboot"></section><section id="external"></section><section id="changelog"></section><footer id="footer"></footer></main>
 <script type="application/json" id="summary-data">{
-  "updated": "2026-12-26 05:45 UTC",
+  "updated": "2026-12-26 08:21 UTC",
   "freshness": {
     "published": "2026-12-26",
     "editorial_reviewed_at": "2026-12-26",
     "oldest_subsystem_review": "2026-12-20",
     "verification_as_of": "2026-12-26",
-    "ps4_reference_as_of": "2026-12-26T15:51:03"
+    "ps4_reference_as_of": "2026-12-26T19:21:17"
   },
   "headline": {
     "stages": {
-      "blocked": 0,
-      "partial": 1,
       "active": 1,
-      "complete": 6,
       "deferred": 0,
-      "pending": 1
+      "complete": 6,
+      "pending": 1,
+      "partial": 1,
+      "blocked": 0
     },
-    "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Popularity awards (S1E-8): the end of a season, the turn of the year and the players of the year raise players' popularity, and with it a club's fans and income. After it, an assessment of the whole Master League work and a plan for the architecture stage (S2).."
+    "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Review of the whole Master League work and of the proposed plan for the architecture stage (S2): saves on disk, a career inside the program, and a structure for menus and match engine to build on.."
   },
-  "focus": "Popularity awards (S1E-8): the end of a season, the turn of the year and the players of the year raise players' popularity, and with it a club's fans and income. After it, an assessment of the whole Master League work and a plan for the architecture stage (S2).",
+  "focus": "Review of the whole Master League work and of the proposed plan for the architecture stage (S2): saves on disk, a career inside the program, and a structure for menus and match engine to build on.",
   "areas": [
     {
       "name": "Standard career creation",
@@ -219,14 +219,14 @@
     {
       "name": "Finances",
       "status": "mixed",
-      "text": "Initial finances, transfer accounting and wage commitments are implemented for tested paths. Prize money is paid for every competition the club took part in, and the owner's season objectives of all kinds of league are set and judged. Players' bonus payments are made, and the wages of star players include the game's award bonus.",
+      "text": "Initial finances, transfer accounting and wage commitments are implemented for tested paths. Prize money is paid for every competition the club took part in, and the owner's season objectives of all kinds of league are set and judged. Players' bonus payments are made, and the wages of star players include the game's award bonus. Awards, titles and continental places raise players' popularity, and with it a club's fans and season income.",
       "why": "Initial financial state and tested transfer-fee and wage-commitment accounting are reconstructed. Owner objectives, rewards and remaining financial lifecycle checks are outstanding. Correct accounting on an agreed transfer does not establish exact finances throughout every season.",
       "implemented": "Initial finances, transfer accounting, wage commitments, prize money, gate receipts and the owner's objectives.",
       "static": "Initial finances, transfer accounting and wage commitments follow the game's code for tested paths. Owner objectives (157,500 comparisons) and prize money (477 competition lists) equal the game's own code run in an emulator.",
-      "runtime": "Tested paths match recorded game state; 15 of 16 recorded wage changes of the adjusted players agree exactly.",
-      "uncertainties": "Most owner objectives have not been seen in a recorded run; the income a news report brings through new followers is not part of the simulation. The awards that raise players' popularity at the end of a season and in January are missing, so a club's fans and season income come out a few per cent low.",
+      "runtime": "Tested paths match recorded game state; 15 of 16 recorded wage changes of the adjusted players agree exactly. The popularity awards agree for every player on ten recorded days, and the club's fans on four of them.",
+      "uncertainties": "Most owner objectives have not been seen in a recorded run; the income a news report brings through new followers is not part of the simulation. The awards that raise popularity are compared with recorded days; what they do to wages and transfers over many seasons is not.",
       "blocked": "",
-      "next": "Awards that raise the popularity of players, and with it the fans and the income of a season.",
+      "next": "No open work; the interface stage brings the screens.",
       "verification": [
         "runtime",
         "regression"
@@ -463,10 +463,9 @@
   ],
   "left": [
     {
-      "group": "In work: popularity awards (S1E-8)",
+      "group": "In review: plan for the architecture stage (S2)",
       "items": [
-        "The awards that raise players' popularity and with it the fans and the income of a season.",
-        "After that: an assessment of the whole Master League work and a proposed plan for the architecture stage."
+        "An assessment of the whole Master League work and a proposed plan for the architecture stage."
       ]
     },
     {
@@ -984,20 +983,20 @@
     }
   ],
   "counts": {
-    "named_addresses": 2928,
-    "tests": 198,
-    "port_rows_total": 567,
+    "named_addresses": 2940,
+    "tests": 199,
+    "port_rows_total": 576,
     "port_rows_by_status": {
-      "reimplemented": 556,
+      "reimplemented": 565,
       "in host": 11,
       "verified": 0,
       "named": 0
     },
     "port_rows_by_fidelity": {
-      "exact": 354,
-      "behavioural": 213
+      "exact": 364,
+      "behavioural": 212
     },
-    "findings_entries": 462,
+    "findings_entries": 464,
     "ps4_named_function_records": 212
   },
   "verification": {
@@ -1008,10 +1007,10 @@
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "3fc8533f",
-    "commits_since_verified": 1,
+    "master_commit": "82226b00",
+    "commits_since_verified": 3,
     "master_is_verified": false,
-    "code_changed_since_verified": false,
+    "code_changed_since_verified": true,
     "fresh": {
       "date": "2026-12-24",
       "commit": "3f9f40d",
@@ -1022,6 +1021,20 @@
       "unsupported_classes": "n/a"
     },
     "recent": [
+      {
+        "date": "2026-12-26",
+        "kind": "gate",
+        "commit": "9eab5ac6",
+        "baseline": "AG7",
+        "tests_total": "198",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "DIFF METRICS,LOG,STATE",
+        "idle": "DIFF METRICS,LOG,STATE",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "S1E-8 candidate: popularity from awards and titles, and the step's income with the fan count of the step before. Main, idle, career defaults and scripted runs differ from ag7, fd8 and ia2ag7; with the new parts switched off the same program repeats all of them over five seasons, and each part first shows on its own date. Saved and resumed career equal; 0 missing competitions. The run before it (s149b) was stopped after one failed test, which found the fan-count fault. Four careers with changes of post (s149c_posts): each equal with a reload after every step; all differ from mp1, and all four repeat mp1 with the new parts switched off. Dates of dismissals moved in two of them, after the first changed random number."
+      },
       {
         "date": "2026-12-26",
         "kind": "post-merge",
@@ -1231,30 +1244,16 @@
         "resume": "n/a",
         "inputs": "n/a",
         "note": "references ag3, fd4 and ia2ag3 made from chain s147b (user approval 2026-12-24); earlier references unchanged"
-      },
-      {
-        "date": "2026-12-24",
-        "kind": "integrated",
-        "commit": "3f9f40d",
-        "baseline": "IA2AG3",
-        "tests_total": "n/a",
-        "tests_failed": "n/a",
-        "tests_skipped": "n/a",
-        "regression": "SAME",
-        "idle": "n/a",
-        "resume": "n/a",
-        "inputs": "n/a",
-        "note": "post-merge of S1c packages C, D and E: scripted users mixed, mixed retry and loan_buy identical to ia2ag3; 0 missing competitions"
       }
     ],
     "configurations": 1
   },
   "ps4": {
-    "snapshot": "2026-12-26T15:51:03",
+    "snapshot": "2026-12-26T19:21:17",
     "status": "complete",
     "functions": 169609,
     "decompiled": 169597,
-    "accepted_pairs": 6992,
+    "accepted_pairs": 6989,
     "reviewed_identities": 286,
     "automatic_identities": 7210,
     "project_identities": 212,
@@ -1263,6 +1262,6 @@
   },
   "review_flags": [],
   "editorial_as_of": "2026-12-26",
-  "source_commit": "3fc8533f"
+  "source_commit": "82226b00"
 }</script>
 <script src="dashboard.js"></script><script src="research.js" defer></script><script src="ps4.js" defer></script><script src="external.js" defer></script></body></html>
