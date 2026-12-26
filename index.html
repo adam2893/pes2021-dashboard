@@ -3,7 +3,7 @@
 <body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><div class="brand"><span class="mark">21</span><div><b>PES 2021</b><small>RECONSTRUCTION</small></div></div><nav aria-label="Dashboard sections"><a href="#overview">Overview</a><a href="#roadmap">Roadmap</a><a href="#master-league">Master League</a><a href="#verification">Verification</a><a href="#research">Research</a><a href="#ps4-eboot">PS4 Eboot Analysis</a><a href="#changelog">Changelog</a></nav><p class="side-note">Independent research project<br>Portable native implementation</p></aside>
 <main id="main"><header class="top"><span>PROJECT TRACKER / DEVELOPMENT</span><span id="freshness"></span></header><noscript>JavaScript is required to display the project data.</noscript><p id="error" hidden></p><section id="overview"></section><section id="roadmap"></section><section id="master-league"></section><section id="verification"></section><section id="research"></section><section id="ps4-eboot"></section><section id="external"></section><section id="changelog"></section><footer id="footer"></footer></main>
 <script type="application/json" id="summary-data">{
-  "updated": "2026-12-26 08:21 UTC",
+  "updated": "2026-12-26 08:55 UTC",
   "freshness": {
     "published": "2026-12-26",
     "editorial_reviewed_at": "2026-12-26",
@@ -13,16 +13,16 @@
   },
   "headline": {
     "stages": {
-      "active": 1,
-      "deferred": 0,
       "complete": 6,
-      "pending": 1,
+      "deferred": 0,
+      "blocked": 0,
       "partial": 1,
-      "blocked": 0
+      "active": 1,
+      "pending": 1
     },
-    "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Review of the whole Master League work and of the proposed plan for the architecture stage (S2): saves on disk, a career inside the program, and a structure for menus and match engine to build on.."
+    "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Review of the plan for the architecture stage (S2) by the project owner: save files, a career inside the program, and a structure for menus and match engine to build on. The simulation part of the Master League (S1) is closed.."
   },
-  "focus": "Review of the whole Master League work and of the proposed plan for the architecture stage (S2): saves on disk, a career inside the program, and a structure for menus and match engine to build on.",
+  "focus": "Review of the plan for the architecture stage (S2) by the project owner: save files, a career inside the program, and a structure for menus and match engine to build on. The simulation part of the Master League (S1) is closed.",
   "areas": [
     {
       "name": "Standard career creation",
@@ -127,7 +127,7 @@
       "verification": [
         "static"
       ],
-      "reviewed_at": "2026-12-20"
+      "reviewed_at": "2026-12-26"
     },
     {
       "name": "Match results for computer teams",
@@ -374,8 +374,8 @@
     "intro": "Recorded comparisons with the real game (snapshots and every random roll logged on a virtual machine, the same days replayed in the reconstruction), regression results and long runs of the model alone. Each item names its kind and date.",
     "items": [
       {
-        "value": "197 of 197",
-        "label": "tests passed at the latest verified master commit (332e03d7, baseline AG7, 2026-12-26; 0 skipped). Equivalence with the approved baseline, not with the original game.",
+        "value": "198 of 198",
+        "label": "tests passed at the latest verified master commit (82226b00, baseline AG8, 2026-12-26; 0 skipped). Equivalence with the approved baseline, not with the original game.",
         "kind": "regression",
         "as_of": "2026-12-26"
       },
@@ -465,7 +465,21 @@
     {
       "group": "In review: plan for the architecture stage (S2)",
       "items": [
-        "An assessment of the whole Master League work and a proposed plan for the architecture stage."
+        "An assessment of the whole Master League work and a plan for the architecture stage with working hours, acceptance criteria and what can be used after each step. The stage begins after its approval."
+      ]
+    },
+    {
+      "group": "Discoveries about the original game (26 December 2026)",
+      "items": [
+        "Confirmed: 67 of 205 story scenes are switched off for good, in the Windows version and in a later PlayStation 4 version alike. 28 of them still have dialogue. One example, before a derby after a defeat: \"I don't know about you, but I've already forgotten that last loss.\"",
+        "Probable: about 75 more dialogue texts are installed that no code uses. They tell of a key player's long injury and of press talks in the last weeks of a season. One example, about a new signing: \"It's like he was made to play for us.\"",
+        "Untested idea: which of these texts belonged to which silent scene, and why they were cut.",
+        "Probable: computer clubs have no money at all. They choose players by rating, position, age and region, not by price or playing style.",
+        "Confirmed: a club's balance is held within a fixed limit in both directions. Probable: no rule for bankruptcy exists.",
+        "Confirmed: before a match against the manager, the computer opponent's players start with stamina that depends on the days since their last match. Afterwards it is full again.",
+        "Confirmed: only the manager's own club loses stamina in matches. Computer clubs start every other match fresh.",
+        "Only described by the game, not found in its code: the effects of the 22 team roles on the pitch, such as a captain who slows his team's tiring, and Team Spirit.",
+        "Probable: the game has no value for a player's loyalty and none for friendship or rivalry between two players. Rivalries exist between clubs only."
       ]
     },
     {
@@ -538,8 +552,8 @@
       "id": "S2",
       "name": "Architecture and integration",
       "status": "pending",
-      "summary": "Architecture and quality audit before the UI stage, and host integration: creating a career in the program itself, saving it to disk and resuming after a restart.",
-      "reviewed_at": "2026-12-23",
+      "summary": "Planned, waiting for approval: save files, a career that can be created and played by typed commands, a cleaner structure for the menus and the match engine, and one more look at four approximations.",
+      "reviewed_at": "2026-12-26",
       "track": "reconstruction"
     },
     {
@@ -980,6 +994,21 @@
       "date": "2026-12-26",
       "title": "The manager's career is accepted",
       "text": "The stage with offers, changes of club, national teams and dismissal is closed. All 197 tests pass on the main version, and eleven test careers of five seasons repeat exactly, four of them also when they are saved and loaded after every step. What a dismissal looks like in the running original stays to be checked."
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Awards make players popular, and the career stages (S1) reach their final check",
+      "text": "Players now gain popularity from titles, awards and places in continental cups, and with them the club gains followers and income. Every player's value agrees with the original on ten recorded award days. The whole Master League work was then assessed, and a plan with hours and acceptance criteria for the next stage was written for review."
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Unused story content found in the original",
+      "text": "67 of the game's 205 story scenes can never appear, although 28 of them still have their dialogue. Two complete storylines, a star's long injury and the last weeks of a title race, are installed without any code that uses them. They are catalogued as an option for later and stay off in the faithful version."
+    },
+    {
+      "date": "2026-12-26",
+      "title": "The simulation part of the Master League (S1) is closed",
+      "text": "All career stages are finished within their documented limits: creation, daily simulation, transfers, news and story scenes, awards and the manager's career. On the main version all 198 tests pass and eleven test careers of five seasons repeat exactly. Next comes the review of the plan for saves on disk and a career that can be played in the program."
     }
   ],
   "counts": {
@@ -996,21 +1025,21 @@
       "exact": 364,
       "behavioural": 212
     },
-    "findings_entries": 464,
+    "findings_entries": 466,
     "ps4_named_function_records": 212
   },
   "verification": {
-    "verified_commit": "332e03d7",
+    "verified_commit": "82226b00",
     "verified_as_of": "2026-12-26",
-    "baseline": "AG7",
-    "tests_total": 197,
+    "baseline": "AG8",
+    "tests_total": 198,
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "82226b00",
-    "commits_since_verified": 3,
+    "master_commit": "ba10a531",
+    "commits_since_verified": 1,
     "master_is_verified": false,
-    "code_changed_since_verified": true,
+    "code_changed_since_verified": false,
     "fresh": {
       "date": "2026-12-24",
       "commit": "3f9f40d",
@@ -1021,6 +1050,20 @@
       "unsupported_classes": "n/a"
     },
     "recent": [
+      {
+        "date": "2026-12-26",
+        "kind": "post-merge",
+        "commit": "82226b00",
+        "baseline": "AG8",
+        "tests_total": "198",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "Popularity awards on master, the check that closes S1: main, idle, career defaults, resume and three scripted careers identical to the references ag8, fd9 and ia2ag8; 0 missing competitions in all runs. The four careers with changes of post are identical to their references (mp2), uninterrupted and with a save and reload after every step. All program inputs had the same hashes before and after the pass."
+      },
       {
         "date": "2026-12-26",
         "kind": "gate",
@@ -1230,20 +1273,6 @@
         "resume": "n/a",
         "inputs": "unchanged",
         "note": "match engine groundwork merged with master (S1c closed): before the merge into master"
-      },
-      {
-        "date": "2026-12-24",
-        "kind": "promotion",
-        "commit": "15df694",
-        "baseline": "AG3",
-        "tests_total": "n/a",
-        "tests_failed": "n/a",
-        "tests_skipped": "n/a",
-        "regression": "n/a",
-        "idle": "n/a",
-        "resume": "n/a",
-        "inputs": "n/a",
-        "note": "references ag3, fd4 and ia2ag3 made from chain s147b (user approval 2026-12-24); earlier references unchanged"
       }
     ],
     "configurations": 1
@@ -1262,6 +1291,6 @@
   },
   "review_flags": [],
   "editorial_as_of": "2026-12-26",
-  "source_commit": "82226b00"
+  "source_commit": "ba10a531"
 }</script>
 <script src="dashboard.js"></script><script src="research.js" defer></script><script src="ps4.js" defer></script><script src="external.js" defer></script></body></html>
