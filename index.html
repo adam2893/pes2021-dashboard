@@ -3,26 +3,26 @@
 <body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><div class="brand"><span class="mark">21</span><div><b>PES 2021</b><small>RECONSTRUCTION</small></div></div><nav aria-label="Dashboard sections"><a href="#overview">Overview</a><a href="#roadmap">Roadmap</a><a href="#master-league">Master League</a><a href="#verification">Verification</a><a href="#research">Research</a><a href="#ps4-eboot">PS4 Eboot Analysis</a><a href="#changelog">Changelog</a></nav><p class="side-note">Independent research project<br>Portable native implementation</p></aside>
 <main id="main"><header class="top"><span>PROJECT TRACKER / DEVELOPMENT</span><span id="freshness"></span></header><noscript>JavaScript is required to display the project data.</noscript><p id="error" hidden></p><section id="overview"></section><section id="roadmap"></section><section id="master-league"></section><section id="verification"></section><section id="research"></section><section id="ps4-eboot"></section><section id="external"></section><section id="changelog"></section><footer id="footer"></footer></main>
 <script type="application/json" id="summary-data">{
-  "updated": "2026-12-25 07:26 UTC",
+  "updated": "2026-12-26 04:48 UTC",
   "freshness": {
-    "published": "2026-12-25",
-    "editorial_reviewed_at": "2026-12-25",
+    "published": "2026-12-26",
+    "editorial_reviewed_at": "2026-12-26",
     "oldest_subsystem_review": "2026-12-20",
     "verification_as_of": "2026-12-25",
     "ps4_reference_as_of": "2026-12-25T18:19:45"
   },
   "headline": {
     "stages": {
+      "active": 2,
+      "deferred": 0,
       "partial": 1,
       "complete": 5,
-      "active": 2,
       "pending": 1,
-      "deferred": 0,
       "blocked": 0
     },
-    "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Management lifecycle (S1e): coaches change clubs, and clubs and national teams offer the manager a post. In work: moving to another club, managing a national team, and dismissal.."
+    "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Management lifecycle (S1e): all parts are built. The manager can take a club or a national team, hold both posts, let a post end and be dismissed. The stage is checked as a whole before it is closed.."
   },
-  "focus": "Management lifecycle (S1e): coaches change clubs, and clubs and national teams offer the manager a post. In work: moving to another club, managing a national team, and dismissal.",
+  "focus": "Management lifecycle (S1e): all parts are built. The manager can take a club or a national team, hold both posts, let a post end and be dismissed. The stage is checked as a whole before it is closed.",
   "areas": [
     {
       "name": "Standard career creation",
@@ -69,7 +69,7 @@
       "runtime": "Many individual rules match recorded game runs. In three recorded careers the computer clubs' moves of 1 August 2020 agree completely, and the days on which the simulation stops follow the game's rule. Every integration passes the full regression gate and a fresh-career audit with a save-and-resume round trip (regression consistency, not proof against the game).",
       "uncertainties": "Small differences of the transfer search with no known cause, most owner objectives not seen in a recorded run, and rare cases listed as limits in the closure report.",
       "blocked": "",
-      "next": "Stage accepted within its documented limits. Its open points are assigned to later stages; compatibility (S1c) and news and stories (S1d) are closed, the management lifecycle (S1e) comes next.",
+      "next": "Stage accepted within its documented limits. Its open points are assigned to later stages; compatibility (S1c) and news and stories (S1d) are closed, the management lifecycle (S1e) is built and being closed.",
       "verification": [
         "regression",
         "resume",
@@ -78,7 +78,7 @@
         "runtime",
         "static"
       ],
-      "reviewed_at": "2026-12-25"
+      "reviewed_at": "2026-12-26"
     },
     {
       "name": "Initial development and scouting",
@@ -100,18 +100,18 @@
     {
       "name": "National squads and captains",
       "status": "exact",
-      "text": "Initial national squad selection and captain selection match tested reference careers.",
-      "why": "Initial squad membership and captain selection match tested reference careers. The exact label covers initial selection, not the later national-team management lifecycle, call-ups under every possible condition or user management interfaces.",
-      "implemented": "Initial national squad and captain selection.",
-      "static": "Initial squad and captain selection follow the game's code.",
-      "runtime": "Tested reference careers match.",
-      "uncertainties": "National-team management over a career (S1e) and call-ups under every condition.",
+      "text": "National squads and their captains match recorded careers, both at the start of a career and on the call-up days during it.",
+      "why": "The squads of a new career match tested reference careers. On ten recorded call-up days every national squad, line-up and captain agrees with the game. The exact label covers these; the rules for the special years of big tournaments follow the game's code only.",
+      "implemented": "Squad and captain selection at the start and on the six call-up days of a year, the manager's own national team, and its yearly friendlies.",
+      "static": "Selection, call-up days and the special rules of tournament years follow the game's code.",
+      "runtime": "Tested reference careers and ten recorded call-up days match, among them six with a manager who has a national team.",
+      "uncertainties": "Call-ups in the special years; the manager's own changes to his national squad need the original menus.",
       "blocked": "",
-      "next": "National-team management over a career, in the management lifecycle stage (S1e).",
+      "next": "The manager's own changes to the squad, with the original menus (UI).",
       "verification": [
         "runtime"
       ],
-      "reviewed_at": "2026-12-23"
+      "reviewed_at": "2026-12-26"
     },
     {
       "name": "Original menu runtime",
@@ -224,14 +224,14 @@
       "implemented": "Initial finances, transfer accounting, wage commitments, prize money, gate receipts and the owner's objectives.",
       "static": "Initial finances, transfer accounting and wage commitments follow the game's code for tested paths. Owner objectives (157,500 comparisons) and prize money (477 competition lists) equal the game's own code run in an emulator.",
       "runtime": "Tested paths match recorded game state; 15 of 16 recorded wage changes of the adjusted players agree exactly.",
-      "uncertainties": "Most owner objectives have not been seen in a recorded run; the income a news report brings through new followers is not part of the simulation.",
+      "uncertainties": "Most owner objectives have not been seen in a recorded run; the income a news report brings through new followers is not part of the simulation. The awards that raise players' popularity at the end of a season and in January are missing, so a club's fans and season income come out a few per cent low.",
       "blocked": "",
-      "next": "The manager's own contract, with the management stage.",
+      "next": "Awards that raise the popularity of players, and with it the fans and the income of a season.",
       "verification": [
         "runtime",
         "regression"
       ],
-      "reviewed_at": "2026-12-25"
+      "reviewed_at": "2026-12-26"
     },
     {
       "name": "Player events",
@@ -253,20 +253,20 @@
     {
       "name": "Messages and story events",
       "status": "mixed",
-      "text": "A career now posts 57 kinds of message on the day the game posts them and removes them when the game does. 104 of the game's 205 story scenes appear for the game's own reasons, such as the first press conference, the owner's meetings, derbies and the title race, and they change the season's objective, followers, morale and match points as in the game. A played career waits at a scene until the manager answers.",
-      "why": "Of the other 101 scenes, 67 are never shown by the original, 5 belong to another game mode, 6 need the match engine, 5 belong to the dismissal and 18 are a presentation backlog without effect on the career.",
-      "implemented": "57 kinds of message with their lifetime, 104 story scenes with their conditions, order and effects, season and monthly awards, the players of the year, and the search for each message's and scene's text in the user's own game files.",
+      "text": "A career now posts 64 kinds of message on the day the game posts them and removes them when the game does. 109 of the game's 205 story scenes appear for the game's own reasons, such as the first press conference, the owner's meetings, derbies, the title race and a dismissal, and they change the season's objective, followers, morale and match points as in the game. A played career waits at a scene until the manager answers.",
+      "why": "Of the other 96 scenes, 67 are never shown by the original, 5 belong to another game mode, 6 need the match engine and 18 are a presentation backlog without effect on the career.",
+      "implemented": "64 kinds of message with their lifetime, 109 story scenes with their conditions, order and effects, season and monthly awards, the players of the year, and the search for each message's and scene's text in the user's own game files.",
       "static": "Every message's trigger, content and lifetime and every scene's condition is read from the executable. The effects of most scenes come from the game's effect table and code, not from observation.",
-      "runtime": "47 kinds of message are seen in recorded careers. The first stop of two recorded careers is reproduced with its scenes, messages, answers and effects. The conditions of 103 scenes agree with the game's own code in an emulator.",
+      "runtime": "47 kinds of message are seen in recorded careers. The first stop of two recorded careers is reproduced with its scenes, messages, answers and effects. The conditions of 108 scenes agree with the game's own code in an emulator.",
       "uncertainties": "One scene and five kinds of message are only read and unit-tested. Careers that run without a person always choose a scene's first answer; that is our rule for automatic runs, not the game's.",
       "blocked": "",
-      "next": "The remaining messages and scenes come with the management lifecycle, the match engine and the original screens.",
+      "next": "The remaining messages and scenes come with the match engine and the original screens.",
       "verification": [
         "runtime",
         "regression",
         "resume"
       ],
-      "reviewed_at": "2026-12-25"
+      "reviewed_at": "2026-12-26"
     },
     {
       "name": "User transfer negotiations",
@@ -465,8 +465,8 @@
     {
       "group": "In work: management lifecycle (S1e)",
       "items": [
-        "Accepting a job offer and moving to another club, managing a national team, and dismissal, with their messages and scenes.",
-        "Long test careers with changes of club, both posts at once and a dismissal."
+        "Formal closing of the stage.",
+        "Next, if chosen: the awards that raise players' popularity and with it the fans and the income of a season."
       ]
     },
     {
@@ -531,8 +531,8 @@
       "id": "S1e",
       "name": "Management lifecycle",
       "status": "active",
-      "summary": "The computer clubs' coaches now change clubs in January and July, a coach of the year is chosen, and clubs and national teams offer the manager a post by the game's rules. In work: accepting an offer and moving, managing a club and a national team at once, and dismissal.",
-      "reviewed_at": "2026-12-25",
+      "summary": "The manager's career works: offers from clubs and national teams, changes of club, both posts at once, the end of a post and dismissal, while the computer clubs' coaches change clubs and a coach of the year is chosen. Final checks before the stage is closed. The screens come with the interface stage.",
+      "reviewed_at": "2026-12-26",
       "track": "reconstruction"
     },
     {
@@ -971,23 +971,28 @@
       "date": "2026-12-25",
       "title": "Coaches move between clubs, and other teams want the manager",
       "text": "The computer clubs' coaches now change clubs in January and July, a coach of the year is chosen, and clubs and national teams offer the manager a post by the game's own rules. All 11 recorded club offers and 33 recorded coach moves agree with the rebuilt rules. All 194 tests passed. Next: accepting an offer and moving, managing a national team, and dismissal."
+    },
+    {
+      "date": "2026-12-26",
+      "title": "The manager can change clubs and take a national team",
+      "text": "The manager can now accept an offer and move: the new club has its own budget, objectives, training, scouts, youth list and kind of season, and what belonged to the old club ends there. He can manage a club and a national team at once, with the friendlies and squads of his nation, and an owner who has lost patience dismisses him. Recorded careers on the test machine and the game's own code in an emulator agree with the rebuilt rules; a dismissal has not been seen in a recorded game. Test careers of five seasons ran with ten changes of club, both posts at once and dismissals."
     }
   ],
   "counts": {
-    "named_addresses": 2910,
-    "tests": 195,
-    "port_rows_total": 540,
+    "named_addresses": 2928,
+    "tests": 198,
+    "port_rows_total": 567,
     "port_rows_by_status": {
-      "reimplemented": 529,
+      "reimplemented": 556,
       "in host": 11,
       "verified": 0,
       "named": 0
     },
     "port_rows_by_fidelity": {
-      "exact": 332,
-      "behavioural": 208
+      "exact": 354,
+      "behavioural": 213
     },
-    "findings_entries": 455,
+    "findings_entries": 461,
     "ps4_named_function_records": 212
   },
   "verification": {
@@ -998,10 +1003,10 @@
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "post-merge",
-    "master_commit": "9a9177dd",
-    "commits_since_verified": 1,
+    "master_commit": "332e03d7",
+    "commits_since_verified": 2,
     "master_is_verified": false,
-    "code_changed_since_verified": false,
+    "code_changed_since_verified": true,
     "fresh": {
       "date": "2026-12-24",
       "commit": "3f9f40d",
@@ -1012,6 +1017,20 @@
       "unsupported_classes": "n/a"
     },
     "recent": [
+      {
+        "date": "2026-12-26",
+        "kind": "gate",
+        "commit": "27aff5d5",
+        "baseline": "AG6",
+        "tests_total": "197",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "DIFF METRICS,LOG,STATE",
+        "idle": "DIFF METRICS,LOG,STATE",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "S1e packages E to G (integration 2 candidate): change of club, national team beside the club, end of a post, dismissal, saving with open offers and both posts. Career defaults, resume and scripted runs in the same chain: resume equal, 0 missing competitions; all runs differ from ag6, fd7 and ia2ag6 for the causes proved one by one in FINDINGS. Four further careers of five seasons with changes of post on the same commit, each run twice: no fault, resumed after every step equal."
+      },
       {
         "date": "2026-12-25",
         "kind": "post-merge",
@@ -1221,20 +1240,6 @@
         "resume": "SAME",
         "inputs": "n/a",
         "note": "post-merge of S1c packages C, D and E: career defaults, five seasons, save / resume: identical to fd4"
-      },
-      {
-        "date": "2026-12-24",
-        "kind": "post-merge",
-        "commit": "3f9f40d",
-        "baseline": "AG3",
-        "tests_total": "167",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "post-merge of S1c packages C, D and E on master (gate125): main and idle audit identical to ag3; ctest 167 of 167; closes S1c"
       }
     ],
     "configurations": 1
@@ -1252,7 +1257,7 @@
     "rtti_vtables": 13745
   },
   "review_flags": [],
-  "editorial_as_of": "2026-12-25",
-  "source_commit": "9a9177dd"
+  "editorial_as_of": "2026-12-26",
+  "source_commit": "332e03d7"
 }</script>
 <script src="dashboard.js"></script><script src="research.js" defer></script><script src="ps4.js" defer></script><script src="external.js" defer></script></body></html>
