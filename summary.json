@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28 04:44 UTC",
+  "updated": "2026-12-28 04:45 UTC",
   "freshness": {
     "published": "2026-12-28",
     "editorial_reviewed_at": "2026-12-28",
@@ -9,10 +9,10 @@
   },
   "headline": {
     "stages": {
-      "blocked": 0,
-      "complete": 7,
       "active": 2,
       "partial": 1,
+      "complete": 7,
+      "blocked": 0,
       "pending": 0,
       "deferred": 0
     },
@@ -1094,8 +1094,8 @@
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "clean-rerun",
-    "master_commit": "9addc018",
-    "commits_since_verified": 3,
+    "master_commit": "9b439ac7",
+    "commits_since_verified": 4,
     "master_is_verified": false,
     "code_changed_since_verified": true,
     "fresh": {
@@ -1108,6 +1108,20 @@
       "unsupported_classes": "n/a"
     },
     "recent": [
+      {
+        "date": "2026-12-28",
+        "kind": "gate",
+        "commit": "56d3c9c5",
+        "baseline": "AG10",
+        "tests_total": "218",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "master after the merge of match engine slice B: main, idle, career defaults, resume and three scripted careers identical to ag10, fd11 and ia2ag10; the four careers with changes of post identical to mp4, uninterrupted and reloaded; 0 missing competitions; inputs unchanged during the pass"
+      },
       {
         "date": "2026-12-27",
         "kind": "gate",
@@ -1317,20 +1331,6 @@
         "resume": "n/a",
         "inputs": "unchanged",
         "note": "S1E-8 candidate: popularity from awards and titles, and the step's income with the fan count of the step before. Main, idle, career defaults and scripted runs differ from ag7, fd8 and ia2ag7; with the new parts switched off the same program repeats all of them over five seasons, and each part first shows on its own date. Saved and resumed career equal; 0 missing competitions. The run before it (s149b) was stopped after one failed test, which found the fan-count fault. Four careers with changes of post (s149c_posts): each equal with a reload after every step; all differ from mp1, and all four repeat mp1 with the new parts switched off. Dates of dismissals moved in two of them, after the first changed random number."
-      },
-      {
-        "date": "2026-12-26",
-        "kind": "post-merge",
-        "commit": "332e03d7",
-        "baseline": "AG7",
-        "tests_total": "197",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "S1e integration 2 on master: main, idle, career defaults, resume and three scripted careers identical to the references ag7, fd8 and ia2ag7; 0 missing competitions in all runs. The four careers with changes of post are identical to their references (mp1), uninterrupted and with a save and reload after every step."
       }
     ],
     "configurations": 1
@@ -1349,5 +1349,5 @@
   },
   "review_flags": [],
   "editorial_as_of": "2026-12-28",
-  "source_commit": "9addc018"
+  "source_commit": "9b439ac7"
 }
