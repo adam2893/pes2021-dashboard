@@ -16691,6 +16691,30 @@
       "source": "db/seeds/s1d_n3.tsv"
     },
     {
+      "address": "0x1414f89b0",
+      "name": "Pesdb_LoadTacticOptions",
+      "confidence": "confirmed",
+      "reviewed": "no",
+      "evidence": "builds 459 rows of {team id, four option codes} on the stack from constants, asks Pesdb_TacticOptionAllowed for each code and each of the team's two blocks, writes the accepted ones and copies the team's blocks into the coach's record (0, 1, and 0 again as 2); the codes of 1,318 of 1,318 captured blocks follow from it",
+      "source": "db/seeds/s1e4.tsv"
+    },
+    {
+      "address": "0x1414f6ae0",
+      "name": "Pesdb_TacticOptionAllowed",
+      "confidence": "confirmed",
+      "reviewed": "no",
+      "evidence": "(loader, team, code, block): codes 3 and 4 need a position 2 or 3 in the second formation, 9 a position 6, 7, 9 or 10 there, 16 one of those in the third formation and fewer than five of 1 to 3; other codes always; whole body read, 1,318 of 1,318 blocks",
+      "source": "db/seeds/s1e4.tsv"
+    },
+    {
+      "address": "0x141504360",
+      "name": "Teams_ChooseThirdTaker",
+      "confidence": "confirmed",
+      "reviewed": "no",
+      "evidence": "for every team after the load: role 2 (record +0x24A, team +0x5CA) = the player of slots 0-10 with the highest Lineup_RoleScore for role 2 who holds neither role 0 nor role 1; registered position 0 counts 1; no caller in the database; decompile and assembly read, 555 of 555 clubs of probe 52",
+      "source": "db/seeds/s1e4.tsv"
+    },
+    {
       "address": "0x14131fae0",
       "name": "FameAwards_Competitions",
       "confidence": "probable",
@@ -19392,6 +19416,254 @@
       "confidence": "probable",
       "reviewed": "no",
       "evidence": "child node by name",
+      "source": "db/seeds/ui1.tsv"
+    },
+    {
+      "address": "0x140e95000",
+      "name": "UIPlate_NormalConstruct",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "constructor of menu::NodeRectPlateNormal (nine-slice plate); sets the vtable 0x1427D0B88 (IDA decompile, stage UI-1)",
+      "source": "db/seeds/ui1.tsv"
+    },
+    {
+      "address": "0x140e957e0",
+      "name": "UIPlate_NormalSetup",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "finds the pieces plate_slice_0..8 and cursor_slice_0..8 and the part \"size\" (IDA decompile, stage UI-1)",
+      "source": "db/seeds/ui1.tsv"
+    },
+    {
+      "address": "0x140e95570",
+      "name": "UIPlate_NormalSetSize",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "hands the wanted size to the pieces; the result agrees with 553 captured quadrilaterals (IDA decompile, stage UI-1)",
+      "source": "db/seeds/ui1.tsv"
+    },
+    {
+      "address": "0x140e95e40",
+      "name": "UIPlate_SizeFromScale",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "size of a part = its scale x 100 (IDA decompile, stage UI-1)",
+      "source": "db/seeds/ui1.tsv"
+    },
+    {
+      "address": "0x140e96140",
+      "name": "UINineSlice_Construct",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "constructor of the nine-piece stretcher (IDA decompile, stage UI-1)",
+      "source": "db/seeds/ui1.tsv"
+    },
+    {
+      "address": "0x140e96370",
+      "name": "UINineSlice_Stretch",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "moves the right and lower pieces by the difference in size, scales the middle ones, shrinks corners that do not fit (IDA decompile, stage UI-1)",
+      "source": "db/seeds/ui1.tsv"
+    },
+    {
+      "address": "0x140e91d80",
+      "name": "UIThreeSlice_Construct",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "constructor of the three-piece stretcher (IDA decompile, stage UI-1)",
+      "source": "db/seeds/ui1.tsv"
+    },
+    {
+      "address": "0x140e92160",
+      "name": "UIThreeSlice_Stretch",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "same rule along one direction (IDA decompile, stage UI-1)",
+      "source": "db/seeds/ui1.tsv"
+    },
+    {
+      "address": "0x140e41ae0",
+      "name": "UIPage_PlayPlateColours",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "plays color_0 or color_1 on the plates by (index / columns + index % columns) parity (IDA decompile, stage UI-1)",
+      "source": "db/seeds/ui1.tsv"
+    },
+    {
+      "address": "0x140e54430",
+      "name": "UIHeadline_ReadSettings",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "reads the settings of a uirHeadline part, which is filled with the movie cmnHeadline (IDA decompile, stage UI-1)",
+      "source": "db/seeds/ui1.tsv"
+    },
+    {
+      "address": "0x140e8ebe0",
+      "name": "UIHeadline_Setup",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "second step of the headline: asks for its data and applies it (IDA decompile, stage UI-1)",
+      "source": "db/seeds/ui1.tsv"
+    },
+    {
+      "address": "0x140e35750",
+      "name": "UIFooter_Layout",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "places the button hints: picture width + 6, label width + 12, at most seven, within the part \"size\" (IDA decompile, stage UI-1)",
+      "source": "db/seeds/ui1.tsv"
+    },
+    {
+      "address": "0x140e35320",
+      "name": "UIFooter_CreateHints",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "creates the hints of cmnFooter from the numbers in table 0x1427B2268 (IDA decompile, stage UI-1)",
+      "source": "db/seeds/ui1.tsv"
+    },
+    {
+      "address": "0x140e494f0",
+      "name": "UIText_ReadSettings",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "reads Font, FontScale, FontColor, FontPitch, AlignH, WidthOver, ScrollType ... of a uirText part; ScrollType other than 0 sets WidthOver to 1 (IDA decompile, stage UI-1)",
+      "source": "db/seeds/ui1.tsv"
+    },
+    {
+      "address": "0x140e49890",
+      "name": "UIText_Update",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "per-frame step of a text part: FontPitch 1 sets 42 units from line to line; sets a colour number by state (IDA decompile, stage UI-1)",
+      "source": "db/seeds/ui1.tsv"
+    },
+    {
+      "address": "0x140e49e10",
+      "name": "UIText_SetDefault",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "text of a part that nobody has filled (UNKNOWN_TEXT, 88) (IDA decompile, stage UI-1)",
+      "source": "db/seeds/ui1.tsv"
+    },
+    {
+      "address": "0x140e488e0",
+      "name": "UIText_FontColourId",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "layout value FontColor -> number in the colour table; one value depends on the colour theme (IDA decompile, stage UI-1)",
+      "source": "db/seeds/ui1.tsv"
+    },
+    {
+      "address": "0x140e27f80",
+      "name": "UITextLayout_Align",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "start of a line for AlignH 0, 1, 2 in whole font units (IDA decompile, stage UI-1)",
+      "source": "db/seeds/ui1.tsv"
+    },
+    {
+      "address": "0x140e28110",
+      "name": "UITextLayout_SqueezeWidth",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "squeezes a text that is too wide; not ported (IDA decompile, stage UI-1)",
+      "source": "db/seeds/ui1.tsv"
+    },
+    {
+      "address": "0x140e28580",
+      "name": "UITextLayout_PlaceVertical",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "vertical place of the lines (IDA decompile, stage UI-1)",
+      "source": "db/seeds/ui1.tsv"
+    },
+    {
+      "address": "0x140e295d0",
+      "name": "UITextLayout_EndLine",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "closes a line (IDA decompile, stage UI-1)",
+      "source": "db/seeds/ui1.tsv"
+    },
+    {
+      "address": "0x140e29a60",
+      "name": "UITextLayout_LineBreak",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "handler of a line break (IDA decompile, stage UI-1)",
+      "source": "db/seeds/ui1.tsv"
+    },
+    {
+      "address": "0x140e29ab0",
+      "name": "UITextLayout_LineOffset",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "line number x pitch, in whole units (IDA decompile, stage UI-1)",
+      "source": "db/seeds/ui1.tsv"
+    },
+    {
+      "address": "0x140e29b30",
+      "name": "UITextLayout_Space",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "handler of a space: a word is measured with it (IDA decompile, stage UI-1)",
+      "source": "db/seeds/ui1.tsv"
+    },
+    {
+      "address": "0x140e2a920",
+      "name": "UITextLayout_Letters",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "handler of a run of letters (IDA decompile, stage UI-1)",
+      "source": "db/seeds/ui1.tsv"
+    },
+    {
+      "address": "0x140e2ab10",
+      "name": "UIText_ReadCode",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "codes in a text: line feed, tabulator, 0x11 with a letter; 0x11 c and eight hexadecimal digits = colour (IDA decompile, stage UI-1)",
+      "source": "db/seeds/ui1.tsv"
+    },
+    {
+      "address": "0x140e2c1f0",
+      "name": "UIText_LetterColour",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "32-bit letters (pictures of buttons) keep their own colours (IDA decompile, stage UI-1)",
+      "source": "db/seeds/ui1.tsv"
+    },
+    {
+      "address": "0x140e2e130",
+      "name": "UIFont_Margin",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "empty pixels around a letter, from table 0x1427AFDA8 (IDA decompile, stage UI-1)",
+      "source": "db/seeds/ui1.tsv"
+    },
+    {
+      "address": "0x140b879c0",
+      "name": "MenuLineupType_Create",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "program of the screen Choose Lineup Type (layout modeStartType) (IDA decompile, stage UI-1)",
+      "source": "db/seeds/ui1.tsv"
+    },
+    {
+      "address": "0x140b87ca0",
+      "name": "MenuLineupType_Start",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "sets title, help text 0xE1005F and the two choices (IDA decompile, stage UI-1)",
+      "source": "db/seeds/ui1.tsv"
+    },
+    {
+      "address": "0x140b88420",
+      "name": "MenuLineupType_FillChoices",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "texts and pictures of the choices (0x1A013E, 0x1A013C; 0x11701B2, 0x11701B3) (IDA decompile, stage UI-1)",
       "source": "db/seeds/ui1.tsv"
     },
     {
@@ -24117,6 +24389,86 @@
       "source": "db/seeds/data/ui1.tsv"
     },
     {
+      "address": "0x1427d0688",
+      "field1": "table",
+      "field2": "UIPlate_ComponentTypes",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui1.tsv"
+    },
+    {
+      "address": "0x1427d0b88",
+      "field1": "table",
+      "field2": "UIPlate_NormalVtable",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui1.tsv"
+    },
+    {
+      "address": "0x1427b2268",
+      "field1": "table",
+      "field2": "UIFooter_ButtonTexts",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui1.tsv"
+    },
+    {
+      "address": "0x1434c0668",
+      "field1": "table",
+      "field2": "UIText_PictureLetters",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui1.tsv"
+    },
+    {
+      "address": "0x1434c0a20",
+      "field1": "table",
+      "field2": "UITextLayout_Handlers",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui1.tsv"
+    },
+    {
+      "address": "0x1434c08d0",
+      "field1": "table",
+      "field2": "UIText_Palette",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui1.tsv"
+    },
+    {
+      "address": "0x1427b5108",
+      "field1": "table",
+      "field2": "UIText_FontColours",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui1.tsv"
+    },
+    {
+      "address": "0x1427af650",
+      "field1": "table",
+      "field2": "UIFont_Table",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui1.tsv"
+    },
+    {
+      "address": "0x1427afda8",
+      "field1": "table",
+      "field2": "UIFont_Margins",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui1.tsv"
+    },
+    {
+      "address": "0x14266cdb8",
+      "field1": "string",
+      "field2": "MainMenu_HintColour",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui1.tsv"
+    },
+    {
       "address": "0x14298a7b0",
       "field1": "table",
       "field2": "UserCommand_LimitTable",
@@ -28047,6 +28399,46 @@
       "source": "db/seeds/ports/s1d_b.tsv"
     },
     {
+      "address": "0x1414f89b0",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/platform/pc/exe_tables.cpp read_tactic_options (the rows, read from the user's executable) and src/game/ml/career_formations.cpp load_tactics",
+      "evidence": "S1E-4: 659 of 659 teams of probe 52, all bytes of both blocks except the three of each option the game never sets",
+      "source": "db/seeds/ports/s1e4.tsv"
+    },
+    {
+      "address": "0x1414f6ae0",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/team/tactics.cpp option_allowed",
+      "evidence": "S1E-4: 1,318 of 1,318 captured blocks; whole body read",
+      "source": "db/seeds/ports/s1e4.tsv"
+    },
+    {
+      "address": "0x1414c6410",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/team/tactics.cpp first_block",
+      "evidence": "S1E-4: 140 of 140 captured records of the manager as national coach; the unset bytes are 0",
+      "source": "db/seeds/ports/s1e4.tsv"
+    },
+    {
+      "address": "0x141500d30",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/match/match_day.cpp lineup_takers, called by src/game/ml/career_formations.cpp finalise_lineup",
+      "evidence": "S1E-4: whole body read; compared with probe 52's teams in career_formations_test",
+      "source": "db/seeds/ports/s1e4.tsv"
+    },
+    {
+      "address": "0x141504360",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/career_formations.cpp load_third_taker, called by src/platform/pc/construct_world.cpp for every team's file squad",
+      "evidence": "S1E-4: 555 of 555 clubs of probe 52; the availability of a player is not asked, as in the original",
+      "source": "db/seeds/ports/s1e4.tsv"
+    },
+    {
       "address": "0x141320710",
       "status": "reimplemented",
       "fidelity": "exact",
@@ -30359,6 +30751,16 @@
       "date": "2026-12-28",
       "title": "how the original's menus are built (interface study, Tracks B and C)",
       "body": "Report and roadmap: `docs/ui-study-2026-12-28.md`. Static readings are IDA decompiles, one reading each (probable). Captures: RenderDoc 1.47 on the lab copy of the game, five menu pictures and one 3D scene.\n\n- **Screens are listed in tables (confirmed as data):** records of 40 bytes with creating function, its name as text and the flow name; main table 0x1434A65E0 to 0x1434AAA18, further ones at 0x1434B1F50, 0x1434D67A0, 0x1434D8250, 0x1434EFD80. 1,509 flow names, 1,145 creators; 88 names with 79 creators belong to the career.\n  Example: `ML/MLMainManu` (0x1434A88C0), creator 0x140B869C0, constructor 0x140B84DF0, base 0x140CD11A0.\n- **A constructor names its layout files** through 0x140E3EF30 and the uppermost movie through 0x140E3F0E0. Followed from the creators, five calls deep: 61 of 88 career screens, 235 of 601 offline screens (probable).\n- **A screen fills named rectangles (probable; the mailbox read):** 0x140B439E0 creates it, 0x140B43B10 starts, 0x140B43C10 collects up to 128 mails, 0x140B443A0 fills a row (`subject_value`, `from_value`, `date_value`, label `newIcon_on` / `newIcon_off`), 0x140B44520 the right side.\n  Shared: 0x141496CA0 (text by number), 0x140EA3AB0 (text into a named node), 0x140E504C0 (child by name).\n- **Fault in our layout reader (confirmed for one screen by a capture; not repaired, register UI-D1):** `formats/afp/movie.cpp` divides offsets by 10; they are twentieths of a pixel. With 20, the 9 filled rectangles of the career start screen lie within 2 pixels of the original's draws.\n- **Flow files (confirmed as data):** 2,158 of 2,158 read strictly, 5,374 exits, 29 without a target.\n- **Drawing (confirmed by eye on three captured screens):** three shader pairs, one blend rule, stencil masks, design size 1920 x 1080; colour = texture x vertex colour x multiply + add. Redrawn on the Mac from converted captures. Not covered: the blur under panels; one highlighted tile is brighter than in the screenshot (cause not checked).\n- **Textures:** 7 loaded by the original equal our decoder's output byte for byte (confirmed for the 32-bit kind).\n- **Shaders (confirmed as data):** `shaders/dx11/*.fsop`, every byte XOR 0x9C, 2,128 Direct3D 11 shaders; 32 of 32 captured ones found by checksum.\n- **Package and model:** `foxfpk` entries of 48 bytes; the ball's model has 812 points, all 0.110 m from the centre, and 1,200 triangles with valid indices.\n- **Capture limits:** replay of a capture fails on the VM's graphics card; the plain conversion works. The game stood still after the 3D capture while an export ran beside it (cause not known). The copy protection did not object; nothing was bypassed.\n- **Cross-platform:** the PS4 EBOOT holds the same creator names and layout paths (`ModeMailBox::CreateObject`, `modeMainMenuFl.bin`), found as texts only, no function pairs made. Windows was used because the captures come from it and its class names were clearer."
+    },
+    {
+      "date": "2026-12-28",
+      "title": "three menu screens built from the game's files and measured against captures (stage UI-1, Tracks B and C)",
+      "body": "Code: `src/engine/formats/afp/{movie,script}`, `src/engine/ui/*`, tools `ui_screen`, `ui_compare.py`, `ui_pixels.py`; test `ui_screens_golden`. Binary used: the Windows executable, because the captures come from it. Readings are single IDA decompiles (probable) unless a capture is named.\n\n- **Result (confirmed for these three screens and moments):** every visible quadrilateral of the capture has one of ours and none is left over. Choose Lineup Type 553 of 553, largest distance 0.08 pixel; Master League page 283 of 283 and main menu 258 of 258, below 0.005 pixel (the captures' files have that precision). Texture rectangles and colour factors agree. Drawn at the captured window's size, 99.3 to 99.6 % of all pixels lie within 2 of 255.\n- **Four faults of our readers, each shown by a capture:**\n  (1) offsets are twentieths of a pixel, not tenths (UI-D1);\n  (2) drawn shapes are numbered per layout, not per package: 477 of 1,650 shapes were lost to equal numbers;\n  (3) bit 2 of a layout command means \"position and scale given, what is absent is neutral\", like bit 3 for colours: the last step of a movement to 0 or of a scaling to 1 carries the bit and no number. We kept the last step but one, and a resting label could show a list 33 pixels aside;\n  (4) block-compressed textures have the bytes of **every** 16-bit word exchanged, not only of the two colours. After the exchange 11 of 11 background textures equal those the original gives its graphics card, byte for byte. The rarer kind BC1 is read the same way by analogy (probable; in no capture).\n- **Masks:** bit 6 (with bit 5) marks a mask, the upper half of the shared word is the last layer it covers; 45 of 478 such words name a later layer. The original draws the mask, then what is inside, then clears it.\n- **Settings of parts (confirmed as data):** a layout's script gives each named part a class and values: text style, `SwfName` (which layout fills the part), `FontPitch`, page columns and rows; 5,382 sets, 5,333 of them on parts that are placed. A part that is filled drops its own scale and keeps that of the parts around it.\n- **Plates:** kinds in table 0x1427D0688. The normal plate (0x140E95000, functions 0x1427D0B88, setup 0x140E957E0) is stretched in nine pieces: 0x140E95570, 0x140E96140, 0x140E96370; in three: 0x140E91D80, 0x140E92160. Its size is the part's scale x 100 (0x140E95E40). Neighbouring choices alternate two shades (0x140E41AE0).\n- **Headline and foot:** 0x140E54430, 0x140E8EBE0; button hints 0x140E35320 and 0x140E35750 with the numbers of table 0x1427B2268 and the letters of table 0x1434C0668. Only confirm and return are mapped.\n- **Text:** settings 0x140E494F0, step 0x140E49890 (`FontPitch` 1 = 42 units from line to line instead of 45), default 0x140E49E10, colour numbers 0x140E488E0 (tables 0x1427B5108, 0x1434C08D0), fonts 0x1427AF650, margins 0x140E2E130 and 0x1427AFDA8.\n  Pieces go through the handlers in table 0x1434C0A20: letters 0x140E2A920, space 0x140E29B30, line break 0x140E29A60, line offset 0x140E29AB0, line end 0x140E295D0, alignment 0x140E27F80, height 0x140E28580, squeezing 0x140E28110 (not ported), colour of picture letters 0x140E2C1F0.\n  All sums are whole font units, scaled once; heights are rounded within the text. Letters with `Decoration` 2 have a margin of 2 and an even width (15 of 15 captured; the rounding code is not read).\n- **Codes in texts (0x140E2AB10):** 0x11, `c` and eight hexadecimal digits set a colour. The main menu's hint uses `f08833ff` (0x14266CDB8), the captured orange. The other codes are not supported and are counted as missing letters.\n- **What the program adds to the layouts:** Choose Lineup Type 0x140B879C0, 0x140B87CA0, 0x140B88420. In the main menu the titles' extra-large font (number 41) and the footballer (one number for picture and place) are the program's choice; font and numbers are taken from the captures, that code is not read. The text numbers there were found by their wording; other numbers with the same wording exist.\n- **Differences that remain:** headline plate 0.08 pixel wider in the original (cause unknown). Order of drawing differs at 1, 1 and 2 places where nothing overlaps visibly (cause unknown). Thin dark outline around the footer's letters, blur under the panel of the main menu, edges of small letters (last 0.2 to 0.3 % of the pixels): not modelled, outside UI-1. The pulse of a focus is reproduced frame by frame; the captured moments are frames 15, 3 and 36 after the focus.\n- **Cross-platform (PS4 EBOOT, addresses as RVA):** three second readings agree with Windows: foot of the screen 0x1158F80 (picture width + 6, label width + 12, at most seven), text settings 0x113B250 (same names and order, a scroll kind other than 0 sets `WidthOver` to 1), headline settings 0x112F170. A candidate only for the plate's size (0x119D220, by table place), none for its constructor and stretcher; not read, because 553 captured quadrilaterals settle the rule on Windows."
+    },
+    {
+      "date": "2026-12-28",
+      "title": "a coach's tactics and the set-piece takers, all 160 bytes of a block explained (S1E-4, Tracks B and C)",
+      "body": "Windows executable, IDA decompiles, each result compared with captured careers. Plan and conditions: `docs/s1e4-plan.md`. Code: `src/game/team/tactics.h`, `ml::load_tactics`, `ml::finalise_lineup`, `ml::complete_tactics`.\n\n- **A block (confirmed on 1,318 of 1,318 captured blocks, probe 52):** +0x00, +0x21, +0x42 three formations (11 position codes, 11 places x, y); +0x63 seven switches, from bits 25, 30, 28, 23, 29, 27, 26 of the word at +8 of the Tactics.bin row; +0x6C four options of 8 bytes; +0x8C five sliders; +0x91 eleven bytes 0xFF; +0x9C four bytes 0 at the load. Bits 12 to 15 and 16 to 18 of the word go into the coach's record at +0x3C (the row of block 1, 659 of 659), not into the block; the port does not hold them.\n- **The options are not in the game's data files (confirmed):** `Pesdb_LoadTacticOptions` (0x1414F89B0) carries them in its own code, 459 teams with four codes each, two of them always 0. `Pesdb_TacticOptionAllowed` (0x1414F6AE0) refuses codes 3, 4, 9 and 16 when the second or third formation lacks certain positions. With both, every code of every captured block follows. The port reads the rows from the instructions of the user's executable. What switches, sliders and options are called and do has not been read.\n- **Three bytes of each option are never set (confirmed):** `TacticBlock_SetDefaults` (0x1414C6410) stores a number, one byte and three bytes of whatever its stack held; a refused code leaves them. They are 0x7F in 36 places of probe 52's blocks and other values elsewhere. A block read from a capture keeps them, one built from the files has 0, comparisons leave them out.\n- **Set-piece takers at the load (confirmed, 555 of 555 clubs, probe 52):** per role the first row of the team in squad order with the role's flag, as with the captain. Roles 1 and 2 share one flag, so the loader's last word on role 2 is a function of its own, `Teams_ChooseThirdTaker` (0x141504360, found by its write to +0x24A, read in decompile and assembly): for every team the best of the first eleven for role 2 except the holders of roles 0 and 1, a goalkeeper by his registered position counting 1. The rule was first measured on the 98 clubs that were only loaded (98 of 98 without roles 0 and 1, 87 without role 1 alone), then read.\n- **National teams (confirmed, 102 of 102, probe 52):** a pick clears all six (`NationalSquad_Pick`), then the line-up's own choice fills them.\n- **Choice of a taker (`Lineup_FinaliseB` 0x141500D30):** the helper left unread in November, 0x1414C0300, is `PlayerDev_StyleKey` and concerns only a stat that no role uses, so nothing is unread in the rule. A holder in the eleven stays even when injured; role 2 is chosen anew when it equals role 1. A removal renumbers the takers like the slots (0x1415720D0); a new player clears all six before the choice (0x141571EC0).\n- **The manager's record as national coach** starts with the default block, its takers all 9 and captain 0 (140 of 140 captures looked at). Which code sets the nines has not been read.\n- **A coach never changes his tactics (confirmed on captures):** in 616 memory images of captured careers every computer's coach has the tactics of the team the files give him, all 480 bytes but the never-set ones, and so have all 11,727 records of coaches who had changed their team. One record differs, that of the exhibition's world selection (team 5129, 508 captures): the original gives it a preset (0x141523430, body not read), of which the port knows the eleven positions only.\n- **What follows for older saves:** version 39 holds only the positions. The approved plan proposed the tactics of the team a coach has now; his first team by the files is better, because it gives the original's exactly. Only the manager's own record needs a rule (`ml::complete_tactics`), as the save does not name his first club.\n- **Byte +0x9C of the first block (observed, writer not read):** 1 in the manager's club record from the day of his club's first match-day stop on (438 of 608 captures; probe 43 between its images 6 and 7), 0 in every other record of 406,954. No step the port has writes it, so it stays 0 there.\n- **Added on 2026-12-29, filler of an option:** 12 of a block's 160 bytes are never set. In 1,977 captured blocks 54 of them are not 0, all 0x7F and all in the first of the three places (+0x71 24 times, +0x81 30 times), as the upper part of an old address leaves them. The one access in ordinary code that takes a whole option by its number uses the number and the byte behind it only. Never set: **confirmed**. Unused: **probable** (accesses in another form not searched).\n- **Added on 2026-12-29, the exhibition's two sides (teams 4971, 5129):** without squad and takers in a new career; with the squad of the yearly match their takers are those of the line-up's own choice in 129 of 129 captured squads. **confirmed**.\n- **Added on 2026-12-29, takers of an old save:** a holder stays until he misses an eleven, so the takers hang on every eleven since the start; a save of version 39 has the present one only, and they cannot be restored (register S1E-4b). Taking the files' holder where he is still in the eleven is worse than choosing anew (1,275 against 1,836 of 2,108 places, 838 against 1,278 of 1,636).\n- **Cross-platform:** the PS4 reference has no pair or candidate for any of these functions; no PS4 pass was made, because the Windows bodies are ordinary and the captures decide."
     }
   ]
 }
