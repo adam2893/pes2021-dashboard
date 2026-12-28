@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28 09:34 UTC",
+  "updated": "2026-12-28 09:35 UTC",
   "freshness": {
     "published": "2026-12-28",
     "editorial_reviewed_at": "2026-12-28",
@@ -9,12 +9,12 @@
   },
   "headline": {
     "stages": {
-      "partial": 1,
-      "deferred": 0,
-      "active": 1,
-      "complete": 8,
       "blocked": 0,
-      "pending": 0
+      "complete": 8,
+      "pending": 0,
+      "active": 1,
+      "partial": 1,
+      "deferred": 0
     },
     "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: The first match day end to end (MD1) is closed since 28 December 2026: a career hands both teams to a match and takes the result back into table, news, fitness, morale, training and finances. The closing accepts this connection, not a faithful simulation of the match: a clearly marked stand-in still decides it until the match engine can. Next for the career is the original's interface, beginning with a short study of its formats and graphics; beside it the match engine goes on with an opponent and a goalkeeper.."
   },
@@ -1113,8 +1113,8 @@
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "clean-rerun",
-    "master_commit": "4cebcd50",
-    "commits_since_verified": 5,
+    "master_commit": "dd9eda71",
+    "commits_since_verified": 6,
     "master_is_verified": false,
     "code_changed_since_verified": true,
     "fresh": {
@@ -1368,5 +1368,5 @@
   },
   "review_flags": [],
   "editorial_as_of": "2026-12-28",
-  "source_commit": "4cebcd50"
+  "source_commit": "dd9eda71"
 }
