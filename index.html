@@ -3,7 +3,7 @@
 <body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><div class="brand"><span class="mark">21</span><div><b>PES 2021</b><small>RECONSTRUCTION</small></div></div><nav aria-label="Dashboard sections"><a href="#overview">Overview</a><a href="#roadmap">Roadmap</a><a href="#master-league">Master League</a><a href="#verification">Verification</a><a href="#research">Research</a><a href="#ps4-eboot">PS4 Eboot Analysis</a><a href="#changelog">Changelog</a></nav><p class="side-note">Independent research project<br>Portable native implementation</p></aside>
 <main id="main"><header class="top"><span>PROJECT TRACKER / DEVELOPMENT</span><span id="freshness"></span></header><noscript>JavaScript is required to display the project data.</noscript><p id="error" hidden></p><section id="overview"></section><section id="roadmap"></section><section id="master-league"></section><section id="verification"></section><section id="research"></section><section id="ps4-eboot"></section><section id="external"></section><section id="changelog"></section><footer id="footer"></footer></main>
 <script type="application/json" id="summary-data">{
-  "updated": "2026-12-28 09:35 UTC",
+  "updated": "2026-12-28 10:44 UTC",
   "freshness": {
     "published": "2026-12-28",
     "editorial_reviewed_at": "2026-12-28",
@@ -13,16 +13,16 @@
   },
   "headline": {
     "stages": {
-      "blocked": 0,
+      "deferred": 0,
+      "active": 2,
+      "partial": 0,
       "complete": 8,
-      "pending": 0,
-      "active": 1,
-      "partial": 1,
-      "deferred": 0
+      "blocked": 0,
+      "pending": 0
     },
-    "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: The first match day end to end (MD1) is closed since 28 December 2026: a career hands both teams to a match and takes the result back into table, news, fitness, morale, training and finances. The closing accepts this connection, not a faithful simulation of the match: a clearly marked stand-in still decides it until the match engine can. Next for the career is the original's interface, beginning with a short study of its formats and graphics; beside it the match engine goes on with an opponent and a goalkeeper.."
+    "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: The short study of the original interface is finished (28 December 2026): menu layouts, screen order, fonts, texts and pictures can be read from the player's own game files, and three original menu pictures were redrawn on a Mac from recorded drawing data. A roadmap in seven stages is approved, and work on the first, a player for the original layouts, begins; no menu can be used yet. Beside it the match engine goes on with an opponent on the pitch.."
   },
-  "focus": "The first match day end to end (MD1) is closed since 28 December 2026: a career hands both teams to a match and takes the result back into table, news, fitness, morale, training and finances. The closing accepts this connection, not a faithful simulation of the match: a clearly marked stand-in still decides it until the match engine can. Next for the career is the original's interface, beginning with a short study of its formats and graphics; beside it the match engine goes on with an opponent and a goalkeeper.",
+  "focus": "The short study of the original interface is finished (28 December 2026): menu layouts, screen order, fonts, texts and pictures can be read from the player's own game files, and three original menu pictures were redrawn on a Mac from recorded drawing data. A roadmap in seven stages is approved, and work on the first, a player for the original layouts, begins; no menu can be used yet. Beside it the match engine goes on with an opponent on the pitch.",
   "areas": [
     {
       "name": "Standard career creation",
@@ -116,18 +116,18 @@
     {
       "name": "Original menu runtime",
       "status": "mixed",
-      "text": "Menu animation and font formats are decoded and a first background renders from original resources; menu layout at rest, text binding and navigation are not implemented.",
+      "text": "Menu animation and font formats are decoded and a first background renders from original resources; how a screen is laid out, filled and drawn has been studied; text binding and navigation are not implemented.",
       "why": "Original animation and font resources can be decoded and an initial background rendered. This demonstrates resource handling, not a complete menu engine. Layout, dynamic text binding, input and navigation remain unfinished.",
       "implemented": "Menu animation and font formats are decoded; a first background renders from the user's original resources.",
       "static": "Menu animation and font formats are decoded from the original files.",
-      "runtime": "Not applicable yet: resource decoding is checked against the original files; no menu behaviour is compared with the running game.",
-      "uncertainties": "Menu layout at rest, text binding, input and navigation.",
+      "runtime": "Three menu pictures of the running game were recorded and redrawn from the recorded drawing data; seven textures it loaded equal ours exactly. The project's own menu code is not compared yet.",
+      "uncertainties": "Text placement, input, focus, the look of single components, and a known scale fault in the layout reader.",
       "blocked": "",
-      "next": "Scheduled after the simulation stages (UI stage).",
+      "next": "The layout player, the first of seven approved stages.",
       "verification": [
         "static"
       ],
-      "reviewed_at": "2026-12-26"
+      "reviewed_at": "2026-12-28"
     },
     {
       "name": "Match results for computer teams",
@@ -463,9 +463,8 @@
   ],
   "left": [
     {
-      "group": "In work: first match day end to end (MD1)",
+      "group": "Known gaps after the first match day (MD1)",
       "items": [
-        "The project owner's short test of the match engine's view, which starts from the career's two teams.",
         "Known faults: when a match is only simulated, the players do not get the training progress the original gives them, and an injured player can still start for the manager. Both must be repaired with the next change of the reference careers.",
         "Later: serious injuries and cards from the match, a build on Windows and Linux, a recorded match on a ground that is not full.",
         "Choosing the eleven by hand comes with the original's match-plan screen (UI)."
@@ -570,9 +569,9 @@
     {
       "id": "UI",
       "name": "Original interface",
-      "status": "partial",
-      "summary": "Original menu resources decode and a first background renders; layout, text and navigation are not implemented.",
-      "reviewed_at": "2026-12-14",
+      "status": "active",
+      "summary": "Study finished on 28 December 2026: how the original's screens are built, drawn and joined is understood in outline, and a roadmap in seven stages is approved. No screen can be used yet.",
+      "reviewed_at": "2026-12-28",
       "track": "reconstruction"
     },
     {
@@ -1090,10 +1089,15 @@
       "date": "2026-12-28",
       "title": "Stage MD1 is closed",
       "text": "Career and match are joined, and the owner has accepted that connection. All 224 tests pass, and ten reference careers are unchanged. It is not a claim that matches are simulated faithfully: the match engine still has to replace the stand-in, and two known faults of simulated careers stay on the list."
+    },
+    {
+      "date": "2026-12-28",
+      "title": "How the original menus work",
+      "text": "A three-hour study looked at the original interface. Its screens consist of files with named rectangles, a plan of which screen follows which, texts, fonts and pictures, and program code that fills them in. Three original menu pictures were redrawn from recorded drawing data and looked the same beside the screenshots, except for a blur effect and one brighter tile. A scale fault in the project's own layout reader was found and will be repaired in the first stage. Nothing can be operated yet."
     }
   ],
   "counts": {
-    "named_addresses": 3011,
+    "named_addresses": 3031,
     "tests": 0,
     "port_rows_total": 591,
     "port_rows_by_status": {
@@ -1106,7 +1110,7 @@
       "exact": 369,
       "behavioural": 222
     },
-    "findings_entries": 477,
+    "findings_entries": 478,
     "ps4_named_function_records": 212
   },
   "verification": {
@@ -1117,8 +1121,8 @@
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "clean-rerun",
-    "master_commit": "dd9eda71",
-    "commits_since_verified": 6,
+    "master_commit": "44a9de7d",
+    "commits_since_verified": 7,
     "master_is_verified": false,
     "code_changed_since_verified": true,
     "fresh": {
@@ -1372,6 +1376,6 @@
   },
   "review_flags": [],
   "editorial_as_of": "2026-12-28",
-  "source_commit": "dd9eda71"
+  "source_commit": "44a9de7d"
 }</script>
 <script src="dashboard.js"></script><script src="research.js" defer></script><script src="ps4.js" defer></script><script src="external.js" defer></script></body></html>
