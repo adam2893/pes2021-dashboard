@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28 04:07 UTC",
+  "updated": "2026-12-28 04:44 UTC",
   "freshness": {
     "published": "2026-12-28",
     "editorial_reviewed_at": "2026-12-28",
@@ -9,11 +9,11 @@
   },
   "headline": {
     "stages": {
-      "pending": 0,
-      "partial": 1,
       "blocked": 0,
       "complete": 7,
       "active": 2,
+      "partial": 1,
+      "pending": 0,
       "deferred": 0
     },
     "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: First match day end to end (MD1). The architecture stage (S2) is closed since 27 December 2026: a career is created and played by typed commands, saved and carried on; the project owner has played seven months of one and checked the corrected program; the approximations of that stage follow the original's rules, home matches bring money, and the structure for menus and match engine stands. Next, a career hands both teams to a match on a match day and takes the result back into table, news, fitness and finances. The match itself is a clearly marked stand-in at first.."
@@ -1094,8 +1094,8 @@
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "clean-rerun",
-    "master_commit": "56d3c9c5",
-    "commits_since_verified": 2,
+    "master_commit": "9addc018",
+    "commits_since_verified": 3,
     "master_is_verified": false,
     "code_changed_since_verified": true,
     "fresh": {
@@ -1349,5 +1349,5 @@
   },
   "review_flags": [],
   "editorial_as_of": "2026-12-28",
-  "source_commit": "56d3c9c5"
+  "source_commit": "9addc018"
 }
