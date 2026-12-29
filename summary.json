@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29 10:18 UTC",
+  "updated": "2026-12-29 22:28 UTC",
   "freshness": {
     "published": "2026-12-29",
     "editorial_reviewed_at": "2026-12-29",
@@ -10,15 +10,15 @@
   "headline": {
     "stages": {
       "complete": 8,
-      "active": 2,
       "blocked": 0,
+      "deferred": 0,
       "pending": 1,
       "partial": 0,
-      "deferred": 0
+      "active": 2
     },
-    "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: The original's main menu runs in a real window on the Mac: built from the player's own game files, drawn by the graphics card at 60 pictures a second, and operated with keyboard or controller. The drawing library was chosen after a comparison of two. The project owner's own tests with keyboard and with a phone as controller have passed. Now come the first career screens, so that a month can be played without typed commands. Beside it the match engine goes on with an opponent on the pitch.."
+    "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: A month of a career can now be played through the original's own screens on the Mac, without typed commands: mail, schedule, table, squad and player pages, results, saving and loading, all built from the player's own game files. The project owner has played it. Next is the calendar that runs between two days, then the screens for running the club: transfers, training, scouts and money. Beside it the match engine goes on with an opponent on the pitch.."
   },
-  "focus": "The original's main menu runs in a real window on the Mac: built from the player's own game files, drawn by the graphics card at 60 pictures a second, and operated with keyboard or controller. The drawing library was chosen after a comparison of two. The project owner's own tests with keyboard and with a phone as controller have passed. Now come the first career screens, so that a month can be played without typed commands. Beside it the match engine goes on with an opponent on the pitch.",
+  "focus": "A month of a career can now be played through the original's own screens on the Mac, without typed commands: mail, schedule, table, squad and player pages, results, saving and loading, all built from the player's own game files. The project owner has played it. Next is the calendar that runs between two days, then the screens for running the club: transfers, training, scouts and money. Beside it the match engine goes on with an opponent on the pitch.",
   "areas": [
     {
       "name": "Standard career creation",
@@ -568,7 +568,7 @@
       "id": "UI",
       "name": "Original interface",
       "status": "active",
-      "summary": "Two of seven stages are finished: the original's main menu runs in a window and can be operated with keyboard and controller. Its choices lead nowhere yet, because the screens behind them come with the third stage, which has begun. Still open: long texts are cut off, the blur behind panels and all sounds are missing, and a real controller has not been tried.",
+      "summary": "Three of seven stages are finished: a month of a career can be played through the original's menus with keyboard or controller. Counted strictly, two of ten screens are complete (mailbox and saving) and eight work in part. Still missing: the calendar between two days, movements when career pages open, the news on the career's main page, filmed scenes, and all sounds. Matches are still decided by a stand-in. A real controller has not been tried.",
       "reviewed_at": "2026-12-29",
       "track": "reconstruction"
     },
@@ -1120,10 +1120,15 @@
       "date": "2026-12-28",
       "title": "The original's main menu comes to life",
       "text": "The main menu now runs in a window of its own on the Mac, with keyboard, controller and any window size, at 60 pictures a second. Two drawing libraries were compared on a Mac and a Windows machine before one was chosen, SDL3 GPU. The menu needs a little more than half the memory of the first try, because pictures stay compressed as in the game's files. The project owner has tried it with the keyboard and with a phone acting as a controller; a real controller is still to be tried. The modes behind the choices are not there yet."
+    },
+    {
+      "date": "2026-12-29",
+      "title": "A month of a career on the original's screens",
+      "text": "Ten screens of the career are built from the player's own game files and joined to the reconstructed career. Played by buttons, 82 days came out exactly like the same days by typed commands. The project owner's test found that it works, and that the calendar between two days was missing from our lists."
     }
   ],
   "counts": {
-    "named_addresses": 3143,
+    "named_addresses": 3377,
     "tests": 0,
     "port_rows_total": 621,
     "port_rows_by_status": {
@@ -1136,8 +1141,8 @@
       "exact": 374,
       "behavioural": 247
     },
-    "findings_entries": 483,
-    "ps4_named_function_records": 215
+    "findings_entries": 493,
+    "ps4_named_function_records": 227
   },
   "verification": {
     "verified_commit": "b7f9e1b8",
@@ -1147,8 +1152,8 @@
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "clean-rerun",
-    "master_commit": "2bc42cf1",
-    "commits_since_verified": 13,
+    "master_commit": "9c17fd63",
+    "commits_since_verified": 14,
     "master_is_verified": false,
     "code_changed_since_verified": true,
     "fresh": {
@@ -1161,6 +1166,20 @@
       "unsupported_classes": "n/a"
     },
     "recent": [
+      {
+        "date": "2026-12-29",
+        "kind": "gate",
+        "commit": "7f53c959",
+        "baseline": "AG10",
+        "tests_total": "238",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "SAME",
+        "inputs": "unchanged",
+        "note": "Stage UI-3 (first playable career: ten original screens from load to save, mails sent by the career, save version 41), candidate, not merged. Main, idle, career defaults, resume and three scripted careers identical to ag10, fd11 and ia2ag10; the four careers with changes of post identical to mp5, uninterrupted and reloaded; inputs unchanged during the pass. Replaces s159d on 0001e222, whose careers were identical too but where 2 of 238 tests failed: a test that names the save version still said 40, and the window test lost key presses (seen once, not reproduced; it follows the pictures now instead of the clock)"
+      },
       {
         "date": "2026-12-29",
         "kind": "gate",
@@ -1370,20 +1389,6 @@
         "resume": "n/a",
         "inputs": "unchanged",
         "note": "S2 package B after its play test: one set of talks per player, clubless players answered, closed contracts forgotten by later talks, texts of the program. Main, idle, career defaults, resume and three scripted careers identical to the references ag9, fd10 and ia2ag9; the four careers with changes of post identical to mp3, uninterrupted and reloaded; 0 missing competitions; inputs unchanged during the pass"
-      },
-      {
-        "date": "2026-12-27",
-        "kind": "gate",
-        "commit": "025d8381",
-        "baseline": "AG8",
-        "tests_total": "212",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "DIFF METRICS,LOG,STATE",
-        "idle": "DIFF METRICS,LOG,STATE",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "S2 package E candidate, not merged: morale, stops with the monthly settlement, exhibition sides after the original. Main, idle, career defaults, scripted runs and four manager careers differ from ag8, fd9, ia2ag8 and mp2 as expected; every reload equal; 0 missing competitions; new references need the owner's approval"
       }
     ],
     "configurations": 1
@@ -1403,9 +1408,9 @@
   "review_flags": [
     {
       "kind": "ps4",
-      "text": "PS4 project identities differ between the seeds (215) and the PS4 export (212): regenerate the export."
+      "text": "PS4 project identities differ between the seeds (227) and the PS4 export (212): regenerate the export."
     }
   ],
   "editorial_as_of": "2026-12-29",
-  "source_commit": "2bc42cf1"
+  "source_commit": "9c17fd63"
 }
