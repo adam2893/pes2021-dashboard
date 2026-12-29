@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "description": "Community research metadata, not game source or assets. Confidence labels are provisional.",
   "functions": [
     {
@@ -19667,6 +19667,526 @@
       "source": "db/seeds/ui1.tsv"
     },
     {
+      "address": "0x140aaf4a0",
+      "name": "TopModeSelect_CreateObject",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "allocates the main menu's screen object and calls 0x140AAE010",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140aae010",
+      "name": "TopModeSelect_Construct",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "constructor of the main menu; tables 0x14266DDD8 and 0x14266E030; calls 0x140E3FE90 with 0 (does not go round)",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140e38940",
+      "name": "UIMenuBase_Construct",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "shared base of the menu screens; makes the 1256-byte focus data through 0x140E384C0",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140e384c0",
+      "name": "UIFocusData_Construct",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "defaults: +12 = 1 (goes round), +13 = 0, +14 = 0, +15 = 1, +16 = 1.0, +1252 = 5 (sound)",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140e3fe90",
+      "name": "UIFocusData_SetGoesRound",
+      "confidence": "confirmed",
+      "reviewed": "no",
+      "evidence": "stores its argument at data+12; read by 0x140E3A7A0; the main menu passes 0 and does not go round in the running game, Choose Lineup Type goes round",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x1401c7fb0",
+      "name": "MainMenuChoices_Init",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "builds 48 records of 72 bytes at 0x1436F57A8 (id, level, parent, text, description, kind, mode, picture, start kind)",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140c553a0",
+      "name": "MainMenuChoices_Get",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "returns the vector at 0x1436F57A8",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140c56910",
+      "name": "MainMenuChoices_FindById",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "linear search by record +0",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140c567b0",
+      "name": "MainMenuChoices_ChildrenOf",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "records whose parent is the argument",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140c56950",
+      "name": "MainMenuChoices_IsContinue",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "true for ids 6, 10, 40, 44",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140ab0240",
+      "name": "TopModeSelect_IsAvailable",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "asks for the Continue choices whether there is something to continue",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140ab03f0",
+      "name": "TopModeSelect_OnConfirm",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "by the choice's kind: submenu fills the second page, mode starts, quit",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140ab02e0",
+      "name": "TopModeSelect_OnBack",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "from the second page back to the first",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140ab08f0",
+      "name": "TopModeSelect_FillSubTile",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "text and picture of a tile of the second page",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140ab30b0",
+      "name": "TopModeSelect_SetTitle",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "sets the title's text and font 41",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140ab10c0",
+      "name": "TopModeSelect_BuildSubPage",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "takes the children of the chosen record into the second page",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140ab0e80",
+      "name": "TopModeSelect_PlayTopLabel",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "starts a label of the first page's clip",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140ab0f60",
+      "name": "TopModeSelect_PlaySubLabel",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "starts a label of the second page's clip",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140ab00e0",
+      "name": "TopModeSelect_ShowNotice",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "shows or hides the notice sign of a tile",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140ab06a0",
+      "name": "TopModeSelect_GoBelow",
+      "confidence": "confirmed",
+      "reviewed": "no",
+      "evidence": "slot 368 of the screen, called by UIFocus_ReadButtons for a downward press that moves nothing; only with state +240 = 0 (first page) and a page below; both seen in the running game: from the lower row it goes, at the end of Kick Off it does not",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140e3c050",
+      "name": "UIFocus_Update",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "per picture: directions 0x140E3C280, choice 0x140E3C490, message 0x140E3C180, sound",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140e3c280",
+      "name": "UIFocus_ReadDirection",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "buttons of table 0x1427B3070 in the order up, down, left, right; repeats after 333 ms, then every 66 ms",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140e3c490",
+      "name": "UIFocus_Move",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "calls 0x140E3A7A0 with the direction and whether the press is fresh",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140e3a7a0",
+      "name": "UIFocus_FindNext",
+      "confidence": "confirmed",
+      "reviewed": "no",
+      "evidence": "nearest choice in the pressed direction; port agrees with 23 steps of the main menu's two pages and 3 of Choose Lineup Type in the running game",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140e457d0",
+      "name": "UIFocus_SideAndDistance",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "is the rectangle on the pressed side (slack 0.99), and the place from which going round starts (4 or 5 screens away)",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140e45e90",
+      "name": "UIFocus_StraightDistanceX",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "-1 when the spans across do not overlap",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140e45f60",
+      "name": "UIFocus_StraightDistanceY",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "-1 when the spans across do not overlap",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140e45460",
+      "name": "UIFocus_DiagonalDistance",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "d * (1 + (1 - cos) * weight), weight at data+16",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140e3c180",
+      "name": "UIFocus_SendMessage",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "tells the screen that the focus moved",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140e3c810",
+      "name": "UIFocus_ReadButtons",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "confirm and the other buttons; sound 1 allowed, 0 not possible",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140e51290",
+      "name": "UIFocus_PlaySound",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "plays the sound number at data+1252",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140e85f60",
+      "name": "UIPart_TakeSize",
+      "confidence": "confirmed",
+      "reviewed": "no",
+      "evidence": "stores width (0x141F8D700) and height (0x141F8CE50) of the part's clip at +140 and +144 when the part is made; with it the port moves as the running game",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140e489a0",
+      "name": "UIPart_GetSize",
+      "confidence": "confirmed",
+      "reviewed": "no",
+      "evidence": "returns +140 / +144; virtual function at +0xC0",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140e4b5b0",
+      "name": "UIPart_GetPlace",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "place of the part's clip on the screen (player's parameter 0x1008); virtual function at +0xA0",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x141f8d700",
+      "name": "AfpClip_GetWidth",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "player's parameter 0x1015",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x141f8ce50",
+      "name": "AfpClip_GetHeight",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "player's parameter 0x1016",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x1400c17b0",
+      "name": "Afp_ClipGetParam",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "parameters 0x1000 to 0x1035 through table 0x1429B9C40",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x1400c0510",
+      "name": "Afp_ClipParam_Width",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "right minus left edge of the clip's rectangle, made anew by 0x14002E950 when old",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x1400c0580",
+      "name": "Afp_ClipParam_Height",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "lower minus upper edge of the clip's rectangle",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x14002e950",
+      "name": "Afp_ClipRect",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "rectangle around everything the clip holds, taken through its own matrix",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x14003f270",
+      "name": "Afp_CharacterRect",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "joins the rectangles of a character's parts, children included (source text: afp_play_work_character_check_rect)",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140aaf590",
+      "name": "TopModeSelect_OnFocus",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "keeps the choice and the place per level; on the first page a new choice sets the title again and starts text_in; behind it only the long text of the tile",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140ab1360",
+      "name": "TopModeSelect_BuildTopPage",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "pictures, notice signs and visibility of the eight tiles of the first page",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140ab3000",
+      "name": "TopModeSelect_StartTileText",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "starts or stops the text of a tile of the second page (a long one moves)",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140e3b170",
+      "name": "UIFocus_Apply",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "takes the found choice, or moves a longer list by one row or page",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140e3b4c0",
+      "name": "UIFocus_MoveInList",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "only for a group with more choices than places; moves the list's place through 0x140E7E140",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140e7e140",
+      "name": "UIScroll_Move",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "+188 the row in focus, +192 / +196 first and last row shown, +180 rows, +184 places; the window moves when the row leaves it",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140e41fe0",
+      "name": "UIFocus_SetRowCount",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "rows and places of a group; scroll_on when there are more rows than places",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140e3f730",
+      "name": "UIFocus_RefillRows",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "fills every place from the row it now shows",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140ab1d00",
+      "name": "TopModeSelect_ScrollBelow",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "plays scroll_main_0 on the menu, its background and the page below, footer_fadeInOut; takes no input until the page below reports its end; state +240 = 2",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140ab3590",
+      "name": "TopModeSelect_OnMessage",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "messages of the background and of the page below: up from its first page plays scroll_0_main, end of the movement sets state +240 = 0 and takes input again",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140ab1c20",
+      "name": "MenuBackground_PlayScroll",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "plays the given scroll label on the three layouts of the background (+120, +128, +160); a capture shows them moved by 100 and 120 pixels",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140ab1f00",
+      "name": "MenuBackground_Show",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "labels of the background from colour theme, colours and footballer: vi_0_n, playerLayout_n, player_0_n",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140ea8880",
+      "name": "MenuBackground_Next",
+      "confidence": "confirmed",
+      "reviewed": "no",
+      "evidence": "colours 0/1 turned round, next footballer modulo 4 (5 with another theme); called on a new choice of the first page; seen in the running game: 0 1 2 3 0",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140ea8950",
+      "name": "MenuBackground_DrawLots",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "theme given; colours Random_GlobalAlt_Below(2), footballer Below(4), or 5 with another theme than 0",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140c5adf0",
+      "name": "BelowMenu_Build",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "a page object per record of the list (0x141021BE0), p_belowMenu_n; hides the ten places first and shows those with a page",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140c5b9d0",
+      "name": "BelowMenuPage_FillOffline",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "label belowMenu_offline, description_offline; no choice",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140c5c7e0",
+      "name": "BelowMenu_OnConfirm",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "by the page's kind 0 to 4 (loaded pages); the page shown without a connection has kind 6 and does nothing",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140c5ca20",
+      "name": "BelowMenu_OnDown",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "next page if there is one: scroll_n_n+1",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140c5cba0",
+      "name": "BelowMenu_OnBack",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "tells the menu, which offline does nothing (seen in the running game)",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140c5cbf0",
+      "name": "BelowMenu_OnUp",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "page before, or from the first back to the menu: scroll_0_main",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140c5cec0",
+      "name": "BelowMenu_Enter",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "plays scroll_main_0, first page in focus",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140c5d9c0",
+      "name": "BelowMenu_SetColours",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "areafillBg gets the background's theme and colours",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x140c5e0d0",
+      "name": "BelowMenu_Update",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "at the end of a movement takes input again, or reports to the menu that it is left",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
+      "address": "0x141021c50",
+      "name": "BelowMenuList_InitOffline",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the page shown without a connection: kind 6, text numbers 0x12C027C and 0xC80198; a second record of kind 5",
+      "source": "db/seeds/ui2.tsv"
+    },
+    {
       "address": "0x14156ec70",
       "name": "UserCommand_LimitForCommand",
       "confidence": "probable",
@@ -24467,6 +24987,46 @@
       "field3": "probable",
       "evidence": "no",
       "source": "db/seeds/data/ui1.tsv"
+    },
+    {
+      "address": "0x14266ddd8",
+      "field1": "table",
+      "field2": "TopModeSelect_VTable",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui2.tsv"
+    },
+    {
+      "address": "0x14266e030",
+      "field1": "table",
+      "field2": "TopModeSelect_VTable2",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui2.tsv"
+    },
+    {
+      "address": "0x1436f57a8",
+      "field1": "global",
+      "field2": "MainMenuChoices",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui2.tsv"
+    },
+    {
+      "address": "0x1427b3070",
+      "field1": "table",
+      "field2": "UIFocus_DirectionButtons",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui2.tsv"
+    },
+    {
+      "address": "0x1429b9c40",
+      "field1": "table",
+      "field2": "Afp_ClipParamReaders",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui2.tsv"
     },
     {
       "address": "0x14298a7b0",
@@ -29423,6 +29983,206 @@
       "source": "db/seeds/ports/transfer.tsv"
     },
     {
+      "address": "0x140e3a7a0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/engine/ui/focus.cpp next_choice",
+      "evidence": "single choices of one group; paged lists, the second search (data+13) and choices of several groups are not in it; 26 steps equal to the running game (stage UI-2)",
+      "source": "db/seeds/ports/ui2.tsv"
+    },
+    {
+      "address": "0x140e457d0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/engine/ui/focus.cpp next_choice",
+      "evidence": "slack and starting places of going round; the size of the screen is a parameter, the game's own number was not read (stage UI-2)",
+      "source": "db/seeds/ports/ui2.tsv"
+    },
+    {
+      "address": "0x140e45e90",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/engine/ui/focus.cpp distance",
+      "evidence": "overlap test and distance (stage UI-2)",
+      "source": "db/seeds/ports/ui2.tsv"
+    },
+    {
+      "address": "0x140e45f60",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/engine/ui/focus.cpp distance",
+      "evidence": "overlap test and distance (stage UI-2)",
+      "source": "db/seeds/ports/ui2.tsv"
+    },
+    {
+      "address": "0x140e45460",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/engine/ui/focus.cpp distance",
+      "evidence": "weight 1, the default (stage UI-2)",
+      "source": "db/seeds/ports/ui2.tsv"
+    },
+    {
+      "address": "0x140e3c280",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/engine/ui/focus.cpp DirectionRepeat",
+      "evidence": "one set of four buttons; which are held is the caller's word (stage UI-2)",
+      "source": "db/seeds/ports/ui2.tsv"
+    },
+    {
+      "address": "0x140e85f60",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/engine/ui/scene.cpp Scene::boxes",
+      "evidence": "extent of what the part holds in its first frame (stage UI-2)",
+      "source": "db/seeds/ports/ui2.tsv"
+    },
+    {
+      "address": "0x1401c7fb0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/menu/main_menu.cpp",
+      "evidence": "the 48 choices (stage UI-2)",
+      "source": "db/seeds/ports/ui2.tsv"
+    },
+    {
+      "address": "0x140ab03f0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/menu/main_menu.cpp MainMenu::confirm",
+      "evidence": "which page or mode; no sounds, no notices (stage UI-2)",
+      "source": "db/seeds/ports/ui2.tsv"
+    },
+    {
+      "address": "0x140ab02e0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/menu/main_menu.cpp MainMenu::back",
+      "evidence": "the first page's own back is not read (stage UI-2)",
+      "source": "db/seeds/ports/ui2.tsv"
+    },
+    {
+      "address": "0x140aaf590",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/screens/main_menu_view.cpp show_title / show_focus",
+      "evidence": "title only from the first page (stage UI-2)",
+      "source": "db/seeds/ports/ui2.tsv"
+    },
+    {
+      "address": "0x140ab30b0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/screens/main_menu_view.cpp show_title",
+      "evidence": "title, words, news (stage UI-2)",
+      "source": "db/seeds/ports/ui2.tsv"
+    },
+    {
+      "address": "0x140ab10c0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/screens/main_menu_view.cpp show_choices",
+      "evidence": "second page (stage UI-2)",
+      "source": "db/seeds/ports/ui2.tsv"
+    },
+    {
+      "address": "0x140ab1360",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/screens/main_menu_view.cpp show_choices",
+      "evidence": "first page (stage UI-2)",
+      "source": "db/seeds/ports/ui2.tsv"
+    },
+    {
+      "address": "0x140ab0e80",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/screens/main_menu_view.cpp confirm / back",
+      "evidence": "labels of the first page (stage UI-2)",
+      "source": "db/seeds/ports/ui2.tsv"
+    },
+    {
+      "address": "0x140ab0f60",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/screens/main_menu_view.cpp confirm / back",
+      "evidence": "labels of the second page (stage UI-2)",
+      "source": "db/seeds/ports/ui2.tsv"
+    },
+    {
+      "address": "0x140e3b4c0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/screens/main_menu_view.cpp move",
+      "evidence": "one row at a time; moving by a page is not in it (stage UI-2)",
+      "source": "db/seeds/ports/ui2.tsv"
+    },
+    {
+      "address": "0x140e7e140",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/screens/main_menu_view.cpp move",
+      "evidence": "the window of rows; the bar is not drawn (stage UI-2)",
+      "source": "db/seeds/ports/ui2.tsv"
+    },
+    {
+      "address": "0x140ab06a0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/screens/main_menu_view.cpp move",
+      "evidence": "first page only, a page below always exists here (stage UI-2)",
+      "source": "db/seeds/ports/ui2.tsv"
+    },
+    {
+      "address": "0x140ab1d00",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/screens/main_menu_view.cpp scroll",
+      "evidence": "without the footer, which is not shown (stage UI-2)",
+      "source": "db/seeds/ports/ui2.tsv"
+    },
+    {
+      "address": "0x140ab1c20",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/screens/main_menu_view.cpp scroll",
+      "evidence": "all layers equal to a capture at rest (stage UI-2)",
+      "source": "db/seeds/ports/ui2.tsv"
+    },
+    {
+      "address": "0x140ab1f00",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/screens/main_menu_view.cpp show_background",
+      "evidence": "theme 0 only (stage UI-2)",
+      "source": "db/seeds/ports/ui2.tsv"
+    },
+    {
+      "address": "0x140ea8880",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/screens/main_menu_view.cpp move",
+      "evidence": "theme 0 only (stage UI-2)",
+      "source": "db/seeds/ports/ui2.tsv"
+    },
+    {
+      "address": "0x140c5cbf0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/screens/main_menu_view.cpp move",
+      "evidence": "one page only (stage UI-2)",
+      "source": "db/seeds/ports/ui2.tsv"
+    },
+    {
+      "address": "0x140c5b9d0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/screens/main_menu_view.cpp MainMenuView",
+      "evidence": "the page without a connection (stage UI-2)",
+      "source": "db/seeds/ports/ui2.tsv"
+    },
+    {
       "address": "0x140ee44e0",
       "status": "reimplemented",
       "fidelity": "behavioural",
@@ -30761,6 +31521,21 @@
       "date": "2026-12-28",
       "title": "a coach's tactics and the set-piece takers, all 160 bytes of a block explained (S1E-4, Tracks B and C)",
       "body": "Windows executable, IDA decompiles, each result compared with captured careers. Plan and conditions: `docs/s1e4-plan.md`. Code: `src/game/team/tactics.h`, `ml::load_tactics`, `ml::finalise_lineup`, `ml::complete_tactics`.\n\n- **A block (confirmed on 1,318 of 1,318 captured blocks, probe 52):** +0x00, +0x21, +0x42 three formations (11 position codes, 11 places x, y); +0x63 seven switches, from bits 25, 30, 28, 23, 29, 27, 26 of the word at +8 of the Tactics.bin row; +0x6C four options of 8 bytes; +0x8C five sliders; +0x91 eleven bytes 0xFF; +0x9C four bytes 0 at the load. Bits 12 to 15 and 16 to 18 of the word go into the coach's record at +0x3C (the row of block 1, 659 of 659), not into the block; the port does not hold them.\n- **The options are not in the game's data files (confirmed):** `Pesdb_LoadTacticOptions` (0x1414F89B0) carries them in its own code, 459 teams with four codes each, two of them always 0. `Pesdb_TacticOptionAllowed` (0x1414F6AE0) refuses codes 3, 4, 9 and 16 when the second or third formation lacks certain positions. With both, every code of every captured block follows. The port reads the rows from the instructions of the user's executable. What switches, sliders and options are called and do has not been read.\n- **Three bytes of each option are never set (confirmed):** `TacticBlock_SetDefaults` (0x1414C6410) stores a number, one byte and three bytes of whatever its stack held; a refused code leaves them. They are 0x7F in 36 places of probe 52's blocks and other values elsewhere. A block read from a capture keeps them, one built from the files has 0, comparisons leave them out.\n- **Set-piece takers at the load (confirmed, 555 of 555 clubs, probe 52):** per role the first row of the team in squad order with the role's flag, as with the captain. Roles 1 and 2 share one flag, so the loader's last word on role 2 is a function of its own, `Teams_ChooseThirdTaker` (0x141504360, found by its write to +0x24A, read in decompile and assembly): for every team the best of the first eleven for role 2 except the holders of roles 0 and 1, a goalkeeper by his registered position counting 1. The rule was first measured on the 98 clubs that were only loaded (98 of 98 without roles 0 and 1, 87 without role 1 alone), then read.\n- **National teams (confirmed, 102 of 102, probe 52):** a pick clears all six (`NationalSquad_Pick`), then the line-up's own choice fills them.\n- **Choice of a taker (`Lineup_FinaliseB` 0x141500D30):** the helper left unread in November, 0x1414C0300, is `PlayerDev_StyleKey` and concerns only a stat that no role uses, so nothing is unread in the rule. A holder in the eleven stays even when injured; role 2 is chosen anew when it equals role 1. A removal renumbers the takers like the slots (0x1415720D0); a new player clears all six before the choice (0x141571EC0).\n- **The manager's record as national coach** starts with the default block, its takers all 9 and captain 0 (140 of 140 captures looked at). Which code sets the nines has not been read.\n- **A coach never changes his tactics (confirmed on captures):** in 616 memory images of captured careers every computer's coach has the tactics of the team the files give him, all 480 bytes but the never-set ones, and so have all 11,727 records of coaches who had changed their team. One record differs, that of the exhibition's world selection (team 5129, 508 captures): the original gives it a preset (0x141523430, body not read), of which the port knows the eleven positions only.\n- **What follows for older saves:** version 39 holds only the positions. The approved plan proposed the tactics of the team a coach has now; his first team by the files is better, because it gives the original's exactly. Only the manager's own record needs a rule (`ml::complete_tactics`), as the save does not name his first club.\n- **Byte +0x9C of the first block (observed, writer not read):** 1 in the manager's club record from the day of his club's first match-day stop on (438 of 608 captures; probe 43 between its images 6 and 7), 0 in every other record of 406,954. No step the port has writes it, so it stays 0 there.\n- **Added on 2026-12-29, filler of an option:** 12 of a block's 160 bytes are never set. In 1,977 captured blocks 54 of them are not 0, all 0x7F and all in the first of the three places (+0x71 24 times, +0x81 30 times), as the upper part of an old address leaves them. The one access in ordinary code that takes a whole option by its number uses the number and the byte behind it only. Never set: **confirmed**. Unused: **probable** (accesses in another form not searched).\n- **Added on 2026-12-29, the exhibition's two sides (teams 4971, 5129):** without squad and takers in a new career; with the squad of the yearly match their takers are those of the line-up's own choice in 129 of 129 captured squads. **confirmed**.\n- **Added on 2026-12-29, takers of an old save:** a holder stays until he misses an eleven, so the takers hang on every eleven since the start; a save of version 39 has the present one only, and they cannot be restored (register S1E-4b). Taking the files' holder where he is still in the eleven is worse than choosing anew (1,275 against 1,836 of 2,108 places, 838 against 1,278 of 1,636).\n- **Cross-platform:** the PS4 reference has no pair or candidate for any of these functions; no PS4 pass was made, because the Windows bodies are ordinary and the captures decide."
+    },
+    {
+      "date": "2026-12-29",
+      "title": "moving through a menu (stage UI-2, Tracks B and C)",
+      "body": "Windows executable, IDA decompiles; checked against 26 steps in the running original (lab copy: 21 on the main menu's first page, 2 on the Master League page, 3 on \"Choose Lineup Type\"). Code: `src/engine/ui/focus.cpp`, `src/game/menu/main_menu.cpp`, `Scene::boxes`. Names: `db/seeds/ui2.tsv`.\n\n- **There is no list of neighbours (confirmed):** a menu looks for the nearest choice in the pressed direction by the rectangles on the screen, `UIFocus_FindNext` (0x140E3A7A0). A choice counts when both its edges lie further along (0.99 of slack, `UIFocus_SideAndDistance` 0x140E457D0). If the two overlap across the direction, the distance runs from the near edge and the middles across; otherwise it is middle to middle, times 1 + (1 - cosine of the deviation) (`UIFocus_DiagonalDistance` 0x140E45460). The first of equals wins.\n- **Going round is each screen's own setting (confirmed):** on by default (`UIFocusData_Construct` 0x140E384C0), set by `UIFocusData_SetGoesRound` (0x140E3FE90). The main menu switches it off, \"Choose Lineup Type\" has it on; both behave so in the running game. It needs a fresh press, a held button stops at the edge, and it wins only when nothing lies in the direction or it is nearer.\n- **A rectangle is the part's place and the size of what it holds (confirmed):** `UIPart_TakeSize` (0x140E85F60) asks the layout player for the clip's width and height once, when the part is made. Our first version took 100 x 100 for every part. It agreed with all 21 steps in the main menu, but on the Master League page the choices lie 66 apart, so \"New\" could never have been reached from \"Continue\"; the test that every choice can be reached showed it. With the real sizes (486 x 60 there) both the reach and all observed steps are right. The step from \"Continue\" was not seen in the original, as nothing could be continued there.\n- **A held direction repeats** after 333 ms, then every 66 ms (`UIFocus_ReadDirection` 0x140E3C280; probable, not measured in the running game). Up is asked first, then down, left, right.\n- **The main menu's 48 choices are in the program**, not in a file (`MainMenuChoices_Init` 0x1401C7FB0): text, description, picture, and what a choice does (a page below, a mode, a mode with \"continue\", \"new\" or \"load\", quit). \"Continue\" is asked for availability (`TopModeSelect_IsAvailable` 0x140AB0240). The title's font 41 is set by the program (`TopModeSelect_SetTitle` 0x140AB30B0), which was open in stage UI-1.\n- **More choices than places:** Kick Off has ten in five. When nothing is found in the pressed direction, a longer list moves by one row (`UIFocus_Apply` 0x140E3B170, `UIFocus_MoveInList` 0x140E3B4C0); the window moves only when the row in focus leaves it (`UIScroll_Move` 0x140E7E140), and the places are filled again without gliding (`UIFocus_RefillRows` 0x140E3F730). Probable: read, not seen in the running game.\n- **What plays when (probable, read in `TopModeSelect_OnFocus` 0x140AAF590 and the two label functions):** the title and its words change and slide in only with the choice of the first page; a page behind it keeps them. Going in plays \"frameOutProceed\" on the first page and \"frameInProceed\" on the second, going back \"frameInReturn\" and \"frameOutReturn\".\n- **A layout says itself where a clip stops and what repeats (confirmed on the files):** each clip has small scripts on single frames: stop, go to a named label, or go to `currentLabel`. The last is the player's built-in word 0x5CE; the number follows from the list's order (scaleX 0x5C0, root 0x5CB). So the glow of a round picture repeats from \"loopStart\" (84 frames) and that of a tile from \"cursorOver\" (90). Before, our player let every clip end before its next label, which is the same at rest but let the glow stop. Header and footer turn out to slide in by themselves. The three captured screens still agree piece by piece (553, 283, 258).\n- **All 805 layouts of the menus carry the same number in the header, 0xF000 = 60 x 1024** (probable: 60 frames a second, as the game draws).\n- **Not read or not carried over:** the bar beside a longer list, moving by a page, mouse and stick, long texts that move in their place (UI-P1), back on the first page, sounds, the size of the screen used when going round (1280 x 720 and 1920 x 1080 give the same steps on these screens); scripts of other kinds than the three above are reported when a clip comes to them.\n- **Cross-platform:** the screen object, the choices and the layout player were clear in the Windows program and the running game decides; no PS4 pass was made."
+    },
+    {
+      "date": "2026-12-29",
+      "title": "the original's main menu in a window (stage UI-2, Track C)",
+      "body": "Code: `src/platform/sdl/menu_renderer.cpp`, `menu_input.cpp`, `menu_window.cpp`, `src/platform/menu_cli.cpp`; tests `menu_renderer`, `menu_input`, `layers`. Started with `pes_host --data <dir> --menu`.\n\n- **It equals the reference drawer (measured):** main menu at rest and in movement, a page behind it and made-up masks, in six window sizes from 1111 x 707 to 2560 x 1440, among them 4:3 and very wide ones: at most 0.0003 % of the pixels differ by more than 2 of 255, none by more than 3. On Windows (Vulkan, Intel Arc) and on the Mac (Metal) the main menu and \"Choose Lineup Type\" at 1920 x 1080 differ by at most 2.\n- **It keeps 60 pictures a second on the Mac (measured, M1, 2560 x 1440 pixels):** 16.7 ms from one picture to the next in the middle, 99 of 100 below 18.6 ms; our own work for one 1.8 ms.\n- **Memory: the cause was unpacked pictures, held twice (confirmed).** The main menu shows 75 pictures of 185 MB when unpacked; the program held them once for the card and once for itself, 546 MB in all. The game's files hold most of them as BC3 blocks, a quarter of the size, and now they stay so: 63 MB on the card, 303 MB in all. The larger number of the SDL trial against the bgfx trial (690 to 510 MB) came from the trial, which put all pictures into upload buffers at once; the program sends 16 MB at a time.\n- **Our unpacker of BC3 cut fractions off (fault, repaired):** nearly every pixel was 1 of 255 darker than the graphics card shows it, some 2. With rounding 83 to 86 % are equal and the rest 1 apart (three textures, M1). Only the software drawer used it; no layout, no career and no stored reference depends on it. **The capture of the original neither proves nor refutes it:** the share of pixels within 2 stays (99.60 % Master League page, 99.34 % line-up), the mean difference goes from 0.59 to 0.62 and stays at 0.80. Ours is about 0.3 of 255 brighter than the capture also where no BC3 picture lies, for a reason not examined (probable: the original writes a quarter of the brightness and scales it up later); the cut-off had hidden that in the BC3 parts.\n- **How a direction and a button go together (probable, Windows, one reading):** the wait of 333 ms runs on until no direction is held, so a second direction pressed during it is not seen (0x140E3C280); in a picture in which the focus moves, the other buttons are not looked at (0x140E3C050). Both are taken over.\n- **Ours, not read in the original:** which key or button confirms and goes back, when a stick counts as pressed, black beside the 16:9 stage in windows of another shape. See the register, UI-P5 and UI-P6.\n- **Cross-platform:** no new static question, so no PS4 pass."
+    },
+    {
+      "date": "2026-12-29",
+      "title": "below the main menu, and what changes behind it (stage UI-2, Tracks B and C; UI-P7)",
+      "body": "The user's play test found that one cannot move down to \"Featured Players\". Windows executable (IDA), checked in the running original without a connection (lab copy, about 25 key presses with pictures) and against a capture of the page. Code: `src/screens/main_menu_view.cpp`; test cases in `main_menu_view_golden`, `ui_screens_golden` (\"below\"), `menu_renderer`.\n\n- **The way down (confirmed):** a downward press that finds no choice calls `TopModeSelect_GoBelow` (0x140AB06A0). It works on the first page only; on a page behind it the screen's state is another one, and at the end of Kick Off three more presses changed nothing. Up brings the menu back with the focus where it was; back and confirm do nothing below.\n- **What lies there without a connection (confirmed):** exactly one page, a title, four empty cards and a text, nothing to choose (`BelowMenuList_InitOffline` 0x141021C50, `BelowMenuPage_FillOffline` 0x140C5B9D0). With a connection the original loads up to ten pages from its servers; that is not rebuilt.\n- **The movement is in the game's files (confirmed on the files and one capture):** the menu, the page below, the moving background, the footballer and the blur are five layouts with the same labels `scroll_main_0` and `scroll_0_main`, 41 pictures each over their own distance (the background 100 pixels, the footballer 120). Until its end nothing is taken (`TopModeSelect_OnMessage` 0x140AB3590). At rest **546 of 546 pieces equal the capture, largest distance 0.00 pixels**, texture rectangles and colours too. Pictures during the movement were not compared.\n- **Every new choice on the first page changes the background (confirmed):** `MenuBackground_Next` (0x140EA8880) brings the next of four footballers and turns the colours round; the running game showed 0, 1, 2, 3, 0. At the start lots are drawn for both (`MenuBackground_DrawLots` 0x140EA8950). Ours kept one background until now, which neither the tests nor the play test had shown. The layout's fifth footballer belongs to another colour theme (probable).\n- **Still different:** the original blurs everything behind the page below (UI-P4, stage UI-6), which is far more visible there than at rest. The glow of the focus runs on in ours when one comes back up; the original's phase was not compared.\n- **Cross-platform:** the Windows program and the running game answer the question; no PS4 pass."
     }
   ]
 }

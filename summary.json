@@ -1,24 +1,24 @@
 {
-  "updated": "2026-12-28 22:42 UTC",
+  "updated": "2026-12-29 03:16 UTC",
   "freshness": {
-    "published": "2026-12-28",
-    "editorial_reviewed_at": "2026-12-28",
+    "published": "2026-12-29",
+    "editorial_reviewed_at": "2026-12-29",
     "oldest_subsystem_review": "2026-12-20",
     "verification_as_of": "2026-12-27",
     "ps4_reference_as_of": "2026-12-26T19:21:17"
   },
   "headline": {
     "stages": {
-      "deferred": 0,
-      "blocked": 0,
+      "complete": 8,
+      "pending": 1,
       "partial": 0,
-      "pending": 0,
+      "deferred": 0,
       "active": 2,
-      "complete": 8
+      "blocked": 0
     },
-    "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Three original menu screens are built from the player's own game files and match pictures of the running original to within a tenth of a pixel; they can be looked at but not operated. The career now also knows every coach's tactics and who takes the set pieces. Both joined the main program; the project owner's own tests of them are still to come. Next, two graphics libraries are compared in more depth before one is chosen, then the first menu gets a window with keyboard and controller. Beside it the match engine goes on with an opponent on the pitch.."
+    "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: The original's main menu runs in a real window on the Mac: built from the player's own game files, drawn by the graphics card at 60 pictures a second, and operated with keyboard or controller. The drawing library was chosen after a comparison of two. The project owner's own tests with keyboard and with a phone as controller have passed. Now come the first career screens, so that a month can be played without typed commands. Beside it the match engine goes on with an opponent on the pitch.."
   },
-  "focus": "Three original menu screens are built from the player's own game files and match pictures of the running original to within a tenth of a pixel; they can be looked at but not operated. The career now also knows every coach's tactics and who takes the set pieces. Both joined the main program; the project owner's own tests of them are still to come. Next, two graphics libraries are compared in more depth before one is chosen, then the first menu gets a window with keyboard and controller. Beside it the match engine goes on with an opponent on the pitch.",
+  "focus": "The original's main menu runs in a real window on the Mac: built from the player's own game files, drawn by the graphics card at 60 pictures a second, and operated with keyboard or controller. The drawing library was chosen after a comparison of two. The project owner's own tests with keyboard and with a phone as controller have passed. Now come the first career screens, so that a month can be played without typed commands. Beside it the match engine goes on with an opponent on the pitch.",
   "areas": [
     {
       "name": "Standard career creation",
@@ -112,14 +112,14 @@
     {
       "name": "Original menu runtime",
       "status": "mixed",
-      "text": "A layout player builds original menu screens from the player's own files: plates, pictures, fonts, texts, masks and movements. Three screens match the original. Navigation, input and a window are not implemented.",
-      "why": "The rules for placing and stretching the parts of a screen and for setting text are reconstructed and measured on three screens. Other screens may need rules that are still missing, and nothing can be operated.",
-      "implemented": "Layouts, plates, pictures, fonts, texts, masks and movements of three original screens, drawn by a software drawer.",
+      "text": "A layout player builds original menu screens from the player's own files. The main menu runs in a window, drawn by the graphics card, and is operated with keyboard or controller. Two more screens can only be looked at.",
+      "why": "The rules for placing the parts of a screen, for text and for moving between choices are reconstructed and measured on three screens. Other screens may need rules that are still missing, and no screen does anything beyond the menu itself yet.",
+      "implemented": "Layouts, plates, pictures, fonts, texts, masks and movements of three original screens; focus and pages of the main menu; a window with keyboard, controller and scaling.",
       "static": "Formats and rules read from the original files and program.",
-      "runtime": "Every piece of three recorded menu pictures has its counterpart in ours, at most 0.08 pixel away; more than 99 percent of the pixels are practically equal.",
-      "uncertainties": "Texts too wide for their box, most button pictures, blur and outlines, the program's choices on the main menu, input and focus.",
+      "runtime": "Every piece of three recorded menu pictures has its counterpart in ours, at most 0.08 pixel away; more than 99 percent of the pixels are practically equal. 26 recorded steps of the focus agree with the running original.",
+      "uncertainties": "Texts too wide for their box, most button pictures, blur and outlines, which button the original uses for what, windows of another shape than 16:9.",
       "blocked": "",
-      "next": "A window with keyboard and controller, after a comparison of two drawing libraries.",
+      "next": "The first career screens: starting, continuing and loading a career, mail, schedule, tables and squad.",
       "verification": [
         "runtime",
         "static"
@@ -568,8 +568,8 @@
       "id": "UI",
       "name": "Original interface",
       "status": "active",
-      "summary": "First of seven stages joined the main program: three original menu screens are built from the player's own game files and match the original to within a tenth of a pixel. Still open there: long texts are cut off, the blur behind panels is missing, and the project owner's own test is still to come. No screen can be operated yet.",
-      "reviewed_at": "2026-12-28",
+      "summary": "Two of seven stages are finished: the original's main menu runs in a window and can be operated with keyboard and controller. Its choices lead nowhere yet, because the screens behind them come with the third stage, which has begun. Still open: long texts are cut off, the blur behind panels and all sounds are missing, and a real controller has not been tried.",
+      "reviewed_at": "2026-12-29",
       "track": "reconstruction"
     },
     {
@@ -578,6 +578,14 @@
       "status": "active",
       "summary": "The ball, every kind of kick and one complete player are rebuilt and joined to the main program. With a controller or keyboard he runs, sprints, turns, dribbles, takes the ball, passes, shoots, feints and does skill moves in a simple test view, computed from the animation and tuning files of the installed game. This part is built and integrated, but verified only in part, and it is not a complete copy of the original yet. The rules equal the original in the situations compared. Still open: followed in the running game he makes the same movements for about two seconds in the middle case, where the aim is five; the foot does not meet the ball exactly as in the original; skill moves of the right stick were not compared in the running game; fewer than half of the faults planted on purpose were noticed by the checks; and the project owner's own test is still to come. Next: opponents, defending and goalkeepers. The computer's decisions, team play and the referee come after that.",
       "reviewed_at": "2026-12-28",
+      "track": "reconstruction"
+    },
+    {
+      "id": "AU",
+      "name": "Original audio",
+      "status": "pending",
+      "summary": "Registered on 29 December 2026, not begun: menu sounds, music, commentary, crowd and the sounds of play, from the player's own game files and with the original's timing. The formats are only located so far.",
+      "reviewed_at": "2026-12-29",
       "track": "reconstruction"
     },
     {
@@ -1107,23 +1115,28 @@
       "date": "2026-12-28",
       "title": "First menu screens and coaches' tactics joined the main program",
       "text": "All 225 checks passed and ten long comparison careers stayed exactly the same. The project owner's own tests are still to come. Known limit: a career saved by an older version gets its tactics back, but who takes the set pieces is chosen anew, because old saves do not hold it."
+    },
+    {
+      "date": "2026-12-28",
+      "title": "The original's main menu comes to life",
+      "text": "The main menu now runs in a window of its own on the Mac, with keyboard, controller and any window size, at 60 pictures a second. Two drawing libraries were compared on a Mac and a Windows machine before one was chosen, SDL3 GPU. The menu needs a little more than half the memory of the first try, because pictures stay compressed as in the game's files. The project owner has tried it with the keyboard and with a phone acting as a controller; a real controller is still to be tried. The modes behind the choices are not there yet."
     }
   ],
   "counts": {
-    "named_addresses": 3073,
+    "named_addresses": 3143,
     "tests": 0,
-    "port_rows_total": 596,
+    "port_rows_total": 621,
     "port_rows_by_status": {
-      "reimplemented": 585,
+      "reimplemented": 610,
       "in host": 11,
       "verified": 0,
       "named": 0
     },
     "port_rows_by_fidelity": {
       "exact": 374,
-      "behavioural": 222
+      "behavioural": 247
     },
-    "findings_entries": 480,
+    "findings_entries": 483,
     "ps4_named_function_records": 215
   },
   "verification": {
@@ -1134,8 +1147,8 @@
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "clean-rerun",
-    "master_commit": "4729676b",
-    "commits_since_verified": 9,
+    "master_commit": "58ca5cde",
+    "commits_since_verified": 12,
     "master_is_verified": false,
     "code_changed_since_verified": true,
     "fresh": {
@@ -1148,6 +1161,20 @@
       "unsupported_classes": "n/a"
     },
     "recent": [
+      {
+        "date": "2026-12-29",
+        "kind": "gate",
+        "commit": "ffe5cd6a",
+        "baseline": "AG10",
+        "tests_total": "233",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "SAME",
+        "inputs": "unchanged",
+        "note": "Stage UI-2 (the original's main menu in a window: SDL3 GPU, keyboard and controller, the page below the menu), candidate, not merged. Main, idle, career defaults, resume and three scripted careers identical to ag10, fd11 and ia2ag10; the four careers with changes of post identical to mp5, uninterrupted and reloaded; 0 missing competitions; inputs unchanged during the pass. Replaces s158a, which was stopped because it tested an outdated state"
+      },
       {
         "date": "2026-12-29",
         "kind": "gate",
@@ -1357,20 +1384,6 @@
         "resume": "n/a",
         "inputs": "unchanged",
         "note": "S2 package E candidate, not merged: morale, stops with the monthly settlement, exhibition sides after the original. Main, idle, career defaults, scripted runs and four manager careers differ from ag8, fd9, ia2ag8 and mp2 as expected; every reload equal; 0 missing competitions; new references need the owner's approval"
-      },
-      {
-        "date": "2026-12-27",
-        "kind": "gate",
-        "commit": "0363c728",
-        "baseline": "AG8",
-        "tests_total": "210",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "S2 package C part 2 (tables by owner, competition formats, one owner per state part), with main merged in; scripted runs equal to ia2ag8, four manager careers equal to mp2, inputs unchanged during the pass"
       }
     ],
     "configurations": 1
@@ -1393,6 +1406,6 @@
       "text": "PS4 project identities differ between the seeds (215) and the PS4 export (212): regenerate the export."
     }
   ],
-  "editorial_as_of": "2026-12-28",
-  "source_commit": "4729676b"
+  "editorial_as_of": "2026-12-29",
+  "source_commit": "58ca5cde"
 }
