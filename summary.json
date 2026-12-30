@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30 21:50 UTC",
+  "updated": "2026-12-30 22:57 UTC",
   "freshness": {
     "published": "2026-12-30",
     "editorial_reviewed_at": "2026-12-30",
@@ -9,11 +9,11 @@
   },
   "headline": {
     "stages": {
-      "pending": 1,
-      "active": 2,
       "partial": 0,
-      "deferred": 0,
+      "pending": 1,
       "blocked": 0,
+      "deferred": 0,
+      "active": 2,
       "complete": 8
     },
     "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: The club can now be run through the original's own screens on the Mac: buying, selling and lending players, contracts, scouts, training, money, the manager's record and offers, shirt numbers, and the last day of the transfer window by the hour. All of it is built from the player's own game files. Next are the game plan with formations and tactics, then the remaining screens, dialogs and movements. Beside it the match engine goes on with an opponent on the pitch.."
@@ -1157,8 +1157,8 @@
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "clean-rerun",
-    "master_commit": "fda8fc97",
-    "commits_since_verified": 15,
+    "master_commit": "3566e4e0",
+    "commits_since_verified": 16,
     "master_is_verified": false,
     "code_changed_since_verified": true,
     "fresh": {
@@ -1417,5 +1417,5 @@
     }
   ],
   "editorial_as_of": "2026-12-30",
-  "source_commit": "fda8fc97"
+  "source_commit": "3566e4e0"
 }
