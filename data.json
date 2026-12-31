@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "description": "Community research metadata, not game source or assets. Confidence labels are provisional.",
   "functions": [
     {
@@ -24523,6 +24523,918 @@
       "source": "db/seeds/ui4.tsv"
     },
     {
+      "address": "0x1408e13e0",
+      "name": "PlayerEntries_FindPair",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "which of six entries of 12 bytes names this number in one of its two words and is not taken yet; -1 none (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408e15a0",
+      "name": "GamePlan_ShownFormation",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the formation in use of the shown block: 0, or with \"Fluid Formation\" 0 to 2 (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408e16d0",
+      "name": "GamePlan_ShownPreset",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "which of the two ready-made tactics is shown (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408e1c60",
+      "name": "GamePlan_RatingAt",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "overall rating of a man at a position, from his own abilities and form of the page (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408e1cc0",
+      "name": "GamePlan_RoleAbility",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "how well a man does as captain or taker, by role (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408e3040",
+      "name": "GamePlan_RepairJoins",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "when roles 1 and 2 have the same man the other one is chosen anew by ability (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408e4e20",
+      "name": "GamePlanFlow_Construct",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "vtable 0x142619348, 3029 bytes; copies the club's record into the page's object, reads which menu opens (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408e57f0",
+      "name": "GamePlanFlow_StepPages",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the switch over the pages of the game plan: which page a choice opens (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408e95b0",
+      "name": "GamePlan_FormationText",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "4-3-3 (4-3-3): the counted lines of the shown formation, and of the others when wanted (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408e9840",
+      "name": "GamePlan_CountLines",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "numbers of defenders, midfielders and forwards of a formation as text (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408e9ce0",
+      "name": "GamePlan_AbilitiesOf",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "ability of a man for the page: with condition from the match's own list or the plain ones (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408ea710",
+      "name": "GamePlan_TutorialPending",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "bit 0 to 4 of the word at +0x58 of the user's part of the plans' object: a first explanation has not been shown yet (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408eaa70",
+      "name": "GamePlan_TutorialShown",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "clears that bit (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408eabe0",
+      "name": "GamePlan_SetFluid",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "sets \"Fluid Formation\" of the shown block; off: the shown formation becomes 0 (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408eac40",
+      "name": "GamePlan_PreviewExchange",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "both men of an exchange with their new positions and ratings; the new position of the one is the other's when he is on the pitch, else none (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408eb490",
+      "name": "GamePlan_MenuTexts",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "text of the entries of the game plan's menus by number (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408eb620",
+      "name": "GamePlan_PresetText",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "name of the shown preset, or with a fluid formation that of its phase (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408eb7b0",
+      "name": "GamePlan_PageTitle",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "title of a page of the game plan by its number (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408ec290",
+      "name": "Tactic_ZoneHolds",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "whether a position may stand at a place; table of 13 zones 0x1434A1630; checked against the ready-made formations and by dragging in the lab game (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408ec460",
+      "name": "GamePlan_WriteDraggedPlace",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the place of the man who is let go; when the whole numbers leave the zone depth+1, across+1, depth-1, across-1 are tried in this order (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408ec600",
+      "name": "GamePlan_ExchangeMen",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "exchange of two men with the captain, the takers and those who join the attack repaired after it; not when one of them cannot play (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408ecab0",
+      "name": "GamePlan_CopyFormation",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the eleven positions and places of one formation into another (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408ecbb0",
+      "name": "GamePlan_CountDefenders",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "how many of a formation stand at positions 1 to 3 (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408ecd60",
+      "name": "GamePlan_CountForwards",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "how many of a formation stand at positions 9 to 12 (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408ecf10",
+      "name": "GamePlan_CountMidfielders",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "how many of a formation stand at positions 4 to 8 (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408ed060",
+      "name": "GamePlan_ListPlace",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the place of the men beside the pitch in the list, by the size of the part (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408ed270",
+      "name": "GamePlan_PlaceToPicture",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "x = (across-5)/94 of the width, y = (1-(depth-4)/43) of the height; measured in two captures (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408ed310",
+      "name": "GamePlan_DarkenZones",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "which of the twelve zones of the pitch are darkened while a man is held, by the positions he can play (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408edde0",
+      "name": "GamePlan_DraggedPosition",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the position while dragged stays as long as the place allows it, else the better rated one of the two of the place (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408ee030",
+      "name": "GamePlan_LinesForbid",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "a change of position is refused below 2 defenders, 1 midfielder, 1 forward and above 5, 6, 5 (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408ee0a0",
+      "name": "GamePlan_LinesTooMany",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the part of the rule about the most men of a line (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408ee150",
+      "name": "GamePlan_LinesTooFew",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the part of the rule about the fewest men of a line (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408ee360",
+      "name": "GamePlan_KeeperLeavesJoins",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "one who becomes the goalkeeper no longer joins the attack (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408ee480",
+      "name": "GamePlan_PictureToPlace",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "place on the pitch from a point of the picture; the inverse of 0x1408ED270 (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408eee80",
+      "name": "GamePlan_AutoSelect",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the automatic line-up by the mode, then captain and takers (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408ef700",
+      "name": "GamePlanMainMenu_Construct",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the menu of the game plan, of the whole and of the simple kind; opens on tile 1 (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408efbf0",
+      "name": "GamePlanMainMenu_CreateSimple",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "remembers that the simple menu opens next time and builds it (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408efd10",
+      "name": "GamePlanMainMenu_Create",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "remembers that the whole menu opens next time and builds it (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408f0160",
+      "name": "GamePlanMainMenu_Rows",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the entries of the whole menu by the kind of session (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408f08c0",
+      "name": "GamePlanMainMenu_TurnFormation",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "up and down on the tile of the tactics: the formation shown (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408f1a30",
+      "name": "GamePlanMainMenu_TurnShown",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "left and right button on the menu: the next formation or preset (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408f5cc0",
+      "name": "GamePlanPitch_Glow",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "light under the team's spirit: layer l has weight clamp((value/100-(l-1)/4)*4) (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408f5f40",
+      "name": "GamePlanPitch_HideLines",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "hides the 11 by 5 parts of the men on the pitch (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408f66c0",
+      "name": "GamePlanPitch_ShowMan",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "one man of the pitch: position, rating, place, picture (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408f6c10",
+      "name": "GamePlanPitch_ShowMen",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "all eleven by 0x1408F66C0 (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408f6de0",
+      "name": "GamePlanPitch_ShowFormationName",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the text gmPlanPitchFormation above the pitch (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408fc0c0",
+      "name": "GamePlan_ApplySimpleTactics",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "one of nine styles: ready-made formation for each phase and values of the instructions (table 0x142621500) (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408fc300",
+      "name": "GamePlan_OpensSimple",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "byte at +0x56 of the user's part of the plans' object: the simple menu opens; confirmed in the lab game (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408fc3c0",
+      "name": "GamePlan_SimpleChange",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "a changed row of the simple settings: style, fluid, line-up (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408fcbf0",
+      "name": "GamePlan_KitColours",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "colours of the figures from the two kits of the match (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408fd440",
+      "name": "GamePlan_TeamSpirit",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the number beside the shield: 0x1408FD6A0 for the shown record (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1408fdb80",
+      "name": "GamePlan_MeanLinkValue",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "mean of Lineup_LinkValue over the eleven, over all three formations when fluid (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x140900400",
+      "name": "TeamSheet_Construct",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "vtable 0x142622C98 (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x140900730",
+      "name": "TeamSheet_MayExchange",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "whether the man under the hand can be exchanged with the one who is taken (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1409008e0",
+      "name": "TeamSheet_ShowTaken",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the parts of the man who is taken (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x140900db0",
+      "name": "TeamSheet_ManUnder",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the man a dragged one is let go upon: at most 11 across and 4 deep apart; both limits measured in the lab game (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x140901060",
+      "name": "TeamSheet_ShowPreview",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the men below the pitch by the state: nobody, dragged, taken (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x140901130",
+      "name": "TeamSheet_ShowExchange",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "both men below the pitch with position, rating and arrow (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x140901780",
+      "name": "TeamSheet_Take",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "takes the man under the focus (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1409018f0",
+      "name": "TeamSheet_LetGo",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "lets go: exchange, new place or nothing (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x140901a40",
+      "name": "TeamSheet_Exchange",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "exchange of the two men in the object and on the page (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x140902380",
+      "name": "TeamSheet_MoveDragged",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the dragged man's place from the hand (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1409029b0",
+      "name": "TeamSheet_ConfirmDown",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "confirm goes down: with a man taken it acts at once (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x140902c00",
+      "name": "TeamSheet_AutoLineup",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the button of the automatic line-up, by the mode of the settings (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x140902df0",
+      "name": "TeamSheet_TurnFormation",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "next formation and the men shown anew (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1409031f0",
+      "name": "TeamSheet_ConfirmUp",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "confirm comes up before the man was dragged: he is taken (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x140903340",
+      "name": "TeamSheet_ShowFocus",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "frames of the focus in the pitch and in the list (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x140903750",
+      "name": "TeamSheet_DarkZones",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "darkened zones by the positions of the held man: tables 0x142619FB8 and 0x142619F80 (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x140904530",
+      "name": "TeamSheet_ReleaseHand",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "end of dragging: the hand goes, the focus returns (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1409046e0",
+      "name": "TeamSheet_ExchangePlaces",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "exchange of the places of two men of the pitch, never of the goalkeeper (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x140904b00",
+      "name": "TeamSheet_DragStep",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "one picture of dragging (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x140905280",
+      "name": "TeamSheet_OnButton",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "buttons of the page (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x140905330",
+      "name": "TeamSheet_OnConfirm",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "confirm held for 15 pictures begins to drag; a taken man at once (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x140905500",
+      "name": "TeamSheet_OnMessage",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "messages of the menu system on this page (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x140908f00",
+      "name": "FormationChange_TurnFormation",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "next formation on the page Formation Change (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x140909b10",
+      "name": "GamePlan_InstructionText",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "text of a value of an instruction by side, row and value (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x14090b070",
+      "name": "AdvancedInstruction_Close",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "leaving the list clears the mark \"New\" (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x14090b140",
+      "name": "AdvancedInstruction_FillRow",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "one row of the list: words, picture, \"New\" for number 10 (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x14090db30",
+      "name": "GamePlanPage_TurnAndMark",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "next formation and the page's button lit (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x14090db60",
+      "name": "GamePlanTutorial_Construct",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "vtable 0x142627A68, 424 bytes; not built (UI-P27) (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x14090dd70",
+      "name": "GamePlanTutorial_MayGoBack",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "steps at which the explanation takes the buttons (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x14090de10",
+      "name": "GamePlanTutorial_Create",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "object of 424 bytes (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x14090deb0",
+      "name": "GamePlanTutorial_OpenPage",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "which page lies under a step (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x14090e700",
+      "name": "GamePlanTutorial_Step",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "what a step does with the page (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x14090eb60",
+      "name": "GamePlanTutorial_PlaceWindow",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the window of a step: \"tutorial\", \"tutorial_bottom\" and others (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x14090eca0",
+      "name": "GamePlanTutorial_ShowText",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "text of a step from the table 0x142627D20 (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x14090f960",
+      "name": "GamePlanPage_TurnFormation",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "next of the three formations of a fluid preset (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x140910410",
+      "name": "GamePlan_MayFocusTile",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "whether a tile of the menu can have the focus (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x140910490",
+      "name": "PlayerDetails_ShowGraph",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the pentagon and its six letters, in dark ink for the second man (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x140911650",
+      "name": "PlayerDetails_StyleActive",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the playing style counts at the first man's place, also for the second man; with the first one on the bench his own at the second one's (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x140915d10",
+      "name": "GamePlanName_SetWords",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "name under a man, squeezed down to 45 hundredths (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x140916e90",
+      "name": "GamePlanName_Run",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "a name that does not fit runs: starts after 540 ms, again every 801 ms (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x14091ad00",
+      "name": "GamePlanHelp_Create",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "object of 296 bytes of the page \"Help\"; not built (UI-P27) (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x14091c3b0",
+      "name": "PlayerDetails_CompareValue",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "arrow and difference in brackets of the second man (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x14091c800",
+      "name": "PlayerDetails_ShowPair",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "abilityValue_N and abilityNumber_N of both men (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x140a92c80",
+      "name": "Math_SinTable",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "sine by a table of 512 steps a quarter (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x140e40a60",
+      "name": "UIMenu_SetSuppressed",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "byte 69 of the menu's focus state (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x140e40a80",
+      "name": "UIMenu_SetFrozen",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "byte 70 of the menu's focus state (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x140e41030",
+      "name": "UIMenu_SetHintText",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "one text of the button line by its number (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x140e45610",
+      "name": "UIFocus_NextAround",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the choice nearest in a direction, the distance aside costing more (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x140e45c30",
+      "name": "UIFocus_CostTowards",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "cost of a choice in a direction: aside 1000, another group 2000 (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x140e48a10",
+      "name": "UIText_RestartRunning",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "a running text begins again (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x140e49860",
+      "name": "UIText_StartRunning",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "sets byte 241 (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x140e49870",
+      "name": "UIText_StopRunning",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "clears byte 241 (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x140e67580",
+      "name": "PointingCursor_Construct",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "MenuSystemPointingCursor, 832 bytes, eight hands (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x140e67870",
+      "name": "PointingCursor_StepAll",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the eight hands of a picture (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x140e679e0",
+      "name": "PointingCursor_Get",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the one object, built at the first call (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x140e67cb0",
+      "name": "PointingCursor_LoadParts",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the pictures of the hands (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x140e67ee0",
+      "name": "PointingCursor_Step",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "stick 385*(1-cos(90 deg*|x|)) units of 1920 a second; the cross moves one step of 4 across or 11.3 down with the menus' repeat; measured in the lab game (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x1414c0460",
+      "name": "PlayingStyle_ActiveAt",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "whether a playing style counts at a position: table 0x1429791F0 by the group of the position (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x14150f220",
+      "name": "Tactic_FormationText",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the numbers of the lines of a formation as \"4-2-1-3\" (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x141518060",
+      "name": "GamePlan_PresetName",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "names of the three presets: table 0x142980D08, in one kind of session 0x142980CF8 (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x14152b200",
+      "name": "Tactic_CountByRole",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "how many of a formation stand in each kind of position (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x141e53880",
+      "name": "Position_StyleGroup",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "group of a position for the playing styles (stage UI-5)",
+      "source": "db/seeds/ui5.tsv"
+    },
+    {
       "address": "0x14156ec70",
       "name": "UserCommand_LimitForCommand",
       "confidence": "probable",
@@ -29955,6 +30867,222 @@
       "field3": "probable",
       "evidence": "no",
       "source": "db/seeds/data/ui4.tsv"
+    },
+    {
+      "address": "0x1429791f0",
+      "field1": "table",
+      "field2": "PlayingStyle_Positions",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui5.tsv"
+    },
+    {
+      "address": "0x142619d98",
+      "field1": "table",
+      "field2": "GamePlan_PhaseTexts",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui5.tsv"
+    },
+    {
+      "address": "0x142619da8",
+      "field1": "table",
+      "field2": "GamePlan_SubstitutionTexts",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui5.tsv"
+    },
+    {
+      "address": "0x142619db8",
+      "field1": "table",
+      "field2": "GamePlan_LineupModeTexts",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui5.tsv"
+    },
+    {
+      "address": "0x142619dc8",
+      "field1": "table",
+      "field2": "GamePlan_PlayerSettingTexts",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui5.tsv"
+    },
+    {
+      "address": "0x142619f80",
+      "field1": "table",
+      "field2": "GamePlan_DraggedZones",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui5.tsv"
+    },
+    {
+      "address": "0x142619fb8",
+      "field1": "table",
+      "field2": "GamePlan_TakenZones",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui5.tsv"
+    },
+    {
+      "address": "0x142621500",
+      "field1": "table",
+      "field2": "GamePlan_StyleValues",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui5.tsv"
+    },
+    {
+      "address": "0x142621590",
+      "field1": "table",
+      "field2": "GamePlan_LineupModes",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui5.tsv"
+    },
+    {
+      "address": "0x142624d50",
+      "field1": "table",
+      "field2": "GamePlan_InstructionRows",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui5.tsv"
+    },
+    {
+      "address": "0x142624020",
+      "field1": "table",
+      "field2": "GamePlan_InstructionRanges",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui5.tsv"
+    },
+    {
+      "address": "0x142627a68",
+      "field1": "table",
+      "field2": "GamePlanTutorial_vtable",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui5.tsv"
+    },
+    {
+      "address": "0x142627d20",
+      "field1": "table",
+      "field2": "GamePlanTutorial_Texts",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui5.tsv"
+    },
+    {
+      "address": "0x142629e60",
+      "field1": "table",
+      "field2": "PlayerDetails_PageTexts",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui5.tsv"
+    },
+    {
+      "address": "0x14262c188",
+      "field1": "table",
+      "field2": "GamePlan_HandTexts",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui5.tsv"
+    },
+    {
+      "address": "0x14262d110",
+      "field1": "table",
+      "field2": "AdvancedInstruction_Rows",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui5.tsv"
+    },
+    {
+      "address": "0x142980cf8",
+      "field1": "table",
+      "field2": "GamePlan_PresetTextsOther",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui5.tsv"
+    },
+    {
+      "address": "0x142980d08",
+      "field1": "table",
+      "field2": "GamePlan_PresetTexts",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui5.tsv"
+    },
+    {
+      "address": "0x14297e490",
+      "field1": "table",
+      "field2": "Lineup_CriteriaByForm",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui5.tsv"
+    },
+    {
+      "address": "0x14297e4d0",
+      "field1": "table",
+      "field2": "Lineup_BenchCriteriaByForm",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui5.tsv"
+    },
+    {
+      "address": "0x1425c5640",
+      "field1": "table",
+      "field2": "Lineup_BenchCriteriaByAbility",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui5.tsv"
+    },
+    {
+      "address": "0x1427be7e0",
+      "field1": "table",
+      "field2": "PointingCursor_vtable",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui5.tsv"
+    },
+    {
+      "address": "0x1434a2248",
+      "field1": "table",
+      "field2": "GamePlan_HandPictures",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui5.tsv"
+    },
+    {
+      "address": "0x1434c36a8",
+      "field1": "table",
+      "field2": "PointingCursor_PartNames",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui5.tsv"
+    },
+    {
+      "address": "0x1436f38a0",
+      "field1": "table",
+      "field2": "GamePlan_Object",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui5.tsv"
+    },
+    {
+      "address": "0x1429803f0",
+      "field1": "table",
+      "field2": "Tactic_PresetPositions",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui5.tsv"
+    },
+    {
+      "address": "0x143508980",
+      "field1": "table",
+      "field2": "Tactic_PresetPlaces",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui5.tsv"
     },
     {
       "address": "0x14298a7b0",
@@ -35447,6 +36575,78 @@
       "source": "db/seeds/ports/ui4.tsv"
     },
     {
+      "address": "0x1408ec290",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/team/tactics.cpp zone_holds",
+      "evidence": "the 22 ready-made formations and the places of the lab game",
+      "source": "db/seeds/ports/ui5.tsv"
+    },
+    {
+      "address": "0x1408ec600",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/game_plan.cpp exchange",
+      "evidence": "decompile; exchanges in the lab game",
+      "source": "db/seeds/ports/ui5.tsv"
+    },
+    {
+      "address": "0x1408ee030",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/game_plan.cpp lines_allow",
+      "evidence": "decompile; refused drops in the lab game",
+      "source": "db/seeds/ports/ui5.tsv"
+    },
+    {
+      "address": "0x1409046e0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/game_plan.cpp exchange_places",
+      "evidence": "decompile; one exchange in the lab game",
+      "source": "db/seeds/ports/ui5.tsv"
+    },
+    {
+      "address": "0x140903750",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/game_plan.cpp dark_zones",
+      "evidence": "captures of a man held",
+      "source": "db/seeds/ports/ui5.tsv"
+    },
+    {
+      "address": "0x1408fc0c0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/game_plan.cpp choose_style",
+      "evidence": "decompile",
+      "source": "db/seeds/ports/ui5.tsv"
+    },
+    {
+      "address": "0x14150f220",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/game_plan.cpp formation_text",
+      "evidence": "captures of the game plan",
+      "source": "db/seeds/ports/ui5.tsv"
+    },
+    {
+      "address": "0x1414c0460",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/player_card.cpp playing_style_active",
+      "evidence": "decompile; captures of Player Details",
+      "source": "db/seeds/ports/ui5.tsv"
+    },
+    {
+      "address": "0x140e45610",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/engine/ui/focus.cpp next_around",
+      "evidence": "decompile; walks compared with the lab game",
+      "source": "db/seeds/ports/ui5.tsv"
+    },
+    {
       "address": "0x140ee44e0",
       "status": "reimplemented",
       "fidelity": "behavioural",
@@ -36945,6 +38145,11 @@
       "date": "2026-12-31",
       "title": "what is asked before time goes on, and what the staff explains once (stage UI-4, Tracks B and C)",
       "body": "Gameplay: \"Next\", \"Skip Match\" and \"Skip One Hour\" first ask about offers that cannot be refused, and \"Next\" about the choice of a club or a national team, as the original does. Eleven pages explain themselves by a letter of the staff at their first visit, once in a career.\n\nStatic source: the Windows binary, decompiled; one comparison read in the assembly. Code: `src/game/ml/going_on.{h,cpp}`, `src/game/ml/explained.{h,cpp}`, `src/platform/letter_page.{h,cpp}`, `src/platform/career_pages.cpp`.\n\n- **Order of the questions (0x140B85170, probable).** First the sales (0x140B85A50). Then, for a manager without a club, whether he has chosen one on the last day of the offers. On 30 June and 31 December (calendar event 26) the chosen club or the decision to stay is confirmed, on 4 August (event 12) the national team; \"Yes\" goes on at once and nothing more is asked. The end of the deadline day comes last. \"Skip Match\" and \"Skip One Hour\" ask only about the sales.\n- **Offers that cannot be refused.** A bid at the full release fee (0x140EE8A50), or one without a fee for a player whose contract the club lets run out (0x140EE8770), while the talks wait for the manager. \"Accept Offer\" accepts all of them (0x140B865F0) without the menus' pre-check and without hours of a deadline day, and the questions begin again.\n- **The national team is not asked about in the first year (confirmed by the assembly of 0x14151D0A0):** the program compares the 16 bits of the year with those of the season's start, not the dates. A first version compared the dates; the test `menu_transfers` stood still on 4 August 2020 and showed it.\n- **Letters of the staff (probable).** Each page asks its own byte of EditData from +0x1795D26 on: the career menu (0x140CD1EA0: welcome, first signing, post lost), the search (0x140B40A70), Team Role List (0x140B79270), Player Status (0x140B37B20), training and favourites (0x140C834C0), Skill Training (0x140BAF0C0), Club Performance (0x140B8D080). All open the letter of 0x140CB72C0. Save version 47 keeps them, \"Skip Match\" among them.\n- **Not built:** the call-up day of a national team (0x141516C90 chooses the competition), the walkover question (0x140CD1760), the one after it (0x140CD18B0, its body is not in the list of ordinary relocated functions and was not read), another club's option for a player on loan. The order in which several letters of the career menu lie over each other is not known; ours come one after the other.\n- **A crash repaired:** the record of the manager's seasons (31 December) read the manager's club in careers whose clubs all run by themselves. Four automatic tests and the five-season run use such careers; careers with a manager were not affected. Found by the early full pass s160a.\n- **Tests:** `user_incoming` (rules and days), `menu_questions` (by the buttons: \"No\" and \"Return\" change nothing), `menu_career` and `menu_transfers` (the letters lie over the pages, the careers stay equal to the typed ones), `world_save_versions` with a sample of version 47.\n\n**Cross-platform coverage.** Windows only: the texts and bytes were clear there. No PS4 pass."
+    },
+    {
+      "date": "2026-12-31",
+      "title": "the game plan (stage UI-5, Tracks B and C)",
+      "body": "Gameplay: \"Game Plan\" opens from Team Management, and the manager sets up his team there as in the original: eleven and bench by exchanging or dragging, formations for each phase, instructions, captain, takers, automatic settings, the simple settings, three stored plans. The same changes can be typed. What he sets is saved and given to the match.\n\nStatic source: the Windows binary, where the pages were also walked through and captured in the lab copy. Code: rules `src/game/ml/game_plan.{h,cpp}`, `src/game/team/tactics.{h,cpp}`; views `src/screens/game_plan_view.{h,cpp}`; pages `src/platform/game_plan_desk.{h,cpp}`, `game_plan_pages.{h,cpp}`, `team_sheet_page.cpp`; focus `src/engine/ui/focus.cpp`.\n\n- **The page works on a copy (probable).** The object 0x1436F38A0 holds two sides of 584 bytes, each like the club's record from +0x3C on. Leaving the page writes the whole record back. So a change counts only when the page is left.\n- **The unknown byte +0x9C of a tactics block is \"Fluid Formation\" (confirmed by the lab game and the code: 0x1408EABE0, 0x1408E15A0).** Without it one formation counts. With it the three are those at the kick-off, with the ball and without it. This settles S1E-4a and the open question of S1E-4.\n- **The line-up setting +0x257 (probable):** 0 as he left it, 2 by ability, 3 no preference, 4 by form (0x142621590). 0 repairs, the others choose anew by criteria of their own (by form: 0x14297E490 and, for the bench, 0x14297E4D0; by ability for the bench 0x1425C5640). This settles S1E-10.\n- **Places and positions (probable; measured by dragging).** The pitch has 48 by 105 places. A position may stand in its own zone (0x1408EC290). A place offers at most two positions, and a team has one of each full back, winger and side midfielder. A man who is dragged keeps his position while the place allows it, else he takes the better rated one of the two (0x1408EDDE0). Fewer than 2 defenders, 1 midfielder, 1 forward or more than 5, 6, 5 are refused (0x1408EE030). A drop upon another man exchanges the two when they are at most 11 across and 4 deep apart (0x140900DB0; both limits hit exactly in the lab game). The hand's speed is that of 0x140E67EE0.\n- **What an exchange carries along (0x1408EC600, probable):** the captain, the takers and those who join the attack are chosen anew when they leave the eleven; the takers 1 and 2 are never the same man (0x1408E3040).\n- **Ready-made formations.** 22, of which the list offers 14; the other eight belong to the simple settings. Their places are in the tables 0x1429803F0 and 0x143508980. The reader 0x144ADE780 is a relocated function which the user approved for reading; it copies the two tables and does nothing else. The list's names and lines agree with the captured page.\n- **Simple settings (0x1408FC0C0, 0x142621500, probable):** nine styles set a formation for each phase and a part of the instructions.\n- **Which menu opens (confirmed in the lab game):** the page remembers whether the whole or the simple menu was used last (0x1408FC300). Three stored plans and this memory belong to the object behind EditData+80. That this object is saved with the career is probable, not proved; ours keeps both in the career.\n- **Quirks kept:** an exchange of two places changes the shown formation only, also in a block that is not fluid; in Player Details the second man's playing style counts at the first man's place (0x140911650); a captain's or taker's page looks different after one of them was open.\n- **The focus on the pitch** goes to the nearest man in the direction pressed, the distance aside costing more (0x140E45610, 0x140E45C30). It replaces nothing on other pages.\n- **What the match gets:** blocks, eleven, captain and takers as before; new are \"Players to Join Attack\" and the automatic settings. The match itself does not use them yet.\n- **Not built, each registered:** team spirit (the shield, arrows, light and heat map; 0x1408FD440 needs the 14 values of S1b-M4; UI-P26); the explanation of the first visit in 28 steps (0x14090DB60, texts 0x142627D20) and the page \"Help\" (0x14091AD00), which no page of ours has yet (UI-P27); the colours of the small moving figures from the club's kit (0x1408FCBF0; UI-P28).\n- **Tests:** `game_plan_unit` (rules), `career_view` (a changed plan, saved, loaded and handed to the match, in every captured career), `menu_game_plan` (the buttons and the typed commands give the same save at 19 stops), `ui_screens_golden` (103 pictures, nine of the game plan with counted gaps), `menu_input` (stick, holding), `world_save_versions` with a sample of version 48.\n\n**Cross-platform coverage.** Windows only: the pages were captured and tried in the Windows game, and its code was clear. No PS4 pass."
     }
   ]
 }
