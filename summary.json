@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01 01:43 UTC",
+  "updated": "2027-01-01 05:14 UTC",
   "freshness": {
     "published": "2027-01-01",
     "editorial_reviewed_at": "2027-01-01",
@@ -9,12 +9,12 @@
   },
   "headline": {
     "stages": {
-      "blocked": 0,
-      "pending": 1,
-      "complete": 8,
-      "partial": 0,
       "deferred": 0,
-      "active": 2
+      "partial": 0,
+      "pending": 1,
+      "active": 2,
+      "complete": 8,
+      "blocked": 0
     },
     "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: A whole career can now be played by buttons on the original's own screens on the Mac, from its start to the turn of a season, with the original's movements between pages, its help texts and its languages. All of it is built from the player's own game files. Every offline screen of the original is now listed and compared with ours, in all game modes, and the missing ones have a plan. Next come changes made by the community, such as other textures, fonts and languages; beside it the match engine goes on with an opponent on the pitch.."
   },
@@ -576,8 +576,8 @@
       "id": "ME",
       "name": "Match engine",
       "status": "active",
-      "summary": "The ball, every kind of kick and one complete player are rebuilt and joined to the main program. With a controller or keyboard he runs, sprints, turns, dribbles, takes the ball, passes, shoots, feints and does skill moves in a simple test view, computed from the animation and tuning files of the installed game. This part is built and integrated, but verified only in part, and it is not a complete copy of the original yet. The rules equal the original in the situations compared. Still open: followed in the running game he makes the same movements for about two seconds in the middle case, where the aim is five; the foot does not meet the ball exactly as in the original; skill moves of the right stick were not compared in the running game; fewer than half of the faults planted on purpose were noticed by the checks; and the project owner's own test is still to come. Next: opponents, defending and goalkeepers. The computer's decisions, team play and the referee come after that.",
-      "reviewed_at": "2026-12-28",
+      "summary": "The ball, every kind of kick, one complete player, an opponent and a goalkeeper are rebuilt and joined to the main program. Two people can play one against one in a simple test view: pressing, tackling, sliding, blocking, holding each other off, staggering and falling, and a goalkeeper who comes out, saves, catches, throws and kicks; penalties too. Everything is computed from the animation and tuning files of the installed game. This part is built and integrated, but verified only in part, and it is not a complete copy of the original yet. In recorded scenes tackles, slides and falls end as in the original; two players who lean on each other let go a little earlier or later than in the original. The reason is the original's physics of arms and legs, which is not rebuilt yet: how deep two bodies overlap is exact in 73 percent of the compared moments, where the aim is 99. That work is mandatory and due before the next part is accepted, and so is the pace of the ball after a goalkeeper's parry, which is not exact yet. Also open: the five-second aim for a followed player, skill moves with a real controller, and the project owner's own tests. Next: the computer's decisions, up to a match of eleven against eleven to watch. Team play and the referee come after that.",
+      "reviewed_at": "2027-01-01",
       "track": "reconstruction"
     },
     {
@@ -1140,6 +1140,11 @@
       "date": "2027-01-01",
       "title": "A whole career on the original's screens",
       "text": "From the first page of a new career to the turn of a season everything can now be done by buttons, without typed commands. Pages, windows and lists move as filmed in the original, help and languages work, and clubs that go up or down are shown at the end of the season, in December for leagues such as the Brazilian one. In an automatic run of three seasons, at 40 turns of leagues, every club went on where the page had said."
+    },
+    {
+      "date": "2027-01-01",
+      "title": "One against one with a goalkeeper in the new match engine",
+      "text": "The third part of the match engine is integrated: an opponent who presses, tackles, slides, blocks and holds a player off, and a goalkeeper who comes out, saves, catches, throws and kicks; penalties too. All 260 tests pass and ten reference careers are unchanged. It is not fully true to the original yet. When two bodies push each other, 73 percent of the recorded frames agree, and the aim stays 99 percent: the original's physics for yielding bodies and 49 unexplained frames are required work for a later stage, and so is the pace of the ball after a goalkeeper turns it aside. The project owner's own tests are open."
     }
   ],
   "counts": {
@@ -1167,8 +1172,8 @@
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "clean-rerun",
-    "master_commit": "e74fc03a",
-    "commits_since_verified": 19,
+    "master_commit": "878fcedd",
+    "commits_since_verified": 20,
     "master_is_verified": false,
     "code_changed_since_verified": true,
     "fresh": {
@@ -1181,6 +1186,20 @@
       "unsupported_classes": "n/a"
     },
     "recent": [
+      {
+        "date": "2027-01-01",
+        "kind": "gate",
+        "commit": "683830ca",
+        "baseline": "AG10",
+        "tests_total": "260",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "n/a",
+        "inputs": "unchanged",
+        "note": "Match engine slice C with master e74fc03a: main, idle, career defaults, resume and three scripted careers identical to ag10, fd11 and ia2ag10; the four careers with changes of post identical to mp5, uninterrupted and reloaded; 0 missing competitions; the pass's own test step ran out of its 50 minutes on a busy computer (97 passed, none failed), the whole test set was run again on the same tree and programs; inputs unchanged during the pass"
+      },
       {
         "date": "2027-01-01",
         "kind": "gate",
@@ -1390,20 +1409,6 @@
         "resume": "n/a",
         "inputs": "unchanged",
         "note": "S2 package G, final full pass: gate receipts, the scripted manager's menus, repairs after the play test, mail test. Main, idle, career defaults, resume and three scripted careers identical to the new references ag10, fd11 and ia2ag10; the four careers with changes of post (dism3 in place of dism7) identical to mp4, uninterrupted and reloaded; 0 missing competitions; inputs unchanged during the pass"
-      },
-      {
-        "date": "2026-12-27",
-        "kind": "gate",
-        "commit": "b86d336c",
-        "baseline": "AG9",
-        "tests_total": "213",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "DIFF METRICS,LOG,STATE",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "S2 gate receipts and the scripted manager's menus, candidate, not merged. The career nobody manages is unchanged; idle differs in the manager's salary budget only; career defaults, scripted runs and three of the four careers with changes of post differ from fd10, ia2ag9 and mp3 as expected, one (every) is unchanged; every reload equal; 0 missing competitions; new references need the owner's approval"
       }
     ],
     "configurations": 1
@@ -1427,5 +1432,5 @@
     }
   ],
   "editorial_as_of": "2027-01-01",
-  "source_commit": "e74fc03a"
+  "source_commit": "878fcedd"
 }
