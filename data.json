@@ -27171,6 +27171,70 @@
       "source": "db/seeds/ui6.tsv"
     },
     {
+      "address": "0x1414a1da0",
+      "name": "Data_Archives_BindLanguage",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "language variants of an archive's name, then the binding (stage UI-7)",
+      "source": "db/seeds/ui7.tsv"
+    },
+    {
+      "address": "0x1414a2920",
+      "name": "Data_Archives_BindFirst",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "dt00, dt00_4k only when 0x1414A97C0 says so, dt81_000 (stage UI-7)",
+      "source": "db/seeds/ui7.tsv"
+    },
+    {
+      "address": "0x1414a2970",
+      "name": "Data_Archives_BindRest",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "dt10 to dt20, dt30 to dt44, dt70, dt90 in a fixed order; dt11_4k and dt20_4k only on a large display (stage UI-7)",
+      "source": "db/seeds/ui7.tsv"
+    },
+    {
+      "address": "0x1414a2b20",
+      "name": "Data_Archives_BindDownloads",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "reads DpFileList.bin (at most 64 rows of 48 bytes), binds the archives that are there in the order of the rows, priority 4 (stage UI-7)",
+      "source": "db/seeds/ui7.tsv"
+    },
+    {
+      "address": "0x1414a30d0",
+      "name": "Data_Archives_Bind",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "binds one archive of the table with priority 2, dt90 with 0 (stage UI-7)",
+      "source": "db/seeds/ui7.tsv"
+    },
+    {
+      "address": "0x1414a97c0",
+      "name": "Data_Display_IsLarge",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the display has at least 3840 x 2160 pixels (stage UI-7)",
+      "source": "db/seeds/ui7.tsv"
+    },
+    {
+      "address": "0x1415a3834",
+      "name": "Data_Binder_SetPriority",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "stores the priority of a binder and puts it anew into the list (stage UI-7)",
+      "source": "db/seeds/ui7.tsv"
+    },
+    {
+      "address": "0x1415a5c94",
+      "name": "Data_Binder_Insert",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "puts a binder before the first one whose priority is not higher: among equals the last one is searched first (stage UI-7)",
+      "source": "db/seeds/ui7.tsv"
+    },
+    {
       "address": "0x14156ec70",
       "name": "UserCommand_LimitForCommand",
       "confidence": "probable",
@@ -40878,6 +40942,11 @@
       "date": "2027-01-01",
       "title": "a career is saved (stage UI-6, Tracks B and C; UI-P11, UI-P24, UI-P30)",
       "body": "Track B and C, stage UI-6. Closer to running in the host: yes, saving by hand and by itself now looks and lasts as in the original. Windows executable 1.01.00, six films of the lab copy, one English career.\n\n- **By hand (confirmed on film):** the list of places leaves to the left. A window names the file (\"Master League 08\") and says \"Saving. Please do not turn off your system.\" for about 61 pictures. After about 23 empty pictures a second window does the same for \"System Data\". Then the career's menu is back with its list closed. An empty place is saved without a question, a used one asks \"Do you want to overwrite this data?\".\n- **By itself (confirmed on film):** the menu gives way to the moving background with a folder icon at the edge for about 55 pictures, then the menu comes in.\n- **Loading by \"Load\" (confirmed on film):** the same window over the list, \"Master League 08\" and \"Loading...\", for the same 61 pictures with the folder beside it; then the list leaves to the left. After that the original shows its empty background for about 140 pictures more while it loads; ours goes on at once. \"Continue\" shows no window, only the empty background with the loading circle (seen in two pictures).\n- **The folder (0x140E84300, 0x140E84390; confirmed on film):** it stays 8 pictures longer than the writing and leaves with its closing film.\n- **Limit, how long the windows stay:** the original's time is that of the machine that writes. Ours writes at once and shows the times filmed on the test machine. The windows by hand agree with the film within one or two pictures; of the automatic save the folder stays 55 pictures (film about 56) and the menu begins 2 pictures after it (film about 5). Between the calendar and the folder the original shows its empty background about 70 pictures longer, probably while it loads; not imitated.\n- **Team of the season (seen in the lab, closes a part of UI-P30):** the results of the day, the table, the staff's words \"The English League Best Eleven has been announced.\", the page with \"Confirm\" as its only hint; then promotion and the window about the new season. The places of the eleven in the layout are those of 0x1434ADDB0 (read by 0x140B1B8A0); ours had some players of one line exchanged, corrected.\n- **\"Player Info\" from Edit Player Number:** the common player list in kind 45 (0x140AC5FC0), built and compared with a capture.\n- **Ours:** `src/platform/save_pages.cpp` (`FileWindow`), `src/platform/career_pages.cpp` (`SavesItselfPage`), `src/platform/menu_pages.cpp` (`writes`), `src/screens/award_pages.cpp`, `src/platform/squad_page.cpp`; test `menu_career`.\n\n**Cross-platform coverage of both parts.** Windows only: what counts is what the films show; the layouts are the same data on every platform. No PS4 pass."
+    },
+    {
+      "date": "2027-01-01",
+      "title": "the order of the archives, and mods over the game's files (stage UI-7, Tracks B and C; R7 of the interface study)",
+      "body": "Track B (how the original finds its files) and C. Closer to running in the host: yes, files of the community are used instead of the game's without touching the installation. Windows executable 1.01.00 by IDA; no run of the original.\n\n- **Order of the archives (probable, two functions of the archive library read in full):** 0x1414A2920 binds `dt00` and `dt81_000`, 0x1414A2970 then `dt10` to `dt20`, `dt30` to `dt44`, `dt70`, `dt90`. Each goes through 0x1414A30D0 with priority 2, `dt90` with 0; names with a language through 0x1414A1DA0. 0x1414A2B20 reads `DpFileList.bin` (at most 64 rows of 48 bytes, the name in the first 36) and binds the listed archives that exist, in the order of the rows, with priority 4. 0x1415A3834 stores a priority and 0x1415A5C94 puts the binder before the first one whose priority is not higher. So a higher priority is searched first, and among equals the one bound last.\n- **The `_4k` archives (probable):** bound only when 0x1414A97C0 finds a display of at least 3840 x 2160, then after the plain archive of the same number, so they win there. Ours never lets them win, which is the original on a smaller display.\n- **Ours agrees for the installed game (checked):** 83,380 paths in 29 archives of `Data` and one of `download`; each path that lies in several archives is served by the archive the original would take. The old note in `src/engine/vfs/vfs.h`, \"fidelity: guess\", is replaced. New: the archives of `download` follow `DpFileList.bin`.\n- **Forms of community files (measured on 121 files of three mods):** pictures also as DXT5, and inside the wrapper \"WESYS\" with another second byte than the game's own; the game's are BC7. One layout (handball modification v0.21) stores its movie with the smallest byte first, its magic number tells so. Exchanged field by field (`src/engine/formats/afp/byte_order.cpp`) its tree equals the game's own layout except for the one row that the mod adds. That comparison also shows the widths of fields: an entry of a frame table is one number of 32 bits, an entry of a label table and of the class table two of 16; the number of traits in a class record of the script is one byte, the byte before it is another field (probable).\n- **Another database under a career (tried):** a career with the players of Football Life 2027 begins and runs to 1 August of its first season. A career opened with the database of another day opens; players it does not hold are shown by number.\n- **Not read:** how the page for patches writes that list; the bodies of the list's own functions are relocated and were not looked up.\n\n**Cross-platform coverage.** Windows only: the order of archives and the list of downloads belong to the Windows installation; the console version has packages of its own. No PS4 pass."
     }
   ]
 }
