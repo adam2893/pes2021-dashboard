@@ -3,7 +3,7 @@
 <body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><div class="brand"><span class="mark">21</span><div><b>PES 2021</b><small>RECONSTRUCTION</small></div></div><nav aria-label="Dashboard sections"><a href="#overview">Overview</a><a href="#roadmap">Roadmap</a><a href="#master-league">Master League</a><a href="#verification">Verification</a><a href="#research">Research</a><a href="#ps4-eboot">PS4 Eboot Analysis</a><a href="#changelog">Changelog</a></nav><p class="side-note">Independent research project<br>Portable native implementation</p></aside>
 <main id="main"><header class="top"><span>PROJECT TRACKER / DEVELOPMENT</span><span id="freshness"></span></header><noscript>JavaScript is required to display the project data.</noscript><p id="error" hidden></p><section id="overview"></section><section id="roadmap"></section><section id="master-league"></section><section id="verification"></section><section id="research"></section><section id="ps4-eboot"></section><section id="external"></section><section id="changelog"></section><footer id="footer"></footer></main>
 <script type="application/json" id="summary-data">{
-  "updated": "2027-01-01 09:22 UTC",
+  "updated": "2027-01-01 09:27 UTC",
   "freshness": {
     "published": "2027-01-01",
     "editorial_reviewed_at": "2027-01-01",
@@ -13,16 +13,16 @@
   },
   "headline": {
     "stages": {
-      "pending": 1,
       "active": 2,
-      "partial": 0,
-      "blocked": 0,
       "deferred": 0,
-      "complete": 8
+      "blocked": 0,
+      "complete": 8,
+      "pending": 1,
+      "partial": 0
     },
-    "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Changes made by the community now work with the original's screens on the Mac: other layouts, textures, fonts and languages from folders beside the game, which itself stays unchanged, with an order, a list of conflicts and a report. All tests pass and the reference careers are unchanged; the project owner's test passed. In work are the settings, the game's start pages and the management of a national team; beside it the match engine goes on with the computer's decisions.."
+    "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Changes made by the community now work with the original's screens on the Mac: other layouts, textures, fonts and languages from folders beside the game, which itself stays unchanged, with an order, a list of conflicts and a report. The settings, the options and the start of the game from its title page work too. All tests pass, the reference careers are unchanged and the project owner's tests passed. Many settings keep their values but change nothing yet: brightness and contrast, for example, alter neither the test picture nor the game. In work is the management of a national team; beside it the match engine goes on with the computer's decisions.."
   },
-  "focus": "Changes made by the community now work with the original's screens on the Mac: other layouts, textures, fonts and languages from folders beside the game, which itself stays unchanged, with an order, a list of conflicts and a report. All tests pass and the reference careers are unchanged; the project owner's test passed. In work are the settings, the game's start pages and the management of a national team; beside it the match engine goes on with the computer's decisions.",
+  "focus": "Changes made by the community now work with the original's screens on the Mac: other layouts, textures, fonts and languages from folders beside the game, which itself stays unchanged, with an order, a list of conflicts and a report. The settings, the options and the start of the game from its title page work too. All tests pass, the reference careers are unchanged and the project owner's tests passed. Many settings keep their values but change nothing yet: brightness and contrast, for example, alter neither the test picture nor the game. In work is the management of a national team; beside it the match engine goes on with the computer's decisions.",
   "areas": [
     {
       "name": "Standard career creation",
@@ -117,13 +117,13 @@
       "name": "Original menu runtime",
       "status": "mixed",
       "text": "Original menu screens are built from the player's own files, drawn by the graphics card and operated with keyboard or controller. A whole career can be played with them: its start, the running of the club, the game plan, results, and the turn of a season.",
-      "why": "The rules for placing the parts of a screen, for text and for moving between choices are reconstructed and compared with recorded pictures of the running original. Counted over all game modes, 573 offline pages belong to the goal: 103 are complete, 23 lack something and 447 are missing. Nearly all that works belongs to the Master League; single matches, League, Cup, training, the player career and the editor are missing. Sound, films and 3D figures are missing everywhere.",
+      "why": "The rules for placing the parts of a screen, for text and for moving between choices are reconstructed and compared with recorded pictures of the running original. Counted over all game modes, 572 offline pages belong to the goal: 111 are complete, 23 lack something and 438 are missing. Nearly all that works belongs to the Master League; single matches, League, Cup, training, the player career and the editor are missing. Sound, films and 3D figures are missing everywhere.",
       "implemented": "Layouts, plates, pictures, fonts, texts, masks, blur and movements; the main menu and its language settings; a new career from the first page; the career's menu with mail, schedule, tables, squad and results; negotiations, search, scouting, training and money; the game plan; the database pages; help; saving by hand and by itself; promotion, relegation and the team of the season. Changes made by the community: layouts, fonts, pictures and languages from folders beside the game, with an order, a list of conflicts and a report of what is not understood.",
       "static": "Formats and rules read from the original files and program.",
       "runtime": "The parts of more than 100 recorded pictures have their counterparts in ours within one pixel, apart from named exceptions. A transfer window played by buttons gave exactly the same career as the same steps typed as commands, at 58 of 58 points.",
       "uncertainties": "Pages nobody recorded, such as the offers of national teams; Japanese and Chinese line breaks; windows of another shape than 16:9; a real controller.",
       "blocked": "",
-      "next": "The settings and the start of the game (UI-8) and the rest of the Master League with national squads (UI-9) are in work; then single matches (UI-10).",
+      "next": "The rest of the Master League with national squads (UI-9) is in work; then single matches (UI-10).",
       "verification": [
         "runtime",
         "static"
@@ -1154,10 +1154,15 @@
       "date": "2027-01-01",
       "title": "Community changes of the interface",
       "text": "Textures, fonts, layouts and languages made by the community can be put into folders beside the game. The installation is never changed, two changes of the same part are reported, and parts the program does not understand are named and skipped. Shown with real community files; without them everything looks as before. All 262 tests pass and ten reference careers are unchanged. The project owner's test passed, with a menu change made for another tool that worked without being altered. Small programs that come with some changes are not run yet, and models, kits, stadiums and sounds have nowhere to appear yet."
+    },
+    {
+      "date": "2027-01-01",
+      "title": "Settings, options and the start of the game",
+      "text": "The program now begins like the original: title, language, kind of commands, brightness and notices on the first day, later only the title. Every row of the settings and options opens its page, takes a value and keeps it after a restart. Themes and language already have their effect. Settings of camera, match display, sound, video, brightness and contrast are stored but change nothing until the match, the pictures and the sound exist; the project owner saw this at the brightness page, and it stays listed as unfinished. All 264 tests pass, ten reference careers are unchanged, and the project owner's test passed."
     }
   ],
   "counts": {
-    "named_addresses": 4154,
+    "named_addresses": 4200,
     "tests": 0,
     "port_rows_total": 751,
     "port_rows_by_status": {
@@ -1170,7 +1175,7 @@
       "exact": 379,
       "behavioural": 372
     },
-    "findings_entries": 530,
+    "findings_entries": 531,
     "ps4_named_function_records": 227
   },
   "verification": {
@@ -1181,8 +1186,8 @@
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "clean-rerun",
-    "master_commit": "7758082f",
-    "commits_since_verified": 21,
+    "master_commit": "035f8b73",
+    "commits_since_verified": 22,
     "master_is_verified": false,
     "code_changed_since_verified": true,
     "fresh": {
@@ -1195,6 +1200,20 @@
       "unsupported_classes": "n/a"
     },
     "recent": [
+      {
+        "date": "2027-01-01",
+        "kind": "gate",
+        "commit": "c3bcaa39",
+        "baseline": "AG10",
+        "tests_total": "264",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "SAME",
+        "inputs": "unchanged",
+        "note": "Stage UI-8 (settings, options, start and title), with stage UI-7 and match engine slice C, candidate, not play-tested, not merged. Main, idle, career defaults, resume and three scripted careers identical to ag10, fd11 and ia2ag10; the four careers with changes of post identical to mp5, uninterrupted and reloaded; inputs unchanged during the pass"
+      },
       {
         "date": "2027-01-01",
         "kind": "gate",
@@ -1404,20 +1423,6 @@
         "resume": "n/a",
         "inputs": "unchanged",
         "note": "Match engine slice B, final full pass after two repairs (what an action leaves behind, when a kick ends): main, idle, career defaults, resume and three scripted careers identical to the references ag10, fd11 and ia2ag10; the four careers with changes of post identical to mp4, uninterrupted and reloaded; 0 missing competitions; inputs unchanged during the pass"
-      },
-      {
-        "date": "2026-12-27",
-        "kind": "gate",
-        "commit": "b958c39f",
-        "baseline": "AG10",
-        "tests_total": "218",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "Match engine slice B with stage S2 merged (master a40470d9): main, idle, career defaults, resume and three scripted careers identical to the references ag10, fd11 and ia2ag10; the four careers with changes of post identical to mp4, uninterrupted and reloaded; 0 missing competitions. One saved career was added to the samples by the other session during the pass; this revision does not read it"
       }
     ],
     "configurations": 1
@@ -1441,6 +1446,6 @@
     }
   ],
   "editorial_as_of": "2027-01-01",
-  "source_commit": "7758082f"
+  "source_commit": "035f8b73"
 }</script>
 <script src="dashboard.js"></script><script src="research.js" defer></script><script src="ps4.js" defer></script><script src="external.js" defer></script></body></html>
