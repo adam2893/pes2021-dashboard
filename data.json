@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "description": "Community research metadata, not game source or assets. Confidence labels are provisional.",
   "functions": [
     {
@@ -4213,9 +4213,9 @@
     {
       "address": "0x141515300",
       "name": "Competition_Match_ResultKind",
-      "confidence": "guess",
+      "confidence": "probable",
       "reviewed": "no",
-      "evidence": "returns 1, 3 or 5 from leg rule, record +4 bit 30, extra-time/penalty flags at +0x1d..+0x21; likely normal/extra time/penalties",
+      "evidence": "how a tie ended: 0 normal, else away goals, extra time (3), extra time with away goals, penalties (5); from the leg rule, record +4 bit 30 and the flags at +0x1d..+0x21; ported as the end of a TieView and seen on the pages of the rounds (stage UI-6)",
       "source": "db/seeds/competition1.tsv"
     },
     {
@@ -9828,10 +9828,10 @@
     },
     {
       "address": "0x140f12ff0",
-      "name": "TransferManager_RecordLoanHistory",
-      "confidence": "guess",
+      "name": "TransferManager_RecordTransferNews",
+      "confidence": "probable",
       "reviewed": "no",
-      "evidence": "(manager, move record): records of a player whose field 0x30 is above 2 go into a 100-entry list at +0x108 +0x48 (not in the World)",
+      "evidence": "(manager, move record): moves of players of reputation 3 or more go into a ring of 100 at +0x108 +0x48, which only \"Transfer Market News\" reads (stage UI-6; the older guess, a history of loans, is withdrawn)",
       "source": "db/seeds/k9b1.tsv"
     },
     {
@@ -17389,9 +17389,9 @@
     {
       "address": "0x1412ed3f0",
       "name": "MLSeason_ChooseEndFlow",
-      "confidence": "guess",
+      "confidence": "probable",
       "reviewed": "no",
-      "evidence": "end of the season's day step: \"skip\", \"proceed\" or \"longskip\" after the manager's league and the mark of a new post (decompile, read in part) (2026-12-25)",
+      "evidence": "whether the page \"Promotion/Relegation\" is shown at a season's end: \"proceed\" when the league has one above or below it; after a change of clubs only once the club left has no matches to come (decompile, read whole; page seen in the lab 2027-01-01) (2026-12-25)",
       "source": "db/seeds/s1e_ef.tsv"
     },
     {
@@ -24508,10 +24508,10 @@
     },
     {
       "address": "0x140b8d080",
-      "name": "UI_ClubPerformance_Explain",
+      "name": "MLTeamStatus_Explain",
       "confidence": "probable",
       "reviewed": "no",
-      "evidence": "the staff's words at the first visit of the club performance page (byte EditData +0x1795D3C, text 14745706) (stage UI-4)",
+      "evidence": "the staff's words at the first visit of the page Team Status (byte EditData +0x1795D3C, text 14745706); called Club Performance by mistake before (stage UI-6)",
       "source": "db/seeds/ui4.tsv"
     },
     {
@@ -25433,6 +25433,1742 @@
       "reviewed": "no",
       "evidence": "group of a position for the playing styles (stage UI-5)",
       "source": "db/seeds/ui5.tsv"
+    },
+    {
+      "address": "0x140a9b130",
+      "name": "CompetitionRules_AddCards",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "heading 1966264 with the texts of the regulation's card rule (+0x2F4) from 0x142668EC0 and 0x142668EE0 (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140a9b310",
+      "name": "CompetitionRules_AddLeague",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "format of a league (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140a9b6d0",
+      "name": "CompetitionRules_AddGroups",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "format of a group stage, its groups and who goes on (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140a9bbb0",
+      "name": "CompetitionRules_AddEligibility",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "what the places of a competition give a right to, kick-off row +0x48 (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140a9bc80",
+      "name": "CompetitionRules_AddGroupStandings",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "how equal points are ordered in a group (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140a9be80",
+      "name": "CompetitionRules_AddQualifying",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "format of the qualifying ties (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140a9bf90",
+      "name": "CompetitionRules_AddPromotion",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "promotion and relegation of a division (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140a9c2d0",
+      "name": "CompetitionRules_AddPromotionPlayoff",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "who plays for promotion (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140a9c3f0",
+      "name": "CompetitionRules_AddStandings",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "how equal points are ordered in a league (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140a9c6b0",
+      "name": "CompetitionRules_AddReserveClubs",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "what holds for reserve clubs (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140a9cc80",
+      "name": "CompetitionRules_AddSpecialMatch",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "outline and rules of the two matches after the season (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140a9ce70",
+      "name": "CompetitionRules_AddSuperCup",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "who plays for a super cup (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140a9d190",
+      "name": "CompetitionRules_AddKnockout",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "format of the knockout rounds (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140a9d430",
+      "name": "MenuModeRegulation_Enter",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "page \"Regulations\": picks the competition, builds the headings (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140a9d9e0",
+      "name": "CompetitionRules_CollectAll",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "which headings a competition has, in their order (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140a9dad0",
+      "name": "CompetitionRules_Build",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "list of the headings, 136 bytes each (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140a9dc60",
+      "name": "MenuModeRegulation_ShowTopic",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "writes one heading's texts; cards and match rules have a form of their own (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140aacb40",
+      "name": "MLSettings_MatchMinutesText",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "text of a match length, 5 minutes and more (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140af52b0",
+      "name": "GroupTables_Title",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "Group A or \"Group 1\" (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140af5790",
+      "name": "GroupTables_CollectRegulations",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the groups of a competition's group stage (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140af89d0",
+      "name": "MatchResultPlayoff_CollectTies",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the final round of each child regulation of stage 0 (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140af9810",
+      "name": "CompeMenu_OpenDraw",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "chooses the tree or the page of rounds for the event \"tournamentdraw\" (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140b02630",
+      "name": "MenuModeYearMVP_Enter",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "page of a player award of the year (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140b07d00",
+      "name": "MenuModeYearMVPCoach_Enter",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "page of the manager of the year (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140b0d950",
+      "name": "ModeCompeLineupList_Construct",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "page \"Participating Players\": the special side of the match, table 0x14268E0F8 (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140b0dbf0",
+      "name": "ModeCompeLineupList_Enter",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "title 1704609, name of the team, number of its players (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140b0dd80",
+      "name": "ModeCompeLineupList_FillRow",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "position, rating, portrait, name and club of a player (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140b10780",
+      "name": "RankingTeam_Enter",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "pages \"Club Ranking\" and \"National Team Ranking\" (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140b10c70",
+      "name": "RankingTeam_GoToOwn",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the manager's team goes to the ninth place of the page (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140b110a0",
+      "name": "RankingTeam_FillRow",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "place, emblem, name and league or part of the world (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140b11970",
+      "name": "PersonalTitle_Enter",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "page \"Individual Titles\" of a competition (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140b11a10",
+      "name": "PersonalTitle_FindRegulation",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "first part of a competition that gives awards (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140b17790",
+      "name": "MenuModeRankingGoalAssist_Enter",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "pages \"Goal Ranking\" and \"Goal Assist Ranking\" (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140b196c0",
+      "name": "TransferMarketInfo_Kind",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "loan, contract or full transfer, by the news record (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140b19e90",
+      "name": "TransferMarketInfo_Fill",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the list of the news, by date or by fee (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140b1a7f0",
+      "name": "TransferMarketInfo_FillRow",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "one move on the page (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140b1b280",
+      "name": "BestEleven_Enter",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "page \"Team of the Season\" (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140b3ba40",
+      "name": "LeagueSelect_NeedsChoice",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "whether the club plays in none of the leagues (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140b3bb50",
+      "name": "LeagueSelect_ShowInfoParts",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "writes the cups and divisions of a league on the page (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140ba9370",
+      "name": "MLEvent_TakeScene",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "takes the last scene of the event manager's list (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140c6b380",
+      "name": "LeagueSelect_ClubsWithoutLeagueText",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "words for the clubs of a part of the world without a league (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140c6ccb0",
+      "name": "LeagueSelect_ShowInfo",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "cups and divisions of the league in focus (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140ca1a60",
+      "name": "ResultPages_Turn",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "turns the pages of a round in a ring (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140ca5ea0",
+      "name": "TournamentTree_Enter",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "tree of a cup for up to 32 clubs (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140ca6610",
+      "name": "TournamentTree_ShowResults",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "results and lines of the ties (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140ca6d40",
+      "name": "TournamentTree_ColumnOf",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "column of a round (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140ca75c0",
+      "name": "TournamentTreeOver32_Enter",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "tree of a cup for more than 32 clubs (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140ca7c20",
+      "name": "TournamentTreeOver32_ShowCard",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "one tie of the first round's pages (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140ca8bc0",
+      "name": "TournamentTreeOver32_OpeningPage",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "which of the three pages is shown first (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140ca8f60",
+      "name": "TournamentTreeOver32_ColumnOf",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "column of a round, from the second on (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140ca8fe0",
+      "name": "TournamentTreeOver32_CollectTeams",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "clubs of the second round in the order of its ties (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140caa130",
+      "name": "TournamentTreeOver32_FirstRoundRange",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "ties of one of the two pages of the first round (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140caaa70",
+      "name": "ResultFinalTournament_Title",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "title of a page of rounds (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140caad90",
+      "name": "ResultFinalTournament_CollectRounds",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "rounds that have a page (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140fc4020",
+      "name": "CompeResult_SeasonManager",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "manager of the club that has won, with the club (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1414ca610",
+      "name": "KickoffRow_LinkedRegulationB",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "a regulation that a row of the kick-off table links to; used for the promotion playoff and the like (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1414ca8b0",
+      "name": "KickoffRow_LinkedRegulationD",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "a regulation that a row of the kick-off table links to (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1414cb630",
+      "name": "KickoffRow_GetFormatText",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "+0x44: how a league is played, a text (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1414cb860",
+      "name": "KickoffRow_GetEligibilityText",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "+0x48: what its places give a right to, a text (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1414cecd0",
+      "name": "Competition_Regulation_IsSplitRound",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the rounds after a league has been divided (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x141547670",
+      "name": "Competition_Regulation_LeagueOfPlayoff",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "league that a playoff belongs to (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x141548b00",
+      "name": "Competition_Regulation_GetChildIds",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "regulations whose parent it is (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140c933e0",
+      "name": "UI_TeamWheel_AddLeagues",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "adds every group of the league list 0x141509DC0 that has a club (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140c93290",
+      "name": "UI_TeamWheel_AddLeaguesBut",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "like AddLeagues, without the groups of a list the caller gives (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140c93240",
+      "name": "UI_TeamWheel_AddOneGroup",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "adds the one group the caller names (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140b132a0",
+      "name": "CoachInfo_PlaceMen",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "x = across/105, y = 1 - depth/48 of the pitch; captures of Manager Info (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140e6b500",
+      "name": "UI_CoachPortrait_Select",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "picture of a manager; for the user's manager the figure he was made with (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140b0cc10",
+      "name": "PlayerResults_Show",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "fills the page Player Records of the own club or another (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140b0e8a0",
+      "name": "UI_AutoSaveDialog_Show",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "text and answers of the question about Auto-save (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140b0e900",
+      "name": "UI_AutoSaveDialog_AnswerOn",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "writes the switch when Auto-save is enabled (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140b0ea90",
+      "name": "UI_AutoSaveDialog_AnswerOff",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "writes the switch when Auto-save is disabled (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x14130b6a0",
+      "name": "Flow_AutoSave_IsDue",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "whether the career saves itself now; in Master League only on a stop within a transfer window (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x141309280",
+      "name": "Flow_AutoSave_Check",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "step of the flow before an automatic save (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x141308780",
+      "name": "Flow_AutoSave_SwitchOff",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "switches Auto-save off (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x14130a440",
+      "name": "Flow_AutoSave_UndoIfCancelled",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "switches Auto-save off again when the save that goes with it was left (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140afbfd0",
+      "name": "Flow_AutoSave_Idle",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "step of the flow while an automatic save is written (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140ae6b20",
+      "name": "UI_SystemSettings_FilterRows",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "which rows of System Settings are shown, by the names of their events (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140b22490",
+      "name": "UI_LanguageSelect_MakeList",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the installed languages in the order of the page, and which is in use (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140b222d0",
+      "name": "UI_LanguageSelect_Choose",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "takes a language and moves the tick (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1414a1af0",
+      "name": "Language_FolderName",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "folder of a language by its number (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140e77890",
+      "name": "HelpPopup_Construct",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "window of the Help: chapter, topic and mode (+200: 0 chapters, 1 one chapter, 2 one explanation) (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140e77c90",
+      "name": "HelpPopup_Create",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "makes the window for a topic, the language and a mode (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140e78210",
+      "name": "HelpPopup_OnConfirm",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "from the chapters to their topics, from the topics to the text (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140e78030",
+      "name": "HelpPopup_OnBack",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "from the text to the topics, or closes the window (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140e784a0",
+      "name": "HelpPopup_TurnBack",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the topic before, in a ring; the list follows (+196) (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140e78930",
+      "name": "HelpPopup_TurnOn",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the topic after, in a ring; the list follows (+196) (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140e40e30",
+      "name": "UIPage_SetHelpTopic",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "a page says which topic explains it (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140e40fa0",
+      "name": "UIPage_ShowHelpButton",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the button Help in the foot of a page (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140e44130",
+      "name": "UIPage_OpenHelp",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the key: opens the window with the topic of the page alone (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140b8acf0",
+      "name": "MLTeamStatus_Setup",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "page Team Status, title 1704605; no entry of the career menu leads to it (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140b8cc50",
+      "name": "MLTeamStatus_SetHelp",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "topic 287 for the page Team Status (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140cb7010",
+      "name": "UI_StaffLetter_Construct",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the letter of the staff, layout staffReportDialog (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140cb7330",
+      "name": "UI_StaffLetter_Setup",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "emblem, title 3342558, the text cut into lines, the first six shown (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140ea04e0",
+      "name": "UIText_SplitLines",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "cuts a text into the lines a place draws; an empty one gives none (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140e2b2a0",
+      "name": "UIText_IsPictureLetter",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "whether a letter is a picture of the button font; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140e29720",
+      "name": "UITextLayout_LineList",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the list of a text's lines that the squeezing walks through; it begins with the second line; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1408f3a80",
+      "name": "GamePlanMessage_Create",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "object of a message window of the game plan, by kind; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1408f37f0",
+      "name": "GamePlanMessage_Construct",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "answers by kind: two for a question, one for a note; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1408f3c60",
+      "name": "GamePlanMessage_Text",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "texts of the kinds 0 to 7: overwrite, saved, loaded, two of copying, copied, first visit, where to find it; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1408f3da0",
+      "name": "GamePlanMessage_Buttons",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "one or two buttons; of two the left one has the focus; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1408f3f70",
+      "name": "GamePlanMessage_Begin",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "opens the window; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1408f4050",
+      "name": "GamePlanMessage_Show",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "text and the label for its number of lines, at most ten; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1408f4010",
+      "name": "GamePlanMessage_Confirm",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "gives back the answer under the focus; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1408f3fe0",
+      "name": "GamePlanMessage_Return",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the first answer, of a question only; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1408f3b30",
+      "name": "GamePlanMessage_CopyQuestion",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the question before a copy with the names of both presets; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x14090c270",
+      "name": "CopyPreset_Construct",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "page Copy Preset Tactics: the two other presets; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x14090c390",
+      "name": "CopyPreset_OnAnswer",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "copies the chosen preset to the current one and says so; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x14090c480",
+      "name": "CopyPreset_Create",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "object of 200 bytes; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x14090c510",
+      "name": "CopyPreset_FocusRow",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the focus shows the formation and the instructions of the other preset; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x14090c680",
+      "name": "CopyPreset_Begin",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "rows of the page; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x14090c830",
+      "name": "CopyPreset_Close",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the current preset is shown again; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x14090c8a0",
+      "name": "CopyPreset_OnConfirm",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "asks before the copy; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1408f2950",
+      "name": "StoredPlans_TellDone",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the message after a save or a load; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1408f2a00",
+      "name": "StoredPlans_MessageClosed",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the page stays open after its message; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1408f2a10",
+      "name": "StoredPlans_OnAnswer",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "writes over a stored plan after the question; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1408f2fd0",
+      "name": "StoredPlans_Load",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "takes a stored plan and says so; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1408f3200",
+      "name": "StoredPlans_Save",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "asks before a used place is written over; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1408f33c0",
+      "name": "StoredPlans_FillRow",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "name on the left, formations of its one or three presets on the right; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1408e9ac0",
+      "name": "StoredPlan_FormationNames",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the formations of a stored preset, joined by a stroke; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1408e9b80",
+      "name": "GamePlan_OtherPreset",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the first or second of the presets that are not the current one; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1408e2140",
+      "name": "GamePlan_UsesThreePresets",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the setting Switch Preset Tactics; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1408e2ed0",
+      "name": "GamePlan_SetShownPreset",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the preset that the pages show; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140908290",
+      "name": "PresetTactics_Rows",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "rows of the page; Copy Preset Tactics only while all three presets are used; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1408eb6f0",
+      "name": "PresetTactics_RowText",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "their texts; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1408e7af0",
+      "name": "GamePlanFlow_SideList",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "which list stands beside the pitch: the bench or the instructions of the team; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1408e7d90",
+      "name": "GamePlanFlow_SideInstructions",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the instructions of the team beside the pitch, by the state of the flow; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1408e7a60",
+      "name": "GamePlanFlow_OpponentPitch",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the opponent's pitch where he can be marked; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1408e8230",
+      "name": "GamePlanFlow_Pointer",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the hand on the pitch, by the state of the flow; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1408e78e0",
+      "name": "GamePlanFlow_SetTitle",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "title of the page; of the preset tactics with the name of the preset; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1408e66e0",
+      "name": "GamePlanFlow_LeavePage",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "closes the page of a state; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1408e6f90",
+      "name": "GamePlanFlow_NextState",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the state after an explanation or a question; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x14090b490",
+      "name": "AdvancedInstruction_DrawRow",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "name, greyed without an opponent, and the mark New at instruction 10; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140909040",
+      "name": "PresetTactics_DrawRow",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "name and value of a row and the mark New; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1408f0e30",
+      "name": "GamePlanMainMenu_MarkNew",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the mark New at the tile of the tactics; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x14090e560",
+      "name": "GamePlanTutorial_Begin",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "hides the name of the formation and builds the page of the step; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x14090e220",
+      "name": "GamePlanTutorial_ButtonText",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the button that leads on and what it does, by step; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1408f02a0",
+      "name": "GamePlanMainMenu_Begin",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "words, focus and pictures of the tiles; which of them can be used in an explanation; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1408efe30",
+      "name": "GamePlanMainMenu_OnFocus",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "asks for the bench or the instructions beside the pitch; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1408f9160",
+      "name": "GamePlanFormationName_Begin",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "line above the pitch: name and points of the formation; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1408f9370",
+      "name": "GamePlanFormationName_Update",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "shows a changed name, place or number of points; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1408f9000",
+      "name": "GamePlanFormationName_ShowName",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the name can be hidden apart from the points; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1408f9080",
+      "name": "GamePlanFormationName_ReadName",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the name of the formation shown, of a fluid one only; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1408f8dd0",
+      "name": "GamePlanFormationName_OnState",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "nothing shown after a change of the flow's state until a page asks for it; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1408f8eb0",
+      "name": "GamePlanFormationName_ShowPoints",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "three points for a fluid formation that can be turned; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1408f9240",
+      "name": "GamePlanFormationName_SetText",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "puts the name into the layout; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1408f94c0",
+      "name": "GamePlanFormationName_OnMessage",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "reads the requests of the pages; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1408e1d60",
+      "name": "GamePlan_ManagerOfSide",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "who manages a side, or nobody; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1408ebb70",
+      "name": "GamePlan_FormationName",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "At Kickoff, When in possession, When out of possession; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140e26690",
+      "name": "UIText_CodeCross",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "picture letter after the code t: the four directions of the cross; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140e25e80",
+      "name": "UIText_CodeName",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "a name handed in by the program, after the code n; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140e25ee0",
+      "name": "UIText_CodeRegionName",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "a name by region, after the code r; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x14091b290",
+      "name": "GamePlanHelp_BuildList",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the lines of a list of the help that the state of the game plan allows; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1408e9150",
+      "name": "GamePlan_CopyPreset",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the whole block of one preset to the current one; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1408e2fd0",
+      "name": "GamePlan_SetPreset",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "writes one preset of a side; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x14090a870",
+      "name": "PresetTactics_End",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the page is left; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1408e3340",
+      "name": "GamePlan_SetLineup",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "writes the men of a side; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1408ea970",
+      "name": "GamePlan_IsFluid",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the setting Fluid Formation of the shown preset; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140907f40",
+      "name": "SupportSettings_Rows",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "rows of the page; four in an explanation; decompile and captures of the lab game (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140e8a0e0",
+      "name": "UIBlurRound_Create",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "makes the node of the layout class uirBlurRound; decompile (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140e94760",
+      "name": "UIBlurRound_Init",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "radius 0; decompile (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140e947e0",
+      "name": "UIBlurRound_ReadRadius",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "reads the one setting of the class, a number, into +0x98; decompile (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140e94800",
+      "name": "UIBlurRound_Draw",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "hands size and radius to the drawing of the blur; decompile (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140e4bc80",
+      "name": "UINode_DrawBlurPanel",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "visible, not transparent and a layer value of 256 to 61169: place, size and radius in screen units; decompile (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x14196a710",
+      "name": "Render2D_PushBlurPanel",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "adds the blur command to the list of 2D drawing; decompile (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140b53750",
+      "name": "UserPlayerTable_HasRatingHistory",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "says whether a player has a row in the table of 82 rating histories; decompile (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x14152fe10",
+      "name": "MLUser_Training_StartHistory",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "makes the row of ratings of a player who has none; decompile, probe memory (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x141530ff0",
+      "name": "MLUser_Training_FillHistory",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "hands on to the body that fills a new row; decompile (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1415352e0",
+      "name": "MLUser_Training_HistoryRating",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "writes every half year up to today into a new row, from the age of ten on; decompile, probe memory (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1415310b0",
+      "name": "MLUser_Training_RatingAt",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "rating at an age and half year: 0x1415336B0 for a time to come of a player with an entry, else 0x141532D10; decompile (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140b4f770",
+      "name": "PlayerNegotiation_ExpectedCurve",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "heights of the expected curve of the last page; decompile, capture (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140b4f9d0",
+      "name": "PlayerNegotiation_TrainingCurve",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "heights of the curve with training of the last page; decompile, capture (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140b4fc70",
+      "name": "PlayerNegotiation_ActualCurve",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "heights of the curve up to today of the last page; decompile, capture (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140b4e920",
+      "name": "PlayerNegotiation_RatingHeight",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "rating divided by one hundred, from 0 to 1.08; decompile (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140b58920",
+      "name": "PlayerNegotiation_DevelopmentSheet_Write",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "nine points, two years each way, three curves; decompile, capture (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1412f1cc0",
+      "name": "CareerFlow_LotCheck",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "whether a draw is shown before the day's news; in the Master League always \"skip\"; decompile (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1412f2380",
+      "name": "CareerFlow_FinanceReportCheck",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "whether the finance report is shown; its page is not reachable from the career's menu in the flow files; decompile (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1412f2c60",
+      "name": "CareerFlow_SeasonResultCheck",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "answers \"skip\" in both branches; decompile (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1412f6740",
+      "name": "CareerFlow_RoleReportCheck",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "whether the page of a changed team role is shown; not reachable from the career's menu in the flow files; decompile (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1412f72a0",
+      "name": "CareerFlow_StaffReportCheck",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "whether the staff's report has lines; the one line left in the program asks for 15 hours of a deadline day, which has 12 at most; decompile (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1412f8020",
+      "name": "CareerFlow_OwnerCommentCheck",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the same for the owner's comment; not reachable from the career's menu in the flow files; decompile (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x14130a8a0",
+      "name": "CareerFlow_GrowthReportCheck",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "whether the growth report is shown; not reachable from the career's menu in the flow files; decompile (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x14130c4f0",
+      "name": "CareerFlow_MonthlyBestElevenCheck",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "whether the month's eleven is shown; in the Master League it only computes the eleven and skips the page; decompile (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x14130e080",
+      "name": "CareerFlow_SeasonBestElevenCheck",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "whether the season's eleven is shown: the league is over and the day of the stop had a match of its last round; decompile (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x14130ebf0",
+      "name": "CareerFlow_MonthlyScheduleCheck",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "whether the month's schedule is shown; not reachable from the career's menu in the flow files; decompile (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140fa6b40",
+      "name": "UserCoachAgent_MarkOffer",
+      "confidence": "guess",
+      "reviewed": "no",
+      "evidence": "sets the bytes of two entries of the menu, slot 14 of the class UserCoachAgentComponent; decompile, read in part (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140fa7b20",
+      "name": "UserPlayerAgent_MarkOffer",
+      "confidence": "guess",
+      "reviewed": "no",
+      "evidence": "sets the bytes of two entries of the menu, slot 14 of the class UserPlayerAgentComponent; decompile, read in part (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1415098a0",
+      "name": "Match_SquadCap",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "how many players a side may name for a match, by its competition's record (0x1414C9800); decompile (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140afe210",
+      "name": "DivisionExchange_Construct",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "page \"Promotion/Relegation\"; class ModeMLDivisionExchange by RTTI; decompile (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140afe350",
+      "name": "DivisionExchange_Create",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "allocates and constructs the page \"Promotion/Relegation\"; decompile (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140afe3c0",
+      "name": "DivisionExchange_Enter",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "fills the page: the two leagues, who goes down, who goes up; decompile (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140afeb30",
+      "name": "DivisionExchange_FillLeagues",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the league of the club and the one above or below it; decompile (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140afe3f0",
+      "name": "DivisionExchange_FillRelegated",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the last clubs of the upper table, four at most; decompile (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140afe780",
+      "name": "DivisionExchange_FillPromoted",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the clubs that go up, in the order of the lower table, four at most; decompile (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140afec80",
+      "name": "DivisionExchange_Update",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "waits 1500 ms, lets the clubs change places with a sound, waits 1500 ms, then takes \"confirm\"; decompile (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140b0e1b0",
+      "name": "ModeTextEvent_SeasonText",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "window at a season's start: the season's name, and what promotion or relegation means; decompile (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x141510430",
+      "name": "Team_LeagueOfNextSeason",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the league a club goes to once its own is over; read in part; decompile (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x14130b900",
+      "name": "CareerFlow_MonthlyReportCheck",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "whether the month's or the season's report is shown; in the Master League it only computes and skips the page; decompile (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1412fc6c0",
+      "name": "CareerFlow_UpdateSeasonEnd",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the end of a season: moves the growth values on and answers by the kind of game, \"result\" in the Master League; decompile (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1412eb2f0",
+      "name": "CareerFlow_EyeCatchCheck",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "whether a film opens the first matchday of a league or cup, and which; about 25 competitions by number; decompile (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140b1b210",
+      "name": "BestEleven_CreateForSeason",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "page \"Team of the Season\" as it comes by itself after the last round; decompile (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140b1be50",
+      "name": "BestEleven_Update",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "opens the staff's words over the page once: team of the month or of the season; decompile (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140b1b8a0",
+      "name": "BestEleven_FillPlaces",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the eleven places: emblem, player, club; the first of each kind; decompile (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x14151c300",
+      "name": "Competition_Code_AllPartsComplete",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "every part of a competition is over; with 1 or 2 only its opening or closing halves; decompile (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1414cf210",
+      "name": "Competition_HasHalves",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "a competition of the opening and closing kind (periods 6 to 8); decompile (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x14157c680",
+      "name": "Awards_OfRegulation",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the table of awards a regulation holds; decompile (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x1412f7180",
+      "name": "StaffReport_PostDeadlineLines",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "sends the event behind the staff's report on two kinds of day; read in part; decompile (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140c907f0",
+      "name": "CareerMenu_BuildAdvanceEntries",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "entries of \"Advance Time\" by the day: the season's last day first, then a match, then an ordinary day; decompile (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140b5dc80",
+      "name": "NegotiationPage_FillSeasonFigures",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "season figures on a player's page in the negotiations: of a player in the manager's squad the sums kept with his row of the squad statistics, of any other the sums of 0x140B4EDD0; rating = sum / 10 / rated matches (decompile) (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140b4edd0",
+      "name": "Player_SumSeasonMatches",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "(out: matches, goals, assists, rated matches, sum of ratings; player): goes through the 13,000 match records for his team's matches between the first and the last day of its season, without the regulations of Finance_BonusExclusionB, and adds up his entries (decompile) (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140ac5fc0",
+      "name": "PlayerList_CreateForNumbers",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "CreateObjectMLUniformSelClub: the common player list in kind 45, opened by \"Player Info\" of the page Edit Player Number (decompile, table of page names) (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140b05a50",
+      "name": "Schedule_DayLater",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "moves the focus of the schedule one day on and plays \"scroll_up\" on the list; decompile, seen on film (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140b05c70",
+      "name": "Schedule_DayEarlier",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "moves the focus one day back and plays \"scroll_down\"; decompile, seen on film (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140b05d20",
+      "name": "Schedule_HoldDirection",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "a held direction: after 300 ms a step as soon as both films of the step before have ended; decompile, seen on film (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140b05bc0",
+      "name": "Schedule_MonthLater",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "jumps to the first day of the next month of the season, from the last month to the last day; decompile, seen on film (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140b05b10",
+      "name": "Schedule_MonthEarlier",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "jumps to the month before, from the first month to the first day; decompile, seen on film (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140e84300",
+      "name": "Hud_ShowSaveFolder",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "puts up the folder icon while a file is written; decompile, seen on film (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
+    },
+    {
+      "address": "0x140e84390",
+      "name": "Hud_HideSaveFolder",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "lets the folder icon go 8 pictures later with its closing film; decompile, seen on film (stage UI-6)",
+      "source": "db/seeds/ui6.tsv"
     },
     {
       "address": "0x14156ec70",
@@ -31085,6 +32821,286 @@
       "source": "db/seeds/data/ui5.tsv"
     },
     {
+      "address": "0x142668d20",
+      "field1": "table",
+      "field2": "CompetitionRules_StandingsTexts",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui6.tsv"
+    },
+    {
+      "address": "0x142668ec0",
+      "field1": "table",
+      "field2": "CompetitionRules_YellowTexts",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui6.tsv"
+    },
+    {
+      "address": "0x142668ee0",
+      "field1": "table",
+      "field2": "CompetitionRules_RedTexts",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui6.tsv"
+    },
+    {
+      "address": "0x14268e0f8",
+      "field1": "table",
+      "field2": "ModeCompeLineupList_Sides",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui6.tsv"
+    },
+    {
+      "address": "0x14269ae80",
+      "field1": "table",
+      "field2": "TournamentTree_EmptyPlaces",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui6.tsv"
+    },
+    {
+      "address": "0x1429802b0",
+      "field1": "table",
+      "field2": "TeamKind_AreaTexts",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui6.tsv"
+    },
+    {
+      "address": "0x1434c0ff0",
+      "field1": "table",
+      "field2": "CompeMenu_Backgrounds",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui6.tsv"
+    },
+    {
+      "address": "0x142690760",
+      "field1": "table",
+      "field2": "CoachInfo_InstructionTexts",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui6.tsv"
+    },
+    {
+      "address": "0x1434a146c",
+      "field1": "const",
+      "field2": "CoachInfo_PitchAcross",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui6.tsv"
+    },
+    {
+      "address": "0x1434a1468",
+      "field1": "const",
+      "field2": "CoachInfo_PitchDepth",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui6.tsv"
+    },
+    {
+      "address": "0x142695e80",
+      "field1": "table",
+      "field2": "LanguageSelect_Order",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui6.tsv"
+    },
+    {
+      "address": "0x142695ee0",
+      "field1": "table",
+      "field2": "LanguageSelect_Names",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui6.tsv"
+    },
+    {
+      "address": "0x1434fce70",
+      "field1": "table",
+      "field2": "Language_Folders",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui6.tsv"
+    },
+    {
+      "address": "0x1401d70d7",
+      "field1": "site",
+      "field2": "Text_GameNames_Init",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui6.tsv"
+    },
+    {
+      "address": "0x1427cdb30",
+      "field1": "table",
+      "field2": "Help_Chapters",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui6.tsv"
+    },
+    {
+      "address": "0x1427cd0c0",
+      "field1": "table",
+      "field2": "Help_MasterLeagueTopics",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui6.tsv"
+    },
+    {
+      "address": "0x1427cd2d0",
+      "field1": "table",
+      "field2": "Help_PageTopics",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui6.tsv"
+    },
+    {
+      "address": "0x1426197e8",
+      "field1": "table",
+      "field2": "GamePlan_OtherPresets",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui6.tsv"
+    },
+    {
+      "address": "0x1434a19e0",
+      "field1": "table",
+      "field2": "GamePlanMessage_LineLabels",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui6.tsv"
+    },
+    {
+      "address": "0x1434a1978",
+      "field1": "table",
+      "field2": "StoredPlans_NameParts",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui6.tsv"
+    },
+    {
+      "address": "0x1434a1990",
+      "field1": "table",
+      "field2": "StoredPlans_FormationParts",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui6.tsv"
+    },
+    {
+      "address": "0x1427ae3f8",
+      "field1": "table",
+      "field2": "UIText_ButtonCodesK",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui6.tsv"
+    },
+    {
+      "address": "0x1427ae490",
+      "field1": "table",
+      "field2": "UIText_CrossCodes",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui6.tsv"
+    },
+    {
+      "address": "0x1427ae374",
+      "field1": "table",
+      "field2": "UIText_StickCrossPairs",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui6.tsv"
+    },
+    {
+      "address": "0x14262d9f0",
+      "field1": "table",
+      "field2": "GamePlanHelp_Lines",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui6.tsv"
+    },
+    {
+      "address": "0x142689148",
+      "field1": "table",
+      "field2": "DivisionExchange_Vtable",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui6.tsv"
+    },
+    {
+      "address": "0x1426893a8",
+      "field1": "table",
+      "field2": "DivisionExchange_LeagueParts",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui6.tsv"
+    },
+    {
+      "address": "0x1426893b8",
+      "field1": "table",
+      "field2": "DivisionExchange_LeagueTexts",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui6.tsv"
+    },
+    {
+      "address": "0x1426893c0",
+      "field1": "table",
+      "field2": "DivisionExchange_PlacesDown",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui6.tsv"
+    },
+    {
+      "address": "0x1426893e0",
+      "field1": "table",
+      "field2": "DivisionExchange_PlacesUp",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui6.tsv"
+    },
+    {
+      "address": "0x14268e850",
+      "field1": "table",
+      "field2": "ModeTextEvent_Vtable",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui6.tsv"
+    },
+    {
+      "address": "0x142692508",
+      "field1": "table",
+      "field2": "BestEleven_Vtable",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui6.tsv"
+    },
+    {
+      "address": "0x142692768",
+      "field1": "table",
+      "field2": "BestEleven_Kinds",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui6.tsv"
+    },
+    {
+      "address": "0x1429807c0",
+      "field1": "table",
+      "field2": "Schedule_Months",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui6.tsv"
+    },
+    {
+      "address": "0x1434addb0",
+      "field1": "table",
+      "field2": "BestEleven_LayoutPlaces",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui6.tsv"
+    },
+    {
       "address": "0x14298a7b0",
       "field1": "table",
       "field2": "UserCommand_LimitTable",
@@ -36647,6 +38663,638 @@
       "source": "db/seeds/ports/ui5.tsv"
     },
     {
+      "address": "0x140a9b130",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/rules_view.cpp cards",
+      "evidence": "decompile; pages of the lab game",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x140a9be80",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/rules_view.cpp qualifying",
+      "evidence": "decompile",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x140a9b310",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/rules_view.cpp league",
+      "evidence": "decompile; capture of a league",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x140a9d190",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/rules_view.cpp knockout",
+      "evidence": "decompile; capture of a cup",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x140a9d9e0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/rules_view.cpp all",
+      "evidence": "decompile; headings of four captured pages",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x140a9bf90",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/rules_view.cpp promotion",
+      "evidence": "decompile; page of the lab game",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x140ead9f0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/competition_view.cpp competition_categories",
+      "evidence": "decompile; the list in January and in May",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x14150c3c0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/competition_view.cpp current_part",
+      "evidence": "decompile",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x140b196c0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/transfer_news.cpp kind_of",
+      "evidence": "decompile; captures of the news",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x140ca6d40",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/knockout_view.cpp column_of",
+      "evidence": "decompile; 1,081 ties of three captured careers meet in the tree",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x140ca8f60",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/knockout_view.cpp column_of",
+      "evidence": "decompile; the same ties",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x140ca8bc0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/knockout_view.cpp tree_view",
+      "evidence": "decompile",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x140caad90",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/knockout_view.cpp knockout_rounds",
+      "evidence": "decompile; captures of two rounds",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x140af89d0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/knockout_view.cpp playoff_rounds",
+      "evidence": "decompile; capture of the playoffs",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x140af9810",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/knockout_view.cpp rounds_of_their_own",
+      "evidence": "decompile; pages of the lab game",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x141515300",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/career_view.cpp tie_view",
+      "evidence": "decompile; captures of ties",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x140fc4020",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/awards.cpp season manager",
+      "evidence": "decompile",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x140ba9370",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/scenes.cpp take",
+      "evidence": "decompile; the first day in the lab game",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x140b132a0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/screens/manager_info_view.cpp ManagerInfoView",
+      "evidence": "capture: every place within one pixel",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x140e6b500",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/platform/career_screens.cpp manager",
+      "evidence": "decompile; captures",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x14130b6a0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/general_settings.cpp saves_itself",
+      "evidence": "decompile; three tries in the lab game",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x140b0e8a0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/platform/career_pages.cpp ask_auto_save",
+      "evidence": "captures",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x140b22490",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/platform/pc/languages.cpp installed_languages",
+      "evidence": "decompile; capture",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x140b222d0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/platform/system_pages.cpp open_languages",
+      "evidence": "decompile; capture",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x140e78210",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/screens/help_view.cpp take",
+      "evidence": "decompile; captures of the lab game",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x140e78030",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/screens/help_view.cpp back",
+      "evidence": "decompile; captures of the lab game",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x140e784a0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/screens/help_view.cpp turn",
+      "evidence": "decompile; captures of the lab game",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x140e78930",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/screens/help_view.cpp turn",
+      "evidence": "decompile; captures of the lab game",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x140cb7330",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/screens/staff_report_view.cpp StaffLetterView",
+      "evidence": "decompile; one capture, 399 of 399 parts",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x1408f3a80",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/platform/game_plan_message.cpp open_plan_message",
+      "evidence": "decompile; captures of the lab game",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x1408f3c60",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/platform/game_plan_pages.cpp StoredPage",
+      "evidence": "decompile; captures of the lab game",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x1408f3da0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/platform/game_plan_message.cpp PlanMessagePage",
+      "evidence": "decompile; captures of the lab game",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x1408f4050",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/screens/game_plan_view.cpp PlanMessageView",
+      "evidence": "decompile; captures of the lab game",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x1408f3b30",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/platform/game_plan_pages.cpp CopyPresetPage",
+      "evidence": "decompile; captures of the lab game",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x14090c270",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/platform/game_plan_pages.cpp CopyPresetPage",
+      "evidence": "decompile; captures of the lab game",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x14090c390",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/platform/game_plan_pages.cpp CopyPresetPage::taken",
+      "evidence": "decompile; captures of the lab game",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x14090c510",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/platform/game_plan_pages.cpp CopyPresetPage::show",
+      "evidence": "decompile; captures of the lab game",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x1408f2a10",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/platform/game_plan_pages.cpp StoredPage",
+      "evidence": "decompile; captures of the lab game",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x1408f2fd0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/platform/game_plan_pages.cpp StoredPage",
+      "evidence": "decompile; captures of the lab game",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x1408f3200",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/platform/game_plan_pages.cpp StoredPage",
+      "evidence": "decompile; captures of the lab game",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x1408f33c0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/screens/game_plan_view.cpp Stored",
+      "evidence": "decompile; captures of the lab game",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x1408e9b80",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/platform/game_plan_pages.cpp CopyPresetPage::from",
+      "evidence": "decompile; captures of the lab game",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x140908290",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/platform/game_plan_pages.cpp TacticsPage::show",
+      "evidence": "decompile; captures of the lab game",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x1408ea710",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/platform/game_plan_desk.cpp PlanDesk::to_come",
+      "evidence": "decompile; captures of the lab game",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x1408eaa70",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/platform/game_plan_desk.cpp PlanDesk::seen",
+      "evidence": "decompile; captures of the lab game",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x14090b070",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/platform/game_plan_pages.cpp InstructionListPage::leave",
+      "evidence": "decompile; captures of the lab game",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x14090b490",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/platform/game_plan_pages.cpp InstructionListPage::show",
+      "evidence": "decompile; captures of the lab game",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x1408f0e30",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/screens/game_plan_view.cpp tiles",
+      "evidence": "decompile; captures of the lab game",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x14090deb0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/platform/game_plan_help.cpp ExplanationPage::enter",
+      "evidence": "decompile; captures of the lab game",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x14090e700",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/platform/game_plan_help.cpp ExplanationPage::act",
+      "evidence": "decompile; captures of the lab game",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x14090e220",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/platform/game_plan_help.cpp ExplanationPage::enter",
+      "evidence": "decompile; captures of the lab game",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x14090eb60",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/screens/game_plan_view.cpp PlanTutorialView::show",
+      "evidence": "decompile; captures of the lab game",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x14090eca0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/screens/game_plan_view.cpp PlanTutorialView::show",
+      "evidence": "decompile; captures of the lab game",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x14091b290",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/menu/plan_help.h lines_of",
+      "evidence": "decompile; captures of the lab game",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x140e28580",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/screens/game_plan_view.cpp above_lines",
+      "evidence": "decompile; captures of the lab game",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x140e28110",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/engine/ui/text.cpp layout_text",
+      "evidence": "decompile; captures of the lab game",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x140e26690",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/engine/ui/shared_parts.cpp pad_text",
+      "evidence": "decompile; captures of the lab game",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x140e94800",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/engine/ui/raster.cpp rasterise",
+      "evidence": "captures of the lab game; screenshot",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x1415352e0",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/rating_course.cpp start_ratings",
+      "evidence": "rating_course_probe: every byte of 194 new rows and 41 later ones",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x1415336b0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/user_growth.cpp growth_outlook",
+      "evidence": "decompile; the two captured pages are of another career, so no value of the forecast was compared",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x141532d10",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/rating_course.cpp by_age_curve",
+      "evidence": "rating_course_probe",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x140ccc5d0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/platform/player_screens.cpp development",
+      "evidence": "capture 28874, ui_screens_golden",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x140b58920",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/platform/negotiation_screens.cpp",
+      "evidence": "capture 351707, ui_screens_golden",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x141508690",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/morale.cpp after_match_morale and after_match_loan",
+      "evidence": "decompile; the part for players on loan has no capture",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x1412ed3f0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/season_turn_view.cpp division_exchange",
+      "evidence": "season_run_test: 40 league turns of three seasons, each club plays where the page says",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x140afe3f0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/season_turn_view.cpp division_exchange",
+      "evidence": "the same; capture 102939",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x140afe780",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/season_turn_view.cpp division_exchange",
+      "evidence": "the same; capture 102939",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x140afec80",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/screens/promotion_view.cpp",
+      "evidence": "capture 102939, ui_screens_golden",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x140b0e1b0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/platform/season_pages.cpp season_text",
+      "evidence": "seen once in the lab without a change of league",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x14130e080",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/award_view.cpp season_eleven_due",
+      "evidence": "decompile",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x140b1be50",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/platform/award_pages.cpp announce_season_eleven",
+      "evidence": "decompile",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x140b4edd0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/negotiation_view.cpp season_figures",
+      "evidence": "decompile; test career_view (goals of 40 clubs never above those of their matches)",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x140b05a50",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/screens/schedule_view.cpp ScheduleView::hold",
+      "evidence": "film of 1 January 2027; test menu_movements",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x140b05c70",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/screens/schedule_view.cpp ScheduleView::hold",
+      "evidence": "film of 1 January 2027; test menu_movements",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x140b05d20",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/screens/schedule_view.cpp ScheduleView::hold",
+      "evidence": "film of 1 January 2027; test menu_movements",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x140b05bc0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/screens/schedule_view.cpp ScheduleView::month",
+      "evidence": "film of 1 January 2027; test menu_movements",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x140b05b10",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/screens/schedule_view.cpp ScheduleView::month",
+      "evidence": "film of 1 January 2027; test menu_movements",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x140e84300",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/platform/menu_pages.cpp Pages::writes",
+      "evidence": "film of 1 January 2027",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
+      "address": "0x140e84390",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/platform/menu_pages.cpp Pages::writes",
+      "evidence": "film of 1 January 2027",
+      "source": "db/seeds/ports/ui6.tsv"
+    },
+    {
       "address": "0x140ee44e0",
       "status": "reimplemented",
       "fidelity": "behavioural",
@@ -38024,7 +40672,7 @@
     {
       "date": "2026-12-29",
       "title": "the schedule and a round before it is played (stage UI-3, Tracks B and C)",
-      "body": "**What it is.** \"My Team Info\", \"Schedule\" shows the season day by day, the day in the focus enlarged, and beside it the opponent of that day's match with the strength of its lines. \"Confirm\" on a match opens its round. `src/screens/schedule_view` draws it,\n`src/platform/schedule_page` joins it to the menu, `ml/career_view.h` `season_schedule` and `strength_view` tell what is on it. Compared with the captures 29828 (1 August 2020), 37722 (22 August) and 38031 (the round) in `ui_screens_golden_test`: every part has\nits partner within 0.1 pixel (189, 375 and 167 parts).\n\n**The object (read).** 0x140B05690 creates it (constructor 0x140B05320, table of functions 0x14268BDA8); 0x140B06470 fills the rows, 0x140CB0C80 is the part it shares with other calendars (dates, small pictures), 0x140B07010 the panel of the opponent.\n\n**What a day shows (0x140CAE960, read; probable; 12 captured rows agree).** One thing at most:\n\n1. The last match of the day that has both teams (0x140CB0660: the manager's club or national team) and lies in the current season (0x140CAFF70). The rounds 46, 51 and 52 of the competitions 4 and 6 only after the calendar's events 34/35, 36/37, 38/39.\n2. Else the event with the lowest second word in the calendar's row (0x141516840, 0x1415165A0) for which 0x14151EEE0 says \"shown\". The second word is not a parameter only but the event's rank: 0xFFFF never shown; 0xFFF5 to 0xFFFE only on the day itself,\n   and then by the type's own condition; 0xFFEB to 0xFFF4 by the condition; below always. All only in the current season.\n3. Else, on a day to come, a date on which a competition can still have a round (list by 0x140CAEE60, text by 0x140CADE70). **Not built** (UI-P13).\n\n**Texts and pictures.** 0x14150E360 gives an event's text, 0x140CAE610 changes three of them for this page (job offers, \"Negotiation Day\"). The pictures come from a function whose Windows body is not on the list of readable relocated functions; the table was read on\nthe PS4 instead (below). A match in the focus has the competition's name and the round's title (0x14152AF20) over it.\n\n**The strength of a team (0x140B060B0; read, probable; one captured opponent agrees in all five numbers).** Stars: the team's rating passes some of the eight limits 65, 69, 72, 74, 76, 79, 81, 86 (0x140EA1A10); half a star each, plus one, five at most. A line\n(0x141513E80, 0x141513CC0): the ratings of its players at their registered positions, best first; forwards count 3, midfield 6, defence 5 of them (table 0x14297FB78). For a missing one the last value falls by a fifth, from 40 if there is none. 0x1415089E0: the line\nis the mean of the best and of that average; the defence is the mean of four numbers, the best keeper, the average of two keepers, the average of the defenders and the best defender. Then 50 to 100 is stretched to about 39 to 100. A new career of our own with the\nsame club gives for the captured opponent 73, 74, 71, 3.5 stars and rank 95, the same as the picture.\n\n**A round before it is played.** Four matches to a page, turned with the shoulder buttons, \"1/2\" at the right end of the head (`cmnLRSwitch`). After a match day the same layout has eight.\n\n**Drawing.** A part can stand on one frame of its movie (the stars are such a movie, one frame for each half star). Emblems on the schedule are plain pictures and rounded to whole pixels, not flat models as elsewhere. A text that is not of its font's own size and\ngoes to the right ends at the box's edge; a letter that is a picture keeps its width when a text is squeezed.\n\n**Cross-platform coverage.** PS4: the table of the events' pictures at RVA 0x32B9ACC, used by the function 0xDAECB0; five captured pictures of Windows agree with it. Everything else was read on Windows, where the captures are from; no other PS4 mapping was tried.\n\n**Not verified.** The order of month and year in other languages; the schedule of a manager with a national team; the events 40, 54 and 55; a round with four matches or fewer; what the shoulder buttons do on the schedule itself; how the list moves from day to day\n(it changes at once here, the original scrolls)."
+      "body": "**What it is.** \"My Team Info\", \"Schedule\" shows the season day by day, the day in the focus enlarged, and beside it the opponent of that day's match with the strength of its lines. \"Confirm\" on a match opens its round. `src/screens/schedule_view` draws it,\n`src/platform/schedule_page` joins it to the menu, `ml/career_view.h` `season_schedule` and `strength_view` tell what is on it. Compared with the captures 29828 (1 August 2020), 37722 (22 August) and 38031 (the round) in `ui_screens_golden_test`: every part has\nits partner within 0.1 pixel (189, 375 and 167 parts).\n\n**The object (read).** 0x140B05690 creates it (constructor 0x140B05320, table of functions 0x14268BDA8); 0x140B06470 fills the rows, 0x140CB0C80 is the part it shares with other calendars (dates, small pictures), 0x140B07010 the panel of the opponent.\n\n**What a day shows (0x140CAE960, read; probable; 12 captured rows agree).** One thing at most:\n\n1. The last match of the day that has both teams (0x140CB0660: the manager's club or national team) and lies in the current season (0x140CAFF70). The rounds 46, 51 and 52 of the competitions 4 and 6 only after the calendar's events 34/35, 36/37, 38/39.\n2. Else the event with the lowest second word in the calendar's row (0x141516840, 0x1415165A0) for which 0x14151EEE0 says \"shown\". The second word is not a parameter only but the event's rank: 0xFFFF never shown; 0xFFF5 to 0xFFFE only on the day itself,\n   and then by the type's own condition; 0xFFEB to 0xFFF4 by the condition; below always. All only in the current season.\n3. Else, on a day to come, a date on which a competition can still have a round (list by 0x140CAEE60, text by 0x140CADE70). **Not built** (UI-P13).\n\n**Texts and pictures.** 0x14150E360 gives an event's text, 0x140CAE610 changes three of them for this page (job offers, \"Negotiation Day\"). The pictures come from a function whose Windows body is not on the list of readable relocated functions; the table was read on\nthe PS4 instead (below). A match in the focus has the competition's name and the round's title (0x14152AF20) over it.\n\n**The strength of a team (0x140B060B0; read, probable; one captured opponent agrees in all five numbers).** Stars: the team's rating passes some of the eight limits 65, 69, 72, 74, 76, 79, 81, 86 (0x140EA1A10); half a star each, plus one, five at most. A line\n(0x141513E80, 0x141513CC0): the ratings of its players at their registered positions, best first; forwards count 3, midfield 6, defence 5 of them (table 0x14297FB78). For a missing one the last value falls by a fifth, from 40 if there is none. 0x1415089E0: the line\nis the mean of the best and of that average; the defence is the mean of four numbers, the best keeper, the average of two keepers, the average of the defenders and the best defender. Then 50 to 100 is stretched to about 39 to 100. A new career of our own with the\nsame club gives for the captured opponent 73, 74, 71, 3.5 stars and rank 95, the same as the picture.\n\n**A round before it is played.** Four matches to a page, turned with the shoulder buttons, \"1/2\" at the right end of the head (`cmnLRSwitch`). After a match day the same layout has eight.\n\n**Drawing.** A part can stand on one frame of its movie (the stars are such a movie, one frame for each half star). Emblems on the schedule are plain pictures and rounded to whole pixels, not flat models as elsewhere. A text that is not of its font's own size and\ngoes to the right ends at the box's edge; a letter that is a picture keeps its width when a text is squeezed.\n\n**Cross-platform coverage.** PS4: the table of the events' pictures at RVA 0x32B9ACC, used by the function 0xDAECB0; five captured pictures of Windows agree with it. Everything else was read on Windows, where the captures are from; no other PS4 mapping was tried.\n\n**Not verified.** The order of month and year in other languages; the schedule of a manager with a national team; the events 40, 54 and 55; a round with four matches or fewer; what the shoulder buttons do on the schedule itself; how the list moves from day to day\n(built on 1 January 2027: \"the schedule moves\")."
     },
     {
       "date": "2026-12-29",
@@ -38034,7 +40682,7 @@
     {
       "date": "2026-12-29",
       "title": "the competitions (stage UI-3, Tracks B and C)",
-      "body": "**What it is.** \"Competition Info\" of the career's menu, through the original's screens: the categories, the competitions of one with their teams, the question about what to look at, and from there the table. `ml/competition_view.h` lists and sorts,\n`src/screens/competition_lists` draws, `src/platform/competition_page` joins them. It only reads the career.\n\n**What follows what (the game's own flow files, `common/script/flow/Common/*.json`).** `CmnCompeInfoMenu` (categories) to `CmnCompeSelectMenu` (competitions) to the question; its \"Return\" goes back to the competitions, and so does every page opened from it\n(`CmnPostCompeMenuReturn`, event `2_compesel`). \"Rankings\" opens the table, \"Fixtures\" a drawn tournament tree (`CmnTournamentMenu`), **not** the page with the matches of a round that the schedule opens.\n\n**Categories (0x140ACCCE0, 0x140ACD3F0, 0x140ACD560; read).** 0x140EAD9F0 keeps those that have a competition, in the order of table 0x1427D5760; 0x1415787C0 and 0x1414CDBE0 give the name: a text, or the country's name from `Country.bin` (slots of 0x46 bytes, one for\neach language). 0x1415789C0 collects a category's competitions, by country with 0x1414CE270; 0x1414CF160 says which categories list a competition part by part. Left out are regulations of period 34 (0x1414CFB20)\nand the numbers 149, 150, 157 and 158 (0x141547070). The pictures' names are the original's (0x1426770C0).\n\n**Competitions (0x140C6A540, 0x140C6BB50, 0x140B08B70, 0x140C6BC30, 0x140C6C590, 0x140C6BDD0, 0x140B08CB0; read).** Sorted by 0x140EAE260: the part that stands for a competition (0x1415177E0), then category, confederation (0x1427D5810) and period (0x1427D5840) by 0x140EADAE0,\nthe parts of one competition in the order of their chain (0x140EADCA0). On the right (0x140B09410, 0x140B08E20) the teams in the order of the competition's own list, 34 on a page (0x140B08D90, 0x140B08DD0); none: a help text.\n\n**The question (0x140AFF810; read).** 0x14151F5F0 makes the entries of a whole competition in the order of table 0x142980850, 0x141520040 those of one part. An entry that exists but has nothing to show yet is grey. They ask for the current part (0x14150AF30, 0x14150ADF0, 0x14150C3C0,\n0x141509190), groups (0x14151BE10), known ties (0x14151C5E0, 0x14151CB90), tables of scorers (0x14151BD40), and given awards (0x141590780, 0x141590820; none: 0x1414CFB90; the periods\n3, 33 and 36, 0x1414CFEB0, 0x1414CFDA0, 0x1414CFF20, have none either). The title of a preliminary tie comes from the kick-off table (0x1414CB830).\n\n**Emblems (0x140E73660, endings 0x1434C3870; read).** The page's layout says for which ground an emblem is meant: `_w` or `_e` on dark, `_b` or `_s1` on light. Seen in captures: `_w`, `_b`, `_e`; `_s1` was only read.\n\n**Two mistakes of ours that this screen showed.** The strength of a layer that the program sets replaces the layout's (we multiplied: a stacked question with more than three answers would have shown only three). A page under a question stands at the beginning of its glow\n(three captures: 24910, 38820, 39764).\n\n**Checked with captures.** Four pages of the original, all parts paired within 0.04 pixel: categories 37421 (373 parts), competitions 37791 (229), the question over the international cup 38820 (356) and over the Belgian league 39764 (492), in `ui_screens_golden_test`. The corners of the\nemblems have another grey than ours, which their shader does not read (known). A new career of our program with the same club gives the same 22 categories, the same competitions in the same order, and the same grey and black entries (`menu_career_test`).\n\n**Not there.** The question asks one more test before it offers tables of scorers (0x1414CFE10 with 0x1414CFE40). The second was not read, so we do not know which competitions have no such table; register UI-P15 has the other limits.\n\n**Cross-platform coverage.** Windows only: the pages, their tables and the captures are from there and were clear. `ps4ref` was not needed for a pairing; no PS4 mapping was tried."
+      "body": "**What it is.** \"Competition Info\" of the career's menu, through the original's screens: the categories, the competitions of one with their teams, the question about what to look at, and from there the table. `ml/competition_view.h` lists and sorts,\n`src/screens/competition_lists` draws, `src/platform/competition_page` joins them. It only reads the career.\n\n**What follows what (the game's own flow files, `common/script/flow/Common/*.json`).** `CmnCompeInfoMenu` (categories) to `CmnCompeSelectMenu` (competitions) to the question; its \"Return\" goes back to the competitions, and so does every page opened from it\n(`CmnPostCompeMenuReturn`, event `2_compesel`). \"Rankings\" opens the table, \"Fixtures\" a drawn tournament tree (`CmnTournamentMenu`), **not** the page with the matches of a round that the schedule opens.\n\n**Categories (0x140ACCCE0, 0x140ACD3F0, 0x140ACD560; read).** 0x140EAD9F0 keeps those that have a competition, in the order of table 0x1427D5760; 0x1415787C0 and 0x1414CDBE0 give the name: a text, or the country's name from `Country.bin` (slots of 0x46 bytes, one for\neach language). 0x1415789C0 collects a category's competitions, by country with 0x1414CE270; 0x1414CF160 says which categories list a competition part by part. Left out are regulations of period 34 (0x1414CFB20)\nand the numbers 149, 150, 157 and 158 (0x141547070). (31 December: \"Off-Season Match\" joins during a season, see the section on \"Database\".) The pictures' names are the original's (0x1426770C0).\n\n**Competitions (0x140C6A540, 0x140C6BB50, 0x140B08B70, 0x140C6BC30, 0x140C6C590, 0x140C6BDD0, 0x140B08CB0; read).** Sorted by 0x140EAE260: the part that stands for a competition (0x1415177E0), then category, confederation (0x1427D5810) and period (0x1427D5840) by 0x140EADAE0,\nthe parts of one competition in the order of their chain (0x140EADCA0). On the right (0x140B09410, 0x140B08E20) the teams in the order of the competition's own list, 34 on a page (0x140B08D90, 0x140B08DD0); none: a help text.\n\n**The question (0x140AFF810; read).** 0x14151F5F0 makes the entries of a whole competition in the order of table 0x142980850, 0x141520040 those of one part. An entry that exists but has nothing to show yet is grey. They ask for the current part (0x14150AF30, 0x14150ADF0, 0x14150C3C0,\n0x141509190), groups (0x14151BE10), known ties (0x14151C5E0, 0x14151CB90), tables of scorers (0x14151BD40), and given awards (0x141590780, 0x141590820; none: 0x1414CFB90; the periods\n3, 33 and 36, 0x1414CFEB0, 0x1414CFDA0, 0x1414CFF20, have none either). The title of a preliminary tie comes from the kick-off table (0x1414CB830).\n\n**Emblems (0x140E73660, endings 0x1434C3870; read).** The page's layout says for which ground an emblem is meant: `_w` or `_e` on dark, `_b` or `_s1` on light. Seen in captures: `_w`, `_b`, `_e`; `_s1` was only read.\n\n**Two mistakes of ours that this screen showed.** The strength of a layer that the program sets replaces the layout's (we multiplied: a stacked question with more than three answers would have shown only three). A page under a question stands at the beginning of its glow\n(three captures: 24910, 38820, 39764).\n\n**Checked with captures.** Four pages of the original, all parts paired within 0.04 pixel: categories 37421 (373 parts), competitions 37791 (229), the question over the international cup 38820 (356) and over the Belgian league 39764 (492), in `ui_screens_golden_test`. The corners of the\nemblems have another grey than ours, which their shader does not read (known). A new career of our program with the same club gives the same 22 categories, the same competitions in the same order, and the same grey and black entries (`menu_career_test`).\n\n**Not there.** The question asks one more test before it offers tables of scorers (0x1414CFE10 with 0x1414CFE40). The second was not read, so we do not know which competitions have no such table; register UI-P15 has the other limits.\n\n**Cross-platform coverage.** Windows only: the pages, their tables and the captures are from there and were clear. `ps4ref` was not needed for a pairing; no PS4 mapping was tried."
     },
     {
       "date": "2026-12-29",
@@ -38144,12 +40792,92 @@
     {
       "date": "2026-12-31",
       "title": "what is asked before time goes on, and what the staff explains once (stage UI-4, Tracks B and C)",
-      "body": "Gameplay: \"Next\", \"Skip Match\" and \"Skip One Hour\" first ask about offers that cannot be refused, and \"Next\" about the choice of a club or a national team, as the original does. Eleven pages explain themselves by a letter of the staff at their first visit, once in a career.\n\nStatic source: the Windows binary, decompiled; one comparison read in the assembly. Code: `src/game/ml/going_on.{h,cpp}`, `src/game/ml/explained.{h,cpp}`, `src/platform/letter_page.{h,cpp}`, `src/platform/career_pages.cpp`.\n\n- **Order of the questions (0x140B85170, probable).** First the sales (0x140B85A50). Then, for a manager without a club, whether he has chosen one on the last day of the offers. On 30 June and 31 December (calendar event 26) the chosen club or the decision to stay is confirmed, on 4 August (event 12) the national team; \"Yes\" goes on at once and nothing more is asked. The end of the deadline day comes last. \"Skip Match\" and \"Skip One Hour\" ask only about the sales.\n- **Offers that cannot be refused.** A bid at the full release fee (0x140EE8A50), or one without a fee for a player whose contract the club lets run out (0x140EE8770), while the talks wait for the manager. \"Accept Offer\" accepts all of them (0x140B865F0) without the menus' pre-check and without hours of a deadline day, and the questions begin again.\n- **The national team is not asked about in the first year (confirmed by the assembly of 0x14151D0A0):** the program compares the 16 bits of the year with those of the season's start, not the dates. A first version compared the dates; the test `menu_transfers` stood still on 4 August 2020 and showed it.\n- **Letters of the staff (probable).** Each page asks its own byte of EditData from +0x1795D26 on: the career menu (0x140CD1EA0: welcome, first signing, post lost), the search (0x140B40A70), Team Role List (0x140B79270), Player Status (0x140B37B20), training and favourites (0x140C834C0), Skill Training (0x140BAF0C0), Club Performance (0x140B8D080). All open the letter of 0x140CB72C0. Save version 47 keeps them, \"Skip Match\" among them.\n- **Not built:** the call-up day of a national team (0x141516C90 chooses the competition), the walkover question (0x140CD1760), the one after it (0x140CD18B0, its body is not in the list of ordinary relocated functions and was not read), another club's option for a player on loan. The order in which several letters of the career menu lie over each other is not known; ours come one after the other.\n- **A crash repaired:** the record of the manager's seasons (31 December) read the manager's club in careers whose clubs all run by themselves. Four automatic tests and the five-season run use such careers; careers with a manager were not affected. Found by the early full pass s160a.\n- **Tests:** `user_incoming` (rules and days), `menu_questions` (by the buttons: \"No\" and \"Return\" change nothing), `menu_career` and `menu_transfers` (the letters lie over the pages, the careers stay equal to the typed ones), `world_save_versions` with a sample of version 47.\n\n**Cross-platform coverage.** Windows only: the texts and bytes were clear there. No PS4 pass."
+      "body": "Gameplay: \"Next\", \"Skip Match\" and \"Skip One Hour\" first ask about offers that cannot be refused, and \"Next\" about the choice of a club or a national team, as the original does. Eleven pages explain themselves by a letter of the staff at their first visit, once in a career.\n\nStatic source: the Windows binary, decompiled; one comparison read in the assembly. Code: `src/game/ml/going_on.{h,cpp}`, `src/game/ml/explained.{h,cpp}`, `src/platform/letter_page.{h,cpp}`, `src/platform/career_pages.cpp`.\n\n- **Order of the questions (0x140B85170, probable).** First the sales (0x140B85A50). Then, for a manager without a club, whether he has chosen one on the last day of the offers. On 30 June and 31 December (calendar event 26) the chosen club or the decision to stay is confirmed, on 4 August (event 12) the national team; \"Yes\" goes on at once and nothing more is asked. The end of the deadline day comes last. \"Skip Match\" and \"Skip One Hour\" ask only about the sales.\n- **Offers that cannot be refused.** A bid at the full release fee (0x140EE8A50), or one without a fee for a player whose contract the club lets run out (0x140EE8770), while the talks wait for the manager. \"Accept Offer\" accepts all of them (0x140B865F0) without the menus' pre-check and without hours of a deadline day, and the questions begin again.\n- **The national team is not asked about in the first year (confirmed by the assembly of 0x14151D0A0):** the program compares the 16 bits of the year with those of the season's start, not the dates. A first version compared the dates; the test `menu_transfers` stood still on 4 August 2020 and showed it.\n- **Letters of the staff (probable).** Each page asks its own byte of EditData from +0x1795D26 on: the career menu (0x140CD1EA0: welcome, first signing, post lost), the search (0x140B40A70), Team Role List (0x140B79270), Player Status (0x140B37B20), training and favourites (0x140C834C0), Skill Training (0x140BAF0C0), Club Performance (0x140B8D080; **wrong, corrected in \"Help\" below**: it belongs to the page Team Status). All open the letter of 0x140CB72C0. Save version 47 keeps them, \"Skip Match\" among them.\n- **Not built:** the call-up day of a national team (0x141516C90 chooses the competition), the walkover question (0x140CD1760), the one after it (0x140CD18B0, its body is not in the list of ordinary relocated functions and was not read), another club's option for a player on loan. The order in which several letters of the career menu lie over each other is not known; ours come one after the other.\n- **A crash repaired:** the record of the manager's seasons (31 December) read the manager's club in careers whose clubs all run by themselves. Four automatic tests and the five-season run use such careers; careers with a manager were not affected. Found by the early full pass s160a.\n- **Tests:** `user_incoming` (rules and days), `menu_questions` (by the buttons: \"No\" and \"Return\" change nothing), `menu_career` and `menu_transfers` (the letters lie over the pages, the careers stay equal to the typed ones), `world_save_versions` with a sample of version 47.\n\n**Cross-platform coverage.** Windows only: the texts and bytes were clear there. No PS4 pass."
     },
     {
       "date": "2026-12-31",
       "title": "the game plan (stage UI-5, Tracks B and C)",
       "body": "Gameplay: \"Game Plan\" opens from Team Management, and the manager sets up his team there as in the original: eleven and bench by exchanging or dragging, formations for each phase, instructions, captain, takers, automatic settings, the simple settings, three stored plans. The same changes can be typed. What he sets is saved and given to the match.\n\nStatic source: the Windows binary, where the pages were also walked through and captured in the lab copy. Code: rules `src/game/ml/game_plan.{h,cpp}`, `src/game/team/tactics.{h,cpp}`; views `src/screens/game_plan_view.{h,cpp}`; pages `src/platform/game_plan_desk.{h,cpp}`, `game_plan_pages.{h,cpp}`, `team_sheet_page.cpp`; focus `src/engine/ui/focus.cpp`.\n\n- **The page works on a copy (probable).** The object 0x1436F38A0 holds two sides of 584 bytes, each like the club's record from +0x3C on. Leaving the page writes the whole record back. So a change counts only when the page is left.\n- **The unknown byte +0x9C of a tactics block is \"Fluid Formation\" (confirmed by the lab game and the code: 0x1408EABE0, 0x1408E15A0).** Without it one formation counts. With it the three are those at the kick-off, with the ball and without it. This settles S1E-4a and the open question of S1E-4.\n- **The line-up setting +0x257 (probable):** 0 as he left it, 2 by ability, 3 no preference, 4 by form (0x142621590). 0 repairs, the others choose anew by criteria of their own (by form: 0x14297E490 and, for the bench, 0x14297E4D0; by ability for the bench 0x1425C5640). This settles S1E-10.\n- **Places and positions (probable; measured by dragging).** The pitch has 48 by 105 places. A position may stand in its own zone (0x1408EC290). A place offers at most two positions, and a team has one of each full back, winger and side midfielder. A man who is dragged keeps his position while the place allows it, else he takes the better rated one of the two (0x1408EDDE0). Fewer than 2 defenders, 1 midfielder, 1 forward or more than 5, 6, 5 are refused (0x1408EE030). A drop upon another man exchanges the two when they are at most 11 across and 4 deep apart (0x140900DB0; both limits hit exactly in the lab game). The hand's speed is that of 0x140E67EE0.\n- **What an exchange carries along (0x1408EC600, probable):** the captain, the takers and those who join the attack are chosen anew when they leave the eleven; the takers 1 and 2 are never the same man (0x1408E3040).\n- **Ready-made formations.** 22, of which the list offers 14; the other eight belong to the simple settings. Their places are in the tables 0x1429803F0 and 0x143508980. The reader 0x144ADE780 is a relocated function which the user approved for reading; it copies the two tables and does nothing else. The list's names and lines agree with the captured page.\n- **Simple settings (0x1408FC0C0, 0x142621500, probable):** nine styles set a formation for each phase and a part of the instructions.\n- **Which menu opens (confirmed in the lab game):** the page remembers whether the whole or the simple menu was used last (0x1408FC300). Three stored plans and this memory belong to the object behind EditData+80. That this object is saved with the career is probable, not proved; ours keeps both in the career.\n- **Quirks kept:** an exchange of two places changes the shown formation only, also in a block that is not fluid; in Player Details the second man's playing style counts at the first man's place (0x140911650); a captain's or taker's page looks different after one of them was open.\n- **The focus on the pitch** goes to the nearest man in the direction pressed, the distance aside costing more (0x140E45610, 0x140E45C30). It replaces nothing on other pages.\n- **What the match gets:** blocks, eleven, captain and takers as before; new are \"Players to Join Attack\" and the automatic settings. The match itself does not use them yet.\n- **Not built, each registered:** team spirit (the shield, arrows, light and heat map; 0x1408FD440 needs the 14 values of S1b-M4; UI-P26); the explanation of the first visit in 28 steps (0x14090DB60, texts 0x142627D20) and the page \"Help\" (0x14091AD00), which no page of ours has yet (UI-P27); the colours of the small moving figures from the club's kit (0x1408FCBF0; UI-P28).\n- **Tests:** `game_plan_unit` (rules), `career_view` (a changed plan, saved, loaded and handed to the match, in every captured career), `menu_game_plan` (the buttons and the typed commands give the same save at 19 stops), `ui_screens_golden` (103 pictures, nine of the game plan with counted gaps), `menu_input` (stick, holding), `world_save_versions` with a sample of version 48.\n\n**Cross-platform coverage.** Windows only: the pages were captured and tried in the Windows game, and its code was clear. No PS4 pass."
+    },
+    {
+      "date": "2026-12-31",
+      "title": "the start of a career by buttons (stage UI-6, Tracks B and C)",
+      "body": "Gameplay: a career can be started without typing: \"Master League\", \"New\", choice of the line-up type, league and club, \"General Settings\", the manager's appearance, name and country, his attire, the scenes of the first day and the letter that greets him. The settings can be opened again in a running career.\n\nStatic source: the Windows binary; the pages were walked through and captured in the lab copy. Code: `src/platform/career_start_pages.{h,cpp}`, `settings_page.{h,cpp}`, `wheel_page.{h,cpp}`, `src/screens/general_settings.{h,cpp}`, `competition_lists.{h,cpp}`; the job of a new career `src/platform/creation_job.{h,cpp}`.\n\n- **\"General Settings\" (confirmed in the lab game).** Rows wrap up and down, values wrap left and right. A new career opens with the focus on \"OK\"; what was changed stays after \"Return\" to the pages before, but a start that was given up begins with the defaults again. In a running career there is no \"OK\", the focus begins on the first row, and the two rows that are fixed then (transfers in the first window, currency) are passed over.\n- **The way back (confirmed in the lab game).** \"Return\" on the page of the appearance asks whether to go back to the top menu, \"No\" first. From the leagues it leads to the line-up type and from there to the menu without a question. A manager who is chosen anew loses his name, country and attire. The managers to choose from stand by class, then by id (0x140B4AB40).\n- **What a league's page tells (0x140C6CCB0, probable):** up to six cups its clubs can play in and its two divisions. A manager of a club without a league chooses one of those his part of the world has (0x140B3BA40, 0x140C6A540, 0x140C6B380).\n- **The scenes of a stop stand in a pile (probable, 0x140BA9370; the order of the first day confirmed in the lab game).** The event manager hands out the last one first; a scene that is added while the others run is shown after them.\n- **Tests:** `menu_start` (a career begun with the buttons equals the one begun with the typed command, save for save), `scene_career`."
+    },
+    {
+      "date": "2026-12-31",
+      "title": "how one page follows another (stage UI-6, Tracks B and C; UI-P10)",
+      "body": "Gameplay: pages slide in and out, the shapes behind them fade and drift, dialogs grow over a darkening page, with the original's timing.\n\nMeasured on films of the lab copy taken picture by picture, and read out of the layouts' own scripts (`cmnFrameAnime`, `cmnFrameAnimeDialog`, `cmnBgAnime`). Code: `src/platform/menu_pages.{h,cpp}`, `src/engine/ui/shared_parts.{h,cpp}`, `scene.{h,cpp}`.\n\n- **From page to page (confirmed by eight captured moments, positions of the shapes equal to 0.001):** the old page leaves in 8 pictures. Then its footer (12), its header (10) and the shapes (31) fade together; the footer is cut after 2 pictures, with its page. When the shapes have gone the new page comes in 11 pictures and its shapes in 31, the footer 12 pictures after the page began.\n- **Dialogs: corrected on 1 January 2027 by captures, see \"how windows and the career's list come and go\" below.** What stood here (closing with the veil, the page's footer fading in) was read off films and was wrong.\n- **Keys that are pressed during a change are ignored (confirmed in the lab game).**\n- **Named differences:** the pauses while the original loads are left out; footer and header differ by at most 2 of 127 steps of brightness. The slide of a page was seen in films only then; compared by captures on 1 January 2027 (below)."
+    },
+    {
+      "date": "2027-01-01",
+      "title": "how windows and the career's list come and go, and where \"back\" leads (stage UI-6, Tracks B and C; UI-P10)",
+      "body": "Gameplay: windows, the list under the career's menu and the dark sheet below them follow one another picture by picture as in the original. Leaving a page of the main menu leads to its first page with the picture in focus the user went in by. A change of language leaves the user at the list of languages.\n\nEvidence: captures of the lab copy taken in the middle of the movements (about seventy, 1 January 2027), read out draw by draw and set beside our own pictures; the layouts `cmnFrameAnimeDialog`, `cmnBlind` and the career menu's own list. Times are pictures at 60 a second, strengths n/127. Code: `src/platform/menu_pages.{h,cpp}`, `src/engine/ui/shared_parts.{h,cpp}`, `src/screens/career_menu_view.{h,cpp}`, `src/screens/main_menu_view.{h,cpp}`, `src/platform/menu_app.cpp`, `system_pages.cpp`.\n\n- **The dark sheet (confirmed):** the layout `cmnBlind`. It comes by 0 17 34 50 65 81 93 106 115 123 127 and goes by 127 108 91 74 59 44 31 18 9 2 0.\n- **A window (confirmed):** it comes in 11 pictures, from 1.2 times its size about the middle of the screen, together with the sheet. It goes in 8 without a change of size. The sheet begins to go in the last picture of the window. Of the menu of a player and its window \"Transfer Policy\" the sheet goes at once and the window two pictures later. The window \"Team Role Effect\" of the same menu is taken to do the same; not captured.\n- **Several windows (confirmed):** they close one after the other, the topmost first; the page leaves when the sheet has gone. A window over a window: the sheet stays full and lies directly below the topmost.\n- **Buttons at the foot (confirmed):** a closing window keeps its own until it has gone; then those below are there at full strength at once.\n- **From page to page (confirmed):** the next page begins one picture after its shapes. Leaving and coming agree with captures to 0.01 pixel.\n- **The main menu (confirmed):** the page that is left fades out under the next one from 0.4 of its strength; its focus is given up at once.\n- **The list under the career's menu (confirmed):** its sheet follows one picture after it, its buttons after eleven. When it goes, the list goes first, in 8 pictures, and the sheet begins in the last of them.\n- **An entry of that list is taken (confirmed by one capture of the moment and eleven around it):** the list goes as with \"back\"; then the menu is gone at once, without the slide other pages have, and the sheet goes over the moving shapes. That the shapes begin to fade at that same moment is probable: no capture shows both.\n- **\"Back\" on the main menu (confirmed, six ways tried):** from System Settings, Options, the list of languages, Load, an online page and a career the original comes back to the first page, with the picture in focus that was taken there. Our list \"Settings\" with its first row in focus was a misreading.\n- **Language Settings (confirmed on this installation):** it opens the list of languages directly. The page with \"In-Game Text\" and \"Commentary\" that the flow file names does not appear; only one language of commentary is installed here, so that it appears with several is a guess. Another language leaves the user at the list, the one with the tick leads back to \"Language Settings\".\n- **A fault of ours the new test found:** what fades was not cut to whole steps of 1/127 after the strengths were multiplied. It is now, in one place for all.\n- **Left out:** the waits of the original for its files. **Not captured:** one window replaced by another at once (the stronger of both sheets is shown).\n- **Tests:** `menu_movements` (new; the numbers above), `main_menu_view_golden`, `menu_settings`, `menu_career`."
+    },
+    {
+      "date": "2026-12-31",
+      "title": "the pages of \"Database\" (stage UI-6, Tracks B and C; UI-P15)",
+      "body": "Gameplay: every entry of \"Database\" opens as in the original (\"Team Information\" has its own part below): the competitions with groups, tables, scorers, titles, teams of the season and rules; the news of the transfer market; the individual titles of the year; the rankings of clubs and national teams.\n\nStatic source: the Windows binary, for every page together with captures of the lab copy. Code: `src/game/ml/transfer_news.{h,cpp}`, `ranking_view.{h,cpp}`, `award_view.{h,cpp}`, `competition_view.{h,cpp}`, `career_view.{h,cpp}`; `src/screens/long_lists.{h,cpp}`, `award_pages.{h,cpp}`, `competition_pages.{h,cpp}`; `src/platform/database_pages.{h,cpp}`, `award_pages.{h,cpp}`, `round_pages.{h,cpp}`, `competition_page.cpp`.\n\n- **What a career keeps for them (probable; save version 49).** Two things only these pages read: the last hundred moves of players (0x140F12FF0 writes them; a move is noted for a player of reputation 3 or more; the older guess that this was a record of loans is withdrawn) and the manager of a league's season (0x140FC4020: the one of the club that has won).\n- **Transfer Market News (0x140B19E90, 0x140B1A7F0):** newest first, with X by fee. Three kinds: loan, full transfer, contract; the last for a player without a club or with a contract about to end (0x140B196C0). **Not built:** a player with the mark of a legend shows his value in the place of the fee.\n- **The rankings (0x140B10780, 0x140B110A0):** a club without a league shows the part of the world of its table (0x1429802B0). X goes to the manager's team, which then stands ninth where the list allows it (0x140B10C70).\n- **Scorers (0x140B17790)** belong to the part of the competition that is being played (0x14150C3C0). When every part is over that function gives the last stage, for the European cups the knockout rounds. **A mistake of our reading, found on 31 December on the original's screen:** we had the entry grey for a finished cup, because our list of parts held the groups too. The list (0x14150B860) goes through a sort by period (0x1414CE390) that keeps the stages only, or with its other order the groups in the place of the group stage; run in the emulator on a dump of June 2021 it gives 5 and 6 for the Masters Cup, and the function 6. Confirmed: the finished Masters Cup of the lab career (final 3-0) offers both tables. The rule stood twice in our program already; now it stands once (`competition_regulations`).\n- **Individual titles and teams (0x140B11970, 0x140B1B280, 0x140B02630, 0x140B07D00):** the awards of a year are shown from the day they are given until the next ones' nominees are named (0x140F0F9C0, calendar events 27 to 30 and 42 to 46). A league of several parts names the \"Best Tournament Player\", one of a single part the best of the season.\n- **Whether a competition's clubs are known** is a bit of its record in the original (0x1413AC1B7). Our careers never set it during a season, so the pages look for fixtures. **Open:** five rules read the same bit; to be checked at the next migration of the reference careers.\n- **\"Off-Season Match\" (0x140EAD9F0, 0x1415789C0; confirmed on screen for the farewell match).** The second category appears during a season: the farewell match once the calendar's event 18 has begun (6 March), the match against the World Selection for the club that has won the Club International Cup. An earlier note here said the original leaves this category out; that holds only for the first part of a season.\n- **\"Participating Players\" (0x140B0D950, 0x140B0DBF0, 0x140B0DD80):** always the special side, team 4971 for the competition of kind 97 and team 5129 for kind 103 (table 0x14268E0F8), in the order of its squad, with position, rating and club.\n- **Compared with captures:** club ranking 513 of 526 parts, nations 343 of 356, individual titles 185 of 198, the farewell match's rules 179 of 183; the parts left are the shapes moving behind the page and the title of the music. The others show another career's names on the same layout.\n- **Not built:** the layout of the Asian cup's groups of eight.\n- **Tests:** `database_views` (three captured careers: rankings, groups, trees, rounds and rules of all 91 competitions each, scorers of the finished European cups; the news by hand-made moves), `career_view`, `awards_probe77`."
+    },
+    {
+      "date": "2026-12-31",
+      "title": "the pages of the knockout rounds (stage UI-6, Tracks B and C; UI-P12)",
+      "body": "Gameplay: a cup is shown as a tree with its results, the European cups as a page for each round, two-legged ties with both results, away goals, extra time and penalties.\n\nStatic source: the Windows binary, with captures of the lab copy. Code: `src/game/ml/knockout_view.{h,cpp}`, `career_view.{h,cpp}` (`tie_view`), `src/screens/tournament_view.{h,cpp}`, `src/platform/knockout_pages.{h,cpp}`.\n\n- **Which page (0x140AF9810, probable):** fourteen kinds of competition, the super cups and the clubs' world cup have a page for each round (0x140CAAD90), all others a tree: up to 32 clubs 0x140CA5EA0, more 0x140CA75C0.\n- **The pages of rounds** hold up to eight ties, turn in a ring (0x140CA1A60) and open on the latest round whose clubs are all known. Their title is the round, for super cups and the two yearly matches \"Fixtures\" (0x140CAAA70). The qualifying ties of the European cups have such pages too (0x140AF89D0).\n- **How a tie ended (0x141515300, probable):** normal, away goals, extra time, extra time and away goals, penalties. After the first leg its result stands alone.\n- **The tree (0x140CA6D40, 0x140CA6610):** a club has a fixed place among 32, by a table for each number of clubs (0x14269AE80 and those before it). A tie of column c is the place divided by 2^(c+1). Clubs with a free round stand where their first tie is. In the three captured careers all 1,081 ties of 68 trees meet in one point of it.\n- **More than 32 clubs (0x140CA8F60, 0x140CA8BC0, 0x140CAA130):** the tree begins with the second round, and two pages before it hold the halves of the first one. Kept as in the original: it opens on the second half one tie too late, and a single match decided by penalties stands there with the result after 90 minutes (0x140CA7C20).\n- **Compared with a capture of a finished cup of 16:** the lines, places and cards are the same; results and names are of another career.\n- **Tests:** `database_views`, `career_view` (the ties of a round)."
+    },
+    {
+      "date": "2026-12-31",
+      "title": "the page \"Regulations\" (stage UI-6, Tracks B and C)",
+      "body": "Gameplay: each competition explains its format, the order of a table, cautions, promotion and what its places are worth, with the numbers and competitions of the career.\n\nStatic source: 0x140A9D430 with its parts, read in the Windows binary; captures of a league, a cup, the farewell match and a promotion playoff. Code: `src/game/ml/rules_view.{h,cpp}`, `src/screens/rules_view.{h,cpp}`, `src/platform/rules_page.{h,cpp}`.\n\n- **The headings (0x140A9D9E0, probable)** are put together by one function for each: a league 0x140A9B310, a group stage 0x140A9B6D0, knockout rounds 0x140A9D190, qualifying ties 0x140A9BE80, the order of a table 0x140A9C3F0, cards 0x140A9B130, promotion 0x140A9BF90, eligibility 0x140A9BBB0. The rule for cards is a number of the competition in the game's file, 0 to 7 (tables 0x142668EC0, 0x142668EE0).\n- **Kept as in the original:** the second half of a split season is told with the first half's rounds; the first sentence about reserve clubs is lost where there are any; the European Super Cup has a heading for cards with nothing under it.\n- **Compared with captures:** league 491 of 511 parts, cup 202 of 222, farewell match 179 of 183; the rest is moving shapes, footer and the title of the music.\n- **Tests:** `database_views`."
+    },
+    {
+      "date": "2026-12-31",
+      "title": "\"Team Information\" (stage UI-6, Tracks B and C)",
+      "body": "Gameplay: the manager can look at every club and national team of his career: its game plan, squad, manager and the records of its players. On the morning of a match the own game plan shows the opponent's eleven beside it.\n\nStatic source: the Windows binary, with captures and a walk through the lab copy. Code: `src/platform/team_info_pages.{h,cpp}`, `src/screens/manager_info_view.{h,cpp}`, `src/platform/game_plan_desk.{h,cpp}`, `game_plan_pages.{h,cpp}`, `team_sheet_page.cpp`, `wheel_page.{h,cpp}`.\n\n- **Which teams (confirmed on screen).** The wheel offers all thirty groups of clubs, with those outside the leagues, and after them five parts of the world with their national teams, in the order of the records. It is no ring. Read in the code: a function that fills the club groups (0x140C93DE0) and three that add the leagues (0x140C933E0 all, 0x140C93290 all but some, 0x140C93240 one). **A wrong inference, corrected:** from these we had taken the wheel for one of leagues only. The code that adds the national teams was not located; their list rests on the screen and on the records.\n- **The question about a team (confirmed on screen):** Game Plan, Squad List, Manager Info, Player Records; the same four for a national team.\n- **Another team's game plan (confirmed on screen):** three tiles instead of five, the lineup, two rows of instructions whose values are grey and without arrows, and the takers. Nothing can be changed.\n- **Manager Info (class MenuModeCoachInfo):** two pages in a ring, the attacking block and the defending block of the preset tactics. A man stands at across/105 of the pitch's width and 1 - depth/48 of its height (0x140B132A0; the numbers are the constants 0x1434A146C and 0x1434A1468). The words of the instructions come from the table 0x142690760. With a fluid formation the right stick turns the three formations. The portrait is chosen by 0x140E6B500: the user's manager has the picture of the figure he was made with. A career now keeps that figure (EditData +0x17B54D8; save version 49); careers begun before have none and show the plain outline.\n- **Player Records (0x140B0CC10, 0x140B0BE00):** as the page about the own club, without the cards. A team without a match has only the page \"Overall Records\".\n- **The opponent on the day of a match (confirmed on screen):** the own page moves to the left, the opponent's stands on the right with men, ratings and bench; it takes no keys, and its icons stay when the own ones are switched.\n- **Two faults of stage UI-5 found by these comparisons and repaired:** the pages of the instructions had no pitch below the moving figures (the layout `concept00gameField`), and the frame below the pitch used the layout of the player's page with five corrections by hand. The original has a layout for that place (`gmPlanPlayerInfo`); with it the corrections are gone and the disc of the pentagon has its right shade.\n- **Compared with captures:** Manager Info 431 of 431 parts, all within one pixel but the bars' blocks (1.02). The other pages were captured in another career, so men and numbers differ: compared by eye, and the pitch, the disc and the frame by their positions.\n- **Different by intention or open:** the figures of the instructions do not wear the clubs' colours, team spirit is not shown (both registered with UI-5), and \"Mark Settings\" is not offered (UI-P29).\n- **Tests:** `menu_career` (all pages of a club and of a national team by buttons; the career's fingerprint stays the same as that of the typed career), `database_views` (the national teams' order), `career_view`.\n\n**Cross-platform coverage of these six parts.** Windows only: all pages could be opened and captured in the Windows game, and the code was clear. The class names come from the Windows type information. No PS4 pass."
+    },
+    {
+      "date": "2026-12-31",
+      "title": "\"Auto-save\" and the main menu's \"Settings\" (stage UI-6, Tracks B and C; UI-P6, UI-P14)",
+      "body": "Gameplay: a career can save itself, with the switch in its System menu. The main menu's Settings opens the original's lists, the language of the texts can be changed there and is remembered, and the program asks before it ends.\n\nStatic source: the Windows binary and the game's flow files, with captures and three tries in the lab copy. Code: `src/platform/career_pages.cpp`, `save_pages.{h,cpp}`, `system_pages.{h,cpp}`, `profile.{h,cpp}`, `pc/languages.{h,cpp}`, `src/screens/submenu_view.{h,cpp}`, `src/game/ml/general_settings.{h,cpp}`.\n\n- **The switch belongs to the career (confirmed on screen and in the code):** a byte of the career's data (0x140B0E8A0 chooses the question, 0x140B0E900 and 0x140B0EA90 write the answer). A new career begins without it. It is in the save since version 49.\n- **When a career saves itself (0x14130B6A0, probable; three tries in the lab agree):** after a stop, before the career's menu comes back, and in Master League only when today is a day the manager is stopped on in a transfer window (the rule that is `stops_for_manager` here). Nothing is saved right after a career was loaded.\n- **Where (confirmed by the times of the files):** in the place the career was last saved in or loaded from. There is no place of its own for it, so \"Continue\" is simply the save written last. The older remark that the original keeps a separate automatic save was wrong; the comment and PH-6 are corrected.\n- **To switch it on is to save (confirmed on screen):** question with \"Disable\" in focus, a window that says data must be saved, the page Save, and the career's menu again. Leaving the page without saving leaves the switch off (0x14130A440, 0x141308780).\n- **After a save by hand the original goes back to the career's menu.** Ours stayed on the page Save until now; corrected.\n- **The third line of an entry in the lists of saves** is the competition of the manager's next match (seen in two careers), not his league.\n- **Settings (confirmed on screen):** System Settings has ten rows, Language Settings two, Options seven; the flow files name their texts. ~~From a page of the settings the original comes back to the list with its first row in focus.~~ Wrong, see \"how windows and the career's list come and go\" (1 January 2027). \"Quit Game\" asks, with \"No\" in focus and without buttons named at the foot.\n- **Languages (probable):** a language can be chosen when its archive `dt20_<language>_x64.cpk` is installed (0x14040D6E0), in the order of the table 0x142695E80, by the names of the table 0x142695EE0 and with the folders of the table 0x1434FCE70 (0x1414A1AF0). 0x140B22490 makes the list, 0x140B222D0 moves the tick. On this installation: English, English US, Russian, Dutch.\n- **Names in texts (probable):** the code 0x11, \"r\" and a letter stands for a name of the series (\"PES 2021\", \"myPES\", \"eFootball PES 2021 SEASON UPDATE\"); the fourteen names are put into their table at the program's start (code at 0x1401D70D7). They are filled in when a text file is read.\n- **Compared with captures:** both windows of Auto-save (121 of 121 and 127 of 127 parts), System Settings, Options (133 of 133) and the list of languages (88 of 88) stand at the same pixels. The list Settings itself agrees except for a notice from the server, its mark, and the footballer behind the menu, who is drawn by lot. Its scroll bar was missing and is there now.\n- **Different by intention or open:** the original shows a window while it saves by hand; ours writes at once. The icon of an automatic save stays for one second, a time of ours. The other rows of System Settings and Options (camera, match screen, sound, speed, brightness, video, vibration, presets, soundtrack, credits, versions) answer that they are not available. The original asks for a language at its first start; ours begins in English.\n- **Tests:** `menu_settings` (language, memory, question before leaving), `menu_career` (switch on, saved on three stops, not saved on three others, switch off), `strtab_unit`.\n\n**Cross-platform coverage of this part.** Windows only: the language archives and the way of leaving belong to the PC version, and the rest was visible on screen. No PS4 pass."
+    },
+    {
+      "date": "2026-12-31",
+      "title": "\"Help\" in the menus (stage UI-6, Tracks B and C; first part of UI-P27)",
+      "body": "Gameplay: the career's menu has the original's Help: the 28 topics about the Master League in a window, to be chosen from a list or turned through. Thirteen kinds of pages explain themselves by the same button. The key is B on the keyboard and the button BACK (View) on a controller.\n\nStatic source: the Windows binary and the game's flow files, with captures and walks through the lab copy. Code: `src/game/menu/help_topics.h`, `src/screens/help_view.{h,cpp}`, `src/platform/help_page.{h,cpp}`; each page names its topic (`Page::help`).\n\n- **One window with three uses (class `HelpPopup`, constructor 0x140E77890, made by 0x140E77C90; probable):** all chapters, one chapter, one single explanation. The topics of the career are chapter 16 of the table 0x1427CDB30 (rows 0x1427CD0C0), those of the pages chapter 20 (rows 0x1427CD2D0). A page says its topic by 0x140E40E30 and shows the button by 0x140E40FA0; the key opens the window at 0x140E44130.\n- **Keys (confirmed on screen, code 0x140E78210, 0x140E78030, 0x140E784A0, 0x140E78930):** the list has 13 places; a topic is a page of 14 lines that scrolls. LB and RB go to the topic before or after, in a ring, and the list stands on the topic turned to when one goes back. A single explanation has the title \"Help\" and nothing to turn.\n- **The chapters are never seen in the Windows game (confirmed on screen, twice).** The row \"Help\" in Options of the main menu leads back to the main menu there (`TopMenuOptionSub.json`): the page goes, and the menu stands with the picture of the settings in focus and its list closed. Ours does the same.\n- **Which pages have it (read in the code of each):** the list of players for training, Training Menu, Skill Training, the youth team, players found by a scout, Player Status, Player Results, Management Career, Favorite Players, Advanced Search, the offers of clubs and of nations.\n- **An error of stage UI-4 corrected: the letter at \"Club Performance\".** The byte and the letter (0x140B8D080) belong to the class `MenuModeMLTeamStatus` (page 0x140B8ACF0, help 0x140B8CC50), \"Team Status\". The flow of the career's menu knows that page, but none of the menu's entries leads there: its title 1704605 is used by the page itself only. A fresh career in the lab opened Club Performance without a letter and without Help (confirmed). The letter is gone from there; its bit stays in the saves.\n- **The letter of a first visit lies over its page (confirmed, one capture),** with the usual veil; ours stood on the moving shapes, 90 pixels too high. It has a layout of its own, `staffReportDialog` (class made by 0x140CB7010, filled by 0x140CB7330): six lines, and a bar when there are more. An empty line of the text takes no place (0x140EA04E0). The letter about a deal is another page with another layout, as before.\n- **The name at the top left is never dimmed (confirmed, 42 of 42 captures with a veil and a name):** it is drawn after the veil and the window, below the buttons only. Ours lay under the veil. The same for a club's badge and name (one capture).\n- **Who comes back from a page to the career's menu finds its list closed (confirmed on screen, four times)** with the tab in focus, and the list opened again stands on its first row. Ours left the list open since UI-1.\n- **Pictures in a text:** the code 0x11, \"n\" (0x140E2C1F0) puts a picture into a line; only a topic of another mode uses it. Not supported.\n- **Compared with captures:** the list of topics 379 of 379 parts; the text \"Transfer Settings\" at its beginning, in the middle and at its end 749 of 749 each time, all within 0.01 pixel but the picture of RB (0.25); the explanation of Player Records 216 of 216 with its icons; the letter of a first visit 399 of 399 within 0.02 pixel. The window itself was compared; the career behind it was another one.\n- **Left for later in UI-6:** the Help of the game plan, whose lines replay its explanation of the first visit.\n- **Tests:** `menu_settings` (Options), `menu_career` (Help), `menu_input` (key).\n\n**Cross-platform coverage of this part.** Windows only: the window and its ways were visible on screen, and the way out of Options belongs to the PC version. No PS4 pass."
+    },
+    {
+      "date": "2027-01-01",
+      "title": "the game plan's help, its first visit and \"Copy Preset Tactics\" (stage UI-6, Tracks B and C; UI-P27)",
+      "body": "Gameplay: the game plan explains itself as in the original. Its Help has the 13 lines with their lists, texts and three explanations that show the pages themselves, step by step. Who opens the game plan for the first time is asked about the simple settings and sees an explanation before the first team sheet and before the first advanced instructions; a mark \"New\" stays until the instruction \"Anchoring\" has been looked at. While all three preset tactics are used one can be copied to another, and saving, loading and overwriting a plan answer with the original's windows.\n\nStatic source: the Windows binary, with three walks through the lab copy (31 December and 1 January, fresh Anderlecht and a Liverpool career on the day of an away match). Code: `src/game/menu/plan_help.h`, `src/platform/game_plan_help.cpp`, `game_plan_message.cpp`, `game_plan_pages.cpp`, `profile.{h,cpp}`, `src/screens/game_plan_view.{h,cpp}`, `src/engine/ui/text.cpp`, `shared_parts.cpp`.\n\n- **The lines of the help (table 0x14262D9F0, probable):** 38 rows of title, text and the part of the table that is its list. 0x14091B290 leaves out what the plan has no use for: marking without an opponent beside it, copying while only one preset is used. A page opens the help at its own line.\n- **The explanations (0x14090DB60; steps 0x14090E700, pages 0x14090DEB0, places 0x14090EB60, texts 0x142627D20 by 0x14090ECA0, buttons 0x14090E220; probable, nine of the 28 steps compared on screen):** 22, 2 and 3 steps; step 24 stands alone and no line leads there. Four steps wait for the change itself: the switch of the three presets, turning them, the switch of the fluid formation, turning the formations. The original works on the real plan and puts it back; ours works on a copy.\n- **What stands beside the pitch (0x1408E7AF0, 0x1408EFE30; confirmed on screen, five captures):** the flow and the menu ask for the instructions of the team when the tile of the tactics has the focus. An explanation never asks, so the bench stays in all its steps. The name of the formation above the pitch is hidden there too (0x14090E560, measured) while the three points stay; line and points are read at 0x1408F9080, 0x1408F9160, 0x1408F9370, 0x1408F8DD0, 0x1408F8EB0.\n- **The first visit (0x1408EA710, 0x1408EAA70; probable):** the original keeps bits for each user, not for each career: question, note, team sheet, advanced instructions, mark. Ours are four, in the file `profile` beside the careers; question and note are one. \"Don't use\" has the focus and leads to a note saying where the simple settings can be found, then to the whole menu; \"Use\" opens the simple one. The mark stands at the tile (0x1408F0E30), at the row \"Advanced Instructions\" (0x140909040) and at instruction 10 (0x14090B490), and goes when that list closes after the focus has been on it (0x14090B140, 0x14090B070).\n- **Windows of the game plan (0x1408F3A80; kinds 0 to 7 at 0x1408F3C60; confirmed on screen for five kinds):** one layout with a label for each number of lines (0x1434A19E0, the lines and one more). Of two answers the left has the focus (0x1408F3DA0); return gives the first answer of a question and does nothing at a note (0x1408F3FE0).\n- **\"Copy Preset Tactics\" (0x14090C270; confirmed on screen):** row of Preset Tactics while \"Switch Preset Tactics\" is on (0x140908290); it shows the two other presets (0x1408E9B80, table 0x1426197E8), asks (0x1408F3B30) and copies the whole block, with its three formations, instructions and settings (0x1408E9150). The page stays open. Typed: `plan copy <1..3>`.\n- **Stored plans (0x1408F3200, 0x1408F2FD0, 0x1408F2A10):** a used place asks \"Overwrite data. Proceed?\"; both ways end with a note and the page stays. The rows name the formations of all three presets, those of a fluid one joined by a stroke (0x1408F33C0, 0x1408E9AC0).\n- **An error of stage UI-5's count corrected:** its list of pages left out \"Copy Preset Tactics\" and the notes after saving and loading.\n- **Button codes in texts (0x140E268A0 registers seven letters; bytes read):** after \"k\" nine buttons (0x140E26960, table 0x1427AE3F8), of which only two were known here; after \"t\" the four directions of the cross (0x140E26690, table 0x1427AE490), unknown here. Five texts of the help could not be shown. Texts that a layout names itself were not translated at all: the hand on the pitch said \"Hold Down\" without its button since UI-5.\n- **Text made narrower (0x140E28110, 0x140E2B2A0; measured):** a letter that is a picture keeps its width, what follows moves on, the line goes back by the sum. The first two lines are added up together, because the original's list of lines (0x140E29720) begins with the second. **Vertical place (0x140E28580):** the free lines of a place are counted whole; a rest above four fifths of a line counts as one.\n- **Compared with captures:** explanation, letter by letter: steps 4, 16, 17, 26 and 27 equal; 7, 8, 22 and 23 within 0.05 pixel; step 0 has two of its five lines one pixel to the left (the original acts as if that window were two units wider than its layout says; not explained). Windows of the game plan, their buttons and texts equal; rows of the page of stored plans within 0.05, of the page of copies equal. The other career's names and the moving background were left out.\n- **Not built:** step 20 marks another part of the page in three languages (0x14090EB60 with values 2, 12 and 17 of the language); the texts of those languages work, the frame is that of the others.\n- **Tests:** `menu_game_plan` (first visits, the whole help, all steps, copying, overwriting; the career does not change through any explanation), `ui_unit` (narrow texts with a picture, codes). The players of the button tests now fail on every fault the program names in its title.\n\n**Cross-platform coverage of this part.** Windows only: each rule was read there and most were seen on screen in the lab copy; the first visit's memory is kept in the Windows user file. No PS4 pass."
+    },
+    {
+      "date": "2027-01-01",
+      "title": "the blur behind panels (stage UI-6, register UI-P4)",
+      "body": "Track C, stage UI-6. Closer to running in the host: yes, the main menu's lower panel and the page below it now blur what lies under them, on the graphics card and in the software drawer. Windows executable 1.01.00, captures of the lab game. Windows was read because the captures come from it and the question is what its graphics card is told.\n\n- **Which panels (0x140E8A0E0, 0x144400500, 0x140E94760; confirmed for the menus captured):** a layout says it itself with the class `uirBlurRound`. Four layouts of the catalogued packages have it: the panel over the main menu, that menu's footer, and head and foot of the player list. Of the 362 converted captures of that day 20 draw a blur, all of the main menu, always exactly one per picture and at full strength. The lists of players do not, although their layout has the class: the drawing asks for a value of the layer between 256 and 61169 (0x140E4BC80, 0x141F8B640; what the value means was not read). Here a page therefore says itself that its panel blurs.\n- **Shape (0x140E947E0, 0x140E94800):** the class has a radius for round corners, at most half the panel's lower side (0x140E4BC80 hands it to 0x14196A710). Only the main menu's footer sets one, and no capture shows it: not built.\n- **How it is made (confirmed: shaders, constants, corners and viewports of all 20 captures are the same):** a second picture of the screen's size takes what has been drawn so far into its upper three quarters, first whole for the edge, then a little smaller. Its lower left quarter takes a copy of half the width and a quarter of the height, blurred across, the lower right one that copy blurred down. Eleven points each: the point itself (0.061436) and five to each side at 1.5, 3.5, 5.5, 7.5 and 9.5 steps (0.120731, 0.111658, 0.097010, 0.079177, 0.060707); a step is 0.94 pixel of the window across and a third of that down (0.94 / 1920 and 0.94 / 3240 of the picture at the usual size; checked at 1280 x 1024). Beyond an edge the picture goes on at its other side. The panel shows the last copy stretched over the screen again. The original can mix the sharp picture in; the share was 1 in every capture.\n- **Ours:** one mark in the drawing list (`Draw::softens`), the numbers in `src/engine/ui/blur.h` for every drawer, one more shader of ours (`p_blur.hlsl`). A list with such a panel is drawn into a picture of its own first, because a window's picture cannot be read. The second picture has the size of the whole window, bars included, as in the original; so the blur is wider, measured by the stage, in a small window.\n- **Compared:** graphics card against software drawer in six window sizes: at most 3 of 255 apart, at no more than 0.0003 % of the points. Software drawer against a screenshot of the original (page below the menu, the part without words, position and size of the window fitted): 0.9 of 255 on average with the blur, 3.1 without it.\n- **Tests:** `ui_unit` (an edge under a panel becomes soft, above it stays hard), `menu_renderer` (a made-up list and the original's menu).\n\n- **Windows of other shapes (register UI-P5; confirmed at 1280 x 1024 and 1720 x 720):** the game's settings program offers every size of the screen and any window from 1280 x 720 on. The menus keep their 16:9 stage: as large as it fits, in the middle, black beside it, nothing drawn there. The lower of the two begins at line 152 of 1024. Ours did the same already, by a guess; the software drawer now also knows such a window, and is compared with the graphics card in three of them.\n\n**Cross-platform coverage of this part.** Windows only: the evidence is the drawing the Windows graphics card received. No PS4 pass."
+    },
+    {
+      "date": "2027-01-01",
+      "title": "\"Development Sheet\", the course of a player's ratings (stage UI-6, Tracks B and C; UI-P17)",
+      "body": "Track B and C, stage UI-6. Closer to running in the host: yes, two pages that were placeholders show their curves. Windows executable 1.01.00, one captured career in two states, probe memory. Windows was read because it is the authority for the career's rules and has the captures.\n\n- **The table (EditData + 0x1676324 + 0x72B24, 82 rows of 0xC0 bytes; confirmed by bytes):** beside the training entries stands one row for each of the club's players: his key, and from + 9 ninety bytes, the overall rating at each half year from the age of ten on. 0x140B53750 asks for a row, 0x140B50080 finds it, 0x14152FE10 makes one and does nothing when there is one.\n- **How a new row is filled (0x141530FF0, 0x1415352E0, 0x1415310B0; confirmed):** a player who comes to the club gets every half year up to today at once, worked back from his abilities of today by the season's age curve and his growth (0x141532D10). Later half years stay empty. The user therefore sees a past the player never had; the original does the same.\n- **Who adds to it (end of 0x1412E2770; confirmed):** the growth of 1 January and of 1 July writes today's rating into the place of the half year. Nothing else writes.\n- **The forecast (0x1415336B0, 0x1415310B0, 0x141531160; probable):** the growth of the days to come on a copy of the player, half year by half year, without any random part. The terms come from the four groups of the table at 0x142982A58: daily growth, forecast, player on loan, course without training. \"Expected\" takes the basic training, \"training effect\" the one the player has now.\n- **The page beside the lists (0x140CCC5D0; confirmed on screen):** thirteen points from three years before to three years after, three curves: the actual one up to today, the two others from today on. Today's point lies within the half year by the month. The number in brackets is the training effect of the team mates in percent. The expected curve is there for the user's own players, the training one only with a training entry.\n- **The page in the negotiations (0x140B58920; confirmed on screen):** nine points, two years each way; the curves come from 0x140B4FC70 (actual), 0x140B4F770 (expected) and 0x140B4F9D0 (training); 0x140B4E920 turns a rating into a height, at most 108.\n- **The drawing (class `Graph` in the scripts of `playerListInfoGraph` and `negotiation`; confirmed on screen):** 9.8 pixels for each point of rating, lines softened by 0.3. The two curves to come begin at today's point, and their next point is moved to the middle of its neighbours.\n- **Ours:** `src/game/ml/rating_course.cpp` keeps and computes, `src/game/ml/user_growth.cpp` gives the forecast from the same code as the daily growth, `development` in `src/screens/player_parts.cpp` draws. The rows are part of the save (version 49). They change nothing else in a career, so they are left out of the state that the reference careers compare.\n- **Compared with memory:** two careers on their first day, both kinds of start: 66 of 66, 64 of 64 and 64 of 64 rows equal byte for byte. 1 July 2021: 56 of 56 rows kept and added to, 21 of 21 new ones equal; 1 July 2022: 51 of 51 and 20 of 20 (`rating_course_probe`).\n- **Compared with captures:** the ratings behind the six captured curves were found from the picture alone; each curve has exactly one solution in whole numbers, and with those numbers every line and point lies within 0.03 pixel (`ui_screens_golden`). In a career of ours the curves differ from the captured ones, because each new career draws its growth at random; frame, scale, names and numbers are equal (`squad_list_golden`).\n- **Limits:** a career saved before version 49 gets its rows when the page is first due to be written, 1 January or 1 July, or when a player joins; until then the past is worked back each time the page is opened. The rows of the captured careers of other clubs were not compared.\n\n**Cross-platform coverage of this part.** Windows only: memory of the Windows game decides every byte of the table and captures decide the page. No PS4 pass; the names are candidates for the next refresh."
+    },
+    {
+      "date": "2027-01-01",
+      "title": "affection of players on loan, the marks of something new, and the pages between two days (stage UI-6, Tracks B and C; UI-P19, UI-P11, UI-P30)",
+      "body": "Track B and C, stage UI-6. Closer to running in the host: yes for the first part, the squad list now shows a value where it was empty. The other two parts are reading only. Windows executable 1.01.00, IDA decompiles; Windows was read because it is the authority for the career's rules.\n\n- **Affection of a player on loan (0x141508690, the part for players with the loan bit; probable, static, no capture compared):** after each match he gains 2 in the second byte of his row of the squad meter when he played, at most 100. He loses 1, never below 0, when he was not even on the bench: 0x14154DCA0 gives 3 for a place at or beyond the number of players a side may name (0x1415098A0). A place on the bench changes nothing. A new row begins at 0 (0x140EF3DC0). The search of 30 December had left out the function, because it covered 28 of 52 users of the table; this time all 50 whose code names the table were searched, and this is the only writer and the list the only reader. Relocated code was not part of the search.\n- **Corrected:** our comment said the value belonged to players lent to other clubs. It belongs to players the manager's club has on loan.\n- **Ours:** `after_match_loan` in `src/game/ml/morale.cpp`, kept in the save (version 49), outside the state the reference careers compare, because no rule reads it. Test `morale_unit`.\n- **The marks of something new (0x140F10980; read, not built):** 200 bytes at EditData + 0x1795DC0, one for each entry of the menus; an entry with others below it asks theirs. They are set by the lines of the staff's report (0x1412F72A0, 0x1412F8020: each line names an entry), by the first day of a career and of a month (0x1413007D0) and by offers (0x140FA6B40, 0x140FA7B20); the page itself takes its mark away.\n- **Pages between two days (flow files of the game, read whole; confirmed as data):** before and after a day the original runs through a chain of questions, each of which may show a page: growth report (0x14130A8A0), the month's eleven (0x14130C4F0), the season's eleven (0x14130E080), the month's schedule (0x14130EBF0), a draw (0x1412F1CC0), change of a team role (0x1412F6740), the staff's report (0x1412F72A0), the owner's comment (0x1412F8020), the finance report (0x1412F2380). **None of these pages was on our lists**, although stage UI-6 promises a strict count of the career's screens (UI-P30). *Corrected the same day: most of them never appear in the Master League, see the next section.*\n\n**Cross-platform coverage of this part.** Windows only: the flow files are the same data on every platform, the rules were read where they decide the career. No PS4 pass."
+    },
+    {
+      "date": "2027-01-01",
+      "title": "the turn of a season and the team of the season (stage UI-6, Tracks B and C; UI-P30)",
+      "body": "Track B and C, stage UI-6. Closer to running in the host: yes, a season now ends in the menus as in the original. Windows executable 1.01.00, flow files, one English career of the lab copy over 30 June 2021. Windows was read because it is the authority for the career's rules and has the captures.\n\n- **Which pages between two days can appear (paths from the career's menu through the flow files, then the condition of each; probable):** role report, growth report, month's schedule, finance report and owner's comment are not reachable. Draws (0x1412F1CC0), the month's eleven (0x14130C4F0), the month's and the season's report (0x14130B900) and the season's results (0x1412F2C60) are reachable but skipped in the Master League; some of these only compute. The staff's report (0x1412F72A0) has one line left in the program, which asks for 15 hours of a deadline day; such a day has 12 at most (0x141301960). **What really appears:** the team of the season, \"Promotion/Relegation\" and the window about the new season, all built now, and a film before the first matchday of about 25 licensed leagues and cups (0x1412EB2F0), not built (UI-P30).\n- **When a season ends (day table 0x14298A9E0, calendar event 25; probable):** 30 June for two of the four classes of leagues, 31 December for the two others. That day's menu has only \"Proceed To Next Season\" in place of the usual entries, even when there is a match (0x140C907F0). All pages below are asked for on that day (0x1412FC6C0), before the date moves. Our career turned its leagues at the right time already; the first version of the page asked on 1 July and was wrong for Brazil. The new test found it.\n- **\"Promotion/Relegation\" (0x1412ED3F0, 0x140AFE210, 0x140AFE350, 0x140AFE3C0, 0x140AFEB30, 0x140AFE3F0, 0x140AFE780, 0x140AFEC80; confirmed on screen for England):** shown when the club's league has one above or below it. After a change of clubs it is left out while the club that was left still has matches to come. At most four clubs each way. The clubs change places after 1.5 seconds; 1.5 seconds later the page can be left. Names of parts and texts: 0x142689148, 0x1426893A8, 0x1426893B8, 0x1426893C0, 0x1426893E0.\n- **The window after it (0x140B0E1B0 in the page 0x14268E850; first line confirmed on screen, the others probable):** \"2021 - 2022 season is now underway.\", for a club that changes its league two lines more (0x141510430). **A gap of the original, kept:** who goes down is decided by the last three of the table, or the last two in league 20 (0x1415141C0). In a league that sends four clubs down the fourth from the end is on the page, but its window says nothing about it.\n- **Team of the season (0x14130E080, 0x140B1B210, 0x140B1B280, 0x140B1B8A0, 0x140B1BE50; probable):** after the results of the day it comes by itself when the club's league is over (0x14151C300) and that day had a match of its last round. The staff's words lie over it. Leagues with opening and closing halves (0x1414CF210) and leagues divided late have rules of their own. Page and awards (0x14157C680, kinds 0x142692768) are those already built for the competitions' question; the class is 0x142692508.\n- **Ours:** `src/game/ml/season_turn_view.cpp` and `season_eleven_due` in `src/game/ml/award_view.cpp` decide, `src/screens/promotion_view.cpp` draws, `src/platform/season_pages.cpp` and `award_pages.cpp` open the pages. The calendar named the wrong year for days of the season before; corrected.\n- **Compared:** \"Promotion/Relegation\" 221 of 221 pieces, at most 0.04 pixel apart (`ui_screens_golden`); entry, question, page before and after the change, window and calendar seen equal in pictures. `season_run_test`: at 40 turns of leagues in three seasons (12 in summer, 28 steps in December) each club plays next where the page says, and no other club moves.\n- **Save page of the original (seen in the lab):** 20 places, the list stops at its ends and opens on the place last used; an empty place answers nothing when loading; overwriting asks with \"No\" in focus. Ours was built on these assumptions and is equal. The windows while it writes: next section but one, \"a career is saved\".\n- **Limits:** the window's lines for promotion and relegation were not seen on screen; a manager of a national team only sees no window here, because the original's text for that case was not read.\n\n**Cross-platform coverage of this part.** Windows only: the flow files are the same data on every platform; order and appearance come from the lab copy. No PS4 pass."
+    },
+    {
+      "date": "2027-01-01",
+      "title": "the schedule moves (stage UI-6, Tracks B and C; UI-P14)",
+      "body": "Track B and C, stage UI-6. Closer to running in the host: yes, the schedule of a season now glides from day to day and jumps by month as in the original. Windows executable 1.01.00 and two films of the lab copy (60 pictures a second).\n\n- **A step (0x140B05A50 a day later, 0x140B05C70 a day earlier; confirmed on film):** the focus stays in its row and the list runs under it with the films \"scroll_up\" and \"scroll_down\" of the layout. In the picture of the step the rows stand a third of a row away, in the next one they are at rest.\n- **A held direction (0x140B05D20; confirmed on film):** after 300 ms a new step begins as soon as both films of the last one have ended. On film 69 days went by in 140 pictures, two pictures for a day.\n- **Left and right (0x140B05B10, 0x140B05BC0 with the table 0x1429807C0 of month, first and last day; day 0 is 1 August; confirmed on film for the end of May, else probable):** a month earlier or later. The month is worked out anew each time from the day in the focus. From the last month it goes to the last day of the season, from the first month to its first day; 31 May and right gives 1 July 2022.\n- **Mailbox and squad list (seen in the lab):** they jump by whole rows. Ours did so already; the register was wrong to say that the original's mailbox scrolls.\n- **Ours:** `src/screens/schedule_view.cpp` (`hold`, `month`), test `menu_movements` (months, ring, rhythm of a held key, place of the rows in the picture of the step)."
+    },
+    {
+      "date": "2027-01-01",
+      "title": "a career is saved (stage UI-6, Tracks B and C; UI-P11, UI-P24, UI-P30)",
+      "body": "Track B and C, stage UI-6. Closer to running in the host: yes, saving by hand and by itself now looks and lasts as in the original. Windows executable 1.01.00, six films of the lab copy, one English career.\n\n- **By hand (confirmed on film):** the list of places leaves to the left. A window names the file (\"Master League 08\") and says \"Saving. Please do not turn off your system.\" for about 61 pictures. After about 23 empty pictures a second window does the same for \"System Data\". Then the career's menu is back with its list closed. An empty place is saved without a question, a used one asks \"Do you want to overwrite this data?\".\n- **By itself (confirmed on film):** the menu gives way to the moving background with a folder icon at the edge for about 55 pictures, then the menu comes in.\n- **Loading by \"Load\" (confirmed on film):** the same window over the list, \"Master League 08\" and \"Loading...\", for the same 61 pictures with the folder beside it; then the list leaves to the left. After that the original shows its empty background for about 140 pictures more while it loads; ours goes on at once. \"Continue\" shows no window, only the empty background with the loading circle (seen in two pictures).\n- **The folder (0x140E84300, 0x140E84390; confirmed on film):** it stays 8 pictures longer than the writing and leaves with its closing film.\n- **Limit, how long the windows stay:** the original's time is that of the machine that writes. Ours writes at once and shows the times filmed on the test machine. The windows by hand agree with the film within one or two pictures; of the automatic save the folder stays 55 pictures (film about 56) and the menu begins 2 pictures after it (film about 5). Between the calendar and the folder the original shows its empty background about 70 pictures longer, probably while it loads; not imitated.\n- **Team of the season (seen in the lab, closes a part of UI-P30):** the results of the day, the table, the staff's words \"The English League Best Eleven has been announced.\", the page with \"Confirm\" as its only hint; then promotion and the window about the new season. The places of the eleven in the layout are those of 0x1434ADDB0 (read by 0x140B1B8A0); ours had some players of one line exchanged, corrected.\n- **\"Player Info\" from Edit Player Number:** the common player list in kind 45 (0x140AC5FC0), built and compared with a capture.\n- **Ours:** `src/platform/save_pages.cpp` (`FileWindow`), `src/platform/career_pages.cpp` (`SavesItselfPage`), `src/platform/menu_pages.cpp` (`writes`), `src/screens/award_pages.cpp`, `src/platform/squad_page.cpp`; test `menu_career`.\n\n**Cross-platform coverage of both parts.** Windows only: what counts is what the films show; the layouts are the same data on every platform. No PS4 pass."
     }
   ]
 }
