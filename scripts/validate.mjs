@@ -12,10 +12,10 @@ const begin = html.indexOf(marker), finish = html.indexOf("</script>", begin + m
 assert(begin >= 0 && finish > begin, "Embedded summary missing");
 assert.deepEqual(JSON.parse(html.slice(begin + marker.length, finish)), summary,
   "Inline summary and summary.json differ; publish both together");
-for (const id of ["overview","roadmap","master-league","verification","research","ps4-eboot","changelog","error","footer","freshness"]) {
+for (const id of ["overview","roadmap","master-league","verification","research","ps4-eboot","changelog","gallery","external","error","footer","freshness"]) {
   assert(html.includes('id="' + id + '"'), "Missing dashboard mount: " + id);
 }
-for (const path of ["dashboard.js","research.js","ps4.js","external.js"]) new vm.Script(read(path), {filename:path});
+for (const path of ["dashboard.js","research.js","ps4.js","external.js","navigation.js"]) new vm.Script(read(path), {filename:path});
 assert(Array.isArray(summary.areas) && Array.isArray(summary.checks?.items), "Invalid summary shape");
 assert(summary.verification?.recent && summary.freshness, "summary.json must use the registry v2 shape (docs/build_data.py)");
 {
@@ -50,3 +50,5 @@ if (existsSync(new URL("../external-reference.json", import.meta.url))) {
     "Invalid external reference catalogue shape");
   assert(!JSON.stringify(ext).match(/\/Users\/|\.sqlite\b|private-reference/), "External catalogue contains a private path");
 }
+
+for (const asset of ["assets/match-2d.webp", "assets/match-3d.webp", "assets/ui10-research.jpg"]) assert(existsSync(new URL("../" + asset, import.meta.url)), "Missing gallery asset: " + asset);

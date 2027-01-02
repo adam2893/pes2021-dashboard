@@ -1,7 +1,63 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>PES 2021 | Reconstruction tracker</title><link rel="stylesheet" href="dashboard.css"></head>
-<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><div class="brand"><span class="mark">21</span><div><b>PES 2021</b><small>RECONSTRUCTION</small></div></div><nav aria-label="Dashboard sections"><a href="#overview">Overview</a><a href="#roadmap">Roadmap</a><a href="#master-league">Master League</a><a href="#verification">Verification</a><a href="#research">Research</a><a href="#ps4-eboot">PS4 Eboot Analysis</a><a href="#changelog">Changelog</a></nav><p class="side-note">Independent research project<br>Portable native implementation</p></aside>
-<main id="main"><header class="top"><span>PROJECT TRACKER / DEVELOPMENT</span><span id="freshness"></span></header><noscript>JavaScript is required to display the project data.</noscript><p id="error" hidden></p><section id="overview"></section><section id="roadmap"></section><section id="master-league"></section><section id="verification"></section><section id="research"></section><section id="ps4-eboot"></section><section id="external"></section><section id="changelog"></section><footer id="footer"></footer></main>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Development progress, verification and research from the independent PES 2021 reconstruction project.">
+  <title>PES 2021 · Development tracker</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<aside class="sidebar">
+  <a class="brand" href="#overview" aria-label="PES 2021 dashboard overview">
+    <span class="mark" aria-hidden="true">P<span>21</span></span>
+    <span><b>PES 2021</b><small>Development tracker</small></span>
+  </a>
+  <nav class="main-nav" aria-label="Dashboard sections">
+    <div class="nav-group">
+      <span class="nav-label">Development</span>
+      <a href="#overview" data-route="overview">Overview</a>
+      <a href="#roadmap" data-route="roadmap">Roadmap</a>
+      <a href="#master-league" data-route="master-league">Master League</a>
+      <a href="#verification" data-route="verification">Verification</a>
+      <a href="#gallery" data-route="gallery">Development gallery</a>
+      <a href="#changelog" data-route="changelog">Change log</a>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">Research</span>
+      <a href="#research" data-route="research">Function explorer</a>
+      <a href="#ps4-eboot" data-route="ps4-eboot">PS4 analysis</a>
+      <a href="#external" data-route="external">External references</a>
+    </div>
+  </nav>
+  <div class="side-note"><div class="side-rule"></div><p>Independent research project.<br>Not affiliated with Konami.</p><a href="https://github.com/adam2893/pes2021-dashboard">Dashboard repository ↗</a></div>
+</aside>
+<main id="main" tabindex="-1">
+  <header class="top"><span id="breadcrumb">Development / Overview</span><span id="freshness" aria-live="polite"></span></header>
+  <noscript><p class="callout">JavaScript is required to display the project data. The gallery images remain available below.</p></noscript>
+  <p id="error" class="callout" hidden></p>
+  <section id="overview" class="page" aria-label="Overview"></section>
+  <section id="roadmap" class="page" aria-label="Roadmap"></section>
+  <section id="master-league" class="page" aria-label="Master League"></section>
+  <section id="verification" class="page" aria-label="Verification"></section>
+  <section id="gallery" class="page" aria-label="Development gallery">
+    <h2>Development gallery</h2>
+    <p class="page-intro">Captured during development. These are test builds and research material, not release screenshots.</p>
+    <div class="gallery-pair">
+      <figure><a href="assets/match-2d.webp" class="capture-link"><img src="assets/match-2d.webp" alt="Early top-down match engine test with simple player markers and ball" width="2047" height="1392" loading="lazy"></a><figcaption><time datetime="2026-12-29">29 Dec 2026</time><h3>Movement and ball control</h3><p>The early test view used circles to represent players while movement, touches and kicks were being checked.</p></figcaption></figure>
+      <figure><a href="assets/match-3d.webp" class="capture-link"><img src="assets/match-3d.webp" alt="Development practice match in 3D, with animated footballers in red and blue kits" width="1792" height="1204" loading="lazy"></a><figcaption><time datetime="2027-01-02">2 Jan 2027</time><h3>Eleven-a-side in 3D</h3><p>The same project now draws a live test match in 3D. Full match flow, presentation and rules are still in development.</p></figcaption></figure>
+    </div>
+    <figure class="wide-capture"><a href="assets/ui10-research.jpg" class="capture-link"><img src="assets/ui10-research.jpg" alt="Four archived team selection and starting lineup research screens" width="1600" height="900" loading="lazy"></a><figcaption><time datetime="2027-01-02">UI-10 research archive</time><h3>Local Match and team selection</h3><p>Archived menu research captures of team and lineup selection. This montage is reference material, not a demonstration that a full match can be completed.</p></figcaption></figure>
+    <dialog id="capture-dialog" aria-label="Expanded development capture"><button type="button" id="close-capture">Close <span aria-hidden="true">×</span></button><img id="expanded-capture" alt=""><p id="capture-caption"></p></dialog>
+  </section>
+  <section id="research" class="page" aria-label="Function explorer"></section>
+  <section id="ps4-eboot" class="page" aria-label="PS4 analysis"></section>
+  <section id="external" class="page" aria-label="External references"></section>
+  <section id="changelog" class="page" aria-label="Change log"></section>
+  <footer id="footer"></footer>
+</main>
 <script type="application/json" id="summary-data">{
   "updated": "2027-01-02 04:31 UTC",
   "freshness": {
@@ -1458,4 +1514,10 @@
   "editorial_as_of": "2027-01-02",
   "source_commit": "f084de38"
 }</script>
-<script src="dashboard.js"></script><script src="research.js" defer></script><script src="ps4.js" defer></script><script src="external.js" defer></script></body></html>
+<script src="dashboard.js" defer></script>
+<script src="research.js" defer></script>
+<script src="ps4.js" defer></script>
+<script src="external.js" defer></script>
+<script src="navigation.js" defer></script>
+</body>
+</html>
