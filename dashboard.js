@@ -8,6 +8,8 @@ const n=x=>x==null?"Unavailable":Number(x).toLocaleString("en-US");
 const title=(s,t)=>s.append(el("h2",null,t));
 const tile=(v,l,sub)=>el("div","tile",null,el("strong",null,v),el("small",null,l),sub?el("small","tile-sub",sub):null);
 const STAGE_ORDER=["complete","active","partial","blocked","pending","deferred"];
+const SCOPE_LABEL={accepted:"Accepted scope",branch:"Branch work",prototype:"Prototype",study:"Study",planned:"Planned",registry:"Published register"};
+const MILESTONE_LABEL={accepted:"Accepted","accepted-open":"Accepted; obligations open","branch-built":"Built on branch","in-progress":"In progress",required:"Required",planned:"Planned",study:"Study",dependent:"Dependency",prototype:"Prototype",pending:"Pending"};
 const KIND_LABEL={runtime:"Game comparison",static:"Static reading",crossplatform:"Cross-platform",regression:"Regression",integrity:"Integrity",resume:"Save/resume",longrun:"Long run",behavioural:"Behavioural",unsupported:"Unsupported"};
 function stageOf(s){return Array.isArray(s)?{id:s[0],name:s[1],status:s[2],summary:s[3]}:s;}
 function render(d){
@@ -34,24 +36,34 @@ const hero=el("div","feature",null,
   el("figure","feature-figure",null,picture,el("figcaption",null,el("span",null,"3D practice build · 2 Jan 2027"),link("#gallery","View development captures"))));
 overview.append(hero);
 const acceptedUI=stages.find(s=>s.id==="UI")?.summary||"";
-const uiCoverage=acceptedUI.match(/counts (\d+) pages in all modes:\s*(\d+) complete,\s*(\d+) with something missing/);
+const legacyCoverage=acceptedUI.match(/counts (\d+) pages in all modes:\s*(\d+) complete,\s*(\d+) with something missing/);
+// New exports supply counts directly from the accepted interface audit. Legacy
+// exports still work during the coordinated source/frontend rollout.
+const uiCoverage=d.interface_coverage|| (legacyCoverage?{total:Number(legacyCoverage[1]),full:Number(legacyCoverage[2]),partly:Number(legacyCoverage[3])}:null);
 overview.append(el("div","stat-strip",null,
   tile(latest?n(gatePassed)+" / "+n(latest.tests_total):vt,latest?"Tests passed in latest recorded gate":"Tests passed at designated master",latest?latest.date+" · "+latest.commit+" · "+latest.tests_skipped+" skipped":v.verified_commit||"No record"),
-  tile(uiCoverage?uiCoverage[2]+" / "+uiCoverage[1]:rec.filter(s=>s.status==="complete").length+" / "+rec.length,uiCoverage?"Offline pages complete (published)":"Published reconstruction milestones complete",uiCoverage?uiCoverage[3]+" partial · excludes unaccepted work":"Defined scope, not game completion"),
+  tile(uiCoverage?n(uiCoverage.full)+" / "+n(uiCoverage.total):rec.filter(s=>s.status==="complete").length+" / "+rec.length,uiCoverage?"Offline pages complete (published)":"Published reconstruction milestones complete",uiCoverage?n(uiCoverage.partly)+" partial · excludes unaccepted work":"Defined scope, not game completion"),
   tile(n(c.port_rows_total),"Recorded implementation units","Inventory count, not a game completion percentage")));
 const streams=el("div","streams");
-const snapshotDate="2027-01-02";
-const statusRows=[
-  ["Master League", "Accepted scope", "complete", "Career progression, transfers, contracts and saves work through the menu system. Match results still use a stand-in on the accepted career path.", "Connect live match results and remaining presentation.", "Published roadmap"],
-  ["Interface", "Branch work", "active", "UI-1 to UI-10 accepted. League and Cup (UI-11) built on its branch; acceptance is pending.", "Edit mode, Become a Legend, match and presentation pages.", "2 Jan 2027"],
-  ["Match engine", "Slice D", "active", "Two computer teams can hold formation, defend and pass. Off-the-ball runs and further team decisions remain.", "Finish team thinking; then rules, restarts and full match flow in Slice E.", "2 Jan 2027"],
-  ["Graphics", "Branch work", "active", "3D match demos, stadiums, player models and materials built. Camera and player details are in progress.", "Lighting, crowd, grass, weather and picture effects.", "2 Jan 2027"],
-  ["Integration", "Prototype", "active", "The combined branch builds and the first 10 joint tests passed. A live 3D match runs in the menu window; team and menu handovers are pending.", "Local Match from team selection into 3D, then a complete match returning results.", "2 Jan 2027"],
-  ["Audio", "Study complete", "pending", "Menu audio study finished. No audio implementation has been accepted.", "Menu sounds and music, then stadium, crowd and match audio.", "2 Jan 2027"]
-];
-overview.append(el("div","section-head",null,el("h2",null,"Work in progress"),link("#roadmap","Full roadmap")),el("p","section-note","Development snapshot, 2 Jan 2027. Branch work is shown separately from the generated milestone record."+(d.updated>snapshotDate?" A newer data export exists; this snapshot is historical.":"")));
-for(const [name,state,cls,now,next,date] of statusRows){
-  streams.append(el("article","stream",null,el("div",null,null,el("h3","stream-title",name),el("span","tag "+cls,state),el("small","stream-date",date)),el("p",null,now),el("p","stream-next",null,el("b",null,"Next"),el("span",null,next))));
+const publishedDate=fr.published||(d.updated||"").slice(0,10);
+const hasWorkstreams=Array.isArray(d.workstreams)&&d.workstreams.length>0;
+// Backward compatibility: use the already-published milestone register, never
+// invent current branch states when an older export lacks the detailed records.
+const workstreams=hasWorkstreams?d.workstreams:[
+  ["career","Master League","S1b"],["interface","Interface","UI"],["match","Match engine","ME"],
+  ["integration","Integration","MD1"],["audio","Audio","AU"]
+].flatMap(([id,name,stageId])=>{
+  const stage=stages.find(s=>s.id===stageId);
+  return stage?[{id,name,status:stage.status,scope:stage.status==="complete"?"accepted":"registry",stage:"",
+    summary:stage.summary,next:"See the published roadmap.",reviewed_at:stage.reviewed_at||"",milestones:[]}]:[];
+});
+function ageDays(date){const a=Math.max(Date.parse(publishedDate)||0,Date.now()),b=Date.parse(date);return Number.isFinite(a)&&Number.isFinite(b)?Math.floor((a-b)/86400000):null;}
+function statusDate(w){const age=ageDays(w.reviewed_at);return w.reviewed_at?"Reviewed "+w.reviewed_at+(age!=null&&age>3?" · review due":""):"Review date unavailable";}
+overview.append(el("div","section-head",null,el("h2",null,"Work in progress"),link("#roadmap","Full roadmap")),
+  el("p","section-note",hasWorkstreams?"Published from the project progress register. Review dates and scopes distinguish accepted releases from branch work.":"Detailed workstream records are not yet in this export. These statuses come from the published milestone register."));
+for(const w of workstreams){
+  const label=(SCOPE_LABEL[w.scope]||w.scope)+(w.stage?" · "+w.stage:"");
+  streams.append(el("article","stream",null,el("div",null,null,el("h3","stream-title",w.name),el("span","tag "+w.status,label),el("small","stream-date",statusDate(w))),el("p",null,w.summary),el("p","stream-next",null,el("b",null,"Next"),el("span",null,w.next))));
 }
 overview.append(streams);
 const official=el("details",null,null,el("summary",null,"Latest published development report"),el("p",null,focus));
@@ -82,44 +94,20 @@ events.slice(0,3).forEach(t=>recent.append(el("article","event",null,el("time",n
 overview.append(el("div","overview-bottom",null,recent,detailsColumn));
 const road=$("roadmap");title(road,"Project roadmap");
 road.append(el("p","page-intro","Follow the individual development tracks, then consult the published milestone register for accepted scope and limitations."));
-road.append(el("h3",null,"Development tracks · snapshot 2 Jan 2027"),el("p","muted","This is a dated branch-work report, not the automatically generated acceptance register."+(d.updated>snapshotDate?" A newer data export exists.":"")));
-const trackRows=[
-  ["Interface",[
-    ["UI-1–6","Career menus, game plan and presentation foundations","Accepted"],
-    ["UI-7–10","Mods, settings, remaining career menus, Local Match menus","Accepted"],
-    ["UI-11","League and Cup","Built; acceptance pending"],
-    ["UI-12","Edit mode","Planned"],
-    ["UI-13","Become a Legend","Study first"],
-    ["UI-14–15","Match menus, training, replay and 3D presentation","Depends on engine and graphics"],
-    ["UI-16","New native-style settings","Planned"]
-  ]],
-  ["Match engine",[
-    ["A–B","Ball physics and individual movement / ball control","Accepted with open points"],
-    ["C","Opponent contact, goalkeeper and penalties","Merged; fidelity obligations open"],
-    ["D","Team thinking and off-the-ball movement","In progress"],
-    ["M10","Body physics and remaining contact discrepancies","Required before D acceptance"],
-    ["E","Restarts, fouls, offside and full match flow","Planned"]
-  ]],
-  ["Graphics",[
-    ["G0–G2","File readers, single player, 22-player view","Built; demos tested"],
-    ["G3, G5, G6","Materials, kits and stadiums","Built on graphics branch"],
-    ["G4, G8","Player details and cameras","In progress"],
-    ["G7","Lighting","Planned"],
-    ["G9","Grass, crowd, weather and effects","Planned"]
-  ]],
-  ["Audio and integration",[
-    ["Audio","Menu audio study; implementation next","Study complete"],
-    ["Integration","Combined branch and live match in menu window","Prototype; joint tests passed"],
-    ["Local Match","Chosen teams into 3D, complete match and result","Handovers and match rules pending"]
-  ]]
-];
-for(const [name,items] of trackRows) {
-  const detail=el("details","track-roadmap",null,el("summary",null,name));
-  detail.open=true;
-  for(const [id,desc,state] of items) {
-    detail.append(el("div","milestone-row",null,el("span","milestone-id",id),el("span",null,desc),el("span","milestone-state",state)));
+if(hasWorkstreams){
+  road.append(el("h3",null,"Development tracks"),el("p","muted","The same project records as the overview, including open obligations and unaccepted milestone work."));
+  for(const w of workstreams){
+    if(!Array.isArray(w.milestones)||!w.milestones.length)continue;
+    const detail=el("details","track-roadmap",null,el("summary",null,w.name),el("small","stream-date",statusDate(w)));
+    detail.open=true;
+    for(const m of w.milestones){
+      const state=(MILESTONE_LABEL[m.status]||m.status)+(m.note?" · "+m.note:"");
+      detail.append(el("div","milestone-row",null,el("span","milestone-id",m.id),el("span",null,m.description),el("span","milestone-state",state)));
+    }
+    road.append(detail);
   }
-  road.append(detail);
+}else{
+  road.append(el("p","muted","Detailed workstream milestones will appear when the project exports them."));
 }
 road.append(el("h3","registry-title","Published milestone register"));
 for(const s of stages){const detail=el("details",null,null,el("summary","line",null,el("span",null,s.id+" · "+s.name+(s.track==="research"?" (research support)":"")),el("span","tag "+s.status,s.status)),el("p",null,s.summary||""));if(s.reviewed_at)detail.append(el("p","muted","Reviewed "+s.reviewed_at));road.append(detail);}
