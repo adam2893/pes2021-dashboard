@@ -4279,7 +4279,7 @@
       "name": "Competition_Setup_BuildTeamsCompetition",
       "confidence": "guess",
       "reviewed": "no",
-      "evidence": "mode kind 7 path; reads team per (regulation, slot) from edit+0x1787A48 via 0x140ADF660, maps with MapTeam",
+      "evidence": "mode kind 7 path; reads team per (regulation, slot) from edit+0x1787A48 via 0x140ADF660, maps with MapTeam; for competition 3 played for itself it chooses eight more clubs for the knockout (IDA, stage UI-11)",
       "source": "db/seeds/competition1.tsv"
     },
     {
@@ -4975,7 +4975,7 @@
       "name": "ContinentalGroups_SortNonPlayoffFirst",
       "confidence": "probable",
       "reviewed": "no",
-      "evidence": "ML: teams not in reg 8 first, then reg 8 teams, each by club rank; else by value; contdraw24.py match",
+      "evidence": "ML: teams not in reg 8 first, then reg 8 teams, each by club rank; else by value; contdraw24.py match; outside kinds 8 to 10 by value descending (IDA, stage UI-11)",
       "source": "db/seeds/competition1.tsv"
     },
     {
@@ -6967,7 +6967,7 @@
       "name": "Competition_NextList_Helper53890",
       "confidence": "probable",
       "reviewed": "no",
-      "evidence": "association limit for a pool pick: count of the club's association among the placed clubs below the limit (tables 0x142988D00 / D30 / D80 / D90 by qual type, +1 for the given association, capped at 4 for types 0 and 1; type 1 never limits) (read 2026-11-22)",
+      "evidence": "association limit for a pool pick: count of the club's association among the placed clubs below the limit (tables 0x142988D00 / D30 / D80 / D90 by qual type, +1 for the given association, capped at 4 for types 0 and 1; type 1 never limits) (read 2026-11-22); outside the careers no place less for type 0 (IDA, stage UI-11)",
       "source": "db/seeds/competition1.tsv"
     },
     {
@@ -20443,6 +20443,310 @@
       "source": "db/seeds/ui10.tsv"
     },
     {
+      "address": "0x1412e2690",
+      "name": "Ml_Players_AgeByOne",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "every player one year older on a new year, for every kind of game but 8 (IDA, stage UI-11)",
+      "source": "db/seeds/ui11.tsv"
+    },
+    {
+      "address": "0x141268be0",
+      "name": "Competition_Cup_StagesOf",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the stages that belong to a cup played for itself, from its kick-off row's stage byte (IDA, stage UI-11)",
+      "source": "db/seeds/ui11.tsv"
+    },
+    {
+      "address": "0x1414cab50",
+      "name": "Competition_Kickoff_IsOwnStage",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "byte +0x28 of a kick-off row: whether the stage is played when the cup is played for itself; 0 for the qualifying ties of 2 and 8 (IDA, stage UI-11)",
+      "source": "db/seeds/ui11.tsv"
+    },
+    {
+      "address": "0x141583830",
+      "name": "Competition_Dates_KonamiGroups",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "dates of regulation 47 and its groups: three rows of days for one leg, six for two (IDA, stage UI-11)",
+      "source": "db/seeds/ui11.tsv"
+    },
+    {
+      "address": "0x1415838e0",
+      "name": "Competition_Dates_KonamiKnockout",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "dates of regulation 48: twelve rows of days, then those the format has (IDA, stage UI-11)",
+      "source": "db/seeds/ui11.tsv"
+    },
+    {
+      "address": "0x14155f090",
+      "name": "Competition_Entrants_WalkPool",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "pool of a KONAMI competition: under 26 shuffled and cut, else walked in a step of 5 to 14 taken by lot, filled in order, shuffled (IDA, stage UI-11)",
+      "source": "db/seeds/ui11.tsv"
+    },
+    {
+      "address": "0x140abc120",
+      "name": "OwnRules_RowsOfPage",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "rows and defaults of the page Regulations of the KONAMI League and the KONAMI Cup (IDA, stage UI-11)",
+      "source": "db/seeds/ui11.tsv"
+    },
+    {
+      "address": "0x140abb720",
+      "name": "OwnRulesPage_Open",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "page Regulations of the KONAMI League and the KONAMI Cup: numbers of teams, types (IDA, stage UI-11)",
+      "source": "db/seeds/ui11.tsv"
+    },
+    {
+      "address": "0x140adcc40",
+      "name": "ModeMenu_NextMatchText",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "League and Cup: competition, round and the two teams of the main menu (IDA, stage UI-11)",
+      "source": "db/seeds/ui11.tsv"
+    },
+    {
+      "address": "0x140add4d0",
+      "name": "ModeMenu_ReachedText",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "League and Cup: what stands there when no match is left (IDA, stage UI-11)",
+      "source": "db/seeds/ui11.tsv"
+    },
+    {
+      "address": "0x140aaccb0",
+      "name": "ModeSettingsPage_Open",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "page General Settings of League and Cup: number of users, level, time, injuries, fatigue (IDA, stage UI-11)",
+      "source": "db/seeds/ui11.tsv"
+    },
+    {
+      "address": "0x141556ab0",
+      "name": "Competition_Cup_ListOfFiles",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "first stage of a cup as the files have it, the people's teams put in for the weakest of their association or one by lot (IDA, stage UI-11)",
+      "source": "db/seeds/ui11.tsv"
+    },
+    {
+      "address": "0x141555150",
+      "name": "Competition_Entrants_EuropeanCups",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "who is drawn into the two European cups: people first, lists by value and by lot, limits of the associations (IDA, stage UI-11)",
+      "source": "db/seeds/ui11.tsv"
+    },
+    {
+      "address": "0x141553a70",
+      "name": "Competition_Entrants_AsianHalves",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "regulation 15: a western and an eastern half, people first (IDA, stage UI-11)",
+      "source": "db/seeds/ui11.tsv"
+    },
+    {
+      "address": "0x141557c20",
+      "name": "Competition_Entrants_InternationalCup",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "regulation 34: at most 16, 4, 4, 3 and 5 nations of the parts of the world, then the draw by value (IDA, stage UI-11)",
+      "source": "db/seeds/ui11.tsv"
+    },
+    {
+      "address": "0x14155e8f0",
+      "name": "Competition_Entrants_AddFromList",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "adds those not taken and not in yet up to the limit; with the flag only while the association has room (IDA, stage UI-11)",
+      "source": "db/seeds/ui11.tsv"
+    },
+    {
+      "address": "0x14155ecb0",
+      "name": "Competition_Entrants_MergeByValue",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "merges a list into one sorted by value descending (IDA, stage UI-11)",
+      "source": "db/seeds/ui11.tsv"
+    },
+    {
+      "address": "0x1415560f0",
+      "name": "Competition_Entrants_LimitIndex",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "which row of association limits a regulation uses (IDA, stage UI-11)",
+      "source": "db/seeds/ui11.tsv"
+    },
+    {
+      "address": "0x141559100",
+      "name": "Competition_CupGroups_OfEurope",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "groups of regulation 3 from the files (IDA, stage UI-11)",
+      "source": "db/seeds/ui11.tsv"
+    },
+    {
+      "address": "0x141558f20",
+      "name": "Competition_CupGroups_OfAsia",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "groups of regulation 15 from the files (IDA, stage UI-11)",
+      "source": "db/seeds/ui11.tsv"
+    },
+    {
+      "address": "0x141559450",
+      "name": "Competition_CupGroups_FromFiles",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "list of a cup's groups: for each group regulation the four teams of its own entry list (IDA, stage UI-11)",
+      "source": "db/seeds/ui11.tsv"
+    },
+    {
+      "address": "0x14150b6a0",
+      "name": "Competition_EntryList_ByOrder",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "puts the team with order i + 1 at place i, else an invalid one (IDA, stage UI-11)",
+      "source": "db/seeds/ui11.tsv"
+    },
+    {
+      "address": "0x141344d70",
+      "name": "Competition_EuropeanKnockout_Entrants",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "into regulation 6: two of each group of 5, then the third of regulation 3 or eight more clubs (IDA, stage UI-11)",
+      "source": "db/seeds/ui11.tsv"
+    },
+    {
+      "address": "0x140b31840",
+      "name": "CupGroupsPage_Fill",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "page with the groups of a cup before it begins: as the files have them, or by lot (IDA, stage UI-11)",
+      "source": "db/seeds/ui11.tsv"
+    },
+    {
+      "address": "0x140b309b0",
+      "name": "CupGroupsPage_Random",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "button Random of that page (IDA, stage UI-11)",
+      "source": "db/seeds/ui11.tsv"
+    },
+    {
+      "address": "0x140ab5ed0",
+      "name": "CupTreePage_Fill",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "page with the tree of a cup before it begins (IDA, stage UI-11)",
+      "source": "db/seeds/ui11.tsv"
+    },
+    {
+      "address": "0x14155efd0",
+      "name": "Competition_Draw_AsianGroups",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "regulation 15 outside the careers: the same choice by halves once more over the 32 chosen (IDA, stage UI-11)",
+      "source": "db/seeds/ui11.tsv"
+    },
+    {
+      "address": "0x141559910",
+      "name": "Competition_Draw_KonamiKnockout",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "regulation 48: winners and runners-up of groups, the others by value, into the places of the size (IDA, stage UI-11)",
+      "source": "db/seeds/ui11.tsv"
+    },
+    {
+      "address": "0x141508490",
+      "name": "TeamGroup_AddJapanese",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "entry lists 40 and 41, in the Japanese edition only (IDA, stage UI-11)",
+      "source": "db/seeds/ui11.tsv"
+    },
+    {
+      "address": "0x141554cf0",
+      "name": "Competition_IsInAsianHalf",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "half 0: eight eastern associations; half 1: none and five western ones (IDA, stage UI-11)",
+      "source": "db/seeds/ui11.tsv"
+    },
+    {
+      "address": "0x1415481b0",
+      "name": "Schedule_PersonPlaysOnToday",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "asks for an open match of today, same regulation, with a person's team (assembly, stage UI-11)",
+      "source": "db/seeds/ui11.tsv"
+    },
+    {
+      "address": "0x1412f1c40",
+      "name": "CmnLotCheck_Decide",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the page of a draw between two days: a cup's mode 9 with the Asian cup before its quarter-finals, or calendar event 40 today (assembly, stage UI-11)",
+      "source": "db/seeds/ui11.tsv"
+    },
+    {
+      "address": "0x141546960",
+      "name": "Competition_Competitions_AllComplete",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "every regulation of the live table with +0x304 bit 8 is complete (0x141546860); asked for \"a cup is over\"",
+      "source": "db/seeds/ui11.tsv"
+    },
+    {
+      "address": "0x140afa480",
+      "name": "DrawPage_Construct",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "constructor of the page that shows the four quarter-finals of the AFC Champions League after the draw (package matchListAcl for competition 8)",
+      "source": "db/seeds/ui11.tsv"
+    },
+    {
+      "address": "0x140afb320",
+      "name": "DrawPage_FillTies",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "fills the draw page: title with the name of the round without a leg, four ties without results",
+      "source": "db/seeds/ui11.tsv"
+    },
+    {
+      "address": "0x14151e560",
+      "name": "Draw_ClubAmongQuarterFinalists",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "whether the person's club is among the eight of the drawn quarter-finals; read for the League's page on the day of calendar event 40",
+      "source": "db/seeds/ui11.tsv"
+    },
+    {
+      "address": "0x140ca3b00",
+      "name": "MatchDayResults_Construct",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "constructor of the page of results after a round; takes the package matchListAcl when the mode's own competition is 8",
+      "source": "db/seeds/ui11.tsv"
+    },
+    {
+      "address": "0x140cabae0",
+      "name": "MatchFromSchedule_Construct",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "constructor of the list of a round's matches opened from the schedule; takes matchListAcl when the match's competition is 8",
+      "source": "db/seeds/ui11.tsv"
+    },
+    {
       "address": "0x140aaf4a0",
       "name": "TopModeSelect_CreateObject",
       "confidence": "probable",
@@ -24031,15 +24335,15 @@
       "name": "TeamGroup_ListForWheel",
       "confidence": "probable",
       "reviewed": "no",
-      "evidence": "leagues of the kick-off table and the groups of clubs without a league (stage UI-4, 2026-12-30)",
+      "evidence": "leagues of the kick-off table and the groups of clubs without a league (stage UI-4, 2026-12-30); the mode Cup has a list of its own for each cup (IDA, stage UI-11)",
       "source": "db/seeds/ui4.tsv"
     },
     {
       "address": "0x1414cac20",
-      "name": "Competition_RegulationTypeOf",
+      "name": "Competition_League_ListEntryKeys",
       "confidence": "probable",
       "reviewed": "no",
-      "evidence": "type of a regulation (stage UI-4, 2026-12-30)",
+      "evidence": "lists the entry keys of the league regulations (periods 1, 6, 11), of all or one confederation; earlier named as the type of a regulation, which was wrong (IDA, stage UI-11)",
       "source": "db/seeds/ui4.tsv"
     },
     {
@@ -44428,6 +44732,11 @@
       "date": "2027-01-02",
       "title": "matches outside the career, and the match day of a career (stage UI-10, Tracks B and C; UI-A1, UI-A2, UI-A3, UI-P11)",
       "body": "Gameplay: \"Local Match\", \"UEFA EURO 2020\" and \"Random Selection Match\" lead by buttons from the main menu to kick-off and back with a result. A career's match day opens the same match menu, with the weather, hour, pitch and grass the original draws for it. The own team of a career can be saved and chosen as an opponent. The match itself is still decided by the stand-in (placeholder PH-1). Windows executable 1.01.00 by IDA; the running lab copy as the check. Everything here is **probable** unless it says otherwise.\n\n- **Sides (static; seen with one controller).** The main controller stands at home or away, never in the middle; a guest comes in in the middle (0x140C67BE0, 0x140C67970). One coach a side, at most, and no one joins a side that has one (0x140ABF900). Confirm is refused while another controller than the main one presses it (0x140ABFA40).\n- **Teams (0x140AEB8E0; seen).** Groups and teams stand in the order of the game's files, with the champions' cup of Asia, the classic teams and \"User Data\" among them. \"Random\" draws a group evenly, then a team of it evenly, never the one in focus and never from \"User Data\" (0x140C94860). The last pair is remembered for the three modes together (0x140AEBD40, 0x14150E890).\n- **Match menu (0x140AA7940, 0x140AA90A0).** Seven entries, \"Kick Off\" first; \"Return\" asks. The ten latest grounds and balls are remembered (0x1414E1550, 0x1414E1480).\n- **What \"Random\" becomes at kick-off (0x140C4F840).** Season and hour even; sky fine in 70 of 100, otherwise rain of an even strength, in winter snow instead every second time; no snow where the ground cannot have it (0x14151D900), fine weather under a roof (0x14151D8C0); pitch and grass one of three each.\n- **Strips (0x1415296D0).** The first pair whose first colours lie further apart than 32 wins, in a distance of colours made in Lab space (0x141522790, 0x14152A3B0), the home team's strips outside; else the best pair. Four pairs seen in the lab agree.\n- **Random Selection (0x141561090).** A side whose four categories are all \"Any\" draws from everybody, otherwise from the union of the named ones (0x140AE4860). Each side first gets one of the ten best players left, then 21 by position groups with quotas 2, 3, 2, 2, 3, 2, 2, 3, 2, each a pick by a normal distribution over the sorted group (mean 0.15, spread 0.36; 0x141587180), then the rest where the squad is weakest: 24 in all. Before it, the two pools are checked for enough players and goalkeepers (0x141560050).\n- **Trades (0x1414D5170).** The target changes sides unless the other protected it, for the player the other did not want. The computer takes its target by the largest gain over its own and loss of the other eleven (0x1415604A0).\n- **Save Team Data (0x140ACBC70; seen).** The saved file brings the club's whole squad and tactics into Local Match. Our file holds the whole career, not the original's record; its player check is read in part.\n- **Weather of a career's match (0x14154F670).** One draw of the career's own generator against the shares of the month in one of 28 kinds of climate (0x142987110), chosen by the home team's league (0x142987A40). Always fine under a roof, in tournaments of nations and in finals. In South America July and August matches draw once more whether it is winter (0x14154F4F0).\n- **The weather draw is made for the manager's match when he plays it himself.** Since this stage such a career therefore takes one more draw on those South American days than before; careers without a person are unchanged. Whether the original makes that draw also for a match it simulates for him is not read (S1b-M9).\n- **Game tips (0x140E4A910).** One of 253 texts (0x1434C2594) for twelve seconds each; a tip never follows itself. The list's builder is not read.\n- **Rematch (0x1404DD7F0; seen).** After a match outside the career: again, game plan, or the top menu, without a question.\n- **Live update (confirmed, seen).** \"Yes\" shows two messages without the game's server, that the service cannot be reached and that the data cannot be used, and goes on to the teams.\n- **Loading ring (confirmed, one capture and six pictures).** The program draws it from two named parts of the common texture, 54 pixels about (169, 950), one turn a second. It stands still while the machine is busy; ours always turns.\n- **Grey buttons (confirmed, seen).** The focus stands on \"General Settings\" in a career's match menu and on \"Replay\" in the pause menu, though neither can be taken.\n- **Corrected.** A cup of one match has no name for its round; the results page showed \"[text 0]\" there and now leaves the strip empty. The original's page on such a day was not seen.\n- **Corrected.** In the career's menu the two entries \"Participant Settings\" and \"Proceed to Match in Coach Mode\" had changed places in the port.\n\n**Not known:** how a player's form is drawn when \"Condition\" is \"Random\"; in which order the original lists a drawn squad and which shirt numbers it gives (the port's order follows one lab picture); when the badge of a competition stands between the teams (the port follows what was seen); how long a loading page stands.\n\n**Cross-platform coverage.** Windows only: the pages, the draw's rule and the lab copy belong to the same PC program, and every rule above could be read or seen there; the PS4 program was not asked."
+    },
+    {
+      "date": "2027-01-02",
+      "title": "League and Cup as modes of their own (stage UI-11, Tracks B and C; UI-A4, UI-A5)",
+      "body": "Gameplay: \"League\" and \"Cup\" lead by buttons from the main menu through the choice of the competition, its rules where they are free, the general settings, the teams and the draw to a menu of their own, and from there match by match to the champion or the cup winner. The competition code is the careers'. The match itself is still decided by the stand-in (placeholder PH-1). Windows executable 1.01.00 by IDA; the running lab copy as the check. Everything here is **probable** unless it says otherwise.\n\n- **Kinds of mode.** The mode table gives League kind 8 and every cup kind 7 (Master League 9, Become a Legend 10). A League with one person holds every competition of the world, with several people only those of the chosen country, without promotion and relegation (0x141264880). A Cup holds its own competition only.\n- **A day.** Both use the career's day driver; the parts of a career stand behind the kind. No transfers, money, growth, objectives or manager's mails. Injuries run only when they are switched on, loss and recovery of stamina likewise; condition always. A cup has no calendar slots: its rounds are season events, and the year of an event is ignored. The calendar of a League stops on events of kinds 8 and 9 by the flags of the event table (0x141575A90), which is why it stops neither on 30 December nor on 26 July; seen in the lab.\n- **Dates of the KONAMI Cup.** Groups in three or six rounds (0x141583830), the knockout in twelve rows from day 30 on (0x1415838E0). A KONAMI League uses the calendar of the big leagues; with more than twenty teams the rounds from the 38th on have no date.\n- **Who takes part.** The pool is made from the entry lists of the competition; teams with fewer than eleven players are left out; people's teams go in first (0x141556200). For a KONAMI competition the pool is walked from a start drawn once (0x14155F090). The licensed cups have rules of their own: the two European club cups by limits for each association (0x141555150, 0x1415560F0, 0x14155E8F0, 0x14155ECB0), Asia in two halves (0x141553A70, 0x141554CF0), the International Cup with at most 16, 4, 4, 3 and 5 teams of the five parts of the world (0x141557C20).\n- **Groups as in the files.** The draw page opens with the groups of the game's files for UEFA EURO 2020 and the AFC Champions League (0x140B31840, 0x141556AB0, 0x141559450). A person's team that is not among them replaces the weakest team of its own association, otherwise one by lot. Empty places of the EURO are filled by lot. \"Random\" draws anew (0x140B309B0). The replacement marks a place as used by the number of the place instead of its position in the list of free places; this fault of the original is kept.\n- **Draws.** KONAMI Cup knockout after groups: group winners of people, their runners-up, then the computer's teams by value (0x141559910). Asia: groups of the west and of the east, each shuffled (0x14155EFD0).\n- **Second cup after the groups.** In the European Masters Cup played alone eight clubs come into the knockout from outside: clubs of the European first leagues by value from the thirteenth on (0x141344D70, 0x14126BE60).\n- **The list of teams.** Each cup offers only the leagues or nations that may take part in it (0x141509DC0).\n- **Several people on one day.** After a match the program asks whether a match of the same competition with a person's team is still open today (0x1412EDDA0, 0x1415481B0). If so the menu follows at once; the results and the table come after the last of them. At the end of a season a league with several people shows its last table before the promotions (0x1412FC6B0); with one person that step leads to a page no code creates, so nothing is missing there. **probable** (assembly), not seen running.\n- **Quarter-finals of the AFC Champions League.** In that Cup, before a person's first leg, a page shows who was drawn together (0x1412F1C40, the page 0x140AFA480 to 0x140AFB320); in a League on the day of the calendar's event 40, when the person's club is among the eight (0x14151E560). The round's name, four ties without results, \"Next\". Of the twelve pages between two days that the Master League never shows, this is the only one League and Cup can reach; the conditions of all twelve were read.\n- **Lists of matches in the look of the AFC Champions League.** The same movie (`matchListAcl`) also carries the results after a round when that Cup is the mode played (0x140CA3B00), and the schedule's list of a round of this competition in every mode, careers too (0x140CABAE0). The page for results in a career stays the usual one.\n- **The end.** A cup stays in its menu with the place reached (0x140ADD4D0); \"Forward Time\" is grey. A League goes on with the next season.\n- **A drawn knockout carries the mark \"has its teams\" (confirmed by captures; our fault, found 2027-01-02).** `Competition_Competitions_AllComplete` (0x141546960) asks every regulation with +0x304 bit 8 whether it is complete; a cup is over when all are. Six captures of careers show the mark, the number of teams and the number of rounds on the knockouts of the group competitions from the draw on: September and November 2022 regulations 10 and 16 with 16 teams and 4 rounds while 4 and 6 are empty, January 2023 regulation 4 with 16 and 4 and regulation 6 with 32 and 5 while 10 and 16 are empty (`private-reference/ui11/dev/regflag.py`). The port drew the knockouts without the mark, so every licensed cup with groups was over on the last day of the groups; only the KONAMI Cup was not. League and Cup mark them now and clear them at the turn of a season; the careers keep their stored words until the next migration (S1b-M10). `licensed_cups` now demands that every match of every cup is played. Cross-platform: none needed, the captures are the Windows game's.\n- **The laws of the nine licensed cups, held by a test (rules static and from captures, probable; the run of the port).** The flags of the knockouts in the original's memory (capture of September 2022): penalties everywhere; extra time in regulations 4, 6, 16, 35, 42, 45 and 46, not in 10 and 43; goals away count in 4, 6, 10 and 16, after extra time as well in 4 and 6 only; a match for the third place in 35, 43, 45 and 46. Fixed beside the flags (`Competition_Tie_HasExtraTime` 0x14151C130, read again with the decompiler): the final of regulation 43 has extra time, and so has the second leg of a final of 10 or 78. The South American club final is one match here, so it goes from 90 minutes to penalties. The port lacked the case of 43: added for League and Cup, for careers with the next migration (S1b-M11). `licensed_cups` plays each cup six times (the files' teams, then five draws by lot) and checks every group (who meets whom and how often, who goes through, the best third ones), every round (number of ties, legs, order of days, who takes part: the winners of the round before and nobody else), the halves of the Asian cup, the match for the third place, and the winner of each tie worked out a second time from the goals alone. Every way a tie can end has to come up at least once. Found on the way: the stored last champion of a cup with a third-place match is that match's winner (S1b-M12, no reader today).\n\n**Compared draw by draw with captures of the original:** the menu at the end of a league season (all 124 draws the same, 0.05 pixels apart at most); the general settings in the mode, the menus of three cups, the draw pages of four cups and the bracket after a round, where only teams, results and one setting differ.\n\n**Seen in the lab:** both modes from choice to end with the KONAMI competitions, two participants up to the first match, and the draw pages and menus of seven licensed cups.\n\n**Not read or not seen:** rows UI-L2 to UI-L4 of the register.\n\n**Cross-platform coverage.** Windows only: the functions are ordinary code and the lab copy answers the rest; the PS4 program was not asked."
     }
   ]
 }

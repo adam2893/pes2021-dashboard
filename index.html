@@ -59,7 +59,7 @@
   <footer id="footer"></footer>
 </main>
 <script type="application/json" id="summary-data">{
-  "updated": "2027-01-02 12:45 UTC",
+  "updated": "2027-01-02 15:11 UTC",
   "freshness": {
     "published": "2027-01-02",
     "editorial_reviewed_at": "2027-01-02",
@@ -69,16 +69,16 @@
   },
   "headline": {
     "stages": {
-      "deferred": 0,
-      "blocked": 0,
       "pending": 1,
-      "complete": 8,
+      "deferred": 0,
       "active": 2,
+      "blocked": 0,
+      "complete": 8,
       "partial": 0
     },
-    "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: The Master League's menus are now complete except for what needs 3D figures, sound or the match itself: the manager chooses a national team's squad by hand, and the career's menu tells up to eight news stories at every stop, with the original's texts, order and followers. All tests pass, the reference careers are unchanged and the project owner's tests passed. Matches outside a career go through the original's menus as well, though a stand-in still decides them; League and Cup as modes of their own are in work. Beside them the match engine goes on with the computer's decisions.."
+    "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: Every way of playing the game outside a career except the player's own career and training can now be started from the original's menus on the Mac: single matches, the match between two drawn squads, and, newly built, League and Cup with all their competitions, several people and saves of their own. League and Cup are accepted after the project owner's test and a full check. The match itself is still decided by a simple stand-in until the match engine is ready; level, minutes and cards therefore change nothing yet. Beside it the match engine goes on with the computer's decisions, and the graphics with players and stadiums. Next in the menus come music and sounds, then the editor.."
   },
-  "focus": "The Master League's menus are now complete except for what needs 3D figures, sound or the match itself: the manager chooses a national team's squad by hand, and the career's menu tells up to eight news stories at every stop, with the original's texts, order and followers. All tests pass, the reference careers are unchanged and the project owner's tests passed. Matches outside a career go through the original's menus as well, though a stand-in still decides them; League and Cup as modes of their own are in work. Beside them the match engine goes on with the computer's decisions.",
+  "focus": "Every way of playing the game outside a career except the player's own career and training can now be started from the original's menus on the Mac: single matches, the match between two drawn squads, and, newly built, League and Cup with all their competitions, several people and saves of their own. League and Cup are accepted after the project owner's test and a full check. The match itself is still decided by a simple stand-in until the match engine is ready; level, minutes and cards therefore change nothing yet. Beside it the match engine goes on with the computer's decisions, and the graphics with players and stadiums. Next in the menus come music and sounds, then the editor.",
   "areas": [
     {
       "name": "Standard career creation",
@@ -172,14 +172,14 @@
     {
       "name": "Original menu runtime",
       "status": "mixed",
-      "text": "Original menu screens are built from the player's own files, drawn by the graphics card and operated with keyboard or controller. A whole career can be played with them: its start, the running of the club, the game plan, results, and the turn of a season.",
-      "why": "The rules for placing the parts of a screen, for text and for moving between choices are reconstructed and compared with recorded pictures of the running original. Counted over all game modes, 572 offline pages belong to the goal: 157 are complete, 29 lack something and 386 are missing. Most of what works belongs to the Master League; League, Cup, training, the player career and the editor are missing. Sound, films and 3D figures are missing everywhere.",
-      "implemented": "Layouts, plates, pictures, fonts, texts, masks, blur and movements; the main menu and its language settings; a new career from the first page; the career's menu with mail, schedule, tables, squad and results; negotiations, search, scouting, training and money; the game plan; the database pages; help; saving by hand and by itself; promotion, relegation and the team of the season; the squad of a national team by hand; the news report with its stories, pictures of clubs and followers; comments of the sports director and the diary; the menus of single matches, of the European Championship and of the Random Selection Match. Changes made by the community: layouts, fonts, pictures and languages from folders beside the game, with an order, a list of conflicts and a report of what is not understood.",
+      "text": "Original menu screens are built from the player's own files, drawn by the graphics card and operated with keyboard or controller. A whole career can be played with them, and so can single matches, a league season and a cup.",
+      "why": "The rules for placing the parts of a screen, for text and for moving between choices are reconstructed and compared with recorded pictures of the running original. Counted over all game modes, 572 offline pages belong to the goal: 185 are complete, 35 lack something and 352 are missing. What is missing is the editor, the player career, training, and everything that needs the match, 3D figures, films or sound.",
+      "implemented": "Layouts, plates, pictures, fonts, texts, masks, blur and movements; the main menu and its language settings; a new career from the first page; the career's menu with mail, schedule, tables, squad and results; negotiations, search, scouting, training and money; the game plan; the database pages; help; saving by hand and by itself; promotion, relegation and the team of the season. Changes made by the community: layouts, fonts, pictures and languages from folders beside the game, with an order, a list of conflicts and a report of what is not understood. National squads, the news report, single matches with the match menu, the match between drawn squads, and League and Cup from the choice of the competition to the end.",
       "static": "Formats and rules read from the original files and program.",
       "runtime": "The parts of more than 100 recorded pictures have their counterparts in ours within one pixel, apart from named exceptions. A transfer window played by buttons gave exactly the same career as the same steps typed as commands, at 58 of 58 points.",
       "uncertainties": "Pages nobody recorded, such as the offers of national teams; Japanese and Chinese line breaks; windows of another shape than 16:9; a real controller.",
       "blocked": "",
-      "next": "League and Cup as modes of their own (UI-11) are in work; then the editor's data (UI-12).",
+      "next": "Music and sounds of the menus, then the editor (UI-12). Later, menus the original does not have shall look and work like its own (UI-16, registered only).",
       "verification": [
         "runtime",
         "static"
@@ -628,7 +628,7 @@
       "id": "UI",
       "name": "Original interface",
       "status": "active",
-      "summary": "Ten stages are finished: a whole career can be played through the original's menus with keyboard or controller, with the original's movements between pages, its help, its languages, its settings, its news report and the national teams; changes made by the community are read from folders beside the game. A comparison of the whole offline interface counts 572 pages in all modes: 157 complete, 29 with something missing, 386 still to come. Single matches go through their menus, with a stand-in for the match; League and Cup, the editor and the player career follow. The match itself, 3D figures and sound come from stages of their own.",
+      "summary": "Eleven stages are finished, the last one League and Cup. A whole career, single matches, a league season and a cup can be played through the original's menus with keyboard or controller. Of 572 offline pages in all modes 185 are complete, 35 have something missing and 352 are missing; most of these wait for the match, 3D graphics or sound, the others belong to the editor and the player career.",
       "reviewed_at": "2027-01-02",
       "track": "reconstruction"
     },
@@ -644,8 +644,8 @@
       "id": "AU",
       "name": "Original audio",
       "status": "pending",
-      "summary": "Registered on 29 December 2026, not begun: menu sounds, music, commentary, crowd and the sounds of play, from the player's own game files and with the original's timing. The formats are only located so far.",
-      "reviewed_at": "2026-12-29",
+      "summary": "Not begun. The study of the menus' part is done: menu sounds and songs of the player's own game files can be decoded, and the way the original chooses them is read. Building the menus' part is the next work; crowd, commentary and the sounds of play come later, on the same sound system.",
+      "reviewed_at": "2027-01-02",
       "track": "reconstruction"
     },
     {
@@ -1225,10 +1225,15 @@
       "date": "2027-01-02",
       "title": "Single matches through the original's menus",
       "text": "Outside a career the project now offers Local Match, the European Championship and the Random Selection Match with their teams, sides, strips, grounds, game plans and the draw and exchange of players, and a career's match day opens the same menu as the original. The match itself is still decided by a stand-in, and the page says so; the choices of ground, strip and camera do not change it yet. All tests pass and the project owner's test passed."
+    },
+    {
+      "date": "2027-01-02",
+      "title": "League and Cup accepted",
+      "text": "Both modes can be played through the original's menus from the choice of the competition to its end, with several people and saves of their own. The match itself is still decided by a stand-in. All checks passed and existing careers give the same results as before."
     }
   ],
   "counts": {
-    "named_addresses": 4487,
+    "named_addresses": 4525,
     "tests": 0,
     "port_rows_total": 850,
     "port_rows_by_status": {
@@ -1241,7 +1246,7 @@
       "exact": 381,
       "behavioural": 469
     },
-    "findings_entries": 535,
+    "findings_entries": 536,
     "ps4_named_function_records": 229
   },
   "verification": {
@@ -1252,8 +1257,8 @@
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "clean-rerun",
-    "master_commit": "ea0b8343",
-    "commits_since_verified": 28,
+    "master_commit": "3befb9ee",
+    "commits_since_verified": 29,
     "master_is_verified": false,
     "code_changed_since_verified": true,
     "fresh": {
@@ -1266,6 +1271,20 @@
       "unsupported_classes": "n/a"
     },
     "recent": [
+      {
+        "date": "2027-01-03",
+        "kind": "gate",
+        "commit": "963a225f",
+        "baseline": "AG10",
+        "tests_total": "283",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "SAME",
+        "inputs": "unchanged",
+        "note": "UI-11 (League and Cup) with the master of 2 January. The run before it, s169a, was equally green, but its input check took a word of a tool for a folder; repeated in full after that repair"
+      },
       {
         "date": "2027-01-02",
         "kind": "gate",
@@ -1475,20 +1494,6 @@
         "resume": "SAME",
         "inputs": "not compared",
         "note": "Stage S1E-4 (coach tactics and set-piece takers), first candidate: FAILED and stopped. Two tests failed: a comparison of teams before the step that fills their tactics did not list the two new fields as filled later, and the new command of the career program had no test script. Main, idle, career defaults, resume and three scripted careers were identical to ag10, fd11 and ia2ag10; the careers with changes of post were stopped before their end. Both causes repaired in the next commit"
-      },
-      {
-        "date": "2026-12-28",
-        "kind": "gate",
-        "commit": "970e5b53",
-        "baseline": "AG10",
-        "tests_total": "225",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "SAME",
-        "inputs": "one file added",
-        "note": "Stage UI-1 (layout player for original menu screens), candidate, not merged. Main, idle, career defaults, resume and three scripted careers identical to ag10, fd11 and ia2ag10; the four careers with changes of post identical to mp5, uninterrupted and reloaded. The pass ended with a report of changed inputs: a save sample of the next version was put into the samples folder while it ran, 22 minutes after the tests had ended; without that file all inputs are identical, and the tests of this commit do not open it"
       }
     ],
     "configurations": 1
@@ -1512,7 +1517,7 @@
     }
   ],
   "editorial_as_of": "2027-01-02",
-  "source_commit": "ea0b8343",
+  "source_commit": "3befb9ee",
   "workstreams": [
     {
       "id": "career",
@@ -1548,10 +1553,10 @@
       "id": "interface",
       "name": "Interface",
       "status": "active",
-      "scope": "branch",
-      "stage": "UI-11",
-      "summary": "UI-1 to UI-10 accepted. League and Cup (UI-11) built on its branch; acceptance is pending.",
-      "next": "Edit mode, Become a Legend, match and presentation pages.",
+      "scope": "accepted",
+      "stage": "UI-12",
+      "summary": "UI-1 to UI-11 accepted. In League and Cup, level, minutes and cards act only once the match engine is joined.",
+      "next": "Edit mode (study begun), Become a Legend, match and presentation pages.",
       "reviewed_at": "2027-01-02",
       "milestones": [
         {
@@ -1569,14 +1574,14 @@
         {
           "id": "UI-11",
           "description": "League and Cup",
-          "status": "branch-built",
-          "note": "Acceptance pending"
+          "status": "accepted",
+          "note": ""
         },
         {
           "id": "UI-12",
           "description": "Edit mode",
           "status": "planned",
-          "note": ""
+          "note": "Order of original data, mods, edit data and saves is proposed"
         },
         {
           "id": "UI-13",
@@ -1745,12 +1750,12 @@
   ],
   "interface_coverage": {
     "total": 572,
-    "missing": 182,
-    "partly": 29,
-    "graphics": 106,
+    "partly": 35,
+    "missing": 148,
     "excluded": 95,
     "match": 98,
-    "full": 157
+    "graphics": 106,
+    "full": 185
   }
 }</script>
 <script src="dashboard.js" defer></script>
