@@ -19659,6 +19659,790 @@
       "source": "db/seeds/ui1.tsv"
     },
     {
+      "address": "0x140aa90a0",
+      "name": "MatchMenu_SetEntryFlags",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "which of the seven entries can be used; in a career \"General Settings\" cannot (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140aa7940",
+      "name": "MatchMenu_OnEntry",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the entry taken: Strip, Stadium, Kick Off, Game Plan, General Settings, Camera Settings, System Settings (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140aa7860",
+      "name": "MatchMenu_OnReturn",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the question before the menu is left (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140aa95b0",
+      "name": "MatchMenu_SetTeam",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "name and emblem of one side (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140aa93d0",
+      "name": "MatchMenu_SetCaptains",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the two captains' figures (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140aa9750",
+      "name": "MatchMenu_SetCoachMarks",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the coach's mark of each side (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140aa9960",
+      "name": "MatchMenu_UpdateElevens",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the two lists of eleven men, twice a second (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140aa7e20",
+      "name": "MatchMenu_InitSettings",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the user's last ground, ball and rules, as far as the match allows them (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140aa6430",
+      "name": "MatchMenu_ListCupGrounds",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the six grounds of UEFA EURO 2020 and \"Random\" (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140aa6860",
+      "name": "MatchMenu_ListGrounds",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the list of grounds: the file's first group, two more, \"Random\", the home club's own (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140ab8500",
+      "name": "StadiumSettings_Init",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the page \"Stadium\": its rows, the first values and what the match fixes (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140ab8f20",
+      "name": "StadiumSettings_SetRowFlags",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "which rows can be changed (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140ab9160",
+      "name": "StadiumSettings_ListWeather",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the season and weather words a ground and a fixture allow (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140ab9e40",
+      "name": "StadiumSettings_WriteBack",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "what the page shows goes to the match when it closes, except the barred rows (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140aba130",
+      "name": "StadiumSettings_FitPitch",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "how wet the pitch is follows the weather (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140aba450",
+      "name": "StadiumSettings_FitGrass",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "one ground has a fixed length of grass (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140aba5d0",
+      "name": "StadiumSettings_SetSigns",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the five weather pictures beside the ground (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140aba830",
+      "name": "StadiumSettings_OnGround",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "another ground: its weather words and grass (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140c4f0f0",
+      "name": "MatchSetup_KickOff",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "what is left open is settled when a match begins; a career keeps the grass and the pitch of the own ground (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140c4f840",
+      "name": "MatchSetup_SettleFriendly",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the same for a match outside a career: ground, season, hour, weather, pitch, grass and ball by chance (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140c4edc0",
+      "name": "MatchSetup_RememberFriendly",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the ground, the ball and the rules go into the user's last settings (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x1414e1480",
+      "name": "SystemData_AddBall",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the ball played with last, the latest first, ten of them (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x1414e1550",
+      "name": "SystemData_AddGround",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the ground played on last, the latest first, ten of them (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x1414c1450",
+      "name": "MatchSettings_Init",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the usual settings of a match (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x1414c0b50",
+      "name": "MatchSettings_GetCondition",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the condition chosen for one side (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x1414c1310",
+      "name": "MatchSettings_GetStrip",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the strip of one side (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x1414c2010",
+      "name": "MatchSettings_SetStrip",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the strip of one side is set (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x1414e0f40",
+      "name": "StadiumList_Order",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the order of the list of grounds (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140ea90f0",
+      "name": "StadiumOrder_Build",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the grounds of a group in the file's order (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140ea9240",
+      "name": "StadiumOrder_Get",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "one place of that order (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140ea8dc0",
+      "name": "BallList_ForCompetition",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the balls that can be chosen in a competition (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140ea8fc0",
+      "name": "BallList_Regulation",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the competition whose balls are meant (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140ea93c0",
+      "name": "BallList_Get",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the balls of a condition; in UEFA EURO 2020 its own one (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140ea8f40",
+      "name": "BallList_Name",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "a ball's name (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140ea9000",
+      "name": "BallList_Random",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "one of the balls by chance (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x1412eaa00",
+      "name": "CupDesign_Begin",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the match is one of UEFA EURO 2020: design, regulation and music (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140e51150",
+      "name": "SoundManager_GetInstance",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the object named SoundManager (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140e51200",
+      "name": "SoundManager_SetMenuMusicKind",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "which music the menus play (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x1412f6d00",
+      "name": "ProcessModeInit_Run",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the flags of a mode as it begins; lets a career open the page \"Stadium\" (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x14151d8c0",
+      "name": "Stadium_IsRoofed",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "no rain and no snow there (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x14151d900",
+      "name": "Stadium_CanHaveSnow",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "snow can lie there (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x14154f4f0",
+      "name": "ML_UserMatch_IsWinter",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "whether the day's season is winter, by the part of the world and the month (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x14154f8f0",
+      "name": "ML_UserMatch_IsHourFixed",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "whether the competition fixes day or night (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140aaafd0",
+      "name": "StripSelect_Construct",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the page \"Strip\" (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140aab0d0",
+      "name": "StripSelect_Init",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the strips of both sides in order (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140aab780",
+      "name": "StripSelect_Previous",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the strip before (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140aab840",
+      "name": "StripSelect_Next",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the next strip (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140aab900",
+      "name": "StripSelect_SetColour",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the colour shown for a strip (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140aabe30",
+      "name": "StripSelect_Count",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "how many strips a side has (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140aabb20",
+      "name": "StripSelect_WriteBack",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "both strips go to the match (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x1415296d0",
+      "name": "Strips_ChooseApart",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the two strips that stand ready: the first pair that differs enough (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x14152b910",
+      "name": "Strips_ListOfTeam",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "a team's strips by their order (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x14152bf10",
+      "name": "Strips_PairDistance",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "how different two strips look (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x141522790",
+      "name": "Colour_ToLab",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "a colour in the Lab space (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x14152a3b0",
+      "name": "Colour_Distance",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the distance of two colours, damped for like hues (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140c67970",
+      "name": "SideSelect_MovePad",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "a controller goes to the other side, where it may (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140c68500",
+      "name": "SideSelect_ToggleCoach",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "a controller as a coach, one a side (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140c67ad0",
+      "name": "SideSelect_SideOfPad",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the side a controller plays for (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140c67be0",
+      "name": "SideSelect_PlacesOfPad",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "two places for the main controller, three for a guest (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140c682b0",
+      "name": "SideSelect_IsConnected",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "whether a controller is there (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140c68260",
+      "name": "SideSelect_IsMain",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "whether it is the main one (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140abf820",
+      "name": "SideSelect_RoomForThree",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "whether a side has fewer than three (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140abf890",
+      "name": "SideSelect_RoomForOne",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "whether a side has nobody (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140abf900",
+      "name": "SideSelect_HasCoach",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "whether a side has a coach (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140abfa40",
+      "name": "SideSelect_OnConfirm",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "only the main controller goes on (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140abfd80",
+      "name": "SideSelect_WriteBack",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the sides and the coaches go to the match (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140c9f5b0",
+      "name": "TeamSelect_Init",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the page where both teams are chosen, with the focus on the last ones (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140c9f480",
+      "name": "TeamSelect_LastTeam",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the team of a side chosen last in this kind of match (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140c94330",
+      "name": "TeamSelect_SetRandom",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "a team by chance stands ready (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140c94860",
+      "name": "TeamSelect_DrawRandom",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "a group by chance, then a team of it other than the one in focus (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140aebd40",
+      "name": "TeamSelect_Remember",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "both teams confirmed are the last ones now (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140aeade0",
+      "name": "TeamWheel_Construct",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the wheel of teams (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140aeb8e0",
+      "name": "TeamWheel_AddGroups",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "adds the groups and the one of the user's own team files (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x14150e890",
+      "name": "Mode_LastTeamsSlot",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "Local Match, UEFA EURO 2020 and Random Selection Match share one pair of last teams (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140ae4860",
+      "name": "RandomSelection_BuildPool",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the players a side's four categories name (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140ae2450",
+      "name": "RandomSelection_Construct",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the page of the categories (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x141560050",
+      "name": "RandomSelection_CheckPools",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "whether both sides can be filled (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x14155fe20",
+      "name": "RandomSelection_CountShared",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "players both pools have count for each side only up to a number (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x141561090",
+      "name": "RandomSelection_Draw",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "24 players a side: one of the best ten, then by groups of positions, then where the side is weakest (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x1412ff650",
+      "name": "ProcessRandomSelectionDraw_Run",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the draw as a step of the flow (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x141562ca0",
+      "name": "RandomSelection_GroupOfPlayer",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the group of positions a player counts for (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x141587540",
+      "name": "Normal_Cumulative",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the normal distribution by 20 points (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x1415604a0",
+      "name": "RandomSelectionTrade_Com",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "what the computer wants, protects and gives away (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x141563090",
+      "name": "RandomSelectionTrade_Default",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "a choice nobody made (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x1414d5170",
+      "name": "RandomSelectionTrade_Settle",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "whom a side gets: its target, unless the other one protected him (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x1414d5940",
+      "name": "RandomSelectionTrade_Exchange",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "two players change places in the lists (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x141564c00",
+      "name": "RandomSelection_SortSquad",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "a drawn squad by rating, before the first round only (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140c86c20",
+      "name": "RandomSelectionTrade_DialogText",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the texts of the windows of a trade (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140ad7a30",
+      "name": "RandomSelectionTrade_ShowDialog",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the window about a trade (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140acbe40",
+      "name": "TeamDataLoad_OnEvent",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "on or back from the page \"Load\" of team files (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140acbc70",
+      "name": "TeamDataLoad_Check",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "what is refused when a team file is loaded, and its warning (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x1404e24b0",
+      "name": "MatchResult_SetScoreBoard",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "score, names and emblems of the page \"Full Time\" (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x1404dd7f0",
+      "name": "MatchResultRematch_Init",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "Rematch: its three rows and its title (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x1404dda60",
+      "name": "MatchResultRematch_OnRow",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "Start Match, Game Plan or Return to Top Menu, without a question (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140e4a4c0",
+      "name": "GameTips_Construct",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the page with a tip while a match is loaded (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140e4ab10",
+      "name": "GameTips_Init",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "its layout and the first tip (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140e4a910",
+      "name": "GameTips_Choose",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "one of all tips by chance, never the same twice (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
+      "address": "0x140e4acd0",
+      "name": "GameTips_Update",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "another tip after twelve seconds, with a pause (IDA, stage UI-10)",
+      "source": "db/seeds/ui10.tsv"
+    },
+    {
       "address": "0x140aaf4a0",
       "name": "TopModeSelect_CreateObject",
       "confidence": "probable",
@@ -33629,6 +34413,94 @@
       "source": "db/seeds/data/ui1.tsv"
     },
     {
+      "address": "0x1434c2594",
+      "field1": "table",
+      "field2": "GameTips_List",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui10.tsv"
+    },
+    {
+      "address": "0x142987a40",
+      "field1": "table",
+      "field2": "Weather_PartOfLeague",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui10.tsv"
+    },
+    {
+      "address": "0x142987110",
+      "field1": "table",
+      "field2": "Weather_Shares",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui10.tsv"
+    },
+    {
+      "address": "0x1434abd90",
+      "field1": "table",
+      "field2": "StadiumSettings_WeatherWords",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui10.tsv"
+    },
+    {
+      "address": "0x14297eb90",
+      "field1": "table",
+      "field2": "TeamSelect_NationGroups",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui10.tsv"
+    },
+    {
+      "address": "0x14297eba0",
+      "field1": "table",
+      "field2": "TeamSelect_ContinentGroups",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui10.tsv"
+    },
+    {
+      "address": "0x14267f5b0",
+      "field1": "table",
+      "field2": "RandomSelection_Leagues",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui10.tsv"
+    },
+    {
+      "address": "0x142989a30",
+      "field1": "table",
+      "field2": "RandomSelection_GroupQuotas",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui10.tsv"
+    },
+    {
+      "address": "0x1429899e8",
+      "field1": "table",
+      "field2": "RandomSelection_PositionLimits",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui10.tsv"
+    },
+    {
+      "address": "0x14297ebc0",
+      "field1": "table",
+      "field2": "Strips_ColourShares",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui10.tsv"
+    },
+    {
+      "address": "0x1427d49a8",
+      "field1": "table",
+      "field2": "StadiumOrder_Groups",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui10.tsv"
+    },
+    {
       "address": "0x14266ddd8",
       "field1": "table",
       "field2": "TopModeSelect_VTable",
@@ -43551,6 +44423,11 @@
       "date": "2027-01-02",
       "title": "the news report of a career (stage UI-9b, Tracks B and C; S1D-8, S2-B-1)",
       "body": "Gameplay: the career's main menu now tells the news: up to eight stories at a stop, about his match, competitions, injuries, transfers, his players and his own post, with the original's texts and quotes. Stories about his club bring it followers. The first press conference asks its second question. Careers without a person are unchanged. Windows executable 1.01.00 by IDA; captures of the running original as the check.\n\n- **When (static, probable, from the original's flow files).** At a stop the step \"CmnInfoAccumulation\" (0x1412ED930) looks for scenes, \"CmnReportEventCheck\" (0x1412F5310) shows them, and only then \"CmnInfoAccumulationAfterEvent\" (0x1412EE300) writes news and mails. So a report knows the answers the manager has just given. The port had written them before the scenes.\n- **What (static, probable).** Eight parts with about ninety passes look for stories: after a match, before one (0x1412997B0), competitions (0x1412AFE50), general (0x1412B8AB0), growth (0x1412BCF70), scenes (0x1412C0EC0), transfers (0x1412D9A60). Each story has a number, one or more wordings drawn by chance (0x141337080), a priority, a second one once it was told before, a kind of picture (0x141337330) and its worth in followers (0x141337040). A dismissed manager gets the transfers only.\n- **Choice (0x141275C80).** Stories are shuffled and sorted by priority in groups by kind of picture: two about competitions, one with a picture of the later kind, one of the first kind, then the others, then what is left of the first kind, eight in all. An interview comes only at the head of its group.\n- **Checked against the running original (one report).** The lab career of 21 August 2023 shows two stories; the port finds the same two with all its passes and the selection, whatever the chances.\n- **Followers (confirmed by captures).** A story brings (place of the league among the first leagues by rating, the weakest 0, plus 10 less the club's ranking byte) times its worth times (0.90 to 0.99 by a draw plus the factor of the scenes), rounded (0x1415895E0, 0x141589700); less above 50 million followers, a thousandth above 100 million (0x1415892C0). A story that would cost followers costs none. Eleven captured reports of three clubs in two leagues rise by 377 to 1,976, and each equals one story of worth 10, 20, 30 or 40.\n- **First press conference (static, probable).** Scenes 0 to 5 ask twice. The record keeps the first answer at +0x14, which moves followers and points, and the second at +0x18, which only the news reads (0x1412BD790): clean football, a show or hard work. Row S2-B-1 is settled by it.\n- **Pre-season tournament (0x14127F970, static).** After his third match of it: one of his five weakest with a mark below 5.5, and his own post when the table gives him fewer than three points. Else about the latest round of others: a scorer of 19 or less, who scored in both rounds, or the best mark of those who were there twice.\n- **Season preview (0x14128A0C0, static).** Once, in a career that begins in 2020: by the league, by the places of its clubs in the ranking, and in England and Spain by lists of great clubs (0x14127D930, 0x141281660).\n- **Squad statistics (corrected).** The entry at EditData +0x1675158 keeps the matches with a mark over 2.0 and the sum of these marks times ten, not minutes (0x1415287A0).\n- **Stories that no career of ours tells.** 41, 218 to 236, 280 to 290 and 315 to 319 start from the record the match engine writes of a match. 101 and 102 need cards, 252, 253, 338 and 339 cards, shots, passes or possession. 119, 120 and 169 need the growth spurt of his own men after a match, which is not ported. 306 and 307 need marks in two scenes. 31, 131, 167 and 308 to 313 with 334 and 335 wait for a reading. No code that tells 123 (its hour of the deadline day is never reached), 214 to 217, 247, 291, 305, 309, 314, 336, 337 was found in this version.\n\n**Not known:** where the short lines of the ticker that several passes write (0x140EAC6D0) are shown.\n\n**Cross-platform coverage.** Windows only: captures and the lab copy of the PC version answer these questions directly; the PS4 program was not asked."
+    },
+    {
+      "date": "2027-01-02",
+      "title": "matches outside the career, and the match day of a career (stage UI-10, Tracks B and C; UI-A1, UI-A2, UI-A3, UI-P11)",
+      "body": "Gameplay: \"Local Match\", \"UEFA EURO 2020\" and \"Random Selection Match\" lead by buttons from the main menu to kick-off and back with a result. A career's match day opens the same match menu, with the weather, hour, pitch and grass the original draws for it. The own team of a career can be saved and chosen as an opponent. The match itself is still decided by the stand-in (placeholder PH-1). Windows executable 1.01.00 by IDA; the running lab copy as the check. Everything here is **probable** unless it says otherwise.\n\n- **Sides (static; seen with one controller).** The main controller stands at home or away, never in the middle; a guest comes in in the middle (0x140C67BE0, 0x140C67970). One coach a side, at most, and no one joins a side that has one (0x140ABF900). Confirm is refused while another controller than the main one presses it (0x140ABFA40).\n- **Teams (0x140AEB8E0; seen).** Groups and teams stand in the order of the game's files, with the champions' cup of Asia, the classic teams and \"User Data\" among them. \"Random\" draws a group evenly, then a team of it evenly, never the one in focus and never from \"User Data\" (0x140C94860). The last pair is remembered for the three modes together (0x140AEBD40, 0x14150E890).\n- **Match menu (0x140AA7940, 0x140AA90A0).** Seven entries, \"Kick Off\" first; \"Return\" asks. The ten latest grounds and balls are remembered (0x1414E1550, 0x1414E1480).\n- **What \"Random\" becomes at kick-off (0x140C4F840).** Season and hour even; sky fine in 70 of 100, otherwise rain of an even strength, in winter snow instead every second time; no snow where the ground cannot have it (0x14151D900), fine weather under a roof (0x14151D8C0); pitch and grass one of three each.\n- **Strips (0x1415296D0).** The first pair whose first colours lie further apart than 32 wins, in a distance of colours made in Lab space (0x141522790, 0x14152A3B0), the home team's strips outside; else the best pair. Four pairs seen in the lab agree.\n- **Random Selection (0x141561090).** A side whose four categories are all \"Any\" draws from everybody, otherwise from the union of the named ones (0x140AE4860). Each side first gets one of the ten best players left, then 21 by position groups with quotas 2, 3, 2, 2, 3, 2, 2, 3, 2, each a pick by a normal distribution over the sorted group (mean 0.15, spread 0.36; 0x141587180), then the rest where the squad is weakest: 24 in all. Before it, the two pools are checked for enough players and goalkeepers (0x141560050).\n- **Trades (0x1414D5170).** The target changes sides unless the other protected it, for the player the other did not want. The computer takes its target by the largest gain over its own and loss of the other eleven (0x1415604A0).\n- **Save Team Data (0x140ACBC70; seen).** The saved file brings the club's whole squad and tactics into Local Match. Our file holds the whole career, not the original's record; its player check is read in part.\n- **Weather of a career's match (0x14154F670).** One draw of the career's own generator against the shares of the month in one of 28 kinds of climate (0x142987110), chosen by the home team's league (0x142987A40). Always fine under a roof, in tournaments of nations and in finals. In South America July and August matches draw once more whether it is winter (0x14154F4F0).\n- **The weather draw is made for the manager's match when he plays it himself.** Since this stage such a career therefore takes one more draw on those South American days than before; careers without a person are unchanged. Whether the original makes that draw also for a match it simulates for him is not read (S1b-M9).\n- **Game tips (0x140E4A910).** One of 253 texts (0x1434C2594) for twelve seconds each; a tip never follows itself. The list's builder is not read.\n- **Rematch (0x1404DD7F0; seen).** After a match outside the career: again, game plan, or the top menu, without a question.\n- **Live update (confirmed, seen).** \"Yes\" shows two messages without the game's server, that the service cannot be reached and that the data cannot be used, and goes on to the teams.\n- **Loading ring (confirmed, one capture and six pictures).** The program draws it from two named parts of the common texture, 54 pixels about (169, 950), one turn a second. It stands still while the machine is busy; ours always turns.\n- **Grey buttons (confirmed, seen).** The focus stands on \"General Settings\" in a career's match menu and on \"Replay\" in the pause menu, though neither can be taken.\n- **Corrected.** A cup of one match has no name for its round; the results page showed \"[text 0]\" there and now leaves the strip empty. The original's page on such a day was not seen.\n- **Corrected.** In the career's menu the two entries \"Participant Settings\" and \"Proceed to Match in Coach Mode\" had changed places in the port.\n\n**Not known:** how a player's form is drawn when \"Condition\" is \"Random\"; in which order the original lists a drawn squad and which shirt numbers it gives (the port's order follows one lab picture); when the badge of a competition stands between the teams (the port follows what was seen); how long a loading page stands.\n\n**Cross-platform coverage.** Windows only: the pages, the draw's rule and the lab copy belong to the same PC program, and every rule above could be read or seen there; the PS4 program was not asked."
     }
   ]
 }
