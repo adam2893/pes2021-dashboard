@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import vm from "node:vm";
+import { validateWorkstreams } from "./validate-workstreams.mjs";
 
 const read = p => readFileSync(new URL("../" + p, import.meta.url), "utf8");
 const html = read("index.html");
@@ -52,3 +53,5 @@ if (existsSync(new URL("../external-reference.json", import.meta.url))) {
 }
 
 for (const asset of ["assets/match-2d.webp", "assets/match-3d.webp", "assets/ui10-research.jpg"]) assert(existsSync(new URL("../" + asset, import.meta.url)), "Missing gallery asset: " + asset);
+
+validateWorkstreams(summary, read("dashboard.js"));
