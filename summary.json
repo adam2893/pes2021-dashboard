@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02 04:30 UTC",
+  "updated": "2027-01-02 04:31 UTC",
   "freshness": {
     "published": "2027-01-02",
     "editorial_reviewed_at": "2027-01-02",
@@ -9,12 +9,12 @@
   },
   "headline": {
     "stages": {
-      "complete": 8,
-      "pending": 1,
-      "partial": 0,
-      "deferred": 0,
       "active": 2,
-      "blocked": 0
+      "deferred": 0,
+      "blocked": 0,
+      "pending": 1,
+      "complete": 8,
+      "partial": 0
     },
     "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: The Master League's menus are now complete except for what needs 3D figures, sound or the match itself: the manager chooses a national team's squad by hand, and the career's menu tells up to eight news stories at every stop, with the original's texts, order and followers. All tests pass, the reference careers are unchanged and the project owner's tests passed. Matches outside a career go through the original's menus as well, though a stand-in still decides them; League and Cup as modes of their own are in work. Beside them the match engine goes on with the computer's decisions.."
   },
@@ -1192,8 +1192,8 @@
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "clean-rerun",
-    "master_commit": "69600327",
-    "commits_since_verified": 24,
+    "master_commit": "f084de38",
+    "commits_since_verified": 25,
     "master_is_verified": false,
     "code_changed_since_verified": true,
     "fresh": {
@@ -1206,6 +1206,20 @@
       "unsupported_classes": "n/a"
     },
     "recent": [
+      {
+        "date": "2027-01-02",
+        "kind": "gate",
+        "commit": "69600327",
+        "baseline": "AG10",
+        "tests_total": "278",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "SAME",
+        "inputs": "unchanged",
+        "note": "Merged tree of the stages UI-9, UI-9b and UI-10, approved by the project owner after the play tests. Main, idle, career defaults, resume and three scripted careers identical to ag10, fd11 and ia2ag10; the four careers with changes of post identical to mp5, uninterrupted and reloaded. No recorded input was changed during the pass; one archive that no test reads was added to the folder of the match engine's research meanwhile"
+      },
       {
         "date": "2027-01-02",
         "kind": "gate",
@@ -1415,20 +1429,6 @@
         "resume": "n/a",
         "inputs": "unchanged",
         "note": "MD1 joined with master (match engine slice B) and the test view, candidate, not merged: players of a career have their height, foot, weight and styles. Main, idle, career defaults, resume and three scripted careers identical to ag10, fd11 and ia2ag10; the four careers with changes of post identical to mp5, uninterrupted and reloaded; 0 missing competitions; inputs unchanged during the pass"
-      },
-      {
-        "date": "2026-12-28",
-        "kind": "gate",
-        "commit": "56d3c9c5",
-        "baseline": "AG10",
-        "tests_total": "218",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "master after the merge of match engine slice B: main, idle, career defaults, resume and three scripted careers identical to ag10, fd11 and ia2ag10; the four careers with changes of post identical to mp4, uninterrupted and reloaded; 0 missing competitions; inputs unchanged during the pass"
       }
     ],
     "configurations": 1
@@ -1452,5 +1452,5 @@
     }
   ],
   "editorial_as_of": "2027-01-02",
-  "source_commit": "69600327"
+  "source_commit": "f084de38"
 }
