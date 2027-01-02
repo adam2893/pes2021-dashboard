@@ -59,7 +59,7 @@
   <footer id="footer"></footer>
 </main>
 <script type="application/json" id="summary-data">{
-  "updated": "2027-01-02 11:21 UTC",
+  "updated": "2027-01-02 12:45 UTC",
   "freshness": {
     "published": "2027-01-02",
     "editorial_reviewed_at": "2027-01-02",
@@ -69,12 +69,12 @@
   },
   "headline": {
     "stages": {
+      "deferred": 0,
+      "blocked": 0,
       "pending": 1,
       "complete": 8,
-      "blocked": 0,
-      "deferred": 0,
-      "partial": 0,
-      "active": 2
+      "active": 2,
+      "partial": 0
     },
     "note": "Progress is reported by milestone, not as a percentage: function and test counts do not measure how much of the game is complete. Current focus: The Master League's menus are now complete except for what needs 3D figures, sound or the match itself: the manager chooses a national team's squad by hand, and the career's menu tells up to eight news stories at every stop, with the original's texts, order and followers. All tests pass, the reference careers are unchanged and the project owner's tests passed. Matches outside a career go through the original's menus as well, though a stand-in still decides them; League and Cup as modes of their own are in work. Beside them the match engine goes on with the computer's decisions.."
   },
@@ -1252,8 +1252,8 @@
     "tests_failed": 0,
     "tests_skipped": 0,
     "kind": "clean-rerun",
-    "master_commit": "a3099dfb",
-    "commits_since_verified": 26,
+    "master_commit": "ea0b8343",
+    "commits_since_verified": 28,
     "master_is_verified": false,
     "code_changed_since_verified": true,
     "fresh": {
@@ -1266,6 +1266,20 @@
       "unsupported_classes": "n/a"
     },
     "recent": [
+      {
+        "date": "2027-01-02",
+        "kind": "gate",
+        "commit": "70b67f9b",
+        "baseline": "AG10",
+        "tests_total": "280",
+        "tests_failed": "0",
+        "tests_skipped": "0",
+        "regression": "SAME",
+        "idle": "SAME",
+        "resume": "SAME",
+        "inputs": "unchanged",
+        "note": "Governance of the work on this computer (guard for heavy jobs, temporary folders, checkpoints outside every branch), merged by the project owner's approval of 2 January 2027. Main, idle, career defaults, resume and three scripted careers identical to ag10, fd11 and ia2ag10; the four careers with changes of post identical to mp5, uninterrupted and reloaded; inputs unchanged during the pass. Two earlier attempts do not count: gov1, because research files changed during the run, and gov2, which the new guard ended because the job had declared too little memory."
+      },
       {
         "date": "2027-01-02",
         "kind": "gate",
@@ -1475,20 +1489,6 @@
         "resume": "SAME",
         "inputs": "one file added",
         "note": "Stage UI-1 (layout player for original menu screens), candidate, not merged. Main, idle, career defaults, resume and three scripted careers identical to ag10, fd11 and ia2ag10; the four careers with changes of post identical to mp5, uninterrupted and reloaded. The pass ended with a report of changed inputs: a save sample of the next version was put into the samples folder while it ran, 22 minutes after the tests had ended; without that file all inputs are identical, and the tests of this commit do not open it"
-      },
-      {
-        "date": "2026-12-28",
-        "kind": "gate",
-        "commit": "15203987",
-        "baseline": "AG10",
-        "tests_total": "224",
-        "tests_failed": "0",
-        "tests_skipped": "0",
-        "regression": "SAME",
-        "idle": "SAME",
-        "resume": "n/a",
-        "inputs": "unchanged",
-        "note": "MD1 joined with master (match engine slice B) and the test view, candidate, not merged: players of a career have their height, foot, weight and styles. Main, idle, career defaults, resume and three scripted careers identical to ag10, fd11 and ia2ag10; the four careers with changes of post identical to mp5, uninterrupted and reloaded; 0 missing competitions; inputs unchanged during the pass"
       }
     ],
     "configurations": 1
@@ -1512,7 +1512,7 @@
     }
   ],
   "editorial_as_of": "2027-01-02",
-  "source_commit": "a3099dfb",
+  "source_commit": "ea0b8343",
   "workstreams": [
     {
       "id": "career",
@@ -1745,12 +1745,12 @@
   ],
   "interface_coverage": {
     "total": 572,
+    "missing": 182,
     "partly": 29,
-    "full": 157,
-    "match": 98,
     "graphics": 106,
     "excluded": 95,
-    "missing": 182
+    "match": 98,
+    "full": 157
   }
 }</script>
 <script src="dashboard.js" defer></script>
