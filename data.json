@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "description": "Community research metadata, not game source or assets. Confidence labels are provisional.",
   "functions": [
     {
@@ -5549,9 +5549,9 @@
     {
       "address": "0x1415287a0",
       "name": "Player_AddSeasonMatchStats",
-      "confidence": "guess",
+      "confidence": "probable",
       "reviewed": "no",
-      "evidence": "finds the player's entry in edit+0x1675158 (0x2C each) and adds appearances, starts, minutes (when over 20), goals and assists; skips reg 0x67 and regs with +0x230 set (read 2026-11-07)",
+      "evidence": "counts of the captured match of 16 August agree for the whole squad (stage UI-9); finds the player's entry in edit+0x1675158 (0x2C each) and adds matches, matches played, those with a mark over 2.0 and the sum of these marks x 10 (called with mark x 10: stage UI-9b), goals and assists; skips reg 0x67 and regs with +0x230 set (read 2026-11-07)",
       "source": "db/seeds/competition1.tsv"
     },
     {
@@ -6748,10 +6748,10 @@
     },
     {
       "address": "0x140f3afd0",
-      "name": "Unknown_FanField_3AFD0",
-      "confidence": "guess",
+      "name": "Scenario_DiaryText",
+      "confidence": "probable",
       "reviewed": "no",
-      "evidence": "displacement hit +0x10EA near the fan counter; not read (pes-porter 2026-11-08)",
+      "evidence": "the diary's sentence of the career menu: today's scene by its answer, else followers, fan club, ranking, a player close to the manager or his tactics (decompile, stage UI-9)",
       "source": "db/seeds/competition1.tsv"
     },
     {
@@ -13567,7 +13567,7 @@
       "name": "Club_MatchPoints_ForResult",
       "confidence": "probable",
       "reviewed": "no",
-      "evidence": "(result, team): (league term + rank or 10 - rank) x result x ((90 + Below(10)) / 100 + factor / 100), rounded away from zero; meaning of the points not read (decompile)",
+      "evidence": "(result, team): (league term + rank or 10 - rank) x result x ((90 + Below(10)) / 100 + factor / 100), rounded away from zero; the followers a story of the news report brings his club, equal in 11 captured reports of three clubs (stage UI-9b)",
       "source": "db/seeds/s1d_a.tsv"
     },
     {
@@ -14895,7 +14895,7 @@
       "name": "Manager_Messages_ClearByRegulation",
       "confidence": "probable",
       "reviewed": "no",
-      "evidence": "(store, &id, &regulation): clears every record with the id and the regulation in +0x30; called with 0x1B for the matches of the day by MLScene_MatchDayPrep_StoreStatusDate",
+      "evidence": "(store, &id, &regulation): clears every record with the id and the regulation in +0x30, with no regulation every one with the id (stage UI-9b); called with 0x1B for the matches of the day by MLScene_MatchDayPrep_StoreStatusDate",
       "source": "db/seeds/s1d_b.tsv"
     },
     {
@@ -15591,7 +15591,7 @@
       "name": "ML_StopReports_Process",
       "confidence": "probable",
       "reviewed": "no",
-      "evidence": "at a stop: builds the reports of the day (among them 0x141275C80) and adds their followers (0x1421847A0); read in part 2026-12-24; nothing of it unless the day has status 2, read 2026-12-30",
+      "evidence": "the step CmnInfoAccumulationAfterEvent, after the scenes are closed (stage UI-9b); builds the reports of the day (among them 0x141275C80) and adds their followers (0x1421847A0); read in part 2026-12-24; nothing of it unless the day has status 2, read 2026-12-30",
       "source": "db/seeds/s1d_ef.tsv"
     },
     {
@@ -22047,7 +22047,7 @@
       "name": "ML_StopScenes_Process",
       "confidence": "probable",
       "reviewed": "no",
-      "evidence": "at a stop, only when the day has status 2: runs the first pass of the story scenes (InfoEventML, 0x141338230) and queues them (decompile 2026-12-30)",
+      "evidence": "the step CmnInfoAccumulation, before the scenes are shown (stage UI-9b); at a stop, only when the day has status 2: runs the first pass of the story scenes (InfoEventML, 0x141338230) and queues them (decompile 2026-12-30)",
       "source": "db/seeds/ui4.tsv"
     },
     {
@@ -27489,6 +27489,1342 @@
       "reviewed": "no",
       "evidence": "builds the path of a picture by kind and number (stage UI-8)",
       "source": "db/seeds/ui8.tsv"
+    },
+    {
+      "address": "0x140b4e950",
+      "name": "NegotiationList_ClearMarkOnClose",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the mark of the player in the focus goes when the page closes (decompile, stage UI-9)",
+      "source": "db/seeds/ui9.tsv"
+    },
+    {
+      "address": "0x140b4ff10",
+      "name": "NegotiationList_ClearMarkOnLeave",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the mark of a player goes when the focus leaves him (decompile, stage UI-9)",
+      "source": "db/seeds/ui9.tsv"
+    },
+    {
+      "address": "0x140b56ab0",
+      "name": "NegotiationPage_ShowHeldContract",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "release fee, end of contract, bonuses, and the former club's share of a resale (decompile, stage UI-9)",
+      "source": "db/seeds/ui9.tsv"
+    },
+    {
+      "address": "0x140b6b810",
+      "name": "MainMenuML_Negotiations_IsNew",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "whether a way of \"Negotiations\" has something the manager has not seen (decompile, stage UI-9)",
+      "source": "db/seeds/ui9.tsv"
+    },
+    {
+      "address": "0x140b6cd70",
+      "name": "MainMenuML_ManagementCareer_IsNew",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "whether a way of \"Management Career\" has something the manager has not seen (decompile, stage UI-9)",
+      "source": "db/seeds/ui9.tsv"
+    },
+    {
+      "address": "0x140baa2c0",
+      "name": "Scenario_NoteLastScene",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "writes the number of the scene just seen into the scenario block; leaves scene 184 out in the Master League (decompile, stage UI-9)",
+      "source": "db/seeds/ui9.tsv"
+    },
+    {
+      "address": "0x140cae7f0",
+      "name": "CalendarPage_DrawCompetition",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the competition whose draw an event is: 33, 34, 36, 38 the first European cup, 35, 37, 39 the second, 40 the Asian one (decompile, stage UI-9)",
+      "source": "db/seeds/ui9.tsv"
+    },
+    {
+      "address": "0x140cae940",
+      "name": "CalendarPage_RivalsBackground",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "returns the name of background 06, for a meeting of rivals (decompile, stage UI-9)",
+      "source": "db/seeds/ui9.tsv"
+    },
+    {
+      "address": "0x140cae950",
+      "name": "CalendarPage_MatchBackground",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "stub of 0x144377190, which returns the name of background 05 (listed relocated body) (decompile, stage UI-9)",
+      "source": "db/seeds/ui9.tsv"
+    },
+    {
+      "address": "0x140cb1460",
+      "name": "SchedulePage_MatchIcon",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "label of a day's icon; a friendly match gets a ball (decompile, stage UI-9)",
+      "source": "db/seeds/ui9.tsv"
+    },
+    {
+      "address": "0x140cc49a0",
+      "name": "TeamContract_Seller",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "seller of a club's contract (payload +0x14) (decompile, stage UI-9)",
+      "source": "db/seeds/ui9.tsv"
+    },
+    {
+      "address": "0x140cd3490",
+      "name": "MainMenuML_Groups",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the tabs of the career's main menu and their entries, on a day of his club and on one of his national team (decompile, stage UI-9)",
+      "source": "db/seeds/ui9.tsv"
+    },
+    {
+      "address": "0x140e75110",
+      "name": "Emblem_FlagIsEuro",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "only nations of Europe have the flag's second form (decompile, stage UI-9)",
+      "source": "db/seeds/ui9.tsv"
+    },
+    {
+      "address": "0x140ee3b10",
+      "name": "TeamContract_Buyer",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "buyer of a club's contract (payload +0x10) (decompile, stage UI-9)",
+      "source": "db/seeds/ui9.tsv"
+    },
+    {
+      "address": "0x140ee6cb0",
+      "name": "ContractStation_FindResaleOption",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the first registered resale option of a player whose buyer is the given club (decompile, stage UI-9)",
+      "source": "db/seeds/ui9.tsv"
+    },
+    {
+      "address": "0x140ef6b60",
+      "name": "MLSquadStats_Remove",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "drops a player's row of the squad's playing table (decompile, stage UI-9)",
+      "source": "db/seeds/ui9.tsv"
+    },
+    {
+      "address": "0x140f06470",
+      "name": "UserClubTracker_NoteChangedSlot",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "marks a slot of the tracker whose talks changed today (decompile, stage UI-9)",
+      "source": "db/seeds/ui9.tsv"
+    },
+    {
+      "address": "0x140f22450",
+      "name": "SdReportComponent_Ctor",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the coach's report about negotiations (decompile, stage UI-9)",
+      "source": "db/seeds/ui9.tsv"
+    },
+    {
+      "address": "0x140f22600",
+      "name": "SdReportComponent_RunSlot",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "runs the rules over one slot and sends mail 27 (decompile, stage UI-9)",
+      "source": "db/seeds/ui9.tsv"
+    },
+    {
+      "address": "0x140f227e0",
+      "name": "SdComment_Collect",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "runs the 49 rules of the comments over a player's talks (decompile, stage UI-9)",
+      "source": "db/seeds/ui9.tsv"
+    },
+    {
+      "address": "0x140f22a00",
+      "name": "SdComment_CollectOffer",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "runs the 11 rules of the comments over an offer being written (decompile, stage UI-9)",
+      "source": "db/seeds/ui9.tsv"
+    },
+    {
+      "address": "0x140f22ee0",
+      "name": "SdComment_OfferText",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "comment beside one contract of an offer being written (decompile, stage UI-9)",
+      "source": "db/seeds/ui9.tsv"
+    },
+    {
+      "address": "0x140f23080",
+      "name": "SdReport_Context_FromSlot",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the talks of a slot as the rules read them: contracts of the last two rounds, state, chance (decompile, stage UI-9)",
+      "source": "db/seeds/ui9.tsv"
+    },
+    {
+      "address": "0x140f23f00",
+      "name": "SdComment_TalksText",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "comment beside a player's talks on the three list pages (decompile, stage UI-9)",
+      "source": "db/seeds/ui9.tsv"
+    },
+    {
+      "address": "0x140f24350",
+      "name": "SdReportComponent_DailyStep",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "runs the mail's rules over the slots that changed, at the end of the day's components (decompile, stage UI-9)",
+      "source": "db/seeds/ui9.tsv"
+    },
+    {
+      "address": "0x140f7f300",
+      "name": "ComAgent_PlayerRefusalReason",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "why a player refused an offer (decompile, stage UI-9)",
+      "source": "db/seeds/ui9.tsv"
+    },
+    {
+      "address": "0x140f7fb90",
+      "name": "ComAgent_RenewalRefusalReason",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "why a player refused a renewal (decompile, stage UI-9)",
+      "source": "db/seeds/ui9.tsv"
+    },
+    {
+      "address": "0x140f801f0",
+      "name": "ComAgent_ClubRefusalReason",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "why a club refused a bid (decompile, stage UI-9)",
+      "source": "db/seeds/ui9.tsv"
+    },
+    {
+      "address": "0x140f82870",
+      "name": "SdComment_BidReason",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "why another club makes its bid, by the player's pending event (decompile, stage UI-9)",
+      "source": "db/seeds/ui9.tsv"
+    },
+    {
+      "address": "0x140f82d30",
+      "name": "SdComment_OfferPlayerChance",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the player's chance as the page opened with his contract (decompile, stage UI-9)",
+      "source": "db/seeds/ui9.tsv"
+    },
+    {
+      "address": "0x140f83010",
+      "name": "SdComment_OfferClubChance",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the club's chance as the page opened with its contract (decompile, stage UI-9)",
+      "source": "db/seeds/ui9.tsv"
+    },
+    {
+      "address": "0x140f84030",
+      "name": "SdComment_OptionName",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "name of a contract's option by its kind (decompile, stage UI-9)",
+      "source": "db/seeds/ui9.tsv"
+    },
+    {
+      "address": "0x140f85560",
+      "name": "SdComment_AmountWord",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "a changed sum, with the word for up or down (decompile, stage UI-9)",
+      "source": "db/seeds/ui9.tsv"
+    },
+    {
+      "address": "0x140f85f00",
+      "name": "SdComment_OfferPlayer_Write",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "opening remark beside the contract with the player; the sentence about clubs he likes better is never reached for new talks (decompile, stage UI-9)",
+      "source": "db/seeds/ui9.tsv"
+    },
+    {
+      "address": "0x140f860e0",
+      "name": "SdComment_OfferClub_Write",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "opening remark beside the contract with the other club (decompile, stage UI-9)",
+      "source": "db/seeds/ui9.tsv"
+    },
+    {
+      "address": "0x140f871f0",
+      "name": "SdComment_ContractEnd_Write",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "when his contract ends; the text for next year is taken for a contract that ended the year before (compared the wrong way round) (decompile, stage UI-9)",
+      "source": "db/seeds/ui9.tsv"
+    },
+    {
+      "address": "0x140f8a670",
+      "name": "SdComment_Direction",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "whether a term went up or down since the round before (decompile, stage UI-9)",
+      "source": "db/seeds/ui9.tsv"
+    },
+    {
+      "address": "0x140f8aa00",
+      "name": "SdComment_YearsText",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "1 year and on (decompile, stage UI-9)",
+      "source": "db/seeds/ui9.tsv"
+    },
+    {
+      "address": "0x140f8f420",
+      "name": "SdComment_Choose_DropPlayer",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "empties kind 0 when there is a comment of another kind (decompile, stage UI-9)",
+      "source": "db/seeds/ui9.tsv"
+    },
+    {
+      "address": "0x140f8fbc0",
+      "name": "SdComment_Choose",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "picks the comments a page shows: a kind said alone, the order in a kind, the limit of the page; kind 0 only when nothing else is there (decompile, stage UI-9)",
+      "source": "db/seeds/ui9.tsv"
+    },
+    {
+      "address": "0x1412db9a0",
+      "name": "TrainingNews_Sort",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "puts the day's records in the order of their kinds (decompile, stage UI-9)",
+      "source": "db/seeds/ui9.tsv"
+    },
+    {
+      "address": "0x1412e2c10",
+      "name": "TrainingNews_MonthEnd",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "at the end of a month: ratings against the month before, and players whose training changed nothing (decompile, stage UI-9)",
+      "source": "db/seeds/ui9.tsv"
+    },
+    {
+      "address": "0x141511410",
+      "name": "NationalPage_Fixtures",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the matches of the manager's national team from today on, one a day, then the days of the next stage (decompile, stage UI-9)",
+      "source": "db/seeds/ui9.tsv"
+    },
+    {
+      "address": "0x1415229c0",
+      "name": "NationalSquad_Exchange",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "one man of the manager's national squad for another (decompile, stage UI-9)",
+      "source": "db/seeds/ui9.tsv"
+    },
+    {
+      "address": "0x1415476e0",
+      "name": "Competition_HasRound",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "whether a competition of its size has the round (decompile, stage UI-9)",
+      "source": "db/seeds/ui9.tsv"
+    },
+    {
+      "address": "0x14156fa70",
+      "name": "MLSquadStats_Usage",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "0 used regularly (six of ten matches in the squad), 1 not, 2 his first season; before the tenth match by the season before (decompile, stage UI-9)",
+      "source": "db/seeds/ui9.tsv"
+    },
+    {
+      "address": "0x141575ea0",
+      "name": "Calendar_YearOfDay",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "year of a day of the season (decompile, stage UI-9)",
+      "source": "db/seeds/ui9.tsv"
+    },
+    {
+      "address": "0x1412738d0",
+      "name": "News_Competition_Class",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "which kind of competition a story speaks of: league, half of a season, cup, continental, between nations (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x141273400",
+      "name": "News_Team_Results",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the outcomes of a team's matches this season, the latest first (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x141273ad0",
+      "name": "News_Player_PlaceInSquad",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "a player's place among the men of his team by rating (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x141273ec0",
+      "name": "News_Team_PickSpeaker",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "one of the team's n best who can play, or who played 70 minutes of a given match, by chance (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x141274a70",
+      "name": "News_Player_Name",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "a player's name for a text (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x141275690",
+      "name": "News_Team_Run",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "wins or defeats in a row this season, in one competition or all (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x141275c80",
+      "name": "News_SelectStories",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the last part of a report: at most eight stories by groups of pictures and priority, and the followers they bring (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x141277580",
+      "name": "News_Selection_Construct",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the last part of a report, run by 0x141275C80 (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x14127d930",
+      "name": "NewsAfterMatch_GreatEnglishClubs",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the six clubs the season preview wants in the English league (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x141281660",
+      "name": "NewsAfterMatch_GreatSpanishClubs",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the four clubs the season preview wants in the Spanish league (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x14127f0a0",
+      "name": "NewsAfterMatch_ContinentalCupOf",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the continental cup a good place in a league leads to (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x14127f8f0",
+      "name": "Standings_HasTeam",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "whether a table of a competition holds the team (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x14127f970",
+      "name": "NewsAfterMatch_PreseasonTournament",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "stories 256 to 260; after his third match of it, else about the latest round played by others (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x14127e600",
+      "name": "NewsAfterMatch_MenOfTheMatch",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "stories 218 to 236, one for each of nineteen cases the match engine gives two men of a match (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x141281830",
+      "name": "NewsAfterMatch_Knockout",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "stories 38 to 40, 46, 51, 193, 194 (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x141282aa0",
+      "name": "NewsAfterMatch_MatchSummary",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "stories 315 to 319 from the match engine's summary (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412838d0",
+      "name": "NewsAfterMatch_Result",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "stories 47 and 52 (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x141284580",
+      "name": "NewsAfterMatch_DerbyAndRivals",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "stories 34, 35, 42, 43, 48, 49 (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x141285730",
+      "name": "NewsAfterMatch_SeasonOpening",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "stories 280 to 286, the first round of a league; only for a match the match engine has recorded (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412874e0",
+      "name": "NewsAfterMatch_SecondRound",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "stories 287 to 290, the second round of a league; only for a match the match engine has recorded (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x141288240",
+      "name": "NewsAfterMatch_LeagueRuns",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "stories 36, 37, 44, 45, 50, 164 (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x14128a0c0",
+      "name": "NewsAfterMatch_SeasonPreview",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "stories 263 to 279, once in a career that begins in 2020 (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x14128ff00",
+      "name": "NewsAfterMatch_CourseOfMatch",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "story 41 (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412911f0",
+      "name": "News_IsStrongOpponent",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "ten points stronger or one of the ten best clubs or nations (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412912f0",
+      "name": "NewsBeforeMatch_Newcomer",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "story 161 (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x141292260",
+      "name": "NewsBeforeMatch_TopScorer",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "story 162 (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x141292d10",
+      "name": "NewsBeforeMatch_KnockoutRound",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "stories 17 to 30 (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x141296e70",
+      "name": "NewsBeforeMatch_Anyone",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "stories 32 and 33 (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x141297430",
+      "name": "NewsBeforeMatch_DerbyAndRivals",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "stories 13 to 16 (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412967d0",
+      "name": "NewsBeforeMatch_StrongOpponent",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "stories 9 and 10 (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412981a0",
+      "name": "NewsBeforeMatch_OpponentsRun",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "stories 11 and 12 (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x141298770",
+      "name": "NewsBeforeMatch_SecondLeg",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "story 31 (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x141298da0",
+      "name": "NewsBeforeMatch_Suspensions",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "stories 101 and 102 (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412997b0",
+      "name": "InfoNewsBeforeMatch_Run",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the passes about the match to come (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x14129c8a0",
+      "name": "NewsCompe_ByMessages",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "stories that announce rounds and holders (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x14129d450",
+      "name": "NewsCompe_GroupStage",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "stories 302 and 303 (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x14129e300",
+      "name": "NewsCompe_Begins",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "a competition begins (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x14129f5c0",
+      "name": "NewsCompe_YearlyExhibitions",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "stories 173, 177, 178, 185, 186 (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412a1630",
+      "name": "NewsCompe_Ends",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the end of a competition (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412a7d80",
+      "name": "NewsCompe_DecidedEarly",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "stories of a title decided before the last day (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412a96f0",
+      "name": "NewsCompe_WonOnLastDay",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "stories 241 to 243 (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412aa680",
+      "name": "NewsCompe_Draws",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "stories of draws and the group of death (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412ab6b0",
+      "name": "NewsCompe_Trebles",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "stories 159 and 195 (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412ad730",
+      "name": "NewsCompe_HalfTime",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "stories 322 to 333 (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412afe50",
+      "name": "InfoNewsCompe_Run",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the passes about competitions (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412b2670",
+      "name": "NewsGeneral_PlayersOfTheYear",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "stories 94 to 97 (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412b3150",
+      "name": "NewsGeneral_Nominees",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "stories 320 and 321 (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412b4660",
+      "name": "NewsGeneral_Interviews",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "stories 125 and 126 (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412b5010",
+      "name": "NewsGeneral_DerbyToCome",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "story 130 (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412b5640",
+      "name": "NewsGeneral_BackFromInjury",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "story 100 (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412b5b60",
+      "name": "NewsGeneral_Injuries",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "stories 98, 99, 212, 213 (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412b6510",
+      "name": "NewsGeneral_NationalSquad",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "stories 87 to 89 (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412b7110",
+      "name": "NewsGeneral_NewcomersFirstMatches",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "story 131 (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412b7ef0",
+      "name": "NewsGeneral_ClubRanking",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "stories 82 to 85 and 172 (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412b84c0",
+      "name": "NewsGeneral_NationRanking",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "story 86 (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412b8ab0",
+      "name": "InfoNewsGeneral_Run",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the passes about the club's days (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412b92f0",
+      "name": "NewsGrowth_Skills",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "story 168, sixteen variants by skill (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412ba0c0",
+      "name": "NewsGrowth_Effect128",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "story 128, men with the roles 6, 7 and 12 (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412ba8a0",
+      "name": "NewsGrowth_NewRole",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "stories 132 to 153 (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412bb4d0",
+      "name": "NewsGrowth_Effect171",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "story 171, men with the roles 13 to 17 (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412bbd90",
+      "name": "NewsGrowth_Effect127",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "story 127, men with the roles 8, 9 and 11 (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412bc710",
+      "name": "NewsGrowth_Effect170",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "story 170, men with the roles 3, 4 and 10 (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412bcef0",
+      "name": "InfoNewsGrowth_Construct",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "creates the part about what becomes of his men (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412bcf70",
+      "name": "InfoNewsGrowth_Run",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "its passes (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412bd790",
+      "name": "NewsScenario_FirstPressConference",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "stories 248 to 251 by the second answer of that scene (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412beb70",
+      "name": "NewsScenario_FirstMatch",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "stories 254 and 340 (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412bf6a0",
+      "name": "NewsScenario_RoundsA",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "stories 292 to 294 together with 0x1412C0710 (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412bfc80",
+      "name": "NewsScenario_ScorerOfTheTournament",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "story 255 (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412c01e0",
+      "name": "NewsScenario_SecondSceneOfHim",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "stories 261 and 262 (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412c0710",
+      "name": "NewsScenario_RoundsB",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "stories 292 to 294 together with 0x1412BF6A0 (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412c0e40",
+      "name": "InfoNewsScenario_Construct",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "creates the part about the story scenes (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412c0ec0",
+      "name": "InfoNewsScenario_Run",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "its passes (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412c61b0",
+      "name": "NewsTransfer_BestManForSale",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "one of his best five is for sale (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412c6800",
+      "name": "NewsTransfer_YouthTeam",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "men of the youth team (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412c6f80",
+      "name": "NewsTransfer_OtherClubsMoves3",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "one of four passes about other clubs' moves (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412c72a0",
+      "name": "NewsTransfer_CoachMoves",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "a coach who has left and found another club (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412c7b20",
+      "name": "NewsTransfer_InterestLost",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "a club has lost its interest (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412c84c0",
+      "name": "NewsTransfer_EyeOnHisMan",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "story 103 (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412c8d10",
+      "name": "NewsTransfer_ContractExtended",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "a contract is extended (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412c9e80",
+      "name": "NewsTransfer_DearAndPoor",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "a dear newcomer with a poor first match (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412caa70",
+      "name": "NewsTransfer_NewcomersThreeMatches",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "stories 300 and 301 (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412cb590",
+      "name": "NewsTransfer_BoughtOnDeadlineDay",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "what he has bought while the last hours run (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412cc840",
+      "name": "NewsTransfer_LoanOut",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "a man lent to another club (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412cd360",
+      "name": "NewsTransfer_OtherClubsMoves4",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "one of four passes about other clubs' moves (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412cd910",
+      "name": "NewsTransfer_OtherClubsMoves1",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "one of four passes about other clubs' moves (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412cdbe0",
+      "name": "NewsTransfer_OtherClubsMoves2",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "one of four passes about other clubs' moves (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412cdf10",
+      "name": "NewsTransfer_FavouriteSpeaks",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "a favourite of his speaks (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412ce360",
+      "name": "NewsTransfer_OfferRefused",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "an offer has been refused today (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412cef20",
+      "name": "NewsTransfer_Sold",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "a man has gone (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412cfa30",
+      "name": "NewsTransfer_OfferReceived",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "a club has made an offer (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412d0460",
+      "name": "NewsTransfer_LoanReturn",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "a man has come back (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412d0b20",
+      "name": "NewsTransfer_ReleaseFee",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "a club offers the release fee (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412d14f0",
+      "name": "NewsTransfer_Borrowed",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "a man has been borrowed (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412d2180",
+      "name": "NewsTransfer_FreeArrival",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "a man has come without a fee (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412d2a20",
+      "name": "NewsTransfer_Arrival",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "a man has come (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412d3610",
+      "name": "NewsTransfer_LastSeason",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "somebody has announced his last season (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412d3c20",
+      "name": "NewsTransfer_TestimonialAhead",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "ahead of a testimonial match (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412d4500",
+      "name": "NewsTransfer_TestimonialArranged",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the day a testimonial match is arranged (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412d4db0",
+      "name": "NewsTransfer_TestimonialPlayed",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "after a testimonial match (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412d5800",
+      "name": "NewsTransfer_IconGone",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "a club's icon has gone (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412d69d0",
+      "name": "NewsTransfer_MarketA",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "one of two passes about the market (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412d6ec0",
+      "name": "NewsTransfer_BiggestMove",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the biggest move, after the deadline day (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412d7500",
+      "name": "NewsTransfer_TopMove",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "story 298, the league's top move, each once in a window (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412d83b0",
+      "name": "NewsTransfer_MarketB",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "one of two passes about the market (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412d8e00",
+      "name": "NewsTransfer_WantsBetterTerms",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "a man of his wants better terms (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412d99e0",
+      "name": "InfoNewsTransfer_Construct",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "creates the part about transfers (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1412d9a60",
+      "name": "InfoNewsTransfer_Run",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "its 35 passes (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x141336ca0",
+      "name": "News_Story_Body",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "a story's text by number and variant (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x141336e70",
+      "name": "News_Story_Quote",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "what somebody says in a story (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x141337040",
+      "name": "News_Story_Followers",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "what a story is worth in followers; stub of 0x1447A7B90 (listed relocated body) (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x141337080",
+      "name": "News_Story_DrawVariant",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "one of the variants the mode tells, by chance (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x141337330",
+      "name": "News_Story_Picture",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "the kind of picture of a story, by its class or one of the match (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1413374d0",
+      "name": "News_Story_Title",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "a story's title (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x140ea66b0",
+      "name": "Injury_NameText",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "what an injury is called (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x140eac6d0",
+      "name": "News_Ticker_Add",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "adds a short line with its team, at most 51; where the lines are shown is not known (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x140ee8d40",
+      "name": "MasterLeague_IsReleasedBack",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "leaves out a man whose loan has ended (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x14151e090",
+      "name": "Date_IsTransferMonth",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "January, July or August (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x141589700",
+      "name": "Club_Followers_LeagueTerm",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "how many of the world's first leagues are weaker than this one, by average rating of their clubs (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x1415890d0",
+      "name": "Std_SortLeaguesByRating",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "sorts pairs of competition and rating, the weakest first; stub of 0x144B2A560 (listed relocated body) (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
+    },
+    {
+      "address": "0x14158a380",
+      "name": "Player_CompetitionTotal",
+      "confidence": "probable",
+      "reviewed": "no",
+      "evidence": "one of six totals of a player over the matches of a competition; 5 is the average mark x 10 (IDA, stage UI-9b)",
+      "source": "db/seeds/ui9b.tsv"
     },
     {
       "address": "0x14156ec70",
@@ -33531,6 +34867,94 @@
       "field3": "probable",
       "evidence": "no",
       "source": "db/seeds/data/ui8.tsv"
+    },
+    {
+      "address": "0x1426add20",
+      "field1": "table",
+      "field2": "MainMenuML_NewMarkEntries",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui9.tsv"
+    },
+    {
+      "address": "0x1427e5740",
+      "field1": "table",
+      "field2": "Mail27_Sentences",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui9.tsv"
+    },
+    {
+      "address": "0x1427f9830",
+      "field1": "table",
+      "field2": "SdComment_Limits",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui9.tsv"
+    },
+    {
+      "address": "0x1434bacc0",
+      "field1": "table",
+      "field2": "CalendarPage_Backgrounds",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui9.tsv"
+    },
+    {
+      "address": "0x1434c5c70",
+      "field1": "table",
+      "field2": "SdReport_MailRules",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui9.tsv"
+    },
+    {
+      "address": "0x1434c5d10",
+      "field1": "table",
+      "field2": "SdComment_Rules",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui9.tsv"
+    },
+    {
+      "address": "0x1434c5ea0",
+      "field1": "table",
+      "field2": "SdComment_OfferRules",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui9.tsv"
+    },
+    {
+      "address": "0x1427df320",
+      "field1": "table",
+      "field2": "News_LateScenePictures",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui9b.tsv"
+    },
+    {
+      "address": "0x1427df270",
+      "field1": "table",
+      "field2": "News_ScenePictures",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui9b.tsv"
+    },
+    {
+      "address": "0x1428e6ce0",
+      "field1": "table",
+      "field2": "News_PictureClasses",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui9b.tsv"
+    },
+    {
+      "address": "0x1428c05c0",
+      "field1": "table",
+      "field2": "News_MenOfTheMatchStories",
+      "field3": "probable",
+      "evidence": "no",
+      "source": "db/seeds/data/ui9b.tsv"
     },
     {
       "address": "0x14298a7b0",
@@ -39727,6 +41151,798 @@
       "source": "db/seeds/ports/ui6.tsv"
     },
     {
+      "address": "0x141275c80",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news.cpp select_news and add_story_followers",
+      "evidence": "the report of 21 August 2023 equals the running original; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1415895e0",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/news.cpp story_followers",
+      "evidence": "11 captured reports of three clubs; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x141589700",
+      "status": "reimplemented",
+      "fidelity": "exact",
+      "implementation": "src/game/ml/news.cpp league_standing",
+      "evidence": "11 captured reports of three clubs; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x140ea66b0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_general.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x140ee8d40",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_transfers.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x141273400",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412738d0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x141273ad0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x141273ec0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x141275690",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_before_match.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x14127d930",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_preview.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x14127f0a0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_preview.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x14127f970",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_preseason.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x141281660",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_preview.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x141281830",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_after_match.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412838d0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_after_match.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x141284580",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_after_match.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x141288240",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_after_match.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x14128a0c0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_preview.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412911f0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_before_match.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412912f0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_before_match.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x141292260",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_before_match.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x141292d10",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_before_match.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412997b0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x14129c8a0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_titles.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x14129d450",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_competitions.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x14129e300",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_competitions.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x14129f5c0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_titles.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412a1630",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_titles.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412a7d80",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_titles.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412a96f0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_titles.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412aa680",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_competitions.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412ab6b0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_titles.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412ad730",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_competitions.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412afe50",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412b2670",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_general.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412b3150",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_general.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412b4660",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_general.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412b5010",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_general.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412b5640",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_general.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412b5b60",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_general.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412b6510",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_general.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412b7ef0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_general.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412b84c0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_general.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412b8ab0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412b92f0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_growth.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412ba0c0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_growth.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412ba8a0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_growth.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412bb4d0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_growth.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412bbd90",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_growth.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412bc710",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_growth.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412bcef0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_growth.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412bcf70",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412bd790",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_scenes.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412beb70",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_scenes.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412bf6a0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_scenes.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412bfc80",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_scenes.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412c01e0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_scenes.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412c0710",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_scenes.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412c0e40",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_scenes.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412c0ec0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412c61b0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_transfers.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412c6800",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_transfers.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412c6f80",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_market.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412c72a0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_market.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412c7b20",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_transfers.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412c84c0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_transfers.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412c8d10",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_transfers.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412c9e80",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_market.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412caa70",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_market.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412cb590",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_transfers.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412cc840",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_transfers.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412cd360",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_market.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412cd910",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_market.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412cdbe0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_market.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412cdf10",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_transfers.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412ce360",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_transfers.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412cef20",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_transfers.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412cfa30",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_transfers.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412d0460",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_transfers.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412d0b20",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_transfers.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412d14f0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_transfers.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412d2180",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_transfers.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412d2a20",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_transfers.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412d3610",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_transfers.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412d3c20",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_transfers.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412d4500",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_transfers.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412d4db0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_transfers.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412d5800",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_market.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412d69d0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_market.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412d6ec0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_market.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412d7500",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_market.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412d83b0",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_market.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412d8e00",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_transfers.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x1412d9a60",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x141337080",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x141337330",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x14151e090",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_transfers.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
+      "address": "0x14158a380",
+      "status": "reimplemented",
+      "fidelity": "behavioural",
+      "implementation": "src/game/ml/news_preseason.cpp",
+      "evidence": "static; news",
+      "source": "db/seeds/ports/ui9b.tsv"
+    },
+    {
       "address": "0x140ee44e0",
       "status": "reimplemented",
       "fidelity": "behavioural",
@@ -41320,6 +43536,21 @@
       "date": "2027-01-01",
       "title": "settings, options and the start of the game (stage UI-8, Tracks B and C; UI-A10, UI-A11, UI-A12)",
       "body": "Track B and C, stage UI-8. Closer to running in the host: yes, the program begins like the original (sign of the company, title, questions of the first start) and every row of \"System Settings\" and \"Options\" opens its page and keeps its values. Windows executable 1.01.00 by IDA; 42 captures and several walks of the lab copy on 1 January 2027, the first with a fresh system file.\n\n- **First values (confirmed in the running game with a fresh system file):** theme Default; cameras Stadium, Stadium, Dynamic Wide, Dynamic Wide, Vertical, Dynamic Wide, Live Broadcast; game speed 0 of -2 to 2 (values 0x1426935A0); contrast and brightness 50; volumes 15 of 15; vibration on; official competition off. The preset of a user: Semi-Assist, level 1, Basic, Basic, guides on, Auto-Feint off, Semi-Auto, Assisted.\n- **Match Screen Settings (probable):** eleven rows, table 0x142693AA0 with explanations 0x142693E40. Order of the values \"On\", \"Off\".\n- **Video Settings (probable, seven functions read):** page 0x140B2C810, rows 0x140B2C440, values 0x140B2D140, names 0x140B2C740. A changed row sets the first row, the quality, to \"Custom\" (0x140B2C5D0); the three ready kinds are written by 0x144A7AAA0 (listed as an ordinary relocated body).\n- **Theme Settings (probable):** table 0x142697070 of 20 bytes a row: number, order, team, text, achievement. Built by 0x140B23200, rows 0x140B239F0, a row's fill 0x140B23730, stored on leaving by 0x140B23F10. A theme changes the main menu only; the title and all other pages keep the game's own (captures).\n- **Personal presets (probable):** 32 users; page 0x140AD3530, row table 0x142679A38, one function per row from 0x140AD4290, explanations by value 0x140AD51B0. The user's tick is moved by 0x140ACDFB0, the message after it comes from 0x140ACEE70.\n- **Commands of a match (probable):** tables for attack 0x142673F08 and defence 0x142673F30, the two ready sets 0x14297A818 and 0x14297A830, the list 0x142673B80, the picture 0x142674270. A key that is taken already is exchanged (0x140AC25D0). The set in the focus is shown before it is chosen (0x140AC1DA0), the tick set by 0x140AC1CA0.\n- **Credits (probable):** blocks at 0x1434AE100 of 0x30 bytes with text number, name and empty lines; page 0x140B28950, speed 3 and 8 more while \"confirm\" is held (0x140B2B480); the page closes 4 s after the last block stands (0x140B2B540). Speed measured on captures: 191 pixels in 64 pictures.\n- **The four notices of the main menu (probable):** table 0x1436F5790, built by 0x1401C9930. 0x140AB00E0 shows the first whose bit in the system data is clear (asked by 0x1414C52C0, set by 0x1414C5960). \"Welcome!\" ends with the first achievement (0x140FF4780), so it stays until a match has been played.\n- **No club at the first start (confirmed in the running game and by reading):** the step that the files call AfterTeamSelect holds no page; it goes on at once (0x140BFB800, 0x140BFB890). The same is true for the step before \"System Settings\" (0x140B2B940). Our audit had listed the first as a missing choice of a club.\n- **No warning about space (probable):** the check before an offline mode always answers that there is room (0x1412F2AF0), so its warning never comes in this version.\n- **Pictures with transparent places:** a BC1 picture whose block uses the three-colour form has index 3 transparent. The credits page shows it: the original's background is seen through the picture over it. Our reader had drawn it black.\n- **Slides of a layout (probable, 0x140E5A4F0 with 0x140E5A3D0 and 0x140E5A570):** the bar's settings Limit, Control, Divide and Text decide whether it is drawn in blocks. Who sets Divide for a page was not read; ours draws blocks for bars of up to 15 steps that can be moved, which agrees with all pages captured.\n- **Logo of a theme's club (probable):** loaded by path kind 31 (0x143529650, folder 0x143529628; 0x141EFB8F0, 0x141EFBB90).\n- **Start (seen in the lab, five starts):** sign of the company, a film of about 25 s that any key ends, a circle, then the title out of the dark. The sign takes 254 pictures: ground in over 60, sign in from 74 to 92, sign out from 214 to 234, ground out to 254 (measured on pictures, one start). Its layout and its code: the layout has a way in of its own that fits the ground.\n- **Entries that need the servers:** without a connection the original answers with one message after a wait; \"Legal and Privacy\" cannot be reached. Ours gives the message without the wait and never opens a connection.\n- **Compared (ours against 26 captures, `src/tools/ui_compare.py`):** places within 0.07 pixel, words and colours equal. Named differences: the match picture behind the camera page, the two test pictures of the brightness page, one snapshot of the background in the pages of the first start, 1.26 pixels on two turning rings of the title, the exact line of the credits. Not compared: the list of commands, the second command set, the empty first pictures of the credits.\n\n**Not known:** how the title's club is chosen; whether a key shortens the sign; whether contrast and brightness change the menus; what the values do in a match.\n\n**Cross-platform coverage.** Windows only: settings, start and presets are seen on the Windows installation and read in its program; rows such as the video settings exist there only. No PS4 pass."
+    },
+    {
+      "date": "2027-01-01",
+      "title": "the national team by hand, the rest of the schedule, the mails and the database (stage UI-9, Tracks B and C; S1E-9, S1D-10, UI-P12, UI-P13, UI-P15)",
+      "body": "Gameplay: a manager of a national team now chooses his squad on the call-up day, gives the numbers, makes the plan and sees the team's own schedule. The schedule shows the days on which a cup round can still come. Nine more kinds of mail arrive. \"Database\" has the competitions between nations. No career without a person changes.\n\n- **The squad of the nation (static, probable; the exchange equal in two captures).** Who can come in: every player of the nation who is not in the squad, in the order of the records, the injured too (0x141520CB0). One man for another (0x1415229C0): the new one stands last and gets a number by the rule of the clubs; the line-up is made anew and nobody keeps the set pieces. Only a call-up day allows it. The competition of a call-up is the one of the confederation that plays next (0x141516C90).\n- **National numbers.** The number of a player in the national squad lists of the game's data is the number he wants there; a career loaded from the title has none. Kept in the save since version 50.\n- **The team's schedule (static, probable).** From today on at most one match a day, and after them the days of the next stage of the last competition (0x141511410).\n- **Open cup rounds (confirmed for one career: 284 captured days equal).** For each competition the team is in: the rounds that are not drawn yet, and those of the stages that follow while it is not out (0x140CAEE60, 0x140CADE70); a competition has a round or not by its size (0x1415476E0). The original asks a bit of the competition's record that our careers do not set during a season (UI-P15); we look for its matches.\n- **Friendly matches** have a ball instead of an emblem, one for clubs and one for nations (0x140CB1460).\n- **The list of competitions between nations (static; the order and the entries seen).** Those with a match between two known sides, a nation at home, in the order of the calendar (0x1415789C0). Of a league that splits, the part of the manager's club comes first (0x14150C3C0; read only).\n- **Two looks of the group page (seen).** The Asian champions' cup and the European championship have their own; European flags have a second form there (0x140E73F70, 0x140E75110).\n- **Mails.** Training puts what a player gains into a queue (0x1412DB4D0, sorted by 0x1412DB9A0; the end of a month by 0x1412E2C10), and the next stop tells it. Mail 27 is the coach's report about negotiations: the slots whose talks changed that day are noted (0x140F06470), and at the end of the day's components 0x140F24350 runs 19 rules over each (0x140F22600). Reasons of a refusal: 0x140F801F0 (club), 0x140F7F300 (player), 0x140F7FB90 (renewal). 83 captured mails are equal.\n- **A draw in the mail's rules (static, probable).** Working out a club's chance for a player with a pending event can take a draw from the career's generator. The port takes it from a copy; the difference is registered as S1b-M8.\n\n**Not known:** mails 21, 83, 88 and 89; the strip of four matches on the menu leaves out some national friendlies in the original, because rows of the year before still stand in its calendar (seen once; our calendar starts empty).\n\n**Cross-platform coverage.** Windows only: captures of the PC version answer these questions directly."
+    },
+    {
+      "date": "2027-01-01",
+      "title": "what the sports director says, marks of something new, the diary, a former club's share, and the picture of a meeting of rivals (stage UI-9, Tracks B and C; UI-P11, UI-P23, UI-P24)",
+      "body": "Gameplay: beside every player in \"Negotiations\", and beside each contract of an offer being written, the sports director now says what the original says. The career's menu marks what the manager has not seen and has its diary line. Time passing to a match against a rival shows the original's own picture. None of it changes how a career goes.\n\n- **Comments (confirmed for what was compared).** Rules run over a player's talks: 49 for the list pages (0x1434C5D10, run by 0x140F227E0), 11 for an offer being written (0x1434C5EA0, run by 0x140F22A00). Each says one thing of one kind; 0x140F8FBC0 chooses, at most 3, 2, 2 and 1 by page (0x1427F9830). **The remark about the player himself is dropped as soon as there is any other (0x140F8F420).** Compared with the running original on one career of 2023: 37 remarks on the list pages, 35 on renewals, one on a sale, 22 offers to buy (the club's part 22 of 22, the player's 20 of 22) and six warnings.\n- **The two that differ (probable).** The original keeps the plans a club has for its players until its squad changes. A capture does not hold them, so we work them out anew.\n- **Used regularly or not (0x14156FA70).** In the squad for six of ten matches; before the tenth match of a season the season before counts. The table is at EditData +0x1675158, a row a player with this season, the last one and the sum. It is filled after each match of the club (`Player_AddSeasonMatchStats` 0x1415287A0) and loses a row when a player leaves (0x140EF6B60). The career keeps it now (save version 50). Where the original turns it at the end of a season was not found; we do it at the start of the season's switch.\n- **Faults of the original that are kept.** \"His contract ends in ... next year\" is written for a contract that ended the year before, and one of next year gets its date (0x140F871F0). A sentence about clubs the player likes better can never appear for new talks (0x140F85F00).\n- **A former club's share of a resale (static, probable).** \"Selling On Option\" on the page of a player (0x140B56AB0) is the share in the contract that brought him (0x140EE6CB0). The question before a sale would name club and sum (0x140CC6E80), **but looks the contract up under the club the record names as owner of a lent player, which a normal player does not have; so the line stays away from an ordinary sale.** Kept. The share itself is never paid, as found before.\n- **Marks (static, probable).** `MainMenuML_IsNew` 0x140F10980, 0x140B6B810 and 0x140B6CD70 say what has one. A player's mark goes when the focus leaves him or the page closes (0x140B4FF10, 0x140B4E950); going on with time clears the rest.\n- **Diary (static, probable).** 0x140F3AFD0: a sentence for the scene of the day, by the manager's answer; on other days how the followers moved, or one of seven remarks drawn by chance. The original draws it each time the menu is made, from the career's generator (S1b-M8); we draw from one of our own, once a day.\n- **Meeting of rivals (static, probable).** The page of passing days takes background 06 instead of 05 (0x140B01A90) when the clubs have a derby of any kind or one is among the other's three rivals. Some competitions are left out. The function that says which has a body on the PC that may not be read; the PlayStation 4 program has it in the open (platform PS4, image base 0, RVA 0xDAEC80): the two European cups, the South American ones, the Asian one and two numbers the career does not use.\n- **Picture of a draw (static, probable).** Events 33 to 40 show the emblem of the competition that is drawn (0x140CAE7F0). Events 33 to 39 are hidden in every capture, so in practice this is event 40, the Asian quarter-finals.\n\n- **A scout with fifteen and more players (static, decompile and assembly).** 0x140B45940 then writes only the number of those beyond fourteen and leaves the rows alone, so they keep the names of the order looked at before. Ours showed the first fourteen, a guess; now it does the same as the original. Players in state 6, whose menu was not read, do not occur: none in 25 captured careers, and the scouts leave them out.\n\n**Not known:** which mark the two kinds of offer get; whether the original shows a line for the talks before a match in the diary (by our reading its placeholder).\n\n**Cross-platform coverage.** PS4 used for one function only, as said above; it pairs with the PC's page by the strings of its caller (identity probable, behaviour on the PC not seen). All else Windows: captures and ordinary code."
+    },
+    {
+      "date": "2027-01-02",
+      "title": "the news report of a career (stage UI-9b, Tracks B and C; S1D-8, S2-B-1)",
+      "body": "Gameplay: the career's main menu now tells the news: up to eight stories at a stop, about his match, competitions, injuries, transfers, his players and his own post, with the original's texts and quotes. Stories about his club bring it followers. The first press conference asks its second question. Careers without a person are unchanged. Windows executable 1.01.00 by IDA; captures of the running original as the check.\n\n- **When (static, probable, from the original's flow files).** At a stop the step \"CmnInfoAccumulation\" (0x1412ED930) looks for scenes, \"CmnReportEventCheck\" (0x1412F5310) shows them, and only then \"CmnInfoAccumulationAfterEvent\" (0x1412EE300) writes news and mails. So a report knows the answers the manager has just given. The port had written them before the scenes.\n- **What (static, probable).** Eight parts with about ninety passes look for stories: after a match, before one (0x1412997B0), competitions (0x1412AFE50), general (0x1412B8AB0), growth (0x1412BCF70), scenes (0x1412C0EC0), transfers (0x1412D9A60). Each story has a number, one or more wordings drawn by chance (0x141337080), a priority, a second one once it was told before, a kind of picture (0x141337330) and its worth in followers (0x141337040). A dismissed manager gets the transfers only.\n- **Choice (0x141275C80).** Stories are shuffled and sorted by priority in groups by kind of picture: two about competitions, one with a picture of the later kind, one of the first kind, then the others, then what is left of the first kind, eight in all. An interview comes only at the head of its group.\n- **Checked against the running original (one report).** The lab career of 21 August 2023 shows two stories; the port finds the same two with all its passes and the selection, whatever the chances.\n- **Followers (confirmed by captures).** A story brings (place of the league among the first leagues by rating, the weakest 0, plus 10 less the club's ranking byte) times its worth times (0.90 to 0.99 by a draw plus the factor of the scenes), rounded (0x1415895E0, 0x141589700); less above 50 million followers, a thousandth above 100 million (0x1415892C0). A story that would cost followers costs none. Eleven captured reports of three clubs in two leagues rise by 377 to 1,976, and each equals one story of worth 10, 20, 30 or 40.\n- **First press conference (static, probable).** Scenes 0 to 5 ask twice. The record keeps the first answer at +0x14, which moves followers and points, and the second at +0x18, which only the news reads (0x1412BD790): clean football, a show or hard work. Row S2-B-1 is settled by it.\n- **Pre-season tournament (0x14127F970, static).** After his third match of it: one of his five weakest with a mark below 5.5, and his own post when the table gives him fewer than three points. Else about the latest round of others: a scorer of 19 or less, who scored in both rounds, or the best mark of those who were there twice.\n- **Season preview (0x14128A0C0, static).** Once, in a career that begins in 2020: by the league, by the places of its clubs in the ranking, and in England and Spain by lists of great clubs (0x14127D930, 0x141281660).\n- **Squad statistics (corrected).** The entry at EditData +0x1675158 keeps the matches with a mark over 2.0 and the sum of these marks times ten, not minutes (0x1415287A0).\n- **Stories that no career of ours tells.** 41, 218 to 236, 280 to 290 and 315 to 319 start from the record the match engine writes of a match. 101 and 102 need cards, 252, 253, 338 and 339 cards, shots, passes or possession. 119, 120 and 169 need the growth spurt of his own men after a match, which is not ported. 306 and 307 need marks in two scenes. 31, 131, 167 and 308 to 313 with 334 and 335 wait for a reading. No code that tells 123 (its hour of the deadline day is never reached), 214 to 217, 247, 291, 305, 309, 314, 336, 337 was found in this version.\n\n**Not known:** where the short lines of the ticker that several passes write (0x140EAC6D0) are shown.\n\n**Cross-platform coverage.** Windows only: captures and the lab copy of the PC version answer these questions directly; the PS4 program was not asked."
     }
   ]
 }
